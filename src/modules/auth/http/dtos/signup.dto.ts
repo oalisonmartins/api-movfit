@@ -1,7 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger'
 import { IsEmail, IsString, IsStrongPassword } from 'class-validator'
+import { SignupInput } from 'src/modules/auth/application/types/signup.types'
 
-export class SignupDTO {
+export class SignupRequestDto implements SignupInput {
   @ApiProperty({ type: 'string', required: true })
   @IsString({ message: 'Nome inválido' })
   readonly name: string

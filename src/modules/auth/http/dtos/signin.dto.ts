@@ -1,7 +1,8 @@
 import { IsEmail, IsStrongPassword } from 'class-validator'
+import { SigninInput } from 'src/modules/auth/application/types/signin.types'
 import { Match } from 'src/modules/auth/http/decorators/match.decorator'
 
-export class SigninDTO {
+export class SigninRequestDto implements SigninInput {
   @IsEmail(
     {
       allow_underscores: true,

@@ -2,10 +2,10 @@ import { Module } from '@nestjs/common'
 import { ConfigModule, ConfigService } from '@nestjs/config'
 import { JwtModule } from '@nestjs/jwt'
 import { RequestContextService } from 'src/common/services/request-context.service'
-import { RefreshTokensUseCase } from 'src/modules/auth/application/usecases/refresh-tokens.usecase'
-import { SigninUseCase } from 'src/modules/auth/application/usecases/signin.usecase'
-import { SignoutUseCase } from 'src/modules/auth/application/usecases/signout.usecase'
-import { SignupUseCase } from 'src/modules/auth/application/usecases/signup.usecase'
+import { RefreshTokensUsecase } from 'src/modules/auth/application/usecases/refresh-tokens.usecase'
+import { SigninUsecase } from 'src/modules/auth/application/usecases/signin.usecase'
+import { SignoutUsecase } from 'src/modules/auth/application/usecases/signout.usecase'
+import { SignupUsecase } from 'src/modules/auth/application/usecases/signup.usecase'
 import { PasswordHasher } from 'src/modules/auth/domain/contracts/password-hasher.contract'
 import { TokenBlacklist } from 'src/modules/auth/domain/contracts/token-blacklist.contract'
 import { TokenGenerator } from 'src/modules/auth/domain/contracts/token-generator.contract'
@@ -40,12 +40,12 @@ import { UsersModule } from 'src/modules/users/users.module'
     }),
   ],
   controllers: [AuthController],
-  exports: [SigninUseCase, SignupUseCase],
+  exports: [SigninUsecase, SignupUsecase],
   providers: [
-    SigninUseCase,
-    SignupUseCase,
-    SignoutUseCase,
-    RefreshTokensUseCase,
+    SigninUsecase,
+    SignupUsecase,
+    SignoutUsecase,
+    RefreshTokensUsecase,
     RequestContextService,
     JwtStrategy,
     {

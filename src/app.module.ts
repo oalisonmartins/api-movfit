@@ -6,7 +6,7 @@ import { RedisModule } from '@nestjs-modules/ioredis'
 import { HttpExceptionFilter } from 'src/common/filters/http-exception.filter'
 import { AuthModule } from 'src/modules/auth/auth.module'
 import { DietModule } from 'src/modules/diet/diet.module'
-import { FoodsModule } from 'src/modules/foods/foods.module'
+import { FoodModule } from 'src/modules/food/food.module'
 import { HydrationModule } from 'src/modules/hydration/hydration.module'
 import { NutritionModule } from 'src/modules/nutrition/nutrition.module'
 import { OnboardingModule } from 'src/modules/onboarding/onboarding.module'
@@ -55,7 +55,7 @@ import { UsersModule } from './modules/users/users.module'
     WorkoutModule,
     ProfilesModule,
     DietModule,
-    FoodsModule,
+    FoodModule,
     NutritionModule,
     HydrationModule,
     OnboardingModule,

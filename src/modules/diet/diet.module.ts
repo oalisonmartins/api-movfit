@@ -10,7 +10,7 @@ import { DietRepository } from 'src/modules/diet/domain/repositories/diet.reposi
 import { DietsController } from 'src/modules/diet/http/diets.controller'
 import { PrismaDietRepository } from 'src/modules/diet/infrastructure/repositories/prisma-diet.repository'
 import { DietPreferencesModule } from 'src/modules/diet/preferences/diet-preferences.module'
-import { FoodsModule } from 'src/modules/foods/foods.module'
+import { FoodModule } from 'src/modules/food/food.module'
 import { MealsModule } from 'src/modules/meals/meals.module'
 import { ProfilesModule } from 'src/modules/profiles/profiles.module'
 import { WorkoutPreferenceModule } from 'src/modules/workout/preference/workout-preference.module'
@@ -22,7 +22,7 @@ import { WorkoutPreferenceModule } from 'src/modules/workout/preference/workout-
     DietPreferencesModule,
     WorkoutPreferenceModule,
     MealsModule,
-    FoodsModule,
+    FoodModule,
   ],
   controllers: [DietsController],
   exports: [DietRepository],

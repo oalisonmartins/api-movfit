@@ -1,7 +1,6 @@
 import { FoodSource } from 'generated/prisma/enums'
 
 export type SaveFoodInput = {
-  userId?: string
   name: string
   source: FoodSource
   isRecipe?: boolean

@@ -5,12 +5,12 @@ import { RequestContextService } from 'src/common/services/request-context.servi
 import { TransactionRunner } from 'src/infra/database/domain/contracts/transaction.contract'
 import { CreateDietUsecase } from 'src/modules/diet/application/usecases/create-diet.usecase'
 import { CreateDietInput } from 'src/modules/diet/http/types/create-diet.types'
-import { FoodsRepository } from 'src/modules/foods/repositories/foods.repository'
+import { FoodRepository } from 'src/modules/food/domain/repositories/food.repository'
 
 describe('CreateDietUsecase', () => {
   let sut: CreateDietUsecase
 
-  let foodsRepository: Partial<jest.Mocked<FoodsRepository>>
+  let foodRepository: Partial<jest.Mocked<FoodRepository>>
   let requestContext: Partial<jest.Mocked<RequestContextService>>
   let transaction: jest.Mocked<TransactionRunner>
 
@@ -41,7 +41,7 @@ describe('CreateDietUsecase', () => {
       },
     } as unknown as TransactionClient
 
-    foodsRepository = {
+    foodRepository = {
       findManyByIds: jest.fn().mockResolvedValue([
         {
           id: 'food-1',
@@ -93,14 +93,14 @@ describe('CreateDietUsecase', () => {
     }
 
     sut = new CreateDietUsecase(
-      foodsRepository as unknown as FoodsRepository,
+      foodRepository as unknown as FoodRepository,
       requestContext as unknown as RequestContextService,
       transaction,
     )
   })
 
   it('Deve inicializar o usecase', () => {
-    expect(foodsRepository).toBeDefined()
+    expect(foodRepository).toBeDefined()
     expect(requestContext).toBeDefined()
     expect(transaction).toBeDefined()
     expect(sut).toBeDefined()
@@ -259,7 +259,7 @@ describe('CreateDietUsecase', () => {
 
     const diet = await sut.execute(creationInput)
 
-    expect(foodsRepository.findManyByIds).toHaveBeenCalledWith(['food-1', 'food-2'])
+    expect(foodRepository.findManyByIds).toHaveBeenCalledWith(['food-1', 'food-2'])
     expect(transaction.run).toHaveBeenCalledTimes(1)
     expect(tx.diet.findFirst).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -367,7 +367,7 @@ describe('CreateDietUsecase', () => {
 
     const diet = await sut.execute(creationInput)
 
-    expect(foodsRepository.findManyByIds).toHaveBeenCalledWith(['food-1', 'food-2'])
+    expect(foodRepository.findManyByIds).toHaveBeenCalledWith(['food-1', 'food-2'])
 
     expect(transaction.run).toHaveBeenCalledTimes(1)
 

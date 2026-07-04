@@ -3,39 +3,39 @@ import { ApiCreatedResponse, ApiNoContentResponse } from '@nestjs/swagger'
 import { Throttle } from '@nestjs/throttler/dist'
 import { JwtAuthGuard } from 'src/common/guards/jwt-auth.guard'
 import { OnboardingGuard } from 'src/common/guards/onboarding.guard'
-import { RefreshTokensUseCase } from 'src/modules/auth/application/usecases/refresh-tokens.usecase'
-import { SigninUseCase } from 'src/modules/auth/application/usecases/signin.usecase'
-import { SignoutUseCase } from 'src/modules/auth/application/usecases/signout.usecase'
-import { SignupUseCase } from 'src/modules/auth/application/usecases/signup.usecase'
+import { RefreshTokensUsecase } from 'src/modules/auth/application/usecases/refresh-tokens.usecase'
+import { SigninUsecase } from 'src/modules/auth/application/usecases/signin.usecase'
+import { SignoutUsecase } from 'src/modules/auth/application/usecases/signout.usecase'
+import { SignupUsecase } from 'src/modules/auth/application/usecases/signup.usecase'
 import { AuthResponseDto } from 'src/modules/auth/http/dtos/auth.dto'
-import { RefreshTokensDto } from 'src/modules/auth/http/dtos/refresh-tokens.dto'
-import { SigninDTO } from 'src/modules/auth/http/dtos/signin.dto'
-import { SignoutDto } from 'src/modules/auth/http/dtos/signout.dto'
-import { SignupDTO } from 'src/modules/auth/http/dtos/signup.dto'
+import { RefreshTokensRequestDto } from 'src/modules/auth/http/dtos/refresh-tokens.dto'
+import { SigninRequestDto } from 'src/modules/auth/http/dtos/signin.dto'
+import { SignoutRequestDto } from 'src/modules/auth/http/dtos/signout.dto'
+import { SignupRequestDto } from 'src/modules/auth/http/dtos/signup.dto'
 
 @Controller('auth')
 export class AuthController {
   constructor(
-    private readonly signinUseCase: SigninUseCase,
-    private readonly signupUseCase: SignupUseCase,
-    private readonly signoutUseCase: SignoutUseCase,
-    private readonly refreshTokensUseCase: RefreshTokensUseCase,
+    private readonly signinUsecase: SigninUsecase,
+    private readonly signupUsecase: SignupUsecase,
+    private readonly signoutUsecase: SignoutUsecase,
+    private readonly refreshTokensUsecase: RefreshTokensUsecase,
   ) {}
 
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
   @ApiCreatedResponse({ type: AuthResponseDto })
   @HttpCode(HttpStatus.CREATED)
   @Post('signin')
-  async signin(@Body() body: SigninDTO) {
-    return this.signinUseCase.execute(body)
+  async signin(@Body() requestDto: SigninRequestDto) {
+    return this.signinUsecase.execute(requestDto)
   }
 
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
   @ApiCreatedResponse({ type: AuthResponseDto })
   @HttpCode(HttpStatus.CREATED)
   @Post('signup')
-  async signup(@Body() body: SignupDTO) {
-    return this.signupUseCase.execute(body)
+  async signup(@Body() requestDto: SignupRequestDto) {
+    return this.signupUsecase.execute(requestDto)
   }
 
   @UseGuards(JwtAuthGuard, OnboardingGuard)
@@ -43,14 +43,14 @@ export class AuthController {
   @ApiNoContentResponse()
   @HttpCode(HttpStatus.NO_CONTENT)
   @Post('signout')
-  async signout(@Body() body: SignoutDto) {
-    return this.signoutUseCase.execute(body)
+  async signout(@Body() requestDto: SignoutRequestDto) {
+    return this.signoutUsecase.execute(requestDto)
   }
 
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
   @ApiCreatedResponse({ type: AuthResponseDto })
   @Post('refresh')
-  refreshTokens(@Body() body: RefreshTokensDto) {
-    return this.refreshTokensUseCase.execute(body)
+  refreshTokens(@Body() requestDto: RefreshTokensRequestDto) {
+    return this.refreshTokensUsecase.execute(requestDto)
   }
 }

@@ -1,10 +1,10 @@
 import { IsJWT } from 'class-validator'
 import { SignoutInput } from 'src/modules/auth/application/types/signout.types'
 
-export class SignoutDto implements SignoutInput {
-  @IsJWT({ message: 'Insira um accessToken válido' })
+export class SignoutRequestDto implements SignoutInput {
+  @IsJWT({ message: 'Token inválido' })
   readonly accessToken: string
 
-  @IsJWT({ message: 'Insira um refreshToken válido' })
+  @IsJWT({ message: 'Token inválido' })
   readonly refreshToken: string
 }

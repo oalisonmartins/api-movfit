@@ -3,8 +3,8 @@ import { AuthOutput } from 'src/modules/auth/application/types/auth.types'
 
 export class AuthResponseDto implements AuthOutput {
   @ApiProperty({ type: 'string' })
-  accessToken: string
+  readonly accessToken: string
 
   @ApiProperty({ type: 'string' })
-  refreshToken: string
+  readonly refreshToken: string
 }

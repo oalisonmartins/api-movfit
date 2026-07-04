@@ -1,21 +1,21 @@
 import { Injectable } from '@nestjs/common'
-import { FoodsRepository } from 'src/modules/foods/repositories/foods.repository'
-import { SaveFoodInput, SaveFoodOutput } from 'src/modules/foods/types'
+import { RequestContextService } from 'src/common/services/request-context.service'
+import { SaveFoodInput, SaveFoodOutput } from 'src/modules/food/application/types/save-food.types'
+import { FoodRepository } from 'src/modules/food/domain/repositories/food.repository'
 
 @Injectable()
-export class SaveFoodUseCase {
-  constructor(private readonly foodsRepository: FoodsRepository) {}
+export class SaveFoodUsecase {
+  constructor(
+    private readonly foodRepository: FoodRepository,
+    private readonly requestContext: RequestContextService,
+  ) {}
 
   async execute(input: SaveFoodInput): Promise<SaveFoodOutput> {
-    const savedFood = await this.foodsRepository.save({
-      userId: input.userId,
-      name: input.name,
-      source: input.source,
+    const userId = this.requestContext.getUserId
+
+    const savedFood = await this.foodRepository.save(userId, {
+      ...input,
       isRecipe: input.isRecipe ?? false,
-      caloriePer100gInKcal: input.caloriePer100gInKcal,
-      carbPer100gInGrams: input.carbPer100gInGrams,
-      fatPer100gInGrams: input.fatPer100gInGrams,
-      proteinPer100gInGrams: input.proteinPer100gInGrams,
     })
 
     return {

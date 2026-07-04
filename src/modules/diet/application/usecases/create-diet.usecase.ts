@@ -7,12 +7,12 @@ import {
 import { RequestContextService } from 'src/common/services/request-context.service'
 import { TransactionRunner } from 'src/infra/database/domain/contracts/transaction.contract'
 import { CreateDietInput, CreateDietOutput } from 'src/modules/diet/http/types/create-diet.types'
-import { FoodsRepository } from 'src/modules/foods/repositories/foods.repository'
+import { FoodRepository } from 'src/modules/food/domain/repositories/food.repository'
 
 @Injectable()
 export class CreateDietUsecase {
   constructor(
-    private readonly foodsRepository: FoodsRepository,
+    private readonly foodRepository: FoodRepository,
     private readonly requestContext: RequestContextService,
     private readonly transaction: TransactionRunner,
   ) {}
@@ -48,7 +48,7 @@ export class CreateDietUsecase {
     const foodsIds = new Set(
       mealsSortedByScheduleTime.flatMap((meal) => meal.foods.map((food) => food.foodId)),
     )
-    const foods = await this.foodsRepository.findManyByIds([...foodsIds])
+    const foods = await this.foodRepository.findManyByIds([...foodsIds])
     const foodsMap = new Map(foods.map((food) => [food.id, food]))
 
     const computedMeals = mealsSortedByScheduleTime.map((dietMeal) => {
