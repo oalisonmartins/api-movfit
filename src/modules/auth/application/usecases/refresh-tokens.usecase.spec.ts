@@ -34,8 +34,6 @@ describe('RefreshTokensUsecase', () => {
   const mockedRefreshTokenResult = 'refresh-token-1'
 
   beforeEach(() => {
-    jest.clearAllMocks()
-
     tokenGenerator = {
       generateAccessToken: jest.fn(),
       generateRefreshToken: jest.fn(),

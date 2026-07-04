@@ -31,8 +31,6 @@ describe('SigninUsecase', () => {
   const mockedRefreshToken = 'refresh-token'
 
   beforeEach(() => {
-    jest.clearAllMocks()
-
     userRepository = {
       findOneByEmail: jest.fn(),
     }
