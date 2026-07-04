@@ -6,7 +6,7 @@ import { TokenVerificator } from 'src/modules/auth/domain/contracts/token-verifi
 import { UsersRepository } from 'src/modules/users/repositories/users-repository'
 
 @Injectable()
-export class RefreshTokensUseCase {
+export class RefreshTokensUsecase {
   constructor(
     private readonly tokenGenerator: TokenGenerator,
     private readonly tokenVerificator: TokenVerificator,

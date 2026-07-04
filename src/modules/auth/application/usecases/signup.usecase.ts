@@ -6,7 +6,7 @@ import { TokenGenerator } from 'src/modules/auth/domain/contracts/token-generato
 import { UsersRepository } from 'src/modules/users/repositories/users-repository'
 
 @Injectable()
-export class SignupUseCase {
+export class SignupUsecase {
   constructor(
     private readonly usersRepository: UsersRepository,
     private readonly passwordHasher: PasswordHasher,

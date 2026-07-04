@@ -4,7 +4,7 @@ import { TokenBlacklist } from 'src/modules/auth/domain/contracts/token-blacklis
 import { TokenVerificator } from 'src/modules/auth/domain/contracts/token-verificator.contract'
 
 @Injectable()
-export class SignoutUseCase {
+export class SignoutUsecase {
   constructor(
     private readonly tokenBlacklist: TokenBlacklist,
     private readonly tokenVerificator: TokenVerificator,
