@@ -14,8 +14,10 @@ export class SignupUseCase {
   ) {}
 
   async execute(input: SignupInput): Promise<AuthOutput> {
-    const hash = await this.passwordHasher.hash(input.password)
-    const existingUser = await this.usersRepository.findOneByEmail(input.email)
+    const [hash, existingUser] = await Promise.all([
+      this.passwordHasher.hash(input.password),
+      this.usersRepository.findOneByEmail(input.email),
+    ])
 
     if (existingUser) {
       throw new ConflictException({

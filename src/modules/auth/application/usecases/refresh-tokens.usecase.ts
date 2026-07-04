@@ -1,25 +1,26 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common'
-import { JwtService } from '@nestjs/jwt'
-import { AuthOutput, JwtPayload } from 'src/modules/auth/application/types/auth.types'
+import { AuthOutput } from 'src/modules/auth/application/types/auth.types'
 import { RefreshTokensInput } from 'src/modules/auth/application/types/refresh-tokens.types'
 import { TokenGenerator } from 'src/modules/auth/domain/contracts/token-generator.contract'
+import { TokenVerificator } from 'src/modules/auth/domain/contracts/token-verificator.contract'
 import { UsersRepository } from 'src/modules/users/repositories/users-repository'
 
 @Injectable()
 export class RefreshTokensUseCase {
   constructor(
-    private readonly jwtService: JwtService,
     private readonly tokenGenerator: TokenGenerator,
+    private readonly tokenVerificator: TokenVerificator,
     private readonly usersRepository: UsersRepository,
   ) {}
 
   async execute(input: RefreshTokensInput): Promise<AuthOutput> {
-    const { sub } = await this.jwtService.verifyAsync<JwtPayload>(input.refreshToken)
+    const { sub } = await this.tokenVerificator.verify(input.refreshToken)
+
     const user = await this.usersRepository.findOneById(sub)
 
     if (!user) {
       throw new UnauthorizedException({
-        message: 'Usuário inexistente',
+        message: 'Usuário não existente',
         code: 'NONEXISTENT_USER',
       })
     }

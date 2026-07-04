@@ -1,14 +1,13 @@
 import { Injectable } from '@nestjs/common'
-import { JwtService } from '@nestjs/jwt'
-import { JwtPayload } from 'src/modules/auth/application/types/auth.types'
 import { SignoutInput } from 'src/modules/auth/application/types/signout.types'
 import { TokenBlacklist } from 'src/modules/auth/domain/contracts/token-blacklist.contract'
+import { TokenVerificator } from 'src/modules/auth/domain/contracts/token-verificator.contract'
 
 @Injectable()
 export class SignoutUseCase {
   constructor(
     private readonly tokenBlacklist: TokenBlacklist,
-    private readonly jwtService: JwtService,
+    private readonly tokenVerificator: TokenVerificator,
   ) {}
 
   async execute(input: SignoutInput) {
@@ -16,8 +15,8 @@ export class SignoutUseCase {
       { jti: accessTokenJti, exp: accessTokenExp },
       { jti: refreshTokenJti, exp: refreshTokenExp },
     ] = await Promise.all([
-      this.jwtService.verifyAsync<JwtPayload>(input.accessToken),
-      this.jwtService.verifyAsync<JwtPayload>(input.refreshToken),
+      this.tokenVerificator.verify(input.accessToken),
+      this.tokenVerificator.verify(input.refreshToken),
     ])
 
     const accessTokenTtl = Math.max(0, accessTokenExp - Math.floor(Date.now() / 1000))

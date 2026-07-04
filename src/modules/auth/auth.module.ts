@@ -2,17 +2,19 @@ import { Module } from '@nestjs/common'
 import { ConfigModule, ConfigService } from '@nestjs/config'
 import { JwtModule } from '@nestjs/jwt'
 import { RequestContextService } from 'src/common/services/request-context.service'
-import { RefreshTokensUseCase } from 'src/modules/auth/application/use-cases/refresh-tokens.use-case'
-import { SigninUseCase } from 'src/modules/auth/application/use-cases/signin.use-case'
-import { SignoutUseCase } from 'src/modules/auth/application/use-cases/signout.use-case'
-import { SignupUseCase } from 'src/modules/auth/application/use-cases/signup.use-case'
+import { RefreshTokensUseCase } from 'src/modules/auth/application/usecases/refresh-tokens.usecase'
+import { SigninUseCase } from 'src/modules/auth/application/usecases/signin.usecase'
+import { SignoutUseCase } from 'src/modules/auth/application/usecases/signout.usecase'
+import { SignupUseCase } from 'src/modules/auth/application/usecases/signup.usecase'
 import { PasswordHasher } from 'src/modules/auth/domain/contracts/password-hasher.contract'
 import { TokenBlacklist } from 'src/modules/auth/domain/contracts/token-blacklist.contract'
 import { TokenGenerator } from 'src/modules/auth/domain/contracts/token-generator.contract'
+import { TokenVerificator } from 'src/modules/auth/domain/contracts/token-verificator.contract'
 import { AuthController } from 'src/modules/auth/http/auth.controller'
 import { JwtStrategy } from 'src/modules/auth/http/strategies/jwt.strategy'
 import { BcryptPasswordHasher } from 'src/modules/auth/infrastructure/providers/bcrypt-password-hasher.provider'
-import { JwtTokenGenerator } from 'src/modules/auth/infrastructure/providers/jwt-token-generator.contract'
+import { JwtTokenGenerator } from 'src/modules/auth/infrastructure/providers/jwt-token-generator.provider'
+import { JwtTokenVerificator } from 'src/modules/auth/infrastructure/providers/jwt-token-verificator.provider'
 import { RedisTokenBlacklist } from 'src/modules/auth/infrastructure/providers/redis-token-blacklist.provider'
 import { UsersModule } from 'src/modules/users/users.module'
 
@@ -46,6 +48,10 @@ import { UsersModule } from 'src/modules/users/users.module'
     RefreshTokensUseCase,
     RequestContextService,
     JwtStrategy,
+    {
+      provide: TokenVerificator,
+      useClass: JwtTokenVerificator,
+    },
     {
       provide: TokenGenerator,
       useClass: JwtTokenGenerator,
