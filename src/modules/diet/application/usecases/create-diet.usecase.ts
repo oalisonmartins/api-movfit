@@ -5,7 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common'
 import { RequestContextService } from 'src/common/services/request-context.service'
-import { TransactionService } from 'src/common/services/transaction.service'
+import { TransactionRunner } from 'src/infra/database/domain/contracts/transaction.contract'
 import { CreateDietInput, CreateDietOutput } from 'src/modules/diet/http/types/create-diet.types'
 import { FoodsRepository } from 'src/modules/foods/repositories/foods.repository'
 
@@ -14,7 +14,7 @@ export class CreateDietUsecase {
   constructor(
     private readonly foodsRepository: FoodsRepository,
     private readonly requestContext: RequestContextService,
-    private readonly transaction: TransactionService,
+    private readonly transaction: TransactionRunner,
   ) {}
 
   async execute(input: CreateDietInput): Promise<CreateDietOutput> {

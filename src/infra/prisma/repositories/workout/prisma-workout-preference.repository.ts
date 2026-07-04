@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common'
 import { WorkoutPreference } from 'generated/prisma/client'
-import { BaseRepository } from 'src//infra/database/prisma/repositories/base.repository'
-import { TransactionContextService } from 'src/common/services/transaction-context.service'
-import { PrismaService } from 'src/infra/database/prisma/prisma.service'
+import { PrismaService } from 'src/infra/database/prisma.service'
+import { TransactionContextService } from 'src/infra/database/providers/transaction-context.service'
+import { BaseRepository } from 'src/infra/prisma/repositories/base.repository'
 import { SetWorkoutPreferenceInput } from 'src/modules/onboarding/types/set-workout-preference.types'
 import { WorkoutPreferencesRepository } from 'src/modules/workout/preference/repositories/workout-preference.repository'
 

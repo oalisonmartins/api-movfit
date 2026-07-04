@@ -31,8 +31,13 @@ export class GetHydrationProgressUseCase {
       date: todayHydrationLog.date.toLocaleDateString('pt-BR', { timeZone: 'UTC' }),
       dailyGoalInMl: todayHydrationLog.dailyGoalInMl,
       totalConsumedInMl: todayHydrationLog.totalConsumedInMl,
-      totalRemainingInMl: Math.max(0, todayHydrationLog.dailyGoalInMl - todayHydrationLog.totalConsumedInMl),
-      totalConsumedPercent: Number((todayHydrationLog.totalConsumedInMl / todayHydrationLog.dailyGoalInMl).toFixed(2)),
+      totalRemainingInMl: Math.max(
+        0,
+        todayHydrationLog.dailyGoalInMl - todayHydrationLog.totalConsumedInMl,
+      ),
+      totalConsumedPercent: Number(
+        (todayHydrationLog.totalConsumedInMl / todayHydrationLog.dailyGoalInMl).toFixed(2),
+      ),
     }
   }
 }

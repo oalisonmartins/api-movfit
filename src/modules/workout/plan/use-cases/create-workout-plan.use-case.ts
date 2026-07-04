@@ -1,7 +1,7 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common'
 import { WeekDay } from 'generated/prisma/enums'
 import { RequestContextService } from 'src/common/services/request-context.service'
-import { TransactionService } from 'src/common/services/transaction.service'
+import { TransactionRunner } from 'src/infra/database/domain/contracts/transaction.contract'
 import { CreateWorkoutPlanInput } from 'src/modules/workout/plan/types/create-workout-plan.types'
 import { ActiveWorkoutPlan } from 'src/modules/workout/plan/types/workout-plan.types'
 import { WorkoutPlanRepository } from '../repositories/workout-plan.repository'
@@ -11,7 +11,7 @@ export class CreateWorkoutPlanUseCase {
   constructor(
     private readonly workoutPlanRepository: WorkoutPlanRepository,
     private readonly requestContext: RequestContextService,
-    private readonly transactionService: TransactionService,
+    private readonly transactionService: TransactionRunner,
   ) {}
 
   async execute(input: CreateWorkoutPlanInput): Promise<ActiveWorkoutPlan> {

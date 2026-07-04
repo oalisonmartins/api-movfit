@@ -1,8 +1,6 @@
 import { Module } from '@nestjs/common'
 import { RequestContextService } from 'src/common/services/request-context.service'
-import { TransactionService } from 'src/common/services/transaction.service'
-import { TransactionContextService } from 'src/common/services/transaction-context.service'
-import { PrismaService } from 'src/infra/database/prisma/prisma.service'
+import { DatabaseModule } from 'src/infra/database/database.module'
 import { CreateDietUsecase } from 'src/modules/diet/application/usecases/create-diet.usecase'
 import { DeactiveDietUsecase } from 'src/modules/diet/application/usecases/deactive-diet.usecase'
 import { DeleteDietUsecase } from 'src/modules/diet/application/usecases/delete-diet.usecase'
@@ -19,6 +17,7 @@ import { WorkoutPreferenceModule } from 'src/modules/workout/preference/workout-
 
 @Module({
   imports: [
+    DatabaseModule,
     ProfilesModule,
     DietPreferencesModule,
     WorkoutPreferenceModule,
@@ -28,9 +27,6 @@ import { WorkoutPreferenceModule } from 'src/modules/workout/preference/workout-
   controllers: [DietsController],
   exports: [DietRepository],
   providers: [
-    PrismaService,
-    TransactionService,
-    TransactionContextService,
     RequestContextService,
     GetDietsUsecase,
     CreateDietUsecase,

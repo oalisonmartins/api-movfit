@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common'
 import { HydrationEntry } from 'generated/prisma/client'
-import { BaseRepository } from 'src//infra/database/prisma/repositories/base.repository'
-import { TransactionContextService } from 'src/common/services/transaction-context.service'
-import { PrismaService } from 'src/infra/database/prisma/prisma.service'
+import { PrismaService } from 'src/infra/database/prisma.service'
+import { TransactionContextService } from 'src/infra/database/providers/transaction-context.service'
+import { BaseRepository } from 'src/infra/prisma/repositories/base.repository'
 import { HydrationEntryRepository } from 'src/modules/hydration/entry/repositories/entry.repository'
 
 @Injectable()

@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common'
 import { User } from 'generated/prisma/client'
 import { UserUpdateInput } from 'generated/prisma/models'
-import { BaseRepository } from 'src//infra/database/prisma/repositories/base.repository'
-import { TransactionContextService } from 'src/common/services/transaction-context.service'
-import { PrismaService } from 'src/infra/database/prisma/prisma.service'
+import { PrismaService } from 'src/infra/database/prisma.service'
+import { TransactionContextService } from 'src/infra/database/providers/transaction-context.service'
+import { BaseRepository } from 'src/infra/prisma/repositories/base.repository'
 import { UsersRepository } from 'src/modules/users/repositories/users-repository'
 import { CreateUserInput } from 'src/modules/users/types/create-user.type'
 

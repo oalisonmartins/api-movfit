@@ -1,9 +1,7 @@
 import { Module } from '@nestjs/common'
 import { RequestContextService } from 'src/common/services/request-context.service'
-import { TransactionService } from 'src/common/services/transaction.service'
-import { TransactionContextService } from 'src/common/services/transaction-context.service'
-import { PrismaService } from 'src/infra/database/prisma/prisma.service'
-import { PrismaHydrationLogRepository } from 'src/infra/database/prisma/repositories/hydration/prisma-hydration-log.repository'
+import { DatabaseModule } from 'src/infra/database/database.module'
+import { PrismaHydrationLogRepository } from 'src/infra/prisma/repositories/hydration/prisma-hydration-log.repository'
 import { DietPreferencesModule } from 'src/modules/diet/preferences/diet-preferences.module'
 import { HydrationLogController } from 'src/modules/hydration/log/controllers/log.controller'
 import { HydrationLogRepository } from 'src/modules/hydration/log/repositories/log.repository'
@@ -15,7 +13,7 @@ import { ProfilesModule } from 'src/modules/profiles/profiles.module'
 import { WorkoutPreferenceModule } from 'src/modules/workout/preference/workout-preference.module'
 
 @Module({
-  imports: [ProfilesModule, WorkoutPreferenceModule, DietPreferencesModule],
+  imports: [DatabaseModule, ProfilesModule, WorkoutPreferenceModule, DietPreferencesModule],
   controllers: [HydrationLogController],
   exports: [HydrationLogRepository],
   providers: [
@@ -24,9 +22,6 @@ import { WorkoutPreferenceModule } from 'src/modules/workout/preference/workout-
     GetHydrationProgressUseCase,
     GetHydrationHistoryUseCase,
     RequestContextService,
-    TransactionContextService,
-    TransactionService,
-    PrismaService,
     {
       provide: HydrationLogRepository,
       useClass: PrismaHydrationLogRepository,

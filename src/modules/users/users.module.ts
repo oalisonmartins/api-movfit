@@ -1,9 +1,7 @@
 import { Module } from '@nestjs/common'
 import { RequestContextService } from 'src/common/services/request-context.service'
-import { TransactionService } from 'src/common/services/transaction.service'
-import { TransactionContextService } from 'src/common/services/transaction-context.service'
-import { PrismaService } from 'src/infra/database/prisma/prisma.service'
-import { PrismaUsersRepository } from 'src/infra/database/prisma/repositories/users/prisma-users.repository'
+import { DatabaseModule } from 'src/infra/database/database.module'
+import { PrismaUsersRepository } from 'src/infra/prisma/repositories/users/prisma-users.repository'
 import { DietPreferencesModule } from 'src/modules/diet/preferences/diet-preferences.module'
 import { ProfilesModule } from 'src/modules/profiles/profiles.module'
 import { UsersController } from 'src/modules/users/controller/users.controller'
@@ -12,14 +10,11 @@ import { MeUseCase } from 'src/modules/users/use-cases/me.use-case'
 import { WorkoutPreferenceModule } from '../workout/preference/workout-preference.module'
 
 @Module({
-  imports: [WorkoutPreferenceModule, ProfilesModule, DietPreferencesModule],
+  imports: [DatabaseModule, WorkoutPreferenceModule, ProfilesModule, DietPreferencesModule],
   controllers: [UsersController],
   exports: [UsersRepository],
   providers: [
     MeUseCase,
-    PrismaService,
-    TransactionService,
-    TransactionContextService,
     RequestContextService,
     {
       provide: UsersRepository,

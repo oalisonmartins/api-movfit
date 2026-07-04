@@ -1,20 +1,20 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { Injectable } from '@nestjs/common'
-import { Prisma } from 'generated/prisma/client'
+import { TransactionClient } from 'generated/prisma/internal/prismaNamespace'
 
 @Injectable()
 export class TransactionContextService {
-  private storage = new AsyncLocalStorage<Prisma.TransactionClient>()
+  private storage = new AsyncLocalStorage<TransactionClient>()
 
-  run<T>(tx: Prisma.TransactionClient, callback: () => Promise<T>) {
+  run<T>(tx: TransactionClient, callback: () => Promise<T>) {
     return this.storage.run(tx, callback)
   }
 
-  set(tx: Prisma.TransactionClient) {
+  set(tx: TransactionClient) {
     this.storage.enterWith(tx)
   }
 
-  get(): Prisma.TransactionClient | null {
+  get(): TransactionClient | null {
     return this.storage.getStore() ?? null
   }
 
