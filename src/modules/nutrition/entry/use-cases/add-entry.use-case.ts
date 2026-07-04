@@ -1,6 +1,6 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common'
 import { RequestContextService } from 'src/common/services/request-context.service'
-import { DietsRepository } from 'src/modules/diets/repositories/diets.repository'
+import { DietRepository } from 'src/modules/diet/domain/repositories/diet.repository'
 import { MealsRepository } from 'src/modules/meals/repositories/meals.repository'
 import { NutritionEntryRepository } from 'src/modules/nutrition/entry/repositories/entry.repository'
 import { AddNutritionEntryInput } from 'src/modules/nutrition/entry/types/add-entry.types'
@@ -11,7 +11,7 @@ export class AddNutritionEntryUseCase {
     private readonly requestContext: RequestContextService,
     private readonly nutritionEntryRepository: NutritionEntryRepository,
     private readonly mealsRepository: MealsRepository,
-    private readonly dietsRepository: DietsRepository,
+    private readonly dietRepository: DietRepository,
   ) {}
 
   async execute(input: AddNutritionEntryInput) {
@@ -46,7 +46,7 @@ export class AddNutritionEntryUseCase {
     }
 
     if (!input.dietId) {
-      const mealDiet = await this.dietsRepository.findOneByMealAndUserId(mealId, userId)
+      const mealDiet = await this.dietRepository.findOneByMealAndUserId(mealId, userId)
 
       if (!mealDiet) {
         throw new HttpException(

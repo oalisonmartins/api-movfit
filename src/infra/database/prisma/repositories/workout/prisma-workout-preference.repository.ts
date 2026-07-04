@@ -4,12 +4,12 @@ import { BaseRepository } from 'src//infra/database/prisma/repositories/base.rep
 import { TransactionContextService } from 'src/common/services/transaction-context.service'
 import { PrismaService } from 'src/infra/database/prisma/prisma.service'
 import { SetWorkoutPreferenceInput } from 'src/modules/onboarding/types/set-workout-preference.types'
-import { WorkoutPreferenceRepository } from 'src/modules/workout/preference/repositories/workout-preference.repository'
+import { WorkoutPreferencesRepository } from 'src/modules/workout/preference/repositories/workout-preference.repository'
 
 @Injectable()
 export class PrismaWorkoutPreferenceRepository
   extends BaseRepository
-  implements WorkoutPreferenceRepository
+  implements WorkoutPreferencesRepository
 {
   constructor(
     readonly prisma: PrismaService,

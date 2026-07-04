@@ -9,6 +9,7 @@ export type MeOutput = {
   id: string
   name: string
   email: string
+  hasCompletedOnboarding: boolean
   profile: {
     id: string
     biologicalSex: BiologicalSex

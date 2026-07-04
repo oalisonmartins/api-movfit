@@ -15,17 +15,17 @@ import { RequireDietPreference } from 'src/common/decorators/require-diet-prefer
 import { RequireProfile } from 'src/common/decorators/require-profile.decorator'
 import { RequireWorkoutPreference } from 'src/common/decorators/require-workout-preference.decorator'
 import { JwtAuthGuard } from 'src/common/guards/jwt-auth.guard'
-import { DietPreferenceInterceptor } from 'src/common/interceptors/diet-preference.interceptor'
+import { DietPreferencesInterceptor } from 'src/common/interceptors/diet-preferences.interceptor'
 import { ProfileInterceptor } from 'src/common/interceptors/profile.interceptor'
-import { WorkoutPreferenceInterceptor } from 'src/common/interceptors/workout-preference.interceptor'
+import { WorkoutPreferenceInterceptor } from 'src/common/interceptors/workout-preferences.interceptor'
 import { SetDietPreferenceDto } from 'src/modules/onboarding/dtos/set-diets-preference.dto'
 import { SetPersonalInfosDto } from 'src/modules/onboarding/dtos/set-personal-infos.dto'
 import { SetWorkoutPreferenceDto } from 'src/modules/onboarding/dtos/set-workout-preference.dto'
 import { CompleteOnboardingUseCase } from 'src/modules/onboarding/use-cases/complete-onboarding.use-case'
 import { GetOnboardingStatusUseCase } from 'src/modules/onboarding/use-cases/get-onboarding-status.use-case'
-import { SetDietsPreferenceUseCase } from 'src/modules/onboarding/use-cases/set-diets-preference.use-case'
+import { SetDietPreferencesUseCase } from 'src/modules/onboarding/use-cases/set-diet-preferences.use-case'
 import { SetPersonalInfosUseCase } from 'src/modules/onboarding/use-cases/set-personal-infos.use-case'
-import { SetWorkoutPreferenceUseCase } from 'src/modules/onboarding/use-cases/set-workout-preference.use-case'
+import { SetWorkoutPreferencesUseCase } from 'src/modules/onboarding/use-cases/set-workout-preferences.use-case'
 import { ProfileDto } from 'src/modules/profiles/dtos/profile.dto'
 import { WorkoutPreferenceDto } from 'src/modules/workout/preference/dtos/workout-preference.dto'
 
@@ -36,8 +36,8 @@ export class OnboardingController {
     private readonly getOnboardingStatusUseCase: GetOnboardingStatusUseCase,
     private readonly completeOnboardingUseCase: CompleteOnboardingUseCase,
     private readonly setPersonalInfosUseCase: SetPersonalInfosUseCase,
-    private readonly setDietPreferenceUseCase: SetDietsPreferenceUseCase,
-    private readonly setWorkoutPreferenceUseCase: SetWorkoutPreferenceUseCase,
+    private readonly setDietPreferenceUseCase: SetDietPreferencesUseCase,
+    private readonly setWorkoutPreferencesUseCase: SetWorkoutPreferencesUseCase,
   ) {}
 
   @Get('status')
@@ -62,13 +62,13 @@ export class OnboardingController {
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
   @Post('workout-preference')
   setWorkoutPreference(@Body() body: SetWorkoutPreferenceDto) {
-    return this.setWorkoutPreferenceUseCase.execute(body)
+    return this.setWorkoutPreferencesUseCase.execute(body)
   }
 
   @RequireProfile()
   @RequireDietPreference()
   @RequireWorkoutPreference()
-  @UseInterceptors(ProfileInterceptor, DietPreferenceInterceptor, WorkoutPreferenceInterceptor)
+  @UseInterceptors(ProfileInterceptor, DietPreferencesInterceptor, WorkoutPreferenceInterceptor)
   @HttpCode(HttpStatus.NO_CONTENT)
   @Patch()
   completeOnboarding() {

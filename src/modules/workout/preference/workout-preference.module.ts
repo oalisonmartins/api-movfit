@@ -5,12 +5,12 @@ import { TransactionContextService } from 'src/common/services/transaction-conte
 import { PrismaService } from 'src/infra/database/prisma/prisma.service'
 import { PrismaWorkoutPreferenceRepository } from 'src/infra/database/prisma/repositories/workout/prisma-workout-preference.repository'
 import { WorkoutPreferenceController } from 'src/modules/workout/preference/controllers/workout-preference.controller'
-import { WorkoutPreferenceRepository } from 'src/modules/workout/preference/repositories/workout-preference.repository'
+import { WorkoutPreferencesRepository } from 'src/modules/workout/preference/repositories/workout-preference.repository'
 import { GetWorkoutPreferenceUseCase } from 'src/modules/workout/preference/use-cases/get-workout-preference.use-case'
 
 @Module({
   controllers: [WorkoutPreferenceController],
-  exports: [WorkoutPreferenceRepository],
+  exports: [WorkoutPreferencesRepository],
   providers: [
     GetWorkoutPreferenceUseCase,
     PrismaService,
@@ -18,7 +18,7 @@ import { GetWorkoutPreferenceUseCase } from 'src/modules/workout/preference/use-
     TransactionContextService,
     RequestContextService,
     {
-      provide: WorkoutPreferenceRepository,
+      provide: WorkoutPreferencesRepository,
       useClass: PrismaWorkoutPreferenceRepository,
     },
   ],

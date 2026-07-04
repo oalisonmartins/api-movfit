@@ -4,7 +4,7 @@ import { TransactionService } from 'src/common/services/transaction.service'
 import { TransactionContextService } from 'src/common/services/transaction-context.service'
 import { PrismaService } from 'src/infra/database/prisma/prisma.service'
 import { PrismaUsersRepository } from 'src/infra/database/prisma/repositories/users/prisma-users.repository'
-import { DietsPreferenceModule } from 'src/modules/diets/preference/diets-preference.module'
+import { DietPreferencesModule } from 'src/modules/diet/preferences/diet-preferences.module'
 import { ProfilesModule } from 'src/modules/profiles/profiles.module'
 import { UsersController } from 'src/modules/users/controller/users.controller'
 import { UsersRepository } from 'src/modules/users/repositories/users-repository'
@@ -12,7 +12,7 @@ import { MeUseCase } from 'src/modules/users/use-cases/me.use-case'
 import { WorkoutPreferenceModule } from '../workout/preference/workout-preference.module'
 
 @Module({
-  imports: [WorkoutPreferenceModule, ProfilesModule, DietsPreferenceModule],
+  imports: [WorkoutPreferenceModule, ProfilesModule, DietPreferencesModule],
   controllers: [UsersController],
   exports: [UsersRepository],
   providers: [

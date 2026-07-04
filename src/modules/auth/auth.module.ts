@@ -2,16 +2,18 @@ import { Module } from '@nestjs/common'
 import { ConfigModule, ConfigService } from '@nestjs/config'
 import { JwtModule } from '@nestjs/jwt'
 import { RequestContextService } from 'src/common/services/request-context.service'
-import { AuthController } from 'src/modules/auth/controllers/auth.controller'
-import { AuthService } from 'src/modules/auth/services/auth.service'
-import { BcryptHashingService } from 'src/modules/auth/services/bcrypt-hashing.service'
-import { HashingService } from 'src/modules/auth/services/hashing.service'
-import { TokenBlacklistService } from 'src/modules/auth/services/token-blacklist.service'
-import { JwtStrategy } from 'src/modules/auth/strategies/jwt.strategy'
-import { RefreshTokensUseCase } from 'src/modules/auth/use-cases/refresh-tokens.use-case'
-import { SigninUseCase } from 'src/modules/auth/use-cases/signin.use-case'
-import { SignoutUseCase } from 'src/modules/auth/use-cases/signout.use-case'
-import { SignupUseCase } from 'src/modules/auth/use-cases/signup.use-case'
+import { RefreshTokensUseCase } from 'src/modules/auth/application/use-cases/refresh-tokens.use-case'
+import { SigninUseCase } from 'src/modules/auth/application/use-cases/signin.use-case'
+import { SignoutUseCase } from 'src/modules/auth/application/use-cases/signout.use-case'
+import { SignupUseCase } from 'src/modules/auth/application/use-cases/signup.use-case'
+import { PasswordHasher } from 'src/modules/auth/domain/contracts/password-hasher.contract'
+import { TokenBlacklist } from 'src/modules/auth/domain/contracts/token-blacklist.contract'
+import { TokenGenerator } from 'src/modules/auth/domain/contracts/token-generator.contract'
+import { AuthController } from 'src/modules/auth/http/auth.controller'
+import { JwtStrategy } from 'src/modules/auth/http/strategies/jwt.strategy'
+import { BcryptPasswordHasher } from 'src/modules/auth/infrastructure/providers/bcrypt-password-hasher.provider'
+import { JwtTokenGenerator } from 'src/modules/auth/infrastructure/providers/jwt-token-generator.contract'
+import { RedisTokenBlacklist } from 'src/modules/auth/infrastructure/providers/redis-token-blacklist.provider'
 import { UsersModule } from 'src/modules/users/users.module'
 
 @Module({
@@ -42,13 +44,19 @@ import { UsersModule } from 'src/modules/users/users.module'
     SignupUseCase,
     SignoutUseCase,
     RefreshTokensUseCase,
-    AuthService,
     RequestContextService,
-    TokenBlacklistService,
     JwtStrategy,
     {
-      provide: HashingService,
-      useClass: BcryptHashingService,
+      provide: TokenGenerator,
+      useClass: JwtTokenGenerator,
+    },
+    {
+      provide: PasswordHasher,
+      useClass: BcryptPasswordHasher,
+    },
+    {
+      provide: TokenBlacklist,
+      useClass: RedisTokenBlacklist,
     },
   ],
 })

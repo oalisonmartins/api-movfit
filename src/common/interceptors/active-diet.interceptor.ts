@@ -1,34 +1,40 @@
-import { CallHandler, ExecutionContext, HttpException, HttpStatus, Injectable, NestInterceptor } from '@nestjs/common'
+import {
+  CallHandler,
+  ExecutionContext,
+  ForbiddenException,
+  Injectable,
+  NestInterceptor,
+} from '@nestjs/common'
 import { Reflector } from '@nestjs/core'
 import { constants } from 'src/common/constants'
 import { RequestContextService } from 'src/common/services/request-context.service'
-import { DietsRepository } from 'src/modules/diets/repositories/diets.repository'
+import { DietRepository } from 'src/modules/diet/domain/repositories/diet.repository'
 
 @Injectable()
 export class ActiveDietInterceptor implements NestInterceptor {
   constructor(
     private readonly reflector: Reflector,
-    private readonly dietsRepository: DietsRepository,
+    private readonly dietRepository: DietRepository,
     private readonly requestContext: RequestContextService,
   ) {}
 
   async intercept(context: ExecutionContext, next: CallHandler) {
-    const requireActiveDiet = this.reflector.get(constants.REQUIRE_ACTIVE_DIET_KEY, context.getHandler())
+    const requireActiveDiet = this.reflector.get(
+      constants.REQUIRE_ACTIVE_DIET_KEY,
+      context.getHandler(),
+    )
 
     if (requireActiveDiet) {
       const request = context.switchToHttp().getRequest()
       const user = request.user
 
-      const [activeDiet] = await this.dietsRepository.findMany(user.id, true)
+      const [activeDiet] = await this.dietRepository.findMany(user.id, true)
 
       if (!activeDiet) {
-        throw new HttpException(
-          {
-            message: 'É necessário ter uma dieta ativa para continuar',
-            code: 'ACTIVE_DIET_REQUIRED',
-          },
-          HttpStatus.FORBIDDEN,
-        )
+        throw new ForbiddenException({
+          message: 'É necessário ter uma dieta ativa para continuar',
+          code: 'ACTIVE_DIET_REQUIRED',
+        })
       }
 
       this.requestContext.setActiveDiet = activeDiet

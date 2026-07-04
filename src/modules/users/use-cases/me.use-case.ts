@@ -17,6 +17,7 @@ export class MeUseCase {
       id: user.id,
       email: user.email,
       name: user.name,
+      hasCompletedOnboarding: user.hasCompletedOnboarding,
       profile: {
         id: profile.id,
         timezone: profile.timezone,

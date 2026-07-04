@@ -14,9 +14,9 @@ import { RequireProfile } from 'src/common/decorators/require-profile.decorator'
 import { RequireWorkoutPreference } from 'src/common/decorators/require-workout-preference.decorator'
 import { JwtAuthGuard } from 'src/common/guards/jwt-auth.guard'
 import { OnboardingGuard } from 'src/common/guards/onboarding.guard'
-import { DietPreferenceInterceptor } from 'src/common/interceptors/diet-preference.interceptor'
+import { DietPreferencesInterceptor } from 'src/common/interceptors/diet-preferences.interceptor'
 import { ProfileInterceptor } from 'src/common/interceptors/profile.interceptor'
-import { WorkoutPreferenceInterceptor } from 'src/common/interceptors/workout-preference.interceptor'
+import { WorkoutPreferenceInterceptor } from 'src/common/interceptors/workout-preferences.interceptor'
 import { CreateHydrationLogDto } from 'src/modules/hydration/log/dtos/create-log.dto'
 import { GetHydrationHistoryDto } from 'src/modules/hydration/log/dtos/get-history.dto'
 import { GetHydrationLogDto } from 'src/modules/hydration/log/dtos/get-log.dto'
@@ -38,7 +38,7 @@ export class HydrationLogController {
   @RequireProfile()
   @RequireDietPreference()
   @RequireWorkoutPreference()
-  @UseInterceptors(ProfileInterceptor, DietPreferenceInterceptor, WorkoutPreferenceInterceptor)
+  @UseInterceptors(ProfileInterceptor, DietPreferencesInterceptor, WorkoutPreferenceInterceptor)
   @ApiCreatedResponse({ type: CreateHydrationLogDto })
   @Post()
   @HttpCode(HttpStatus.CREATED)

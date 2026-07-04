@@ -1,0 +1,45 @@
+import {
+  CallHandler,
+  ExecutionContext,
+  ForbiddenException,
+  Injectable,
+  NestInterceptor,
+} from '@nestjs/common'
+import { Reflector } from '@nestjs/core'
+import { constants } from 'src/common/constants'
+import { RequestContextService } from 'src/common/services/request-context.service'
+import { DietPreferencesRepository } from 'src/modules/diet/preferences/domain/repositories/diet-preferences.repository'
+
+@Injectable()
+export class DietPreferencesInterceptor implements NestInterceptor {
+  constructor(
+    private readonly reflector: Reflector,
+    private readonly dietPreferencesRepository: DietPreferencesRepository,
+    private readonly requestContext: RequestContextService,
+  ) {}
+
+  async intercept(context: ExecutionContext, next: CallHandler) {
+    const requireDietPreference = this.reflector.get(
+      constants.REQUIRE_DIET_PREFERENCE_KEY,
+      context.getHandler(),
+    )
+
+    if (requireDietPreference) {
+      const request = context.switchToHttp().getRequest()
+      const user = request.user
+
+      const dietPreference = await this.dietPreferencesRepository.findOne(user.id)
+
+      if (!dietPreference) {
+        throw new ForbiddenException({
+          message: 'Defina as preferência de dieta para continuar',
+          code: 'DIET_PREFERENCE_REQUIRED',
+        })
+      }
+
+      this.requestContext.setDietPreference = dietPreference
+    }
+
+    return next.handle()
+  }
+}

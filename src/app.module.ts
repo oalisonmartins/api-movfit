@@ -5,7 +5,7 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler/dist'
 import { RedisModule } from '@nestjs-modules/ioredis'
 import { HttpExceptionFilter } from 'src/common/filters/http-exception.filter'
 import { AuthModule } from 'src/modules/auth/auth.module'
-import { DietsModule } from 'src/modules/diets/diets.module'
+import { DietModule } from 'src/modules/diet/diet.module'
 import { FoodsModule } from 'src/modules/foods/foods.module'
 import { HydrationModule } from 'src/modules/hydration/hydration.module'
 import { NutritionModule } from 'src/modules/nutrition/nutrition.module'
@@ -21,29 +21,27 @@ import { UsersModule } from './modules/users/users.module'
   imports: [
     ThrottlerModule.forRoot([
       {
-        name: 'default',
         ttl: 60000,
-        limit: 60,
-        blockDuration: 5000,
+        limit: 99999,
       },
-      {
-        name: 'auth',
-        ttl: 60000,
-        limit: 5,
-        blockDuration: 30000,
-      },
-      {
-        name: 'heavy',
-        ttl: 60000,
-        limit: 5,
-        blockDuration: 15000,
-      },
-      {
-        name: 'reports',
-        ttl: 60000,
-        limit: 10,
-        blockDuration: 10000,
-      },
+      // {
+      //   name: 'auth',
+      //   ttl: 60000,
+      //   limit: 5,
+      //   blockDuration: 30000,
+      // },
+      // {
+      //   name: 'heavy',
+      //   ttl: 60000,
+      //   limit: 5,
+      //   blockDuration: 15000,
+      // },
+      // {
+      //   name: 'reports',
+      //   ttl: 60000,
+      //   limit: 10,
+      //   blockDuration: 10000,
+      // },
     ]),
     ConfigModule.forRoot({
       isGlobal: true,
@@ -56,7 +54,7 @@ import { UsersModule } from './modules/users/users.module'
     AuthModule,
     WorkoutModule,
     ProfilesModule,
-    DietsModule,
+    DietModule,
     FoodsModule,
     NutritionModule,
     HydrationModule,

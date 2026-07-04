@@ -1,8 +1,7 @@
 import {
   CallHandler,
   ExecutionContext,
-  HttpException,
-  HttpStatus,
+  ForbiddenException,
   Injectable,
   NestInterceptor,
 } from '@nestjs/common'
@@ -29,13 +28,10 @@ export class ProfileInterceptor implements NestInterceptor {
       const profile = await this.ProfilesRepository.findOne(user.id)
 
       if (!profile) {
-        throw new HttpException(
-          {
-            message: 'Preencha corretamente seu perfil para continuar',
-            code: 'PROFILE_REQUIRED',
-          },
-          HttpStatus.FORBIDDEN,
-        )
+        throw new ForbiddenException({
+          message: 'Preencha corretamente seu perfil para continuar',
+          code: 'PROFILE_REQUIRED',
+        })
       }
 
       this.requestContext.setProfile = profile

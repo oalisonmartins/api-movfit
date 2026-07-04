@@ -40,6 +40,9 @@ export class MeResponseDTO {
   @ApiProperty({ title: 'E-mail', type: 'string', format: 'email' })
   readonly email: string
 
+  @ApiProperty({ title: 'Completou o onboarding?', type: 'boolean' })
+  readonly hasCompletedOnboarding: boolean
+
   @ApiProperty({ title: 'Profile', type: ProfileDto })
   readonly profile: ProfileDto
 
