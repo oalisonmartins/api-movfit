@@ -3,7 +3,7 @@ import { DietRepository } from 'src/modules/diet/domain/repositories/diet.reposi
 import { DeleteDietInput, DeleteDietOutput } from 'src/modules/diet/http/types/delete-diet.types'
 
 @Injectable()
-export class DeleteDietUseCase {
+export class DeleteDietUsecase {
   constructor(private readonly dietRepository: DietRepository) {}
 
   async execute(input: DeleteDietInput): Promise<DeleteDietOutput> {

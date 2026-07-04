@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common'
 import { Diet } from 'generated/prisma/client'
+import { DietUpdateInput, DietWhereInput } from 'generated/prisma/models'
 import { BaseRepository } from 'src//infra/database/prisma/repositories/base.repository'
 import { TransactionContextService } from 'src/common/services/transaction-context.service'
 import { PrismaService } from 'src/infra/database/prisma/prisma.service'
@@ -35,14 +36,18 @@ export class PrismaDietRepository extends BaseRepository implements DietReposito
     })
   }
 
+  async findOneWhere(where: DietWhereInput): Promise<Diet | null> {
+    return this.db.diet.findFirst({
+      where,
+    })
+  }
+
   async findOneByMealAndUserId(mealId: string, userId: string): Promise<Diet | null> {
     return await this.db.diet.findFirst({
       where: {
         userId,
         meals: {
-          some: {
-            id: mealId,
-          },
+          some: { id: mealId },
         },
       },
     })
@@ -58,16 +63,16 @@ export class PrismaDietRepository extends BaseRepository implements DietReposito
     })
   }
 
-  async deactivate(dietId: string, userId: string): Promise<Diet> {
-    return await this.db.diet.update({
-      where: { id: dietId, userId, isActive: { equals: true } },
-      data: { isActive: false },
-    })
-  }
-
   async delete(dietId: string, userId: string): Promise<Diet> {
     return await this.db.diet.delete({
       where: { id: dietId, userId },
+    })
+  }
+
+  async update(dietId: string, input: DietUpdateInput): Promise<Diet> {
+    return this.db.diet.update({
+      where: { id: dietId },
+      data: input,
     })
   }
 }

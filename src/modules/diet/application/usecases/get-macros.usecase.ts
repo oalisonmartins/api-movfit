@@ -6,7 +6,7 @@ import { calculateTmb } from 'src/common/helpers/calculate-tmb.helper'
 import { RequestContextService } from 'src/common/services/request-context.service'
 
 @Injectable()
-export class GetMacrosUseCase {
+export class GetMacrosUsecase {
   constructor(private readonly requestContext: RequestContextService) {}
 
   async execute() {

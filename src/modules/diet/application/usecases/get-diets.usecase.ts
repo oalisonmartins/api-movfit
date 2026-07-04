@@ -3,7 +3,7 @@ import { DietRepository } from 'src/modules/diet/domain/repositories/diet.reposi
 import { GetDietsOutput } from 'src/modules/diet/http/types/get-diets.types'
 
 @Injectable()
-export class GetDietsUseCase {
+export class GetDietsUsecase {
   constructor(private readonly dietRepository: DietRepository) {}
 
   async execute(userId: string, isActive?: boolean): Promise<GetDietsOutput[]> {

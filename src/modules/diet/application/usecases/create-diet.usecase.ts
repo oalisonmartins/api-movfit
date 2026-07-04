@@ -10,7 +10,7 @@ import { CreateDietInput, CreateDietOutput } from 'src/modules/diet/http/types/c
 import { FoodsRepository } from 'src/modules/foods/repositories/foods.repository'
 
 @Injectable()
-export class CreateDietUseCase {
+export class CreateDietUsecase {
   constructor(
     private readonly foodsRepository: FoodsRepository,
     private readonly requestContext: RequestContextService,

@@ -5,6 +5,7 @@ import {
   Get,
   HttpCode,
   HttpStatus,
+  Patch,
   Post,
   Query,
   UseGuards,
@@ -22,10 +23,11 @@ import { DietPreferencesInterceptor } from 'src/common/interceptors/diet-prefere
 import { ProfileInterceptor } from 'src/common/interceptors/profile.interceptor'
 import { WorkoutPreferenceInterceptor } from 'src/common/interceptors/workout-preferences.interceptor'
 import type { AuthUser } from 'src/common/types/auth-user.types'
-import { CreateDietUseCase } from 'src/modules/diet/application/use-cases/create-diet.use-case'
-import { DeleteDietUseCase } from 'src/modules/diet/application/use-cases/delete-diet.use-case'
-import { GetDietsUseCase } from 'src/modules/diet/application/use-cases/get-diets.use-case'
-import { GetMacrosUseCase } from 'src/modules/diet/application/use-cases/get-macros.use-case'
+import { CreateDietUsecase } from 'src/modules/diet/application/usecases/create-diet.usecase'
+import { DeactiveDietUsecase } from 'src/modules/diet/application/usecases/deactive-diet.usecase'
+import { DeleteDietUsecase } from 'src/modules/diet/application/usecases/delete-diet.usecase'
+import { GetDietsUsecase } from 'src/modules/diet/application/usecases/get-diets.usecase'
+import { GetMacrosUsecase } from 'src/modules/diet/application/usecases/get-macros.usecase'
 import {
   CreateDietRequestDTO,
   CreateDietResponseDTO,
@@ -37,16 +39,17 @@ import { GetDietsQueryDTO, GetDietsResponseDTO } from 'src/modules/diet/http/dto
 @Controller('diets')
 export class DietsController {
   constructor(
-    private readonly getDietsUseCase: GetDietsUseCase,
-    private readonly createDietUseCase: CreateDietUseCase,
-    private readonly deleteDietUseCase: DeleteDietUseCase,
-    private readonly getMacrosUseCase: GetMacrosUseCase,
+    private readonly getDietsUsecase: GetDietsUsecase,
+    private readonly createDietUsecase: CreateDietUsecase,
+    private readonly deleteDietUsecase: DeleteDietUsecase,
+    private readonly getMacrosUsecase: GetMacrosUsecase,
+    private readonly deactiveDietUsecase: DeactiveDietUsecase,
   ) {}
 
   @ApiOkResponse({ type: GetDietsResponseDTO })
   @Get()
   getDiets(@CurrentUser() user: AuthUser, @Query() query: GetDietsQueryDTO) {
-    return this.getDietsUseCase.execute(user.id, query.isActive)
+    return this.getDietsUsecase.execute(user.id, query.isActive)
   }
 
   @RequireDietPreference()
@@ -55,7 +58,7 @@ export class DietsController {
   @HttpCode(HttpStatus.CREATED)
   @Post()
   createDiet(@Body() body: CreateDietRequestDTO) {
-    return this.createDietUseCase.execute({
+    return this.createDietUsecase.execute({
       goal: body.goal,
       meals: body.meals,
     })
@@ -65,10 +68,15 @@ export class DietsController {
   @HttpCode(HttpStatus.OK)
   @Delete()
   deleteDiet(@CurrentUser() user: AuthUser, @Query() query: DeleteDietDTO) {
-    return this.deleteDietUseCase.execute({
+    return this.deleteDietUsecase.execute({
       dietId: query.dietId,
       userId: user.id,
     })
+  }
+
+  @Patch()
+  deactiveDiet(@CurrentUser() user: AuthUser) {
+    return this.deactiveDietUsecase.execute(user.id)
   }
 
   @RequireProfile()
@@ -78,6 +86,6 @@ export class DietsController {
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
   @Get('macros')
   getMacros() {
-    return this.getMacrosUseCase.execute()
+    return this.getMacrosUsecase.execute()
   }
 }

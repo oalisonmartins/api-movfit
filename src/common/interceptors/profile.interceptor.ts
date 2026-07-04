@@ -14,7 +14,7 @@ import { ProfilesRepository } from 'src/modules/profiles/repositories/profiles.r
 export class ProfileInterceptor implements NestInterceptor {
   constructor(
     private readonly reflector: Reflector,
-    private readonly ProfilesRepository: ProfilesRepository,
+    private readonly profilesRepository: ProfilesRepository,
     private readonly requestContext: RequestContextService,
   ) {}
 
@@ -23,9 +23,9 @@ export class ProfileInterceptor implements NestInterceptor {
 
     if (requireProfile) {
       const request = context.switchToHttp().getRequest()
-      const user = request.user
 
-      const profile = await this.ProfilesRepository.findOne(user.id)
+      const user = request.user
+      const profile = await this.profilesRepository.findOne(user.id)
 
       if (!profile) {
         throw new ForbiddenException({

@@ -3,10 +3,11 @@ import { RequestContextService } from 'src/common/services/request-context.servi
 import { TransactionService } from 'src/common/services/transaction.service'
 import { TransactionContextService } from 'src/common/services/transaction-context.service'
 import { PrismaService } from 'src/infra/database/prisma/prisma.service'
-import { CreateDietUseCase } from 'src/modules/diet/application/use-cases/create-diet.use-case'
-import { DeleteDietUseCase } from 'src/modules/diet/application/use-cases/delete-diet.use-case'
-import { GetDietsUseCase } from 'src/modules/diet/application/use-cases/get-diets.use-case'
-import { GetMacrosUseCase } from 'src/modules/diet/application/use-cases/get-macros.use-case'
+import { CreateDietUsecase } from 'src/modules/diet/application/usecases/create-diet.usecase'
+import { DeactiveDietUsecase } from 'src/modules/diet/application/usecases/deactive-diet.usecase'
+import { DeleteDietUsecase } from 'src/modules/diet/application/usecases/delete-diet.usecase'
+import { GetDietsUsecase } from 'src/modules/diet/application/usecases/get-diets.usecase'
+import { GetMacrosUsecase } from 'src/modules/diet/application/usecases/get-macros.usecase'
 import { DietRepository } from 'src/modules/diet/domain/repositories/diet.repository'
 import { DietsController } from 'src/modules/diet/http/diets.controller'
 import { PrismaDietRepository } from 'src/modules/diet/infrastructure/repositories/prisma-diet.repository'
@@ -31,10 +32,11 @@ import { WorkoutPreferenceModule } from 'src/modules/workout/preference/workout-
     TransactionService,
     TransactionContextService,
     RequestContextService,
-    GetDietsUseCase,
-    CreateDietUseCase,
-    DeleteDietUseCase,
-    GetMacrosUseCase,
+    GetDietsUsecase,
+    CreateDietUsecase,
+    DeleteDietUsecase,
+    GetMacrosUsecase,
+    DeactiveDietUsecase,
     {
       provide: DietRepository,
       useClass: PrismaDietRepository,
