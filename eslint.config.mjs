@@ -1,6 +1,7 @@
 import eslint from "@eslint/js";
 import eslintPluginPrettierRecommended from "eslint-plugin-prettier/recommended";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
+import eslintConfigPrettier from "eslint-config-prettier";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
@@ -11,6 +12,7 @@ export default tseslint.config(
   eslint.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
   eslintPluginPrettierRecommended,
+  ...eslintConfigPrettier,
   {
     plugins: {
       "simple-import-sort": simpleImportSort,
@@ -35,6 +37,7 @@ export default tseslint.config(
       "prettier/prettier": ["error", { endOfLine: "auto" }],
       "simple-import-sort/imports": "error",
       "simple-import-sort/exports": "error",
+      "@typescript-eslint/unbound-method": "off",
       "@typescript-eslint/consistent-type-imports": [
         "warn",
         {

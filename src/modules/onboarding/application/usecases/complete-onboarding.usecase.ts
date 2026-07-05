@@ -1,0 +1,46 @@
+import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
+import { RequestContextService } from "src/common/services/request-context.service";
+import { DietPreferenceRepository } from "src/modules/diet/preferences/domain/repositories/diet-preferences.repository";
+import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository";
+import { UserRepository } from "src/modules/users/repositories/user.repository";
+import { WorkoutPreferenceRepository } from "src/modules/workout/preference/repositories/workout-preference.repository";
+
+@Injectable()
+export class CompleteOnboardingUsecase {
+  constructor(
+    private readonly userRepository: UserRepository,
+    private readonly profileRepository: ProfileRepository,
+    private readonly workoutPreferenceRepository: WorkoutPreferenceRepository,
+    private readonly dietPreferenceRepository: DietPreferenceRepository,
+    private readonly requestContext: RequestContextService
+  ) {}
+
+  async execute(): Promise<void> {
+    const userId = this.requestContext.getUserId();
+    const user = await this.userRepository.findOneById(userId);
+
+    if (!user) {
+      throw new NotFoundException({
+        message: "Usuário não encontrado.",
+        code: "USER_NOT_FOUND",
+      });
+    }
+
+    if (user.hasCompletedOnboarding) return;
+
+    const [profile, dietPreferences, workoutPreferences] = await Promise.all([
+      this.profileRepository.findOne(userId),
+      this.dietPreferenceRepository.findOne(userId),
+      this.workoutPreferenceRepository.findOne(userId),
+    ]);
+
+    if (!profile || !dietPreferences || !workoutPreferences) {
+      throw new BadRequestException({
+        message: "Conclua todas as etapas do onboarding antes de finalizar.",
+        code: "INCOMPLETE_ONBOARDING_STEPS",
+      });
+    }
+
+    await this.userRepository.update(userId, { hasCompletedOnboarding: true });
+  }
+}

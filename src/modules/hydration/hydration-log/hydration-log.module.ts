@@ -12,17 +12,11 @@ import { GetHydrationLogHistoryUsecase } from "src/modules/hydration/hydration-l
 import { GetHydrationLogUsecase } from "src/modules/hydration/hydration-log/application/usecases/get-hydration-log.usecase";
 import { HydrationLogRepository } from "src/modules/hydration/hydration-log/domain/repositories/hydration-log.repository";
 import { HydrationLogController } from "src/modules/hydration/hydration-log/http/hydration-log.controller";
-import { ProfilesModule } from "src/modules/profiles/profiles.module";
+import { ProfileModule } from "src/modules/profile/profile.module";
 import { WorkoutPreferenceModule } from "src/modules/workout/preference/workout-preference.module";
 
 @Module({
-  imports: [
-    DatabaseModule,
-    ProfilesModule,
-    WorkoutPreferenceModule,
-    DietPreferencesModule,
-    HydrationModule,
-  ],
+  imports: [DatabaseModule, ProfileModule, WorkoutPreferenceModule, DietPreferencesModule, HydrationModule],
   controllers: [HydrationLogController],
   exports: [HydrationLogRepository, HydrationLogService],
   providers: [

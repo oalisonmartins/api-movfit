@@ -1,9 +1,7 @@
-import { Injectable } from '@nestjs/common'
-import { WorkoutPreference } from 'generated/prisma/client'
-import { SetWorkoutPreferenceInput } from 'src/modules/onboarding/types/set-workout-preference.types'
+import { WorkoutPreference } from "generated/prisma/client";
+import { SetWorkoutPreferencesInput } from "src/modules/onboarding/application/types/set-workout-preferences.type";
 
-@Injectable()
-export abstract class WorkoutPreferencesRepository {
-  abstract findOne(userId: string): Promise<WorkoutPreference | null>
-  abstract create(userId: string, input: SetWorkoutPreferenceInput): Promise<WorkoutPreference>
+export abstract class WorkoutPreferenceRepository {
+  abstract findOne(userId: string): Promise<WorkoutPreference | null>;
+  abstract create(userId: string, input: SetWorkoutPreferencesInput): Promise<WorkoutPreference>;
 }

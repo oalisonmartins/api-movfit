@@ -1,11 +1,9 @@
-import { Injectable } from '@nestjs/common'
-import { DietPreference } from 'generated/prisma/client'
-import { UpdateDietPreferencesInput } from 'src/modules/diet/preferences/application/types/update-diet-preferences.types'
-import { SetDietPreferenceInput } from 'src/modules/onboarding/types/set-diets-preference.types'
+import { DietPreference } from "generated/prisma/client";
+import { UpdateDietPreferencesInput } from "src/modules/diet/preferences/application/types/update-diet-preferences.types";
+import { SetDietPreferencesInput } from "src/modules/onboarding/application/types/set-diet-preferences.type";
 
-@Injectable()
-export abstract class DietPreferencesRepository {
-  abstract create(userId: string, input: SetDietPreferenceInput): Promise<DietPreference>
-  abstract findOne(userId: string): Promise<DietPreference | null>
-  abstract update(userId: string, input: UpdateDietPreferencesInput): Promise<DietPreference>
+export abstract class DietPreferenceRepository {
+  abstract create(userId: string, input: SetDietPreferencesInput): Promise<DietPreference>;
+  abstract findOne(userId: string): Promise<DietPreference | null>;
+  abstract update(userId: string, input: UpdateDietPreferencesInput): Promise<DietPreference>;
 }

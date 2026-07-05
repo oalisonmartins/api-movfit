@@ -1,7 +1,6 @@
 import { Module } from "@nestjs/common";
 import { RequestContextService } from "src/common/services/request-context.service";
 import { DatabaseModule } from "src/infra/database/database.module";
-import { DietPreferencesModule } from "src/modules/diet/preferences/diet-preferences.module";
 import { HydrationGoalCalculator } from "src/modules/hydration/application/services/hydration-goal-calculator.service";
 import { GetHydrationProgressUsecase } from "src/modules/hydration/application/usecases/get-hydration-progress.usecase";
 import { HydrationDataProvider } from "src/modules/hydration/domain/providers/hydration-data.provider";
@@ -9,24 +8,15 @@ import { HydrationEntryRepository } from "src/modules/hydration/hydration-entry/
 import { PrismaHydrationEntryRepository } from "src/modules/hydration/hydration-entry/infrastructure/repositories/prisma-hydration-entry.repository";
 import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service";
 import { HydrationLogRepository } from "src/modules/hydration/hydration-log/domain/repositories/hydration-log.repository";
-import { ProfilesModule } from "src/modules/profiles/profiles.module";
+import { ProfileModule } from "src/modules/profile/profile.module";
 import { WorkoutPreferenceModule } from "src/modules/workout/preference/workout-preference.module";
 
 import { PrismaHydrationLogRepository } from "./hydration-log/infrastructure/repositories/prisma-hydration-log.repository";
+import { DietModule } from "../diet/diet.module";
 
 @Module({
-  imports: [
-    DatabaseModule,
-    ProfilesModule,
-    WorkoutPreferenceModule,
-    DietPreferencesModule,
-  ],
-  exports: [
-    HydrationEntryRepository,
-    HydrationLogRepository,
-    HydrationDataProvider,
-    HydrationGoalCalculator,
-  ],
+  imports: [DatabaseModule, ProfileModule, WorkoutPreferenceModule, DietModule],
+  exports: [HydrationEntryRepository, HydrationLogRepository, HydrationDataProvider, HydrationGoalCalculator],
   providers: [
     RequestContextService,
     HydrationLogService,

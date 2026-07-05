@@ -14,7 +14,7 @@ import { WorkoutModule } from "src/modules/workout/workout.module";
 
 import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
-import { ProfilesModule } from "./modules/profiles/profiles.module";
+import { ProfileModule } from "./modules/profile/profile.module";
 import { UsersModule } from "./modules/users/users.module";
 
 @Module({
@@ -54,7 +54,7 @@ import { UsersModule } from "./modules/users/users.module";
     UsersModule,
     AuthModule,
     WorkoutModule,
-    ProfilesModule,
+    ProfileModule,
     DietModule,
     FoodModule,
     NutritionModule,
