@@ -12,14 +12,14 @@ import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger/dist";
 import { Throttle } from "@nestjs/throttler/dist";
 import { JwtAuthGuard } from "src/common/guards/jwt-auth.guard";
 import { OnboardingGuard } from "src/common/guards/onboarding.guard";
-import type { SaveFoodUsecase } from "src/modules/food/application/usecases/save-food.usecase";
-import type { SearchFoodsUsecase } from "src/modules/food/application/usecases/search-foods.usecase";
+import { SaveFoodUsecase } from "src/modules/food/application/usecases/save-food.usecase";
+import { SearchFoodsUsecase } from "src/modules/food/application/usecases/search-foods.usecase";
 import {
-  type SaveFoodRequestDto,
+  SaveFoodRequestDto,
   SaveFoodResponseDto,
 } from "src/modules/food/http/dtos/save-food.dto";
 import {
-  type SearchFoodsRequestDto,
+  SearchFoodsRequestDto,
   SearchFoodsResponseDto,
 } from "src/modules/food/http/dtos/search-foods.dto";
 

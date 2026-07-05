@@ -35,6 +35,13 @@ export default tseslint.config(
       "prettier/prettier": ["error", { endOfLine: "auto" }],
       "simple-import-sort/imports": "error",
       "simple-import-sort/exports": "error",
+      "@typescript-eslint/consistent-type-imports": [
+        "warn",
+        {
+          prefer: "type-imports",
+          fixStyle: "separate-type-imports",
+        },
+      ],
     },
   }
 );

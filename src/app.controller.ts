@@ -1,7 +1,7 @@
 import { Controller, Get } from "@nestjs/common";
 import { SkipThrottle } from "@nestjs/throttler/dist";
 
-import type { AppService } from "./app.service";
+import { AppService } from "./app.service";
 
 @Controller()
 export class AppController {

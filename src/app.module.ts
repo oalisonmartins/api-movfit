@@ -1,20 +1,21 @@
-import { Module } from '@nestjs/common'
-import { ConfigModule } from '@nestjs/config'
-import { APP_FILTER, APP_GUARD } from '@nestjs/core'
-import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler/dist'
-import { RedisModule } from '@nestjs-modules/ioredis'
-import { HttpExceptionFilter } from 'src/common/filters/http-exception.filter'
-import { AuthModule } from 'src/modules/auth/auth.module'
-import { DietModule } from 'src/modules/diet/diet.module'
-import { FoodModule } from 'src/modules/food/food.module'
-import { HydrationModule } from 'src/modules/hydration/hydration.module'
-import { NutritionModule } from 'src/modules/nutrition/nutrition.module'
-import { OnboardingModule } from 'src/modules/onboarding/onboarding.module'
-import { WorkoutModule } from 'src/modules/workout/workout.module'
-import { AppController } from './app.controller'
-import { AppService } from './app.service'
-import { ProfilesModule } from './modules/profiles/profiles.module'
-import { UsersModule } from './modules/users/users.module'
+import { Module } from "@nestjs/common";
+import { ConfigModule } from "@nestjs/config";
+import { APP_FILTER, APP_GUARD } from "@nestjs/core";
+import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler/dist";
+import { RedisModule } from "@nestjs-modules/ioredis";
+import { HttpExceptionFilter } from "src/common/filters/http-exception.filter";
+import { AuthModule } from "src/modules/auth/auth.module";
+import { DietModule } from "src/modules/diet/diet.module";
+import { FoodModule } from "src/modules/food/food.module";
+import { HydrationModule } from "src/modules/hydration/hydration.module";
+import { NutritionModule } from "src/modules/nutrition/nutrition.module";
+import { OnboardingModule } from "src/modules/onboarding/onboarding.module";
+import { WorkoutModule } from "src/modules/workout/workout.module";
+
+import { AppController } from "./app.controller";
+import { AppService } from "./app.service";
+import { ProfilesModule } from "./modules/profiles/profiles.module";
+import { UsersModule } from "./modules/users/users.module";
 
 @Module({
   controllers: [AppController],
@@ -47,7 +48,7 @@ import { UsersModule } from './modules/users/users.module'
       isGlobal: true,
     }),
     RedisModule.forRoot({
-      type: 'single',
+      type: "single",
       url: process.env.REDIS_URL,
     }),
     UsersModule,

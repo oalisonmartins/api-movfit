@@ -4,13 +4,13 @@ import {
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
-import type { RequestContextService } from "src/common/services/request-context.service";
-import type { TransactionRunner } from "src/infra/database/domain/contracts/transaction.contract";
-import type {
+import { RequestContextService } from "src/common/services/request-context.service";
+import { TransactionRunner } from "src/infra/database/domain/contracts/transaction.contract";
+import {
   CreateDietInput,
   CreateDietOutput,
 } from "src/modules/diet/http/types/create-diet.types";
-import type { FoodRepository } from "src/modules/food/domain/repositories/food.repository";
+import { FoodRepository } from "src/modules/food/domain/repositories/food.repository";
 
 @Injectable()
 export class CreateDietUsecase {
