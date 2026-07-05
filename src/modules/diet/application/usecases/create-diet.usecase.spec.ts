@@ -17,8 +17,6 @@ describe('CreateDietUsecase', () => {
   let tx: TransactionClient
 
   beforeEach(() => {
-    jest.clearAllMocks()
-
     tx = {
       diet: {
         findFirst: jest.fn(),
@@ -77,7 +75,7 @@ describe('CreateDietUsecase', () => {
     }
 
     requestContext = {
-      getUserId: 'fake-id-123',
+      getUserId: jest.fn().mockReturnValue('fake-id-123'),
       getDietPreference: {
         userId: 'fake-id-123',
         id: 'fake-id-345',
@@ -264,7 +262,7 @@ describe('CreateDietUsecase', () => {
     expect(tx.diet.findFirst).toHaveBeenCalledWith(
       expect.objectContaining({
         where: expect.objectContaining({
-          userId: requestContext.getUserId,
+          userId: requestContext.getUserId(),
           isActive: true,
         }),
       }),
@@ -273,7 +271,7 @@ describe('CreateDietUsecase', () => {
     expect(tx.diet.create).toHaveBeenCalledWith(
       expect.objectContaining({
         data: expect.objectContaining({
-          userId: requestContext.getUserId,
+          userId: requestContext.getUserId(),
           goal: creationInput.goal,
           totalCalorieInKcal: 1000,
           totalCarbInGrams: 1000,
@@ -288,7 +286,7 @@ describe('CreateDietUsecase', () => {
       expect(tx.meal.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({
-            userId: requestContext.getUserId,
+            userId: requestContext.getUserId(),
             dietId: 'dieta-0',
             name: meal.name,
             scheduledTimeInSeconds: meal.scheduledTimeInSeconds,
@@ -360,7 +358,7 @@ describe('CreateDietUsecase', () => {
       totalCarbInGrams: 1000,
       totalFatInGrams: 1000,
       totalProteinInGrams: 1000,
-      userId: requestContext.getUserId as string,
+      userId: requestContext.getUserId() as string,
       createdAt: new Date(),
       updatedAt: new Date(),
     })
@@ -374,7 +372,7 @@ describe('CreateDietUsecase', () => {
     expect(tx.diet.findFirst).toHaveBeenCalledWith(
       expect.objectContaining({
         where: expect.objectContaining({
-          userId: requestContext.getUserId,
+          userId: requestContext.getUserId() as string,
           isActive: true,
         }),
       }),
@@ -384,7 +382,7 @@ describe('CreateDietUsecase', () => {
       expect.objectContaining({
         where: expect.objectContaining({
           id: 'dieta-ativa-1',
-          userId: requestContext.getUserId,
+          userId: requestContext.getUserId(),
         }),
         data: expect.objectContaining({
           isActive: false,
@@ -395,7 +393,7 @@ describe('CreateDietUsecase', () => {
     expect(tx.diet.create).toHaveBeenCalledWith(
       expect.objectContaining({
         data: expect.objectContaining({
-          userId: requestContext.getUserId,
+          userId: requestContext.getUserId() as string,
           goal: creationInput.goal,
           totalCalorieInKcal: 1000,
           totalCarbInGrams: 1000,
@@ -410,7 +408,7 @@ describe('CreateDietUsecase', () => {
       expect(tx.meal.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({
-            userId: requestContext.getUserId,
+            userId: requestContext.getUserId() as string,
             dietId: 'dieta-0',
             name: meal.name,
             scheduledTimeInSeconds: meal.scheduledTimeInSeconds,

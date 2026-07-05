@@ -37,7 +37,7 @@ import { GetDietsQueryDTO, GetDietsResponseDTO } from 'src/modules/diet/http/dto
 
 @UseGuards(JwtAuthGuard, OnboardingGuard)
 @Controller('diets')
-export class DietsController {
+export class DietController {
   constructor(
     private readonly getDietsUsecase: GetDietsUsecase,
     private readonly createDietUsecase: CreateDietUsecase,

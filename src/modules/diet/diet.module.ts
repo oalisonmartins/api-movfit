@@ -7,7 +7,7 @@ import { DeleteDietUsecase } from 'src/modules/diet/application/usecases/delete-
 import { GetDietsUsecase } from 'src/modules/diet/application/usecases/get-diets.usecase'
 import { GetMacrosUsecase } from 'src/modules/diet/application/usecases/get-macros.usecase'
 import { DietRepository } from 'src/modules/diet/domain/repositories/diet.repository'
-import { DietsController } from 'src/modules/diet/http/diets.controller'
+import { DietController } from 'src/modules/diet/http/diet.controller'
 import { PrismaDietRepository } from 'src/modules/diet/infrastructure/repositories/prisma-diet.repository'
 import { DietPreferencesModule } from 'src/modules/diet/preferences/diet-preferences.module'
 import { FoodModule } from 'src/modules/food/food.module'
@@ -24,7 +24,7 @@ import { WorkoutPreferenceModule } from 'src/modules/workout/preference/workout-
     MealsModule,
     FoodModule,
   ],
-  controllers: [DietsController],
+  controllers: [DietController],
   exports: [DietRepository],
   providers: [
     RequestContextService,

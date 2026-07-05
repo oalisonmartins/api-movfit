@@ -3,7 +3,7 @@ import { HydrationEntry } from 'generated/prisma/client'
 import { PrismaService } from 'src/infra/database/prisma.service'
 import { TransactionContextService } from 'src/infra/database/providers/transaction-context.service'
 import { BaseRepository } from 'src/infra/prisma/repositories/base.repository'
-import { HydrationEntryRepository } from 'src/modules/hydration/entry/repositories/entry.repository'
+import { HydrationEntryRepository } from 'src/modules/hydration/hydration-entry/domain/repositories/entry.repository'
 
 @Injectable()
 export class PrismaHydrationEntryRepository
@@ -46,5 +46,10 @@ export class PrismaHydrationEntryRepository
     })
   }
 
-  findMany() {}
+  async findMany(hydrationLogId: string, userId: string): Promise<HydrationEntry[]> {
+    return this.db.hydrationEntry.findMany({
+      where: { hydrationLogId, userId },
+      orderBy: { createdAt: 'desc' },
+    })
+  }
 }

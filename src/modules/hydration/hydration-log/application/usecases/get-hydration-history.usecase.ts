@@ -1,21 +1,23 @@
 import { Injectable } from '@nestjs/common'
 import { RequestContextService } from 'src/common/services/request-context.service'
-import { HydrationLogRepository } from 'src/modules/hydration/log/repositories/log.repository'
+import { HydrationLogRepository } from 'src/modules/hydration/hydration-log/domain/repositories/log.repository'
 
 @Injectable()
-export class GetHydrationHistoryUseCase {
+export class GetHydrationLogHistoryUsecase {
   constructor(
     private readonly hydrationLogRepository: HydrationLogRepository,
     private readonly requestContext: RequestContextService,
   ) {}
 
   async execute(from: Date, to: Date) {
-    const userId = this.requestContext.getUserId
-    const { timezone } = this.requestContext.getProfile
-
+    const userId = this.requestContext.getUserId()
     const hydrationLogs = await this.hydrationLogRepository.findMany(userId, from, to)
 
-    if (!hydrationLogs?.length) return []
+    if (!hydrationLogs) {
+      return []
+    }
+
+    const timezone = this.requestContext.getTimezone()
 
     return hydrationLogs.map((hydrationLog) => ({
       id: hydrationLog.id,
