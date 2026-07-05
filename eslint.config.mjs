@@ -12,7 +12,7 @@ export default tseslint.config(
   eslint.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
   eslintPluginPrettierRecommended,
-  ...eslintConfigPrettier,
+  eslintConfigPrettier,
   {
     plugins: {
       "simple-import-sort": simpleImportSort,
