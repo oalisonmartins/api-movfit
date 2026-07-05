@@ -1,6 +1,7 @@
-import { Controller, Get } from '@nestjs/common'
-import { SkipThrottle } from '@nestjs/throttler/dist'
-import { AppService } from './app.service'
+import { Controller, Get } from "@nestjs/common";
+import { SkipThrottle } from "@nestjs/throttler/dist";
+
+import type { AppService } from "./app.service";
 
 @Controller()
 export class AppController {
@@ -9,6 +10,6 @@ export class AppController {
   @SkipThrottle()
   @Get()
   healthCheck() {
-    return this.appService.check()
+    return this.appService.check();
   }
 }

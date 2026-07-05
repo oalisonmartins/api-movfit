@@ -2,5 +2,6 @@ allowBuilds:
   '@nestjs/core': true
   '@prisma/engines': true
   '@scarf/scarf': true
+  lefthook: set this to true or false
   prisma: true
   unrs-resolver: true

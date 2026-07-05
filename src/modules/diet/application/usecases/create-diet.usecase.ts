@@ -3,63 +3,70 @@ import {
   ConflictException,
   Injectable,
   NotFoundException,
-} from '@nestjs/common'
-import { RequestContextService } from 'src/common/services/request-context.service'
-import { TransactionRunner } from 'src/infra/database/domain/contracts/transaction.contract'
-import { CreateDietInput, CreateDietOutput } from 'src/modules/diet/http/types/create-diet.types'
-import { FoodRepository } from 'src/modules/food/domain/repositories/food.repository'
+} from "@nestjs/common";
+import type { RequestContextService } from "src/common/services/request-context.service";
+import type { TransactionRunner } from "src/infra/database/domain/contracts/transaction.contract";
+import type {
+  CreateDietInput,
+  CreateDietOutput,
+} from "src/modules/diet/http/types/create-diet.types";
+import type { FoodRepository } from "src/modules/food/domain/repositories/food.repository";
 
 @Injectable()
 export class CreateDietUsecase {
   constructor(
     private readonly foodRepository: FoodRepository,
     private readonly requestContext: RequestContextService,
-    private readonly transaction: TransactionRunner,
+    private readonly transaction: TransactionRunner
   ) {}
 
   async execute(input: CreateDietInput): Promise<CreateDietOutput> {
-    const userId = this.requestContext.getUserId()
-    const { generationType } = this.requestContext.getDietPreference
+    const userId = this.requestContext.getUserId();
+    const { generationType } = this.requestContext.getDietPreference;
 
-    if (generationType !== 'MANUAL') {
+    if (generationType !== "MANUAL") {
       throw new BadRequestException({
         message:
-          'Você está no modo de geração automática de dieta. Altere para o modo manual ou utilize nossa geração automática de dieta',
-        code: 'INVALID_GENERATION_TYPE',
-      })
+          "Você está no modo de geração automática de dieta. Altere para o modo manual ou utilize nossa geração automática de dieta",
+        code: "INVALID_GENERATION_TYPE",
+      });
     }
 
-    const { goal: dietGoal, meals: dietMeals } = input
+    const { goal: dietGoal, meals: dietMeals } = input;
 
-    const mealsScheduleTime = dietMeals.map((dietMeal) => dietMeal.scheduledTimeInSeconds)
-    const mealsScheduleTimeSet = new Set(mealsScheduleTime)
+    const mealsScheduleTime = dietMeals.map(
+      (dietMeal) => dietMeal.scheduledTimeInSeconds
+    );
+    const mealsScheduleTimeSet = new Set(mealsScheduleTime);
 
     if (mealsScheduleTimeSet.size !== mealsScheduleTime.length) {
       throw new ConflictException({
-        message: 'Já existe uma refeição nesse horário',
-        code: 'MEAL_TIME_CONFLICT',
-      })
+        message: "Já existe uma refeição nesse horário",
+        code: "MEAL_TIME_CONFLICT",
+      });
     }
 
     const mealsSortedByScheduleTime = dietMeals.sort(
-      (a, b) => a.scheduledTimeInSeconds - b.scheduledTimeInSeconds,
-    )
+      (a, b) => a.scheduledTimeInSeconds - b.scheduledTimeInSeconds
+    );
 
     const foodsIds = new Set(
-      mealsSortedByScheduleTime.flatMap((meal) => meal.foods.map((food) => food.foodId)),
-    )
-    const foods = await this.foodRepository.findManyByIds([...foodsIds])
-    const foodsMap = new Map(foods.map((food) => [food.id, food]))
+      mealsSortedByScheduleTime.flatMap((meal) =>
+        meal.foods.map((food) => food.foodId)
+      )
+    );
+    const foods = await this.foodRepository.findManyByIds([...foodsIds]);
+    const foodsMap = new Map(foods.map((food) => [food.id, food]));
 
     const computedMeals = mealsSortedByScheduleTime.map((dietMeal) => {
       const mealFoods = dietMeal.foods.map((dietMealFood) => {
-        const food = foodsMap.get(dietMealFood.foodId)
+        const food = foodsMap.get(dietMealFood.foodId);
 
         if (!food) {
           throw new NotFoundException({
             message: `O alimento com ID: ${dietMealFood.foodId} não foi encontrado`,
             code: `FOOD_NOT_FOUND`,
-          })
+          });
         }
 
         return {
@@ -69,28 +76,34 @@ export class CreateDietUsecase {
           carbPer100gInGrams: food.carbPer100gInGrams,
           fatPer100gInGrams: food.fatPer100gInGrams,
           amountInGrams: dietMealFood.amountInGrams,
-        }
-      })
+        };
+      });
 
       const mealTotalMacros = mealFoods.reduce(
         (total, food) => ({
           calorieInKcal:
-            total.calorieInKcal + (food.caloriePer100gInKcal * food.amountInGrams) / 100,
+            total.calorieInKcal +
+            (food.caloriePer100gInKcal * food.amountInGrams) / 100,
           proteinInGrams:
-            total.proteinInGrams + (food.proteinPer100gInGrams * food.amountInGrams) / 100,
-          carbInGrams: total.carbInGrams + (food.carbPer100gInGrams * food.amountInGrams) / 100,
-          fatInGrams: total.fatInGrams + (food.fatPer100gInGrams * food.amountInGrams) / 100,
+            total.proteinInGrams +
+            (food.proteinPer100gInGrams * food.amountInGrams) / 100,
+          carbInGrams:
+            total.carbInGrams +
+            (food.carbPer100gInGrams * food.amountInGrams) / 100,
+          fatInGrams:
+            total.fatInGrams +
+            (food.fatPer100gInGrams * food.amountInGrams) / 100,
         }),
-        { calorieInKcal: 0, proteinInGrams: 0, carbInGrams: 0, fatInGrams: 0 },
-      )
+        { calorieInKcal: 0, proteinInGrams: 0, carbInGrams: 0, fatInGrams: 0 }
+      );
 
       return {
         name: dietMeal.name,
         scheduledTimeInSeconds: dietMeal.scheduledTimeInSeconds,
         foods: mealFoods,
         totalMacros: mealTotalMacros,
-      }
-    })
+      };
+    });
 
     const dietTotalMacros = computedMeals.reduce(
       (total, meal) => ({
@@ -99,19 +112,19 @@ export class CreateDietUsecase {
         fatInGrams: total.fatInGrams + meal.totalMacros.fatInGrams,
         proteinInGrams: total.proteinInGrams + meal.totalMacros.proteinInGrams,
       }),
-      { calorieInKcal: 0, carbInGrams: 0, fatInGrams: 0, proteinInGrams: 0 },
-    )
+      { calorieInKcal: 0, carbInGrams: 0, fatInGrams: 0, proteinInGrams: 0 }
+    );
 
     return await this.transaction.run(async (tx) => {
       const activeDiet = await tx.diet.findFirst({
         where: { userId, isActive: true },
-      })
+      });
 
       if (activeDiet) {
         await tx.diet.update({
           where: { id: activeDiet.id, userId },
           data: { isActive: false },
-        })
+        });
       }
 
       const createdDiet = await tx.diet.create({
@@ -124,7 +137,7 @@ export class CreateDietUsecase {
           totalProteinInGrams: dietTotalMacros.proteinInGrams,
           isActive: true,
         },
-      })
+      });
 
       await Promise.all(
         computedMeals.map((meal) =>
@@ -143,9 +156,9 @@ export class CreateDietUsecase {
                 },
               },
             },
-          }),
-        ),
-      )
+          })
+        )
+      );
 
       return {
         id: createdDiet.id,
@@ -154,7 +167,7 @@ export class CreateDietUsecase {
         totalProteinInGrams: createdDiet.totalProteinInGrams,
         totalCarbInGrams: createdDiet.totalCarbInGrams,
         totalFatInGrams: createdDiet.totalFatInGrams,
-      }
-    })
+      };
+    });
   }
 }
