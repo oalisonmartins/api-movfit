@@ -7,15 +7,14 @@ pre-commit:
     validate:
       glob: "*.ts"
       run: pnpm typecheck
+    lint:
+      run: pnpm lint:fix {staged_files}
 
 pre-push:
   commands:
     validate:
       glob: "*.ts"
       run: pnpm typecheck
-    lint:
-      glob: "*.ts"
-      run: pnpm lint:fix
     test:
       glob: "*.ts"
       run: pnpm test:cov
