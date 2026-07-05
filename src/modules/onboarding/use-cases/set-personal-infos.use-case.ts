@@ -12,7 +12,7 @@ export class SetPersonalInfosUseCase {
   ) {}
 
   async execute(input: SetPersonalInfosInput): Promise<Profile> {
-    const userId = this.requestContext.getUserId
+    const userId = this.requestContext.getUserId()
 
     const existingPersonalInfos = await this.profilesRepository.findOne(userId)
 

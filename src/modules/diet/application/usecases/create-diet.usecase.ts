@@ -18,7 +18,7 @@ export class CreateDietUsecase {
   ) {}
 
   async execute(input: CreateDietInput): Promise<CreateDietOutput> {
-    const userId = this.requestContext.getUserId
+    const userId = this.requestContext.getUserId()
     const { generationType } = this.requestContext.getDietPreference
 
     if (generationType !== 'MANUAL') {

@@ -11,7 +11,7 @@ export class GetDietPreferencesUseCase {
   ) {}
 
   async execute(): Promise<DietPreferences | null> {
-    const userId = this.requestContext.getUserId
+    const userId = this.requestContext.getUserId()
 
     const dietPreferences = await this.dietPreferencesRepository.findOne(userId)
 

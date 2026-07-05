@@ -11,7 +11,7 @@ export class GetWorkoutPreferenceUseCase {
   ) {}
 
   async execute(): Promise<WorkoutPreference | null> {
-    const userId = this.requestContext.getUserId
+    const userId = this.requestContext.getUserId()
     const workoutPreference = await this.workoutPreferenceRepository.findOne(userId)
 
     if (!workoutPreference) return null

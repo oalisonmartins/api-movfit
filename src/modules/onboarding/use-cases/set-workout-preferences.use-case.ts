@@ -12,7 +12,7 @@ export class SetWorkoutPreferencesUseCase {
   ) {}
 
   async execute(input: SetWorkoutPreferenceInput): Promise<WorkoutPreference> {
-    const userId = this.requestContext.getUserId
+    const userId = this.requestContext.getUserId()
 
     const existingWorkoutPreference = await this.workoutPreferencesRepository.findOne(userId)
 

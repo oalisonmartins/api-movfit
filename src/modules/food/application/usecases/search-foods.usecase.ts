@@ -14,7 +14,7 @@ export class SearchFoodsUsecase {
   ) {}
 
   async execute(input: SearchFoodsInput): Promise<SearchFoodsOutput> {
-    const userId = this.requestContext.getUserId
+    const userId = this.requestContext.getUserId()
 
     const foods = await this.foodRepository.findAll(userId, input)
 

@@ -15,8 +15,8 @@ export class AddNutritionEntryUseCase {
   ) {}
 
   async execute(input: AddNutritionEntryInput) {
-    const { timezone } = this.requestContext.getProfile
-    const userId = this.requestContext.getUserId
+    const timezone = this.requestContext.getTimezone()
+    const userId = this.requestContext.getUserId()
 
     let mealId: string
     let dietId: string

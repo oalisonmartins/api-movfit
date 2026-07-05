@@ -15,7 +15,7 @@ export class CreateWorkoutPlanUseCase {
   ) {}
 
   async execute(input: CreateWorkoutPlanInput): Promise<ActiveWorkoutPlan> {
-    const userId = this.requestContext.getUserId
+    const userId = this.requestContext.getUserId()
     const { availableDaysPerWeek, availableTimePerDayInSeconds, goal } =
       this.requestContext.getWorkoutPreference
 

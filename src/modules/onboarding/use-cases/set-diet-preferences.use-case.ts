@@ -11,7 +11,7 @@ export class SetDietPreferencesUseCase {
   ) {}
 
   async execute(input: SetDietPreferenceInput) {
-    const userId = this.requestContext.getUserId
+    const userId = this.requestContext.getUserId()
 
     const existingDietPreference = await this.dietPreferencesRepository.findOne(userId)
 

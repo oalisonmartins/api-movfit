@@ -1,8 +1,8 @@
 import { Body, Controller, Post, UseGuards, UseInterceptors } from '@nestjs/common'
-import { RequireProfile } from 'src/common/decorators/require-profile.decorator'
 import { JwtAuthGuard } from 'src/common/guards/jwt-auth.guard'
 import { OnboardingGuard } from 'src/common/guards/onboarding.guard'
-import { ProfileInterceptor } from 'src/common/interceptors/profile.interceptor'
+import { Timezone } from 'src/modules/hydration/hydration-log/http/decorators/timezone.decorator'
+import { TimezoneInterceptor } from 'src/modules/hydration/hydration-log/http/interceptors/timezone.interceptor'
 import { AddNutritionEntryRequestDto } from 'src/modules/nutrition/entry/dtos/add-entry.dto'
 import { AddNutritionEntryUseCase } from 'src/modules/nutrition/entry/use-cases/add-entry.use-case'
 
@@ -11,8 +11,8 @@ import { AddNutritionEntryUseCase } from 'src/modules/nutrition/entry/use-cases/
 export class NutritionEntryController {
   constructor(private readonly addNutritionEntryUseCase: AddNutritionEntryUseCase) {}
 
-  @RequireProfile()
-  @UseInterceptors(ProfileInterceptor)
+  @Timezone()
+  @UseInterceptors(TimezoneInterceptor)
   @Post()
   addNutritionEntry(@Body() body: AddNutritionEntryRequestDto) {
     return this.addNutritionEntryUseCase.execute(body)

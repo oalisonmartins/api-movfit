@@ -16,7 +16,7 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
     const request = context.switchToHttp().getRequest()
     const user = request.user
 
-    this.requestContext.setUser = user
+    this.requestContext.setUserId(user.id)
 
     return true
   }

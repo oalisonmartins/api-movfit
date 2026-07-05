@@ -12,7 +12,7 @@ export class UpdateProfileUseCase {
   ) {}
 
   async execute(input: UpdateProfileInput): Promise<Profile> {
-    const userId = this.requestContext.getUserId
+    const userId = this.requestContext.getUserId()
 
     const newPersonalInfos = await this.profilesRepository.update(userId, input)
 

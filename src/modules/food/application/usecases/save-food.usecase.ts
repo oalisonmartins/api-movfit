@@ -11,7 +11,7 @@ export class SaveFoodUsecase {
   ) {}
 
   async execute(input: SaveFoodInput): Promise<SaveFoodOutput> {
-    const userId = this.requestContext.getUserId
+    const userId = this.requestContext.getUserId()
 
     const savedFood = await this.foodRepository.save(userId, {
       ...input,

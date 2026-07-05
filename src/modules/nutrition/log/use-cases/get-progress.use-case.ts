@@ -11,7 +11,7 @@ export class GetNutritionProgressUseCase {
   ) {}
 
   async execute(input: GetNutritionProgressInput) {
-    const userId = this.requestContext.getUserId
+    const userId = this.requestContext.getUserId()
     const { totalCalorieInKcal, totalCarbInGrams, totalFatInGrams, totalProteinInGrams } =
       this.requestContext.getActiveDiet
 

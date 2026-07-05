@@ -11,6 +11,9 @@ export class RequestContextService {
   private _workoutPreference: WorkoutPreference
   private _dietPreference: DietPreference
 
+  private userId: string
+  private timezone: string
+
   set setUser(user: AuthUser) {
     this._user = user
   }
@@ -31,6 +34,22 @@ export class RequestContextService {
     this._dietPreference = dietPreference
   }
 
+  setUserId(userId: string) {
+    this.userId = userId
+  }
+
+  setTimezone(timezone: string) {
+    this.timezone = timezone
+  }
+
+  getTimezone(): string {
+    return this.timezone
+  }
+
+  getUserId(): string {
+    return this.userId
+  }
+
   get getUser(): AuthUser {
     return this._user
   }
@@ -49,9 +68,5 @@ export class RequestContextService {
 
   get getActiveDiet(): Diet {
     return this._activeDiet
-  }
-
-  get getUserId(): string {
-    return this._user.id
   }
 }

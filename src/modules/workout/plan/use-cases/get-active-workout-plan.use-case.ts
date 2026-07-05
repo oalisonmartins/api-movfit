@@ -11,7 +11,7 @@ export class GetActiveWorkoutPlanUseCase {
   ) {}
 
   async execute(): Promise<ActiveWorkoutPlan | null> {
-    const userId = this.requestContext.getUserId
+    const userId = this.requestContext.getUserId()
 
     const activeWorkoutPlan = await this.workoutPlanRepository.findOne(userId, true)
 
