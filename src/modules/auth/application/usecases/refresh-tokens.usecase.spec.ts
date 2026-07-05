@@ -1,17 +1,19 @@
 import { UnauthorizedException } from '@nestjs/common'
+import { Test, TestingModule } from '@nestjs/testing'
 import { RefreshTokensUsecase } from 'src/modules/auth/application/usecases/refresh-tokens.usecase'
 import { TokenGenerator } from 'src/modules/auth/domain/contracts/token-generator.contract'
 import { TokenVerificator } from 'src/modules/auth/domain/contracts/token-verificator.contract'
 import { UsersRepository } from 'src/modules/users/repositories/users-repository'
 
 describe('RefreshTokensUsecase', () => {
-  let sut: RefreshTokensUsecase
+  let refreshTokenUsecase: RefreshTokensUsecase
+  let tokenGenerator: TokenGenerator
+  let tokenVerificator: TokenVerificator
+  let userRepository: UsersRepository
 
-  let tokenGenerator: jest.Mocked<TokenGenerator>
-  let tokenVerificator: jest.Mocked<TokenVerificator>
-  let userRepository: jest.Mocked<Pick<UsersRepository, 'findOneById'>>
-
-  const mockInput = { refreshToken: 'refresh-token-1' }
+  const mockInput = {
+    refreshToken: 'refresh_token_1',
+  }
 
   const mockPayload = {
     sub: 'usuario-1',
@@ -30,43 +32,53 @@ describe('RefreshTokensUsecase', () => {
     updatedAt: new Date(),
   }
 
-  const mockedAccessTokenResult = 'access-token-1'
-  const mockedRefreshTokenResult = 'refresh-token-1'
+  const mockedAccessTokenResult = 'access_token_novo'
+  const mockedRefreshTokenResult = 'refresh_token_novo'
 
-  beforeEach(() => {
-    tokenGenerator = {
-      generateAccessToken: jest.fn(),
-      generateRefreshToken: jest.fn(),
-    }
+  beforeEach(async () => {
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        RefreshTokensUsecase,
+        {
+          provide: TokenGenerator,
+          useValue: {
+            generateAccessToken: jest.fn(),
+            generateRefreshToken: jest.fn(),
+          },
+        },
+        {
+          provide: TokenVerificator,
+          useValue: {
+            verify: jest.fn(),
+          },
+        },
+        {
+          provide: UsersRepository,
+          useValue: {
+            findOneById: jest.fn(),
+          },
+        },
+      ],
+    }).compile()
 
-    tokenVerificator = {
-      verify: jest.fn(),
-    }
-
-    userRepository = {
-      findOneById: jest.fn(),
-    }
-
-    sut = new RefreshTokensUsecase(
-      tokenGenerator,
-      tokenVerificator,
-      userRepository as unknown as UsersRepository,
-    )
-
-    tokenVerificator.verify.mockResolvedValue(mockPayload)
+    refreshTokenUsecase = module.get(RefreshTokensUsecase)
+    tokenGenerator = module.get(TokenGenerator)
+    tokenVerificator = module.get(TokenVerificator)
+    userRepository = module.get(UsersRepository)
   })
 
   it('Deve inicializar corretamente', () => {
-    expect(sut).toBeDefined()
+    expect(refreshTokenUsecase).toBeDefined()
     expect(tokenGenerator).toBeDefined()
     expect(tokenVerificator).toBeDefined()
     expect(userRepository).toBeDefined()
   })
 
   it('Deve lançar erro para usuário não existente', async () => {
-    userRepository.findOneById.mockResolvedValue(null)
+    jest.spyOn(tokenVerificator, 'verify').mockResolvedValue(mockPayload)
+    jest.spyOn(userRepository, 'findOneById').mockResolvedValue(null)
 
-    await expect(sut.execute(mockInput)).rejects.toThrow(
+    await expect(refreshTokenUsecase.execute(mockInput)).rejects.toThrow(
       new UnauthorizedException({
         message: 'Usuário não existente',
         code: 'NONEXISTENT_USER',
@@ -80,11 +92,12 @@ describe('RefreshTokensUsecase', () => {
   })
 
   it('Deve gerar os tokens corretamente', async () => {
-    userRepository.findOneById.mockResolvedValue(mockUser)
-    tokenGenerator.generateAccessToken.mockResolvedValue(mockedAccessTokenResult)
-    tokenGenerator.generateRefreshToken.mockResolvedValue(mockedRefreshTokenResult)
+    jest.spyOn(tokenVerificator, 'verify').mockResolvedValue(mockPayload)
+    jest.spyOn(userRepository, 'findOneById').mockResolvedValue(mockUser)
+    jest.spyOn(tokenGenerator, 'generateAccessToken').mockResolvedValue(mockedAccessTokenResult)
+    jest.spyOn(tokenGenerator, 'generateRefreshToken').mockResolvedValue(mockedRefreshTokenResult)
 
-    const result = await sut.execute(mockInput)
+    const result = await refreshTokenUsecase.execute(mockInput)
 
     expect(tokenVerificator.verify).toHaveBeenCalledWith(mockInput.refreshToken)
     expect(userRepository.findOneById).toHaveBeenCalledWith(mockPayload.sub)

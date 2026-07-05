@@ -1,15 +1,15 @@
 import { BadRequestException } from '@nestjs/common'
+import { Test, TestingModule } from '@nestjs/testing'
 import { SigninUsecase } from 'src/modules/auth/application/usecases/signin.usecase'
 import { PasswordHasher } from 'src/modules/auth/domain/contracts/password-hasher.contract'
 import { TokenGenerator } from 'src/modules/auth/domain/contracts/token-generator.contract'
 import { UsersRepository } from 'src/modules/users/repositories/users-repository'
 
 describe('SigninUsecase', () => {
-  let sut: SigninUsecase
-
-  let userRepository: jest.Mocked<Pick<UsersRepository, 'findOneByEmail'>>
-  let passwordHasher: jest.Mocked<Pick<PasswordHasher, 'compare'>>
-  let tokenGenerator: jest.Mocked<TokenGenerator>
+  let signinUsecase: SigninUsecase
+  let userRepository: UsersRepository
+  let passwordHasher: PasswordHasher
+  let tokenGenerator: TokenGenerator
 
   const mockInput = {
     email: 'teste@teste.com',
@@ -22,46 +22,57 @@ describe('SigninUsecase', () => {
     name: 'user',
     email: mockInput.email,
     hasCompletedOnboarding: true,
-    passwordHash: 'hash-da-senha',
+    passwordHash: 'hash_da_senha',
     createdAt: new Date(),
     updatedAt: new Date(),
   }
 
-  const mockedAccessToken = 'access-token'
-  const mockedRefreshToken = 'refresh-token'
+  const mockedAccessToken = 'access_token'
+  const mockedRefreshToken = 'refresh_token'
 
-  beforeEach(() => {
-    userRepository = {
-      findOneByEmail: jest.fn(),
-    }
+  beforeEach(async () => {
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        SigninUsecase,
+        {
+          provide: UsersRepository,
+          useValue: {
+            findOneByEmail: jest.fn(),
+          },
+        },
+        {
+          provide: PasswordHasher,
+          useValue: {
+            compare: jest.fn(),
+          },
+        },
+        {
+          provide: TokenGenerator,
+          useValue: {
+            generateAccessToken: jest.fn(),
+            generateRefreshToken: jest.fn(),
+          },
+        },
+      ],
+    }).compile()
 
-    passwordHasher = {
-      compare: jest.fn(),
-    }
-
-    tokenGenerator = {
-      generateAccessToken: jest.fn(),
-      generateRefreshToken: jest.fn(),
-    }
-
-    sut = new SigninUsecase(
-      userRepository as unknown as UsersRepository,
-      passwordHasher as unknown as PasswordHasher,
-      tokenGenerator,
-    )
+    signinUsecase = module.get(SigninUsecase)
+    userRepository = module.get(UsersRepository)
+    passwordHasher = module.get(PasswordHasher)
+    tokenGenerator = module.get(TokenGenerator)
   })
 
   it('Deve inicializar corretamtente', () => {
     expect(userRepository).toBeDefined()
     expect(passwordHasher).toBeDefined()
     expect(tokenGenerator).toBeDefined()
-    expect(sut).toBeDefined()
+    expect(signinUsecase).toBeDefined()
   })
 
   it('Deve lançar erro se usuário não for encontrado/credenciais inválidas', async () => {
-    userRepository.findOneByEmail.mockResolvedValue(null)
+    jest.spyOn(userRepository, 'findOneByEmail').mockResolvedValue(null)
 
-    await expect(sut.execute(mockInput)).rejects.toThrow(
+    await expect(signinUsecase.execute(mockInput)).rejects.toThrow(
       new BadRequestException({
         message: 'E-mail ou senha inválidos.',
         code: 'INVALID_EMAIL_OR_PASSWORD',
@@ -75,10 +86,10 @@ describe('SigninUsecase', () => {
   })
 
   it('Deve lançar erro se a senha passada for inválida', async () => {
-    userRepository.findOneByEmail.mockResolvedValue(mockedUser)
-    passwordHasher.compare.mockResolvedValue(false)
+    jest.spyOn(userRepository, 'findOneByEmail').mockResolvedValue(mockedUser)
+    jest.spyOn(passwordHasher, 'compare').mockResolvedValue(false)
 
-    await expect(sut.execute(mockInput)).rejects.toThrow(
+    await expect(signinUsecase.execute(mockInput)).rejects.toThrow(
       new BadRequestException({
         message: 'E-mail ou senha inválidos.',
         code: 'INVALID_EMAIL_OR_PASSWORD',
@@ -92,12 +103,12 @@ describe('SigninUsecase', () => {
   })
 
   it('Deve fazer login corretamente', async () => {
-    userRepository.findOneByEmail.mockResolvedValue(mockedUser)
-    passwordHasher.compare.mockResolvedValue(true)
-    tokenGenerator.generateAccessToken.mockResolvedValue(mockedAccessToken)
-    tokenGenerator.generateRefreshToken.mockResolvedValue(mockedRefreshToken)
+    jest.spyOn(userRepository, 'findOneByEmail').mockResolvedValue(mockedUser)
+    jest.spyOn(passwordHasher, 'compare').mockResolvedValue(true)
+    jest.spyOn(tokenGenerator, 'generateAccessToken').mockResolvedValue(mockedAccessToken)
+    jest.spyOn(tokenGenerator, 'generateRefreshToken').mockResolvedValue(mockedRefreshToken)
 
-    const result = await sut.execute(mockInput)
+    const result = await signinUsecase.execute(mockInput)
 
     expect(userRepository.findOneByEmail).toHaveBeenCalledWith(mockInput.email)
     expect(passwordHasher.compare).toHaveBeenCalledWith(mockInput.password, mockedUser.passwordHash)

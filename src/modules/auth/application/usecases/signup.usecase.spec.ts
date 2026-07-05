@@ -1,96 +1,107 @@
 import { ConflictException } from '@nestjs/common'
+import { Test, TestingModule } from '@nestjs/testing'
 import { SignupUsecase } from 'src/modules/auth/application/usecases/signup.usecase'
 import { PasswordHasher } from 'src/modules/auth/domain/contracts/password-hasher.contract'
 import { TokenGenerator } from 'src/modules/auth/domain/contracts/token-generator.contract'
 import { UsersRepository } from 'src/modules/users/repositories/users-repository'
 
 describe('SignupUsecase', () => {
-  let sut: SignupUsecase
+  let signupUsecase: SignupUsecase
+  let userRepository: UsersRepository
+  let passwordHasher: PasswordHasher
+  let tokenGenerator: TokenGenerator
 
-  let userRepository: jest.Mocked<Pick<UsersRepository, 'findOneByEmail' | 'create'>>
-  let passwordHasher: jest.Mocked<Pick<PasswordHasher, 'hash'>>
-  let tokenGenerator: jest.Mocked<TokenGenerator>
-
-  const mockedInput = {
-    name: 'Teste',
-    email: 'teste@teste.com',
+  const mockInput = {
+    name: 'Alison',
+    email: 'alison@teste.com',
     password: '12345678aA@',
   }
 
-  const mockedUser = {
+  const mockUser = {
     id: 'user-1',
-    name: mockedInput.name,
-    email: mockedInput.email,
+    name: mockInput.name,
+    email: mockInput.email,
     hasCompletedOnboarding: true,
-    passwordHash: mockedInput.password,
+    passwordHash: mockInput.password,
     createdAt: new Date(),
     updatedAt: new Date(),
   }
 
-  const mockedPasswordHash = 'aAucma@mafj#11249'
-  const mockedAccessToken = 'access-token'
-  const mockedRefreshToken = 'refresh-token'
+  const mockPasswordHash = 'hash_da_senha'
+  const mockAccessToken = 'access_token'
+  const mockRefreshToken = 'refresh_token'
 
-  beforeEach(() => {
-    userRepository = {
-      create: jest.fn(),
-      findOneByEmail: jest.fn(),
-    }
+  beforeEach(async () => {
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        SignupUsecase,
+        {
+          provide: UsersRepository,
+          useValue: {
+            create: jest.fn(),
+            findOneByEmail: jest.fn(),
+          },
+        },
+        {
+          provide: PasswordHasher,
+          useValue: {
+            hash: jest.fn(),
+          },
+        },
+        {
+          provide: TokenGenerator,
+          useValue: {
+            generateAccessToken: jest.fn(),
+            generateRefreshToken: jest.fn(),
+          },
+        },
+      ],
+    }).compile()
 
-    passwordHasher = {
-      hash: jest.fn(),
-    }
-
-    tokenGenerator = {
-      generateAccessToken: jest.fn(),
-      generateRefreshToken: jest.fn(),
-    }
-
-    sut = new SignupUsecase(
-      userRepository as unknown as UsersRepository,
-      passwordHasher as unknown as PasswordHasher,
-      tokenGenerator,
-    )
+    signupUsecase = module.get(SignupUsecase)
+    userRepository = module.get(UsersRepository)
+    passwordHasher = module.get(PasswordHasher)
+    tokenGenerator = module.get(TokenGenerator)
   })
 
   it('Deve lançar uma exceção caso o e-mail recebido já estiver em uso.', async () => {
-    userRepository.findOneByEmail.mockResolvedValue(mockedUser)
+    jest.spyOn(userRepository, 'findOneByEmail').mockResolvedValue(mockUser)
 
-    await expect(sut.execute(mockedInput)).rejects.toThrow(
+    await expect(signupUsecase.execute(mockInput)).rejects.toThrow(
       new ConflictException({
         message: 'Este e-mail já está em uso.',
         code: 'EMAIL_ALREADY_IN_USE',
       }),
     )
 
-    expect(passwordHasher.hash).toHaveBeenCalledWith(mockedInput.password)
-    expect(userRepository.findOneByEmail).toHaveBeenCalledWith(mockedInput.email)
+    expect(passwordHasher.hash).toHaveBeenCalledWith(mockInput.password)
+    expect(userRepository.findOneByEmail).toHaveBeenCalledWith(mockInput.email)
   })
 
   it('Deve criar o usuário corretamente', async () => {
-    passwordHasher.hash.mockResolvedValue(mockedPasswordHash)
-    userRepository.create.mockResolvedValue(mockedUser)
-    tokenGenerator.generateAccessToken.mockResolvedValue(mockedAccessToken)
-    tokenGenerator.generateRefreshToken.mockResolvedValue(mockedRefreshToken)
+    jest.spyOn(passwordHasher, 'hash').mockResolvedValue(mockPasswordHash)
+    jest.spyOn(userRepository, 'create').mockResolvedValue(mockUser)
+    jest.spyOn(tokenGenerator, 'generateAccessToken').mockResolvedValue(mockAccessToken)
+    jest.spyOn(tokenGenerator, 'generateRefreshToken').mockResolvedValue(mockRefreshToken)
 
-    const result = await sut.execute(mockedInput)
+    const result = await signupUsecase.execute(mockInput)
 
-    expect(passwordHasher.hash).toHaveBeenCalledWith(mockedInput.password)
+    expect(passwordHasher.hash).toHaveBeenCalledWith(mockInput.password)
 
-    expect(userRepository.findOneByEmail).toHaveBeenCalledWith(mockedInput.email)
+    expect(userRepository.findOneByEmail).toHaveBeenCalledWith(mockInput.email)
 
     expect(userRepository.create).toHaveBeenCalledWith({
-      ...mockedInput,
-      password: mockedPasswordHash,
+      ...mockInput,
+      password: mockPasswordHash,
     })
 
-    expect(tokenGenerator.generateAccessToken).toHaveBeenCalledWith(mockedUser.id)
+    expect(tokenGenerator.generateAccessToken).toHaveBeenCalledWith(mockUser.id)
 
-    expect(tokenGenerator.generateRefreshToken).toHaveBeenCalledWith(mockedUser.id)
+    expect(tokenGenerator.generateRefreshToken).toHaveBeenCalledWith(mockUser.id)
 
     expect(result).toEqual({
-      accessToken: mockedAccessToken,
-      refreshToken: mockedRefreshToken,
+      accessToken: mockAccessToken,
+      refreshToken: mockRefreshToken,
     })
   })
 })
