@@ -1,9 +1,9 @@
-import { Injectable, UnauthorizedException } from "@nestjs/common";
+import { Injectable, NotFoundException } from "@nestjs/common";
 import { AuthOutput } from "src/modules/auth/application/types/auth.types";
 import { RefreshTokensInput } from "src/modules/auth/application/types/refresh-tokens.types";
 import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generator.contract";
 import { TokenVerificator } from "src/modules/auth/domain/contracts/token-verificator.contract";
-import { UserRepository } from "src/modules/users/repositories/user.repository";
+import { UserRepository } from "src/modules/user/domain/repositories/user.repository";
 
 @Injectable()
 export class RefreshTokensUsecase {
@@ -19,9 +19,9 @@ export class RefreshTokensUsecase {
     const user = await this.userReUserRepository.findOneById(sub);
 
     if (!user) {
-      throw new UnauthorizedException({
-        message: "Usuário não existente",
-        code: "NONEXISTENT_USER",
+      throw new NotFoundException({
+        message: "Usuário não encontrado",
+        code: "USER_NOT_FOUND",
       });
     }
 

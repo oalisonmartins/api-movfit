@@ -1,17 +1,14 @@
 import { Injectable } from "@nestjs/common";
 import { Meal } from "generated/prisma/client";
-import { PrismaService } from "src/infra/database/prisma.service";
-import { TransactionContextService } from "src/infra/database/providers/transaction-context.service";
-import { BaseRepository } from "src/infra/prisma/repositories/base.repository";
+import { PrismaService } from "src/infra/database/prisma/prisma.service";
+import { BaseRepository } from "src/infra/database/repositories/base.repository";
+import { TransactionContextService } from "src/infra/database/services/transaction-context.service";
 
 import { CreateMealInput } from "../../application/types/create-meal.type";
 import { MealRepository } from "../../domain/repositories/meal.repository";
 
 @Injectable()
-export class PrismaMealRepository
-  extends BaseRepository
-  implements MealRepository
-{
+export class PrismaMealRepository extends BaseRepository implements MealRepository {
   constructor(
     readonly prisma: PrismaService,
     readonly transactionContext: TransactionContextService
@@ -19,10 +16,7 @@ export class PrismaMealRepository
     super(prisma, transactionContext);
   }
 
-  async findOne(
-    userId: string,
-    scheduledTimeInSeconds: number
-  ): Promise<Meal | null> {
+  async findOne(userId: string, scheduledTimeInSeconds: number): Promise<Meal | null> {
     return this.db.meal.findFirst({
       where: {
         userId,

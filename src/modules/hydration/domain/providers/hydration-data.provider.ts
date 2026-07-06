@@ -1,5 +1,5 @@
 import { BadRequestException, Injectable } from "@nestjs/common";
-import { DietPreferenceRepository } from "src/modules/diet/preferences/domain/repositories/diet-preferences.repository";
+import { DietPreferenceRepository } from "src/modules/diet/preference/domain/repositories/diet-preference.repository";
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository";
 import { WorkoutPreferenceRepository } from "src/modules/workout/preference/repositories/workout-preference.repository";
 

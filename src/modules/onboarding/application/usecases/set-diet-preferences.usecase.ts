@@ -1,6 +1,6 @@
 import { ConflictException, Injectable } from "@nestjs/common";
 import { RequestContextService } from "src/common/services/request-context.service";
-import { DietPreferenceRepository } from "src/modules/diet/preferences/domain/repositories/diet-preferences.repository";
+import { DietPreferenceRepository } from "src/modules/diet/preference/domain/repositories/diet-preference.repository";
 import {
   SetDietPreferencesInput,
   SetDietPreferencesOutput,

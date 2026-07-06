@@ -1,11 +1,11 @@
 import { Injectable } from "@nestjs/common";
 import { Profile } from "generated/prisma/client";
-import { PrismaService } from "src/infra/database/prisma.service";
-import { TransactionContextService } from "src/infra/database/providers/transaction-context.service";
-import { BaseRepository } from "src/infra/prisma/repositories/base.repository";
+import { PrismaService } from "src/infra/database/prisma/prisma.service";
+import { BaseRepository } from "src/infra/database/repositories/base.repository";
+import { TransactionContextService } from "src/infra/database/services/transaction-context.service";
 import { SetPersonalInfosInput } from "src/modules/onboarding/application/types/set-personal-infos.type";
-import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository";
 import { UpdateProfileInput } from "src/modules/profile/application/types/update-profile.type";
+import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository";
 
 @Injectable()
 export class PrismaProfileRepository extends BaseRepository implements ProfileRepository {

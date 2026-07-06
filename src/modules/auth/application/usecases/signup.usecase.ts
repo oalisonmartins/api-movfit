@@ -3,7 +3,7 @@ import { AuthOutput } from "src/modules/auth/application/types/auth.types";
 import { SignupInput } from "src/modules/auth/application/types/signup.types";
 import { PasswordHasher } from "src/modules/auth/domain/contracts/password-hasher.contract";
 import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generator.contract";
-import { UserRepository } from "src/modules/users/repositories/user.repository";
+import { UserRepository } from "src/modules/user/domain/repositories/user.repository";
 
 @Injectable()
 export class SignupUsecase {

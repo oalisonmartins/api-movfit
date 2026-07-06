@@ -1,7 +1,7 @@
 import { Module } from "@nestjs/common";
 import { RequestContextService } from "src/common/services/request-context.service";
 import { DatabaseModule } from "src/infra/database/database.module";
-import { DietPreferencesModule } from "src/modules/diet/preferences/diet-preferences.module";
+import { DietPreferenceModule } from "src/modules/diet/preference/diet-preference.module";
 import { HydrationGoalCalculator } from "src/modules/hydration/application/services/hydration-goal-calculator.service";
 import { GetHydrationProgressUsecase } from "src/modules/hydration/application/usecases/get-hydration-progress.usecase";
 import { HydrationDataProvider } from "src/modules/hydration/domain/providers/hydration-data.provider";
@@ -16,7 +16,7 @@ import { ProfileModule } from "src/modules/profile/profile.module";
 import { WorkoutPreferenceModule } from "src/modules/workout/preference/workout-preference.module";
 
 @Module({
-  imports: [DatabaseModule, ProfileModule, WorkoutPreferenceModule, DietPreferencesModule, HydrationModule],
+  imports: [DatabaseModule, ProfileModule, WorkoutPreferenceModule, DietPreferenceModule, HydrationModule],
   controllers: [HydrationLogController],
   exports: [HydrationLogRepository, HydrationLogService],
   providers: [

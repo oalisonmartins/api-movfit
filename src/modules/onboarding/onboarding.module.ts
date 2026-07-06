@@ -7,14 +7,17 @@ import { SetPersonalInfosUsecase } from "src/modules/onboarding/application/usec
 import { SetWorkoutPreferencesUsecase } from "src/modules/onboarding/application/usecases/set-workout-preferences.usecase";
 import { OnboardingController } from "src/modules/onboarding/http/onboarding.controller";
 import { ProfileModule } from "src/modules/profile/profile.module";
-import { UsersModule } from "src/modules/users/users.module";
+import { UserModule } from "src/modules/user/user.module";
 import { WorkoutPreferenceModule } from "src/modules/workout/preference/workout-preference.module";
+
 import { DietModule } from "../diet/diet.module";
+import { OnboardingService } from "./application/services/onboarding.service";
 
 @Module({
-  imports: [UsersModule, ProfileModule, DietModule, WorkoutPreferenceModule],
+  imports: [UserModule, ProfileModule, DietModule, WorkoutPreferenceModule],
   controllers: [OnboardingController],
   providers: [
+    OnboardingService,
     GetOnboardingStatusUsecase,
     CompleteOnboardingUsecase,
     SetPersonalInfosUsecase,
@@ -22,5 +25,6 @@ import { DietModule } from "../diet/diet.module";
     SetWorkoutPreferencesUsecase,
     RequestContextService,
   ],
+  exports: [OnboardingService],
 })
 export class OnboardingModule {}

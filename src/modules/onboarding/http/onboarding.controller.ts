@@ -7,21 +7,19 @@ import {
   SetDietPreferencesResponseDto,
 } from "src/modules/onboarding/http/dtos/set-diet-preferences.dto";
 import {
-  SetWorkoutPreferencesRequestDto,
-  SetWorkoutPreferencesResponseDto,
-} from "src/modules/onboarding/http/dtos/set-workout-preferences.dto";
-import {
   SetPersonalInfosRequestDto,
   SetPersonalInfosResponseDto,
 } from "src/modules/onboarding/http/dtos/set-personal-infos.dto";
+import {
+  SetWorkoutPreferencesRequestDto,
+  SetWorkoutPreferencesResponseDto,
+} from "src/modules/onboarding/http/dtos/set-workout-preferences.dto";
 
 import { CompleteOnboardingUsecase } from "../application/usecases/complete-onboarding.usecase";
 import { GetOnboardingStatusUsecase } from "../application/usecases/get-onboarding-status.usecase";
 import { SetDietPreferencesUsecase } from "../application/usecases/set-diet-preferences.usecase";
-import { SetWorkoutPreferencesUsecase } from "../application/usecases/set-workout-preferences.usecase";
 import { SetPersonalInfosUsecase } from "../application/usecases/set-personal-infos.usecase";
-import { CurrentUser } from "src/common/decorators/current-user.decorator";
-import type { AuthUser } from "src/common/types/auth-user.types";
+import { SetWorkoutPreferencesUsecase } from "../application/usecases/set-workout-preferences.usecase";
 
 @UseGuards(JwtAuthGuard)
 @Controller("onboarding")
@@ -35,8 +33,8 @@ export class OnboardingController {
   ) {}
 
   @Get("status")
-  getOnboardingStatus(@CurrentUser() authUser: AuthUser) {
-    return this.getOnboardingStatusUsecase.execute(authUser.hasCompletedOnboarding);
+  getOnboardingStatus() {
+    return this.getOnboardingStatusUsecase.execute();
   }
 
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })

@@ -1,8 +1,8 @@
-import { Injectable } from '@nestjs/common'
+import { Injectable } from "@nestjs/common";
 
 @Injectable()
 export class AppService {
   check() {
-    return { health: true }
+    return { health: true };
   }
 }

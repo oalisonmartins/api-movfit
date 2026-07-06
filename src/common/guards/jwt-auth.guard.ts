@@ -1,52 +1,54 @@
-import { ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common'
-import { JsonWebTokenError, TokenExpiredError } from '@nestjs/jwt'
-import { AuthGuard } from '@nestjs/passport'
-import { AuthUser } from 'src/common/types/auth-user.types'
-import { RequestContextService } from '../services/request-context.service'
+import { ExecutionContext, Injectable, UnauthorizedException } from "@nestjs/common";
+import { JsonWebTokenError, TokenExpiredError } from "@nestjs/jwt";
+import { AuthGuard } from "@nestjs/passport";
+import { FastifyRequest } from "fastify";
+import type { AuthenticatedUser } from "src/modules/auth/types/authenticated-user.type";
+
+import { RequestContextService } from "../services/request-context.service";
 
 @Injectable()
-export class JwtAuthGuard extends AuthGuard('jwt') {
+export class JwtAuthGuard extends AuthGuard("jwt") {
   constructor(private readonly requestContext: RequestContextService) {
-    super()
+    super();
   }
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    await super.canActivate(context)
+    await super.canActivate(context);
 
-    const request = context.switchToHttp().getRequest()
-    const user = request.user
+    const request = context.switchToHttp().getRequest<FastifyRequest>();
+    const user = request.user;
 
-    this.requestContext.setUserId(user.id)
+    this.requestContext.setUserId(user!.id);
 
-    return true
+    return true;
   }
 
-  handleRequest<T extends AuthUser>(
+  override handleRequest<TUser extends AuthenticatedUser>(
     err: Error | null,
-    user: T | false,
-    info: JsonWebTokenError | TokenExpiredError | Error | null,
-  ): T {
+    user: TUser | false,
+    info: JsonWebTokenError | TokenExpiredError | Error | null
+  ): TUser {
     if (err || !user) {
       if (info instanceof TokenExpiredError) {
         throw new UnauthorizedException({
-          message: 'Seu token expirou',
-          code: 'EXPIRED_TOKEN',
-        })
+          message: "Seu token expirou",
+          code: "EXPIRED_TOKEN",
+        });
       }
 
       if (info instanceof JsonWebTokenError) {
         throw new UnauthorizedException({
-          message: 'Seu token é inválido',
-          code: 'INVALID_TOKEN',
-        })
+          message: "Seu token é inválido",
+          code: "INVALID_TOKEN",
+        });
       }
 
       throw new UnauthorizedException({
-        message: 'É necessário estar autenticado para prosseguir',
-        code: 'REQUIRE_AUTHENTICATION',
-      })
+        message: "Usuário não autenticado.",
+        code: "UNAUTHENTICATED_USER",
+      });
     }
 
-    return user
+    return user;
   }
 }

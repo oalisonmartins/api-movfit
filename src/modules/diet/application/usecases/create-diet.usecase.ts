@@ -1,15 +1,7 @@
-import {
-  BadRequestException,
-  ConflictException,
-  Injectable,
-  NotFoundException,
-} from "@nestjs/common";
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from "@nestjs/common";
 import { RequestContextService } from "src/common/services/request-context.service";
-import { TransactionRunner } from "src/infra/database/domain/contracts/transaction.contract";
-import {
-  CreateDietInput,
-  CreateDietOutput,
-} from "src/modules/diet/http/types/create-diet.types";
+import { TransactionRunner } from "src/infra/database/contracts/transaction.contract";
+import { CreateDietInput, CreateDietOutput } from "src/modules/diet/http/types/create-diet.types";
 import { FoodRepository } from "src/modules/food/domain/repositories/food.repository";
 
 @Injectable()
@@ -34,9 +26,7 @@ export class CreateDietUsecase {
 
     const { goal: dietGoal, meals: dietMeals } = input;
 
-    const mealsScheduleTime = dietMeals.map(
-      (dietMeal) => dietMeal.scheduledTimeInSeconds
-    );
+    const mealsScheduleTime = dietMeals.map((dietMeal) => dietMeal.scheduledTimeInSeconds);
     const mealsScheduleTimeSet = new Set(mealsScheduleTime);
 
     if (mealsScheduleTimeSet.size !== mealsScheduleTime.length) {
@@ -46,15 +36,9 @@ export class CreateDietUsecase {
       });
     }
 
-    const mealsSortedByScheduleTime = dietMeals.sort(
-      (a, b) => a.scheduledTimeInSeconds - b.scheduledTimeInSeconds
-    );
+    const mealsSortedByScheduleTime = dietMeals.sort((a, b) => a.scheduledTimeInSeconds - b.scheduledTimeInSeconds);
 
-    const foodsIds = new Set(
-      mealsSortedByScheduleTime.flatMap((meal) =>
-        meal.foods.map((food) => food.foodId)
-      )
-    );
+    const foodsIds = new Set(mealsSortedByScheduleTime.flatMap((meal) => meal.foods.map((food) => food.foodId)));
     const foods = await this.foodRepository.findManyByIds([...foodsIds]);
     const foodsMap = new Map(foods.map((food) => [food.id, food]));
 
@@ -81,18 +65,10 @@ export class CreateDietUsecase {
 
       const mealTotalMacros = mealFoods.reduce(
         (total, food) => ({
-          calorieInKcal:
-            total.calorieInKcal +
-            (food.caloriePer100gInKcal * food.amountInGrams) / 100,
-          proteinInGrams:
-            total.proteinInGrams +
-            (food.proteinPer100gInGrams * food.amountInGrams) / 100,
-          carbInGrams:
-            total.carbInGrams +
-            (food.carbPer100gInGrams * food.amountInGrams) / 100,
-          fatInGrams:
-            total.fatInGrams +
-            (food.fatPer100gInGrams * food.amountInGrams) / 100,
+          calorieInKcal: total.calorieInKcal + (food.caloriePer100gInKcal * food.amountInGrams) / 100,
+          proteinInGrams: total.proteinInGrams + (food.proteinPer100gInGrams * food.amountInGrams) / 100,
+          carbInGrams: total.carbInGrams + (food.carbPer100gInGrams * food.amountInGrams) / 100,
+          fatInGrams: total.fatInGrams + (food.fatPer100gInGrams * food.amountInGrams) / 100,
         }),
         { calorieInKcal: 0, proteinInGrams: 0, carbInGrams: 0, fatInGrams: 0 }
       );

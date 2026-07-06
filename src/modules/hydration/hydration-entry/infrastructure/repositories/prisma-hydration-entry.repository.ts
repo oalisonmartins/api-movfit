@@ -1,26 +1,20 @@
-import { Injectable } from '@nestjs/common'
-import { HydrationEntry } from 'generated/prisma/client'
-import { PrismaService } from 'src/infra/database/prisma.service'
-import { TransactionContextService } from 'src/infra/database/providers/transaction-context.service'
-import { BaseRepository } from 'src/infra/prisma/repositories/base.repository'
-import { HydrationEntryRepository } from 'src/modules/hydration/hydration-entry/domain/repositories/entry.repository'
+import { Injectable } from "@nestjs/common";
+import { HydrationEntry } from "generated/prisma/client";
+import { PrismaService } from "src/infra/database/prisma/prisma.service";
+import { BaseRepository } from "src/infra/database/repositories/base.repository";
+import { TransactionContextService } from "src/infra/database/services/transaction-context.service";
+import { HydrationEntryRepository } from "src/modules/hydration/hydration-entry/domain/repositories/entry.repository";
 
 @Injectable()
-export class PrismaHydrationEntryRepository
-  extends BaseRepository
-  implements HydrationEntryRepository
-{
+export class PrismaHydrationEntryRepository extends BaseRepository implements HydrationEntryRepository {
   constructor(
     readonly prisma: PrismaService,
-    readonly transactionService: TransactionContextService,
+    readonly transactionService: TransactionContextService
   ) {
-    super(prisma, transactionService)
+    super(prisma, transactionService);
   }
 
-  async create(
-    userId: string,
-    input: { amountInMl: number; hydrationLogId: string },
-  ): Promise<HydrationEntry> {
+  async create(userId: string, input: { amountInMl: number; hydrationLogId: string }): Promise<HydrationEntry> {
     return await this.db.$transaction(async (tx) => {
       const hydrationEntry = await tx.hydrationEntry.create({
         data: {
@@ -28,7 +22,7 @@ export class PrismaHydrationEntryRepository
           amountInMl: input.amountInMl,
           hydrationLogId: input.hydrationLogId,
         },
-      })
+      });
 
       await tx.hydrationLog.update({
         where: {
@@ -40,16 +34,16 @@ export class PrismaHydrationEntryRepository
             increment: hydrationEntry.amountInMl,
           },
         },
-      })
+      });
 
-      return hydrationEntry
-    })
+      return hydrationEntry;
+    });
   }
 
   async findMany(hydrationLogId: string, userId: string): Promise<HydrationEntry[]> {
     return this.db.hydrationEntry.findMany({
       where: { hydrationLogId, userId },
-      orderBy: { createdAt: 'desc' },
-    })
+      orderBy: { createdAt: "desc" },
+    });
   }
 }

@@ -4,12 +4,14 @@ import { SignoutUsecase } from "src/modules/auth/application/usecases/signout.us
 import { TokenBlacklist } from "src/modules/auth/domain/contracts/token-blacklist.contract";
 import { TokenVerificator } from "src/modules/auth/domain/contracts/token-verificator.contract";
 
+import type { SignoutInput } from "../types/signout.types";
+
 describe("SignoutUsecase", () => {
   let signoutUsecase: SignoutUsecase;
   let tokenBlacklist: TokenBlacklist;
   let tokenVerificator: TokenVerificator;
 
-  const mockedInput = {
+  const mockedInput: SignoutInput = {
     accessToken: "access_token",
     refreshToken: "refresh_token",
   };
@@ -70,9 +72,11 @@ describe("SignoutUsecase", () => {
       sub: "user-1",
     };
 
-    jest.spyOn(tokenVerificator, "verify").mockImplementation(async (token) => {
-      return token === mockedInput.accessToken ? mockAccessTokenPayload : mockRefreshTokenPayload;
-    });
+    jest
+      .spyOn(tokenVerificator, "verify")
+      .mockImplementation((token) =>
+        Promise.resolve(token === mockedInput.accessToken ? mockAccessTokenPayload : mockRefreshTokenPayload)
+      );
 
     await signoutUsecase.execute(mockedInput);
 

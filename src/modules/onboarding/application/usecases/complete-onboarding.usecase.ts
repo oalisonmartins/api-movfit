@@ -1,8 +1,8 @@
 import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
 import { RequestContextService } from "src/common/services/request-context.service";
-import { DietPreferenceRepository } from "src/modules/diet/preferences/domain/repositories/diet-preferences.repository";
+import { DietPreferenceRepository } from "src/modules/diet/preference/domain/repositories/diet-preference.repository";
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository";
-import { UserRepository } from "src/modules/users/repositories/user.repository";
+import { UserRepository } from "src/modules/user/domain/repositories/user.repository";
 import { WorkoutPreferenceRepository } from "src/modules/workout/preference/repositories/workout-preference.repository";
 
 @Injectable()

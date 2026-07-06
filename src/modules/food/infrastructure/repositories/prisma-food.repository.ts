@@ -1,17 +1,14 @@
 import { Injectable } from "@nestjs/common";
 import { Food } from "generated/prisma/client";
-import { PrismaService } from "src/infra/database/prisma.service";
-import { TransactionContextService } from "src/infra/database/providers/transaction-context.service";
-import { BaseRepository } from "src/infra/prisma/repositories/base.repository";
+import { PrismaService } from "src/infra/database/prisma/prisma.service";
+import { BaseRepository } from "src/infra/database/repositories/base.repository";
+import { TransactionContextService } from "src/infra/database/services/transaction-context.service";
 import { FindAllFoodsInput } from "src/modules/food/application/types/find-all-foods.types";
 import { SaveFoodInput } from "src/modules/food/application/types/save-food.types";
 import { FoodRepository } from "src/modules/food/domain/repositories/food.repository";
 
 @Injectable()
-export class PrismaFoodRepository
-  extends BaseRepository
-  implements FoodRepository
-{
+export class PrismaFoodRepository extends BaseRepository implements FoodRepository {
   constructor(
     readonly prisma: PrismaService,
     readonly transactionContext: TransactionContextService

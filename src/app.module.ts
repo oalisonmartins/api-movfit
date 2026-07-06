@@ -14,8 +14,9 @@ import { WorkoutModule } from "src/modules/workout/workout.module";
 
 import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
+import { OnboardingGuard } from "./common/guards/onboarding.guard";
 import { ProfileModule } from "./modules/profile/profile.module";
-import { UsersModule } from "./modules/users/users.module";
+import { UserModule } from "./modules/user/user.module";
 
 @Module({
   controllers: [AppController],
@@ -51,7 +52,7 @@ import { UsersModule } from "./modules/users/users.module";
       type: "single",
       url: process.env.REDIS_URL,
     }),
-    UsersModule,
+    UserModule,
     AuthModule,
     WorkoutModule,
     ProfileModule,
@@ -63,6 +64,10 @@ import { UsersModule } from "./modules/users/users.module";
   ],
   providers: [
     AppService,
+    {
+      provide: APP_GUARD,
+      useClass: OnboardingGuard,
+    },
     {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,

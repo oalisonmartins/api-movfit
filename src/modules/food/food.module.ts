@@ -6,7 +6,6 @@ import { SearchFoodsUsecase } from "src/modules/food/application/usecases/search
 import { FoodRepository } from "src/modules/food/domain/repositories/food.repository";
 import { FoodController } from "src/modules/food/http/food.controller";
 import { PrismaFoodRepository } from "src/modules/food/infrastructure/repositories/prisma-food.repository";
-import { UsersModule } from "../users/users.module";
 
 @Module({
   imports: [DatabaseModule],

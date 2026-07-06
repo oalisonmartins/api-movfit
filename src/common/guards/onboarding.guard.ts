@@ -1,27 +1,39 @@
-import {
-  CanActivate,
-  ExecutionContext,
-  HttpException,
-  HttpStatus,
-  Injectable,
-} from '@nestjs/common'
+import { CanActivate, ExecutionContext, ForbiddenException, Injectable } from "@nestjs/common";
+import { Reflector } from "@nestjs/core";
+import { FastifyRequest } from "fastify";
+import { OnboardingService } from "src/modules/onboarding/application/services/onboarding.service";
+
+import { SKIP_ONBOARDING_KEY } from "../decorators/skip-onboarding.decorator";
 
 @Injectable()
 export class OnboardingGuard implements CanActivate {
-  canActivate(context: ExecutionContext): boolean {
-    const request = context.switchToHttp().getRequest()
-    const { hasCompletedOnboarding } = request.user
+  constructor(
+    private readonly onboardingService: OnboardingService,
+    private readonly reflector: Reflector
+  ) {}
 
-    if (!hasCompletedOnboarding) {
-      throw new HttpException(
-        {
-          message: 'Finalize a tela de onboarding para prosseguir',
-          code: 'COMPLETE_ONBOARDING',
-        },
-        HttpStatus.FORBIDDEN,
-      )
+  async canActivate(context: ExecutionContext): Promise<boolean> {
+    const skip = this.reflector.getAllAndOverride<boolean>(SKIP_ONBOARDING_KEY, [
+      context.getHandler(),
+      context.getClass(),
+    ]);
+
+    if (skip) {
+      return true;
     }
 
-    return true
+    const request = context.switchToHttp().getRequest<FastifyRequest>();
+    const user = request.user;
+
+    const hasCompletedOnboarding = await this.onboardingService.hasCompleted(user!.id);
+
+    if (!hasCompletedOnboarding) {
+      throw new ForbiddenException({
+        message: "Finalize seu cadastro inicial para continuar.",
+        code: "COMPLETE_ONBOARDING",
+      });
+    }
+
+    return true;
   }
 }

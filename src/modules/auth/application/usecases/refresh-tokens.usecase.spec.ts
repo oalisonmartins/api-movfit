@@ -4,7 +4,11 @@ import { Test } from "@nestjs/testing";
 import { RefreshTokensUsecase } from "src/modules/auth/application/usecases/refresh-tokens.usecase";
 import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generator.contract";
 import { TokenVerificator } from "src/modules/auth/domain/contracts/token-verificator.contract";
-import { UserRepository } from "src/modules/users/repositories/user.repository";
+import type { User } from "src/modules/user/domain/entities/user.entity";
+import { UserRepository } from "src/modules/user/domain/repositories/user.repository";
+
+import type { Payload } from "../../types/payload.type";
+import type { RefreshTokensInput } from "../types/refresh-tokens.types";
 
 describe("RefreshTokensUsecase", () => {
   let refreshTokenUsecase: RefreshTokensUsecase;
@@ -12,18 +16,18 @@ describe("RefreshTokensUsecase", () => {
   let tokenVerificator: TokenVerificator;
   let userRepository: UserRepository;
 
-  const mockInput = {
+  const mockInput: RefreshTokensInput = {
     refreshToken: "refresh_token_1",
   };
 
-  const mockPayload = {
+  const mockPayload: Payload = {
     sub: "usuario-1",
     exp: 100,
     iat: 100,
     jti: "id-1",
   };
 
-  const mockUser = {
+  const mockUser: User = {
     id: mockPayload.sub,
     name: "alison",
     email: "teste@teste.com",

@@ -4,7 +4,10 @@ import { Test } from "@nestjs/testing";
 import { SigninUsecase } from "src/modules/auth/application/usecases/signin.usecase";
 import { PasswordHasher } from "src/modules/auth/domain/contracts/password-hasher.contract";
 import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generator.contract";
-import { UserRepository } from "src/modules/users/repositories/user.repository";
+import type { User } from "src/modules/user/domain/entities/user.entity";
+import { UserRepository } from "src/modules/user/domain/repositories/user.repository";
+
+import type { SigninInput } from "../types/signin.types";
 
 describe("SigninUsecase", () => {
   let signinUsecase: SigninUsecase;
@@ -12,13 +15,13 @@ describe("SigninUsecase", () => {
   let passwordHasher: PasswordHasher;
   let tokenGenerator: TokenGenerator;
 
-  const mockInput = {
+  const mockInput: SigninInput = {
     email: "teste@teste.com",
     password: "12345678aA@",
-    confirmPassword: "12345678aA@",
+    passwordConfirmation: "12345678aA@",
   };
 
-  const mockedUser = {
+  const mockedUser: User = {
     id: "user-1",
     name: "user",
     email: mockInput.email,
