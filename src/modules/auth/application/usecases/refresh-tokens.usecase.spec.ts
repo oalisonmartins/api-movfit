@@ -1,4 +1,4 @@
-import { UnauthorizedException } from "@nestjs/common";
+import { NotFoundException } from "@nestjs/common";
 import type { TestingModule } from "@nestjs/testing";
 import { Test } from "@nestjs/testing";
 import { RefreshTokensUsecase } from "src/modules/auth/application/usecases/refresh-tokens.usecase";
@@ -79,14 +79,14 @@ describe("RefreshTokensUsecase", () => {
     expect(userRepository).toBeDefined();
   });
 
-  it("Deve lançar erro para usuário não existente", async () => {
+  it("Deve lançar erro para usuário não encontrado", async () => {
     jest.spyOn(tokenVerificator, "verify").mockResolvedValue(mockPayload);
     jest.spyOn(userRepository, "findOneById").mockResolvedValue(null);
 
     await expect(refreshTokenUsecase.execute(mockInput)).rejects.toThrow(
-      new UnauthorizedException({
-        message: "Usuário não existente",
-        code: "NONEXISTENT_USER",
+      new NotFoundException({
+        message: "Usuário não encontrado",
+        code: "USER_NOT_FOUND",
       })
     );
 
