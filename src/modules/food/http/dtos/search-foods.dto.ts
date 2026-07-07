@@ -1,11 +1,8 @@
-import { ApiProperty } from "@nestjs/swagger/dist";
+import { ApiProperty } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import { IsBoolean, IsInt, IsOptional } from "class-validator";
 import { TransformBooleanQuery } from "src/common/decorators/transform-boolean-query.decorator";
-import type {
-  SearchFoodsInput,
-  SearchFoodsOutput,
-} from "src/modules/food/application/types/search-foods.types";
+import type { SearchFoodsInput, SearchFoodsOutput } from "src/modules/food/application/types/search-foods.types";
 import { Food } from "src/modules/food/domain/entities/food.entity";
 
 export class SearchFoodsRequestDto implements Partial<SearchFoodsInput> {

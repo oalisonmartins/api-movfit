@@ -1,18 +1,7 @@
-import { ApiProperty } from "@nestjs/swagger/dist";
-import {
-  IsBoolean,
-  IsEnum,
-  IsInt,
-  IsNotEmpty,
-  IsOptional,
-  IsString,
-  Min,
-} from "class-validator";
+import { ApiProperty } from "@nestjs/swagger";
+import { IsBoolean, IsEnum, IsInt, IsNotEmpty, IsOptional, IsString, Min } from "class-validator";
 import { FoodSource } from "generated/prisma/enums";
-import type {
-  SaveFoodInput,
-  SaveFoodOutput,
-} from "src/modules/food/application/types/save-food.types";
+import type { SaveFoodInput, SaveFoodOutput } from "src/modules/food/application/types/save-food.types";
 
 export class SaveFoodRequestDto implements SaveFoodInput {
   @IsString()

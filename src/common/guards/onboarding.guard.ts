@@ -13,7 +13,10 @@ export class OnboardingGuard implements CanActivate {
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    const skip = this.reflector.get<boolean>(SKIP_ONBOARDING_KEY, context.getHandler());
+    const skip = this.reflector.getAllAndOverride<boolean>(SKIP_ONBOARDING_KEY, [
+      context.getHandler(),
+      context.getClass(),
+    ]);
 
     if (skip) {
       return true;

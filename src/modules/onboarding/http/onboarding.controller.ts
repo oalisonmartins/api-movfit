@@ -1,6 +1,7 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, Patch, Post } from "@nestjs/common";
 import { ApiCreatedResponse, ApiNoContentResponse } from "@nestjs/swagger";
 import { Throttle } from "@nestjs/throttler";
+import { SkipOnboarding } from "src/common/decorators/skip-onboarding.decorator";
 import {
   SetDietPreferencesRequestDto,
   SetDietPreferencesResponseDto,
@@ -20,6 +21,7 @@ import { SetDietPreferencesUsecase } from "../application/usecases/set-diet-pref
 import { SetPersonalInfosUsecase } from "../application/usecases/set-personal-infos.usecase";
 import { SetWorkoutPreferencesUsecase } from "../application/usecases/set-workout-preferences.usecase";
 
+@SkipOnboarding()
 @Controller("onboarding")
 export class OnboardingController {
   constructor(

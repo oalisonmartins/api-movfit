@@ -3,6 +3,7 @@ import { ConfigModule } from "@nestjs/config";
 import { APP_FILTER, APP_GUARD } from "@nestjs/core";
 import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler/dist";
 import { RedisModule } from "@nestjs-modules/ioredis";
+import { ClsModule } from "nestjs-cls";
 import { HttpExceptionFilter } from "src/common/filters/http-exception.filter";
 import { AuthModule } from "src/modules/auth/auth.module";
 import { DietModule } from "src/modules/diet/diet.module";
@@ -16,6 +17,7 @@ import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
 import { JwtAuthGuard } from "./common/guards/jwt-auth.guard";
 import { OnboardingGuard } from "./common/guards/onboarding.guard";
+import { RequestContextService } from "./common/services/request-context.service";
 import { HydrationEntryModule } from "./modules/hydration/hydration-entry/hydration-entry.module";
 import { HydrationLogModule } from "./modules/hydration/hydration-log/hydration-log.module";
 import { NutritionEntryModule } from "./modules/nutrition/nutrition-entry/nutrition-entry.module";
@@ -28,6 +30,10 @@ import { WorkoutPreferenceModule } from "./modules/workout/workout-preference/wo
 @Module({
   controllers: [AppController],
   imports: [
+    ClsModule.forRoot({
+      global: true,
+      middleware: { mount: true },
+    }),
     ThrottlerModule.forRoot([
       {
         ttl: 60000,
@@ -77,8 +83,7 @@ import { WorkoutPreferenceModule } from "./modules/workout/workout-preference/wo
   ],
   providers: [
     AppService,
-    JwtAuthGuard,
-    OnboardingGuard,
+    RequestContextService,
     {
       provide: APP_GUARD,
       useClass: JwtAuthGuard,

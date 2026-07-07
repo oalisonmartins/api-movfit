@@ -1,24 +1,7 @@
-import {
-  Body,
-  Controller,
-  Delete,
-  Get,
-  HttpCode,
-  HttpStatus,
-  Patch,
-  Post,
-  Query,
-  UseInterceptors,
-} from "@nestjs/common";
-import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger/dist";
+import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Patch, Post, Query } from "@nestjs/common";
+import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger";
 import { Throttle } from "@nestjs/throttler";
 import { CurrentUser } from "src/common/decorators/current-user.decorator";
-import { RequireDietPreference } from "src/common/decorators/require-diet-preference.decorator";
-import { RequireProfile } from "src/common/decorators/require-profile.decorator";
-import { RequireWorkoutPreference } from "src/common/decorators/require-workout-preference.decorator";
-import { DietPreferencesInterceptor } from "src/common/interceptors/diet-preferences.interceptor";
-import { ProfileInterceptor } from "src/common/interceptors/profile.interceptor";
-import { WorkoutPreferenceInterceptor } from "src/common/interceptors/workout-preferences.interceptor";
 import type { AuthenticatedUser } from "src/modules/auth/types/authenticated-user.type";
 import { CreateDietUsecase } from "src/modules/diet/application/usecases/create-diet.usecase";
 import { DeactiveDietUsecase } from "src/modules/diet/application/usecases/deactive-diet.usecase";
@@ -45,8 +28,6 @@ export class DietController {
     return this.getDietsUsecase.execute(user.id, query.isActive);
   }
 
-  @RequireDietPreference()
-  @UseInterceptors(DietPreferencesInterceptor)
   @ApiCreatedResponse({ type: CreateDietResponseDTO })
   @HttpCode(HttpStatus.CREATED)
   @Post()
@@ -72,10 +53,6 @@ export class DietController {
     return this.deactiveDietUsecase.execute(user.id);
   }
 
-  @RequireProfile()
-  @RequireDietPreference()
-  @RequireWorkoutPreference()
-  @UseInterceptors(ProfileInterceptor, DietPreferencesInterceptor, WorkoutPreferenceInterceptor)
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
   @Get("macros")
   getMacros() {

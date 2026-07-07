@@ -1,11 +1,5 @@
 import { Controller, Get, HttpCode, HttpStatus, Post, Query, UseInterceptors } from "@nestjs/common";
 import { ApiCreatedResponse } from "@nestjs/swagger";
-import { RequireDietPreference } from "src/common/decorators/require-diet-preference.decorator";
-import { RequireProfile } from "src/common/decorators/require-profile.decorator";
-import { RequireWorkoutPreference } from "src/common/decorators/require-workout-preference.decorator";
-import { DietPreferencesInterceptor } from "src/common/interceptors/diet-preferences.interceptor";
-import { ProfileInterceptor } from "src/common/interceptors/profile.interceptor";
-import { WorkoutPreferenceInterceptor } from "src/common/interceptors/workout-preferences.interceptor";
 import { CreateHydrationLogUsecase } from "src/modules/hydration/hydration-log/application/usecases/create-hydration-log.usecase";
 import { GetHydrationLogHistoryUsecase } from "src/modules/hydration/hydration-log/application/usecases/get-hydration-history.usecase";
 import { GetHydrationLogUsecase } from "src/modules/hydration/hydration-log/application/usecases/get-hydration-log.usecase";
@@ -23,10 +17,6 @@ export class HydrationLogController {
     private readonly getHydrationLogHistoryUsecase: GetHydrationLogHistoryUsecase
   ) {}
 
-  @RequireProfile()
-  @RequireDietPreference()
-  @RequireWorkoutPreference()
-  @UseInterceptors(ProfileInterceptor, DietPreferencesInterceptor, WorkoutPreferenceInterceptor)
   @ApiCreatedResponse({ type: CreateHydrationLogDto })
   @Post()
   @HttpCode(HttpStatus.CREATED)

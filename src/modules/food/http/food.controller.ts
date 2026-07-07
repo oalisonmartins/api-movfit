@@ -1,5 +1,5 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, Post, Query } from "@nestjs/common";
-import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger/dist";
+import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger";
 import { Throttle } from "@nestjs/throttler/dist";
 import { SaveFoodUsecase } from "src/modules/food/application/usecases/save-food.usecase";
 import { SearchFoodsUsecase } from "src/modules/food/application/usecases/search-foods.usecase";

@@ -11,14 +11,17 @@ import { RequestContextService } from "../services/request-context.service";
 @Injectable()
 export class JwtAuthGuard extends AuthGuard("jwt") {
   constructor(
-    private readonly requestContext: RequestContextService,
-    private readonly reflector: Reflector
+    private readonly reflector: Reflector,
+    private readonly requestContext: RequestContextService
   ) {
     super();
   }
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    const isPublic = this.reflector.get<boolean>(IS_PUBLIC_KEY, context.getHandler());
+    const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
+      context.getHandler(),
+      context.getClass(),
+    ]);
 
     if (isPublic) {
       return true;

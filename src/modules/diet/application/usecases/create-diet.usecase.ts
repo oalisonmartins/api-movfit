@@ -1,28 +1,46 @@
-import { BadRequestException, ConflictException, Injectable, NotFoundException } from "@nestjs/common";
+import {
+  BadRequestException,
+  ConflictException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from "@nestjs/common";
 import { RequestContextService } from "src/common/services/request-context.service";
 import { TransactionRunner } from "src/infra/database/contracts/transaction.contract";
 import { CreateDietInput, CreateDietOutput } from "src/modules/diet/http/types/create-diet.types";
 import { FoodRepository } from "src/modules/food/domain/repositories/food.repository";
+
+import { DietPreferenceRepository } from "../../preference/domain/repositories/diet-preference.repository";
 
 @Injectable()
 export class CreateDietUsecase {
   constructor(
     private readonly foodRepository: FoodRepository,
     private readonly requestContext: RequestContextService,
-    private readonly transaction: TransactionRunner
+    private readonly transaction: TransactionRunner,
+    private readonly dietPreference: DietPreferenceRepository
   ) {}
 
   async execute(input: CreateDietInput): Promise<CreateDietOutput> {
     const userId = this.requestContext.getUserId();
-    const { generationType } = this.requestContext.getDietPreference;
 
-    if (generationType !== "MANUAL") {
+    const dietPreference = await this.dietPreference.findOne(userId);
+
+    if (!dietPreference) {
+      throw new ForbiddenException({
+        message: "Complete sua conta para continuar.",
+        code: "INCOMPLETE_ACCOUNT",
+      });
+    }
+
+    if (dietPreference.generationType !== "MANUAL") {
       throw new BadRequestException({
-        message:
-          "Você está no modo de geração automática de dieta. Altere para o modo manual ou utilize nossa geração automática de dieta",
+        message: "Troque para a geração de dietas manual ou gere uma automática.",
         code: "INVALID_GENERATION_TYPE",
       });
     }
+
+    // TODO: Melhorar o fluxo e criar presenter:
 
     const { goal: dietGoal, meals: dietMeals } = input;
 
