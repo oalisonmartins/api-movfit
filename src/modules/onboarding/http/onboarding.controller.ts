@@ -1,7 +1,6 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Patch, Post, UseGuards } from "@nestjs/common";
+import { Body, Controller, Get, HttpCode, HttpStatus, Patch, Post } from "@nestjs/common";
 import { ApiCreatedResponse, ApiNoContentResponse } from "@nestjs/swagger";
 import { Throttle } from "@nestjs/throttler";
-import { JwtAuthGuard } from "src/common/guards/jwt-auth.guard";
 import {
   SetDietPreferencesRequestDto,
   SetDietPreferencesResponseDto,
@@ -21,7 +20,6 @@ import { SetDietPreferencesUsecase } from "../application/usecases/set-diet-pref
 import { SetPersonalInfosUsecase } from "../application/usecases/set-personal-infos.usecase";
 import { SetWorkoutPreferencesUsecase } from "../application/usecases/set-workout-preferences.usecase";
 
-@UseGuards(JwtAuthGuard)
 @Controller("onboarding")
 export class OnboardingController {
   constructor(

@@ -14,9 +14,16 @@ import { WorkoutModule } from "src/modules/workout/workout.module";
 
 import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
+import { JwtAuthGuard } from "./common/guards/jwt-auth.guard";
 import { OnboardingGuard } from "./common/guards/onboarding.guard";
+import { HydrationEntryModule } from "./modules/hydration/hydration-entry/hydration-entry.module";
+import { HydrationLogModule } from "./modules/hydration/hydration-log/hydration-log.module";
+import { NutritionEntryModule } from "./modules/nutrition/nutrition-entry/nutrition-entry.module";
+import { NutritionLogModule } from "./modules/nutrition/nutrition-log/nutrition-log.module";
 import { ProfileModule } from "./modules/profile/profile.module";
 import { UserModule } from "./modules/user/user.module";
+import { WorkoutPlanModule } from "./modules/workout/workout-plan/workout-plan.module";
+import { WorkoutPreferenceModule } from "./modules/workout/workout-preference/workout-preference.module";
 
 @Module({
   controllers: [AppController],
@@ -54,16 +61,28 @@ import { UserModule } from "./modules/user/user.module";
     }),
     UserModule,
     AuthModule,
-    WorkoutModule,
     ProfileModule,
     DietModule,
     FoodModule,
+    WorkoutModule,
+    WorkoutPlanModule,
+    WorkoutPreferenceModule,
     NutritionModule,
+    NutritionLogModule,
+    NutritionEntryModule,
     HydrationModule,
+    HydrationLogModule,
+    HydrationEntryModule,
     OnboardingModule,
   ],
   providers: [
     AppService,
+    JwtAuthGuard,
+    OnboardingGuard,
+    {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard,
+    },
     {
       provide: APP_GUARD,
       useClass: OnboardingGuard,

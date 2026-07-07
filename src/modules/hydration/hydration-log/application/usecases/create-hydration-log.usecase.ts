@@ -17,10 +17,7 @@ export class CreateHydrationLogUsecase {
     const today = new Date();
     today.setUTCHours(0, 0, 0, 0);
 
-    const todayHydrationLog = await this.hydrationLogRepository.findOne(
-      userId,
-      today
-    );
+    const todayHydrationLog = await this.hydrationLogRepository.findOne(userId, today);
 
     if (todayHydrationLog) {
       return { hydrationGoalInMl: todayHydrationLog.dailyGoalInMl };

@@ -14,46 +14,31 @@ export class GetNutritionProgressUsecase {
   async execute(input: GetNutritionProgressInput) {
     const userId = this.requestContext.getUserId();
 
-    const {
-      totalCalorieInKcal,
-      totalCarbInGrams,
-      totalFatInGrams,
-      totalProteinInGrams,
-    } = this.requestContext.getActiveDiet;
+    const { totalCalorieInKcal, totalCarbInGrams, totalFatInGrams, totalProteinInGrams } =
+      this.requestContext.getActiveDiet;
 
-    const nutritionLog = await this.nutritionLog.findOrCreate(
-      userId,
-      input.date
-    );
+    const nutritionLog = await this.nutritionLog.findOrCreate(userId, input.date);
 
     const nutritionProgress = {
       calorie: {
         target: totalCalorieInKcal,
         consumed: nutritionLog.calorieInKcal,
-        progress: Number(
-          ((nutritionLog.calorieInKcal / totalCalorieInKcal) * 100).toFixed(2)
-        ),
+        progress: Number(((nutritionLog.calorieInKcal / totalCalorieInKcal) * 100).toFixed(2)),
       },
       protein: {
         target: totalProteinInGrams,
         consumed: nutritionLog.proteinInGrams,
-        progress: Number(
-          ((nutritionLog.proteinInGrams / totalProteinInGrams) * 100).toFixed(2)
-        ),
+        progress: Number(((nutritionLog.proteinInGrams / totalProteinInGrams) * 100).toFixed(2)),
       },
       carb: {
         target: totalCarbInGrams,
         consumed: nutritionLog.carbInGrams,
-        progress: Number(
-          ((nutritionLog.carbInGrams / totalCarbInGrams) * 100).toFixed(2)
-        ),
+        progress: Number(((nutritionLog.carbInGrams / totalCarbInGrams) * 100).toFixed(2)),
       },
       fat: {
         target: totalFatInGrams,
         consumed: nutritionLog.fatInGrams,
-        progress: Number(
-          ((nutritionLog.fatInGrams / totalFatInGrams) * 100).toFixed(2)
-        ),
+        progress: Number(((nutritionLog.fatInGrams / totalFatInGrams) * 100).toFixed(2)),
       },
     };
 

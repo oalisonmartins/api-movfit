@@ -1,45 +1,45 @@
-import { Injectable } from '@nestjs/common'
-import { RequestContextService } from 'src/common/services/request-context.service'
-import { HydrationEntryRepository } from 'src/modules/hydration/hydration-entry/domain/repositories/entry.repository'
-import { HydrationLogService } from 'src/modules/hydration/hydration-log/application/services/hydration-log.service'
+import { Injectable } from "@nestjs/common";
+import { RequestContextService } from "src/common/services/request-context.service";
+import { HydrationEntryRepository } from "src/modules/hydration/hydration-entry/domain/repositories/entry.repository";
+import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service";
 
 @Injectable()
 export class GetHydrationLogUsecase {
   constructor(
     private readonly hydrationLog: HydrationLogService,
     private readonly hydrationEntryRepository: HydrationEntryRepository,
-    private readonly requestContext: RequestContextService,
+    private readonly requestContext: RequestContextService
   ) {}
 
   async execute(date?: Date) {
-    let queryDate: Date
+    let queryDate: Date;
 
     if (!date) {
-      const today = new Date()
-      today.setUTCHours(0, 0, 0, 0)
+      const today = new Date();
+      today.setUTCHours(0, 0, 0, 0);
 
-      queryDate = today
+      queryDate = today;
     } else {
-      queryDate = date
+      queryDate = date;
     }
 
-    const userId = this.requestContext.getUserId()
+    const userId = this.requestContext.getUserId();
 
-    const hydrationLog = await this.hydrationLog.findOrCreate(userId, queryDate)
-    const hydrationEntries = await this.hydrationEntryRepository.findMany(hydrationLog.id, userId)
+    const hydrationLog = await this.hydrationLog.findOrCreate(userId, queryDate);
+    const hydrationEntries = await this.hydrationEntryRepository.findMany(hydrationLog.id, userId);
 
-    const timezone = this.requestContext.getTimezone()
+    const timezone = this.requestContext.getTimezone();
 
     return {
       id: hydrationLog.id,
-      date: hydrationLog.date.toLocaleDateString('pt-BR', { timeZone: 'UTC' }),
+      date: hydrationLog.date.toLocaleDateString("pt-BR", { timeZone: "UTC" }),
       dailyGoalInMl: hydrationLog.dailyGoalInMl,
       totalConsumedInMl: hydrationLog.totalConsumedInMl,
       entries: hydrationEntries.map((entry) => ({
         id: entry.id,
         amountInMl: entry.amountInMl,
-        time: entry.createdAt.toLocaleTimeString('pt-BR', { timeZone: timezone }),
+        time: entry.createdAt.toLocaleTimeString("pt-BR", { timeZone: timezone }),
       })),
-    }
+    };
   }
 }

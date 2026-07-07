@@ -1,24 +1,42 @@
 import { ExecutionContext, Injectable, UnauthorizedException } from "@nestjs/common";
+import { Reflector } from "@nestjs/core";
 import { JsonWebTokenError, TokenExpiredError } from "@nestjs/jwt";
 import { AuthGuard } from "@nestjs/passport";
 import { FastifyRequest } from "fastify";
+import { IS_PUBLIC_KEY } from "src/modules/auth/http/decorators/public.decorator";
 import type { AuthenticatedUser } from "src/modules/auth/types/authenticated-user.type";
 
 import { RequestContextService } from "../services/request-context.service";
 
 @Injectable()
 export class JwtAuthGuard extends AuthGuard("jwt") {
-  constructor(private readonly requestContext: RequestContextService) {
+  constructor(
+    private readonly requestContext: RequestContextService,
+    private readonly reflector: Reflector
+  ) {
     super();
   }
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
+    const isPublic = this.reflector.get<boolean>(IS_PUBLIC_KEY, context.getHandler());
+
+    if (isPublic) {
+      return true;
+    }
+
     await super.canActivate(context);
 
     const request = context.switchToHttp().getRequest<FastifyRequest>();
     const user = request.user;
 
-    this.requestContext.setUserId(user!.id);
+    if (!user) {
+      throw new UnauthorizedException({
+        message: "Usuário não autenticado.",
+        code: "UNAUTHENTICATED_USER",
+      });
+    }
+
+    this.requestContext.setUserId(user.id);
 
     return true;
   }

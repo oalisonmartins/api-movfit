@@ -1,8 +1,7 @@
-import { Body, Controller, HttpCode, HttpStatus, Post, UseGuards } from "@nestjs/common";
+import { Body, Controller, HttpCode, HttpStatus, Post } from "@nestjs/common";
 import { ApiCreatedResponse, ApiNoContentResponse } from "@nestjs/swagger";
 import { Throttle } from "@nestjs/throttler/dist";
 import { SkipOnboarding } from "src/common/decorators/skip-onboarding.decorator";
-import { JwtAuthGuard } from "src/common/guards/jwt-auth.guard";
 import { RefreshTokensUsecase } from "src/modules/auth/application/usecases/refresh-tokens.usecase";
 import { SigninUsecase } from "src/modules/auth/application/usecases/signin.usecase";
 import { SignoutUsecase } from "src/modules/auth/application/usecases/signout.usecase";
@@ -13,6 +12,8 @@ import { SigninRequestDto } from "src/modules/auth/http/dtos/signin.dto";
 import { SignoutRequestDto } from "src/modules/auth/http/dtos/signout.dto";
 import { SignupRequestDto } from "src/modules/auth/http/dtos/signup.dto";
 
+import { IsPublic } from "./decorators/public.decorator";
+
 @Controller("auth")
 export class AuthController {
   constructor(
@@ -22,6 +23,7 @@ export class AuthController {
     private readonly refreshTokensUsecase: RefreshTokensUsecase
   ) {}
 
+  @IsPublic()
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
   @ApiCreatedResponse({ type: AuthResponseDto })
@@ -31,6 +33,7 @@ export class AuthController {
     return this.signupUsecase.execute(requestDto);
   }
 
+  @IsPublic()
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
   @ApiCreatedResponse({ type: AuthResponseDto })
@@ -40,7 +43,6 @@ export class AuthController {
     return this.signinUsecase.execute(requestDto);
   }
 
-  @UseGuards(JwtAuthGuard)
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
   @ApiNoContentResponse()
   @HttpCode(HttpStatus.NO_CONTENT)
@@ -49,6 +51,7 @@ export class AuthController {
     return this.signoutUsecase.execute(requestDto);
   }
 
+  @IsPublic()
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
   @ApiCreatedResponse({ type: AuthResponseDto })

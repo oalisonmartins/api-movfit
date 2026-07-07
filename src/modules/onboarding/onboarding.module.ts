@@ -8,13 +8,13 @@ import { SetWorkoutPreferencesUsecase } from "src/modules/onboarding/application
 import { OnboardingController } from "src/modules/onboarding/http/onboarding.controller";
 import { ProfileModule } from "src/modules/profile/profile.module";
 import { UserModule } from "src/modules/user/user.module";
-import { WorkoutPreferenceModule } from "src/modules/workout/preference/workout-preference.module";
 
 import { DietModule } from "../diet/diet.module";
+import { WorkoutModule } from "../workout/workout.module";
 import { OnboardingService } from "./application/services/onboarding.service";
 
 @Module({
-  imports: [UserModule, ProfileModule, DietModule, WorkoutPreferenceModule],
+  imports: [UserModule, ProfileModule, DietModule, WorkoutModule],
   controllers: [OnboardingController],
   providers: [
     OnboardingService,

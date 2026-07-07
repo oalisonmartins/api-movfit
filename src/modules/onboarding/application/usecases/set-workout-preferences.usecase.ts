@@ -4,7 +4,7 @@ import {
   SetWorkoutPreferencesInput,
   SetWorkoutPreferencesOutput,
 } from "src/modules/onboarding/application/types/set-workout-preferences.type";
-import { WorkoutPreferenceRepository } from "src/modules/workout/preference/repositories/workout-preference.repository";
+import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository";
 
 @Injectable()
 export class SetWorkoutPreferencesUsecase {

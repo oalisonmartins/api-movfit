@@ -28,10 +28,7 @@ export class AddNutritionEntryUsecase {
         .split(":")
         .reduce((acc, val, i) => acc + Number(val) * [3600, 60, 1][i], 0);
 
-      const currentMeal = await this.mealRepository.findOne(
-        userId,
-        nowInSeconds
-      );
+      const currentMeal = await this.mealRepository.findOne(userId, nowInSeconds);
 
       if (!currentMeal) {
         throw new NotFoundException({
@@ -46,10 +43,7 @@ export class AddNutritionEntryUsecase {
     }
 
     if (!input.dietId) {
-      const mealDiet = await this.dietRepository.findOneByMealAndUserId(
-        mealId,
-        userId
-      );
+      const mealDiet = await this.dietRepository.findOneByMealAndUserId(mealId, userId);
 
       if (!mealDiet) {
         throw new NotFoundException({
@@ -77,17 +71,9 @@ export class AddNutritionEntryUsecase {
         timeZone: "UTC",
       }),
       foodCoverImageUrl: nutritionEntry.food.coverImageUrl,
-      carbInGrams:
-        (nutritionEntry.food.carbPer100gInGrams *
-          nutritionEntry.amountInGrams) /
-        100,
-      fatInGrams:
-        (nutritionEntry.food.fatPer100gInGrams * nutritionEntry.amountInGrams) /
-        100,
-      proteinInGrams:
-        (nutritionEntry.food.proteinPer100gInGrams *
-          nutritionEntry.amountInGrams) /
-        100,
+      carbInGrams: (nutritionEntry.food.carbPer100gInGrams * nutritionEntry.amountInGrams) / 100,
+      fatInGrams: (nutritionEntry.food.fatPer100gInGrams * nutritionEntry.amountInGrams) / 100,
+      proteinInGrams: (nutritionEntry.food.proteinPer100gInGrams * nutritionEntry.amountInGrams) / 100,
     };
   }
 }

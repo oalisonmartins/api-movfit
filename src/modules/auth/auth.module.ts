@@ -1,7 +1,7 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule, ConfigService } from "@nestjs/config";
 import { JwtModule } from "@nestjs/jwt";
-import { RequestContextService } from "src/common/services/request-context.service";
+import { PassportModule } from "@nestjs/passport";
 import { RefreshTokensUsecase } from "src/modules/auth/application/usecases/refresh-tokens.usecase";
 import { SigninUsecase } from "src/modules/auth/application/usecases/signin.usecase";
 import { SignoutUsecase } from "src/modules/auth/application/usecases/signout.usecase";
@@ -21,6 +21,9 @@ import { UserModule } from "../user/user.module";
 
 @Module({
   imports: [
+    PassportModule.register({
+      defaultStrategy: "jwt",
+    }),
     JwtModule.registerAsync({
       imports: [ConfigModule],
       useFactory: (config: ConfigService) => ({
@@ -41,13 +44,11 @@ import { UserModule } from "../user/user.module";
     UserModule,
   ],
   controllers: [AuthController],
-  exports: [SigninUsecase, SignupUsecase],
   providers: [
     SigninUsecase,
     SignupUsecase,
     SignoutUsecase,
     RefreshTokensUsecase,
-    RequestContextService,
     JwtStrategy,
     {
       provide: TokenVerificator,
@@ -66,5 +67,6 @@ import { UserModule } from "../user/user.module";
       useClass: RedisTokenBlacklist,
     },
   ],
+  exports: [SigninUsecase, SignupUsecase],
 })
 export class AuthModule {}

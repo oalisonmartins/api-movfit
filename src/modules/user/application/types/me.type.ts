@@ -3,7 +3,7 @@ import type { GenerationType } from "src/modules/diet/domain/enums/generation-ty
 import type { BiologicalSex } from "src/modules/onboarding/domain/enums/biological-sex.enum";
 import type { EmphasizedMuscle } from "src/modules/onboarding/domain/enums/emphasized-muscle.enum";
 import type { FitnessLevel } from "src/modules/onboarding/domain/enums/fitness-level.enum";
-import type { WorkoutGoal } from "src/modules/onboarding/domain/enums/workout-goal.enum";
+import type { WorkoutGoal } from "src/modules/workout/workout-preference/domain/enums/workout-goal.enum";
 
 export type GetMeOutput = {
   user: {

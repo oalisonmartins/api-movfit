@@ -1,9 +1,8 @@
-import { Controller, Get, HttpCode, HttpStatus, Post, Query, UseGuards, UseInterceptors } from "@nestjs/common";
+import { Controller, Get, HttpCode, HttpStatus, Post, Query, UseInterceptors } from "@nestjs/common";
 import { ApiCreatedResponse } from "@nestjs/swagger";
 import { RequireDietPreference } from "src/common/decorators/require-diet-preference.decorator";
 import { RequireProfile } from "src/common/decorators/require-profile.decorator";
 import { RequireWorkoutPreference } from "src/common/decorators/require-workout-preference.decorator";
-import { JwtAuthGuard } from "src/common/guards/jwt-auth.guard";
 import { DietPreferencesInterceptor } from "src/common/interceptors/diet-preferences.interceptor";
 import { ProfileInterceptor } from "src/common/interceptors/profile.interceptor";
 import { WorkoutPreferenceInterceptor } from "src/common/interceptors/workout-preferences.interceptor";
@@ -16,7 +15,6 @@ import { GetHydrationLogHistoryDto } from "src/modules/hydration/hydration-log/h
 import { GetHydrationLogDto } from "src/modules/hydration/hydration-log/http/dtos/get-log.dto";
 import { TimezoneInterceptor } from "src/modules/hydration/hydration-log/http/interceptors/timezone.interceptor";
 
-@UseGuards(JwtAuthGuard)
 @Controller("hydrations/logs")
 export class HydrationLogController {
   constructor(

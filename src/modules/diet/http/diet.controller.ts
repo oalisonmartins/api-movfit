@@ -8,7 +8,6 @@ import {
   Patch,
   Post,
   Query,
-  UseGuards,
   UseInterceptors,
 } from "@nestjs/common";
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger/dist";
@@ -17,7 +16,6 @@ import { CurrentUser } from "src/common/decorators/current-user.decorator";
 import { RequireDietPreference } from "src/common/decorators/require-diet-preference.decorator";
 import { RequireProfile } from "src/common/decorators/require-profile.decorator";
 import { RequireWorkoutPreference } from "src/common/decorators/require-workout-preference.decorator";
-import { JwtAuthGuard } from "src/common/guards/jwt-auth.guard";
 import { DietPreferencesInterceptor } from "src/common/interceptors/diet-preferences.interceptor";
 import { ProfileInterceptor } from "src/common/interceptors/profile.interceptor";
 import { WorkoutPreferenceInterceptor } from "src/common/interceptors/workout-preferences.interceptor";
@@ -31,7 +29,6 @@ import { CreateDietRequestDTO, CreateDietResponseDTO } from "src/modules/diet/ht
 import { DeleteDietDTO } from "src/modules/diet/http/dtos/delete-diet.dto";
 import { GetDietsQueryDTO, GetDietsResponseDTO } from "src/modules/diet/http/dtos/get-diets.dto";
 
-@UseGuards(JwtAuthGuard)
 @Controller("diets")
 export class DietController {
   constructor(

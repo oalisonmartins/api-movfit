@@ -1,11 +1,12 @@
 import { ArrayMaxSize, IsArray, IsEnum, IsInt, IsOptional, Max, Min } from "class-validator";
 import { WorkoutGoal } from "generated/prisma/enums";
-import { EMPHASIZED_MUSCLES, EmphasizedMuscle } from "../../domain/enums/emphasized-muscle.enum";
-import { WORKOUT_GOALS } from "../../domain/enums/workout-goal.enum";
+
+import { WORKOUT_GOALS } from "../../../workout/workout-preference/domain/enums/workout-goal.enum";
 import {
   SetWorkoutPreferencesInput,
   SetWorkoutPreferencesOutput,
 } from "../../application/types/set-workout-preferences.type";
+import { EMPHASIZED_MUSCLES, EmphasizedMuscle } from "../../domain/enums/emphasized-muscle.enum";
 
 export class SetWorkoutPreferencesRequestDto implements SetWorkoutPreferencesInput {
   @IsInt()

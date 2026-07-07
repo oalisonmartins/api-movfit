@@ -40,6 +40,8 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       });
     }
 
+    console.log(user);
+
     return {
       id: user.id,
       email: user.email,

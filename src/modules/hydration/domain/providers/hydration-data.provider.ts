@@ -1,7 +1,7 @@
 import { BadRequestException, Injectable } from "@nestjs/common";
 import { DietPreferenceRepository } from "src/modules/diet/preference/domain/repositories/diet-preference.repository";
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository";
-import { WorkoutPreferenceRepository } from "src/modules/workout/preference/repositories/workout-preference.repository";
+import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository";
 
 @Injectable()
 export class HydrationDataProvider {

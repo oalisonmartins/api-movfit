@@ -9,13 +9,13 @@ import { PrismaHydrationEntryRepository } from "src/modules/hydration/hydration-
 import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service";
 import { HydrationLogRepository } from "src/modules/hydration/hydration-log/domain/repositories/hydration-log.repository";
 import { ProfileModule } from "src/modules/profile/profile.module";
-import { WorkoutPreferenceModule } from "src/modules/workout/preference/workout-preference.module";
 
-import { PrismaHydrationLogRepository } from "./hydration-log/infrastructure/repositories/prisma-hydration-log.repository";
 import { DietModule } from "../diet/diet.module";
+import { WorkoutModule } from "../workout/workout.module";
+import { PrismaHydrationLogRepository } from "./hydration-log/infrastructure/repositories/prisma-hydration-log.repository";
 
 @Module({
-  imports: [DatabaseModule, ProfileModule, WorkoutPreferenceModule, DietModule],
+  imports: [DatabaseModule, ProfileModule, WorkoutModule, DietModule],
   exports: [HydrationEntryRepository, HydrationLogRepository, HydrationDataProvider, HydrationGoalCalculator],
   providers: [
     RequestContextService,

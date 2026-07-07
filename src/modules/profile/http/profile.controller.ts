@@ -1,12 +1,10 @@
-import { Body, Controller, HttpCode, HttpStatus, Patch, UseGuards } from "@nestjs/common";
+import { Body, Controller, HttpCode, HttpStatus, Patch } from "@nestjs/common";
 import { ApiCreatedResponse } from "@nestjs/swagger";
 import { Throttle } from "@nestjs/throttler/dist";
-import { JwtAuthGuard } from "src/common/guards/jwt-auth.guard";
 import { UpdateProfileUsecase } from "src/modules/profile/application/usecases/update-profile.usecase";
 import { UpdateProfileRequestDto, UpdateProfileResponseDto } from "src/modules/profile/http/dtos/update-profile.dto";
 
-@UseGuards(JwtAuthGuard)
-@Controller("profile")
+@Controller("profiles")
 export class ProfileController {
   constructor(private readonly updateProfileUsecase: UpdateProfileUsecase) {}
 

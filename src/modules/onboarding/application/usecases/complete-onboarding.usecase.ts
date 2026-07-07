@@ -3,7 +3,7 @@ import { RequestContextService } from "src/common/services/request-context.servi
 import { DietPreferenceRepository } from "src/modules/diet/preference/domain/repositories/diet-preference.repository";
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository";
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository";
-import { WorkoutPreferenceRepository } from "src/modules/workout/preference/repositories/workout-preference.repository";
+import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository";
 
 @Injectable()
 export class CompleteOnboardingUsecase {

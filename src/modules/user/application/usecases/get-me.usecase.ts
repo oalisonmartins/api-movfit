@@ -2,7 +2,7 @@ import { ForbiddenException, Injectable, NotFoundException } from "@nestjs/commo
 import { RequestContextService } from "src/common/services/request-context.service";
 import { DietPreferenceRepository } from "src/modules/diet/preference/domain/repositories/diet-preference.repository";
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository";
-import { WorkoutPreferenceRepository } from "src/modules/workout/preference/repositories/workout-preference.repository";
+import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository";
 
 import { UserRepository } from "../../domain/repositories/user.repository";
 import { GetMePresenter } from "../../http/presenters/get-me.presenter";
@@ -20,6 +20,7 @@ export class GetMeUsecase {
 
   async execute(): Promise<GetMeOutput> {
     const userId = this.requestContext.getUserId();
+
     const user = await this.userRepository.findOneById(userId);
 
     if (!user) {

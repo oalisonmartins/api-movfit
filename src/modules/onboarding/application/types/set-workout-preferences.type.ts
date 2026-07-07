@@ -1,5 +1,5 @@
-import { EmphasizedMuscle } from "../../domain/enums/emphasized-muscle.enum";
-import { WorkoutGoal } from "../../domain/enums/workout-goal.enum";
+import type { WorkoutGoal } from "../../../workout/workout-preference/domain/enums/workout-goal.enum";
+import type { EmphasizedMuscle } from "../../domain/enums/emphasized-muscle.enum";
 
 export type SetWorkoutPreferencesInput = {
   goal: WorkoutGoal;

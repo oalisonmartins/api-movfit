@@ -1,13 +1,11 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Post, Query, UseGuards } from "@nestjs/common";
+import { Body, Controller, Get, HttpCode, HttpStatus, Post, Query } from "@nestjs/common";
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger/dist";
 import { Throttle } from "@nestjs/throttler/dist";
-import { JwtAuthGuard } from "src/common/guards/jwt-auth.guard";
 import { SaveFoodUsecase } from "src/modules/food/application/usecases/save-food.usecase";
 import { SearchFoodsUsecase } from "src/modules/food/application/usecases/search-foods.usecase";
 import { SaveFoodRequestDto, SaveFoodResponseDto } from "src/modules/food/http/dtos/save-food.dto";
 import { SearchFoodsRequestDto, SearchFoodsResponseDto } from "src/modules/food/http/dtos/search-foods.dto";
 
-@UseGuards(JwtAuthGuard)
 @Controller("foods")
 export class FoodController {
   constructor(

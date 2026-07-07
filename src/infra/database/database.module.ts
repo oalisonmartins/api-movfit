@@ -5,7 +5,6 @@ import { TransactionService } from "src/infra/database/services/transaction.serv
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service";
 
 @Module({
-  exports: [TransactionRunner, PrismaService, TransactionContextService],
   providers: [
     PrismaService,
     TransactionContextService,
@@ -15,5 +14,6 @@ import { TransactionContextService } from "src/infra/database/services/transacti
       useClass: TransactionService,
     },
   ],
+  exports: [TransactionRunner, PrismaService, TransactionContextService],
 })
 export class DatabaseModule {}
