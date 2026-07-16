@@ -1,66 +1,66 @@
-import { Injectable } from "@nestjs/common";
-import { RequestContextService } from "src/common/services/request-context.service";
-import { DietPreferenceRepository } from "src/modules/diet/preference/domain/repositories/diet-preference.repository";
-import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository";
-import { UserRepository } from "src/modules/user/domain/repositories/user.repository";
-import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository";
+import { Injectable } from '@nestjs/common'
+import { RequestContextService } from 'src/common/services/request-context.service'
+import { DietPreferenceRepository } from 'src/modules/diet/diet-preference/domain/repositories/diet-preference.repository'
+import { ProfileRepository } from 'src/modules/profile/domain/repositories/profile.repository'
+import { UserRepository } from 'src/modules/user/domain/repositories/user.repository'
+import { WorkoutPreferenceRepository } from 'src/modules/workout/workout-preference/domain/repositories/workout-preference.repository'
 
-import { OnboardingService } from "../services/onboarding.service";
+import { OnboardingService } from '../services/onboarding.service'
+import { OnboardingStatusResponse } from '../types/onboarding-status.type'
 
 @Injectable()
 export class GetOnboardingStatusUsecase {
   constructor(
-    private readonly onboardingService: OnboardingService,
-    private readonly requestContext: RequestContextService,
     private readonly userRepository: UserRepository,
     private readonly profileRepository: ProfileRepository,
     private readonly dietPreferenceRepository: DietPreferenceRepository,
-    private readonly workoutPreferenceRepository: WorkoutPreferenceRepository
+    private readonly workoutPreferenceRepository: WorkoutPreferenceRepository,
+    private readonly onboardingService: OnboardingService,
+    private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute() {
-    const userId = this.requestContext.getUserId();
-    const hasCompletedOnboarding = await this.onboardingService.hasCompleted(userId);
+  async execute(): Promise<OnboardingStatusResponse> {
+    const userId = this.requestContext.getUserId()
+    const isOnboardingCompleted = await this.onboardingService.hasCompleted(userId)
 
     const steps = await Promise.all([
       this.profileRepository.findOne(userId),
       this.dietPreferenceRepository.findOne(userId),
       this.workoutPreferenceRepository.findOne(userId),
-    ]);
+    ])
 
-    const onboardingSteps = steps.length;
+    const totalSteps = steps.length
 
-    if (hasCompletedOnboarding) {
+    if (isOnboardingCompleted) {
       return {
-        onboardingSteps,
-        completedSteps: onboardingSteps,
-        remainingSteps: 0,
-        hasCompletedOnboarding,
-      };
+        totalSteps,
+        totalCompletedSteps: totalSteps,
+        totalRemainingSteps: 0,
+        isOnboardingCompleted,
+      }
     }
 
-    let completedSteps = 0;
+    const totalCompletedSteps = steps.map((step) => step !== null).length
+    const totalRemainingSteps = totalSteps - totalCompletedSteps
 
-    steps.forEach((step) => step !== null && completedSteps++);
-
-    const remainingSteps = onboardingSteps - completedSteps;
-
-    if (completedSteps === onboardingSteps) {
-      await this.userRepository.update(userId, { hasCompletedOnboarding: true });
+    if (totalCompletedSteps === totalSteps && !isOnboardingCompleted) {
+      await this.userRepository.update(userId, {
+        hasCompletedOnboarding: true,
+      })
 
       return {
-        onboardingSteps,
-        completedSteps,
-        remainingSteps,
-        hasCompletedOnboarding: true,
-      };
+        totalSteps,
+        totalCompletedSteps,
+        totalRemainingSteps,
+        isOnboardingCompleted: true,
+      }
     }
 
     return {
-      onboardingSteps,
-      completedSteps,
-      remainingSteps,
-      hasCompletedOnboarding,
-    };
+      totalSteps,
+      totalCompletedSteps,
+      totalRemainingSteps,
+      isOnboardingCompleted,
+    }
   }
 }

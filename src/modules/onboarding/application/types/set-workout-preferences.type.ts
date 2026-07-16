@@ -1,19 +1,19 @@
-import type { WorkoutGoal } from "../../../workout/workout-preference/domain/enums/workout-goal.enum";
-import type { EmphasizedMuscle } from "../../domain/enums/emphasized-muscle.enum";
+import type { WorkoutGoal } from '../../../workout/workout-preference/domain/enums/workout-goal.enum'
+import type { EmphasizedMuscle } from '../../domain/enums/emphasized-muscles.enum'
 
-export type SetWorkoutPreferencesInput = {
-  goal: WorkoutGoal;
-  availableDaysPerWeek: number;
-  availableTimePerDayInSeconds: number;
-  emphasizedMuscles?: EmphasizedMuscle[];
-};
+export interface SetWorkoutPreferencesRequest {
+  goal: WorkoutGoal
+  availableDaysPerWeek: number
+  availableTimePerDayInSeconds: number
+  emphasizedMuscles?: EmphasizedMuscle[]
+}
 
-export type SetWorkoutPreferencesOutput = {
+export interface SetWorkoutPreferencesResponse {
   workoutPreferences: {
-    id: string;
-    workoutGoal: WorkoutGoal;
-    availableDaysPerWeek: number;
-    availableTimePerDayInSeconds: number;
-    emphasizedMuscles?: EmphasizedMuscle[];
-  };
-};
+    id: string
+    workoutGoal: WorkoutGoal
+    availableDaysPerWeek: number
+    availableTimePerDayInSeconds: number
+    emphasizedMuscles?: EmphasizedMuscle[]
+  }
+}

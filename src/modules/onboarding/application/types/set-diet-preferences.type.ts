@@ -1,15 +1,15 @@
-import { DietGoal } from "../../../diet/domain/enums/diet-goal.enum";
-import { GenerationType } from "../../../diet/domain/enums/generation-type.enum";
+import { DietGoal } from '../../../diet/domain/enums/diet-goal.enum'
+import { GenerationType } from '../../../diet/domain/enums/generation-type.enum'
 
-export type SetDietPreferencesInput = {
-  goal: DietGoal;
-  generationType: GenerationType;
-};
+export interface SetDietPreferencesRequest {
+  goal: DietGoal
+  generationType: GenerationType
+}
 
-export type SetDietPreferencesOutput = {
+export interface SetDietPreferencesResponse {
   dietPreferences: {
-    id: string;
-    dietGoal: DietGoal;
-    generationType: GenerationType;
-  };
-};
+    id: string
+    dietGoal: DietGoal
+    generationType: GenerationType
+  }
+}

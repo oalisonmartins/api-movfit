@@ -1,15 +1,15 @@
-import type { DietPreference } from "src/modules/diet/preference/domain/entities/diet-preference.entity";
-import type { Profile } from "src/modules/profile/domain/entities/profile.entity";
+import type { DietPreference } from 'src/modules/diet/diet-preference/domain/entities/diet-preference.entity'
+import type { Profile } from 'src/modules/profile/domain/entities/profile.entity'
 
-import type { WorkoutPreference } from "../../../workout/workout-preference/domain/entities/workout-preference.entity";
-import type { GetMeOutput } from "../../application/types/me.type";
-import type { User } from "../../domain/entities/user.entity";
+import type { WorkoutPreference } from '../../../workout/workout-preference/domain/entities/workout-preference.entity'
+import type { GetMeOutput } from '../../application/types/me.type'
+import type { User } from '../../domain/entities/user.entity'
 
 interface ToHttpPresenterData {
-  user: User;
-  profile: Profile;
-  dietPreferences: DietPreference;
-  workoutPreferences: WorkoutPreference;
+  user: User
+  profile: Profile
+  dietPreferences: DietPreference
+  workoutPreferences: WorkoutPreference
 }
 
 export class GetMePresenter {
@@ -48,6 +48,6 @@ export class GetMePresenter {
           updatedAt: dietPreferences.updatedAt,
         },
       },
-    };
+    }
   }
 }

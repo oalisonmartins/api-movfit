@@ -1,43 +1,43 @@
-import { IsDate, IsEnum, IsInt, IsString, IsTimeZone } from "class-validator";
-import { TransformDate } from "src/common/decorators/transform-date.decorator";
-import { BIOLOGICAL_SEXES, type BiologicalSex } from "../../domain/enums/biological-sex.enum";
-import { FITNESS_LEVELS, type FitnessLevel } from "../../domain/enums/fitness-level.enum";
-import { SetPersonalInfosInput, SetPersonalInfosOutput } from "../../application/types/set-personal-infos.type";
+import { IsDate, IsEnum, IsInt, IsString, IsTimeZone } from 'class-validator'
+import { TransformDate } from 'src/common/decorators/transform-date.decorator'
+import { SetPersonalInfosRequest, SetPersonalInfosResponse } from '../../application/types/set-personal-infos.type'
+import { BIOLOGICAL_SEXES, type BiologicalSex } from '../../domain/enums/biological-sexes.enum'
+import { FITNESS_LEVELS, type FitnessLevel } from '../../domain/enums/fitness-levels.enum'
 
-export class SetPersonalInfosRequestDto implements SetPersonalInfosInput {
+export class SetPersonalInfosRequestDto implements SetPersonalInfosRequest {
   @IsEnum(BIOLOGICAL_SEXES)
-  readonly biologicalSex: BiologicalSex;
+  biologicalSex: BiologicalSex
 
   @IsDate()
   @TransformDate()
-  readonly birthDate: Date;
+  birthDate: Date
 
   @IsEnum(FITNESS_LEVELS)
-  readonly fitnessLevel: FitnessLevel;
+  fitnessLevel: FitnessLevel
 
   @IsInt()
-  readonly heightInCm: number;
+  heightInCm: number
 
   @IsInt()
-  readonly weightInKg: number;
+  weightInKg: number
 
   @IsInt()
-  readonly targetWeightInKg: number;
+  targetWeightInKg: number
 
   @IsTimeZone()
   @IsString()
-  readonly timezone: string;
+  timezone: string
 }
 
-export class SetPersonalInfosResponseDto implements SetPersonalInfosOutput {
-  readonly personalInfos: {
-    readonly id: string;
-    readonly birthDate: Date;
-    readonly heightInCm: number;
-    readonly weightInKg: number;
-    readonly targetWeightInKg: number;
-    readonly timezone: string;
-    readonly fitnessLevel: FitnessLevel;
-    readonly biologicalSex: BiologicalSex;
-  };
+export class SetPersonalInfosResponseDto implements SetPersonalInfosResponse {
+  personalInfos: {
+    id: string
+    birthDate: Date
+    heightInCm: number
+    weightInKg: number
+    targetWeightInKg: number
+    timezone: string
+    fitnessLevel: FitnessLevel
+    biologicalSex: BiologicalSex
+  }
 }

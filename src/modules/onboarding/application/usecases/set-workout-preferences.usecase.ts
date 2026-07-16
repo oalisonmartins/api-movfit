@@ -1,31 +1,31 @@
-import { ConflictException, Injectable } from "@nestjs/common";
-import { RequestContextService } from "src/common/services/request-context.service";
+import { ConflictException, Injectable } from '@nestjs/common'
+import { RequestContextService } from 'src/common/services/request-context.service'
 import {
-  SetWorkoutPreferencesInput,
-  SetWorkoutPreferencesOutput,
-} from "src/modules/onboarding/application/types/set-workout-preferences.type";
-import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository";
+  SetWorkoutPreferencesRequest,
+  SetWorkoutPreferencesResponse,
+} from 'src/modules/onboarding/application/types/set-workout-preferences.type'
+import { WorkoutPreferenceRepository } from 'src/modules/workout/workout-preference/domain/repositories/workout-preference.repository'
 
 @Injectable()
 export class SetWorkoutPreferencesUsecase {
   constructor(
     private readonly workoutPreferenceRepository: WorkoutPreferenceRepository,
-    private readonly requestContext: RequestContextService
+    private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(input: SetWorkoutPreferencesInput): Promise<SetWorkoutPreferencesOutput> {
-    const userId = this.requestContext.getUserId();
+  async execute(input: SetWorkoutPreferencesRequest): Promise<SetWorkoutPreferencesResponse> {
+    const userId = this.requestContext.getUserId()
 
-    const existingWorkoutPreference = await this.workoutPreferenceRepository.findOne(userId);
+    const existingWorkoutPreferences = await this.workoutPreferenceRepository.findOne(userId)
 
-    if (existingWorkoutPreference) {
+    if (existingWorkoutPreferences) {
       throw new ConflictException({
-        message: "Preferências de treino já definidas.",
-        code: "WORKOUT_PREFERENCES_ALREADY_EXIST",
-      });
+        message: 'Você já tem preferências de treino definidas.',
+        code: 'WORKOUT_PREFERENCES_ALREADY_DEFINED',
+      })
     }
 
-    const workoutPreferences = await this.workoutPreferenceRepository.create(userId, input);
+    const workoutPreferences = await this.workoutPreferenceRepository.create(userId, input)
 
     return {
       workoutPreferences: {
@@ -35,6 +35,6 @@ export class SetWorkoutPreferencesUsecase {
         availableDaysPerWeek: workoutPreferences.availableDaysPerWeek,
         availableTimePerDayInSeconds: workoutPreferences.availableTimePerDayInSeconds,
       },
-    };
+    }
   }
 }
