@@ -9,13 +9,13 @@
   "scripts": {
     "build": "nest build",
     "typecheck": "tsc --noEmit --skipLibCheck",
-    "format": "prettier --write",
+    "format": "biome format --write",
     "start": "nest start",
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
-    "lint": "eslint",
-    "lint:fix": "eslint --fix",
+    "lint": "biome check",
+    "lint:fix": "biome check --fix",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
@@ -45,13 +45,11 @@
     "ioredis": "^5.11.0",
     "nestjs-cls": "^6.2.1",
     "passport-jwt": "^4.0.1",
-    "prettier": "^3.9.4",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.5",
-    "@eslint/js": "^10.0.1",
+    "@biomejs/biome": "2.5.3",
     "@nestjs/cli": "^11.0.21",
     "@nestjs/schematics": "^11.1.0",
     "@nestjs/testing": "^11.1.19",
@@ -59,10 +57,6 @@
     "@types/node": "^22.19.17",
     "@types/passport-jwt": "^4.0.1",
     "@types/supertest": "^6.0.3",
-    "eslint": "^10.6.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.6",
-    "eslint-plugin-simple-import-sort": "^13.0.0",
     "globals": "^16.5.0",
     "jest": "^30.3.0",
     "lefthook": "^2.1.9",
@@ -73,8 +67,7 @@
     "ts-loader": "^9.5.7",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
-    "typescript": "^5.9.3",
-    "typescript-eslint": "^8.62.1"
+    "typescript": "^5.9.3"
   },
   "jest": {
     "moduleFileExtensions": [
