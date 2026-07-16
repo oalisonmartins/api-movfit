@@ -1,9 +1,9 @@
-import { HydrationEntry } from 'generated/prisma/client'
+import type { HydrationEntry } from "generated/prisma/client";
+
+import type { AddHydrationEntryInput } from "../../application/types/add-hydration-entry.type";
 
 export abstract class HydrationEntryRepository {
-  abstract create(
-    userId: string,
-    input: { amountInMl: number; hydrationLogId: string },
-  ): Promise<HydrationEntry>
-  abstract findMany(hydrationLogId: string, userId: string): Promise<HydrationEntry[]>
+  abstract create(userId: string, input: AddHydrationEntryInput): Promise<HydrationEntry>;
+
+  abstract findMany(hydrationLogId: string, userId: string): Promise<HydrationEntry[]>;
 }

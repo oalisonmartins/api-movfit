@@ -12,11 +12,12 @@ import { ProfileModule } from "src/modules/profile/profile.module";
 
 import { DietModule } from "../diet/diet.module";
 import { WorkoutModule } from "../workout/workout.module";
+import { HydrationController } from "./http/hydration.controller";
 import { PrismaHydrationLogRepository } from "./hydration-log/infrastructure/repositories/prisma-hydration-log.repository";
 
 @Module({
   imports: [DatabaseModule, ProfileModule, WorkoutModule, DietModule],
-  exports: [HydrationEntryRepository, HydrationLogRepository, HydrationDataProvider, HydrationGoalCalculator],
+  controllers: [HydrationController],
   providers: [
     RequestContextService,
     HydrationLogService,
@@ -32,5 +33,6 @@ import { PrismaHydrationLogRepository } from "./hydration-log/infrastructure/rep
       useClass: PrismaHydrationLogRepository,
     },
   ],
+  exports: [HydrationEntryRepository, HydrationLogRepository, HydrationDataProvider, HydrationGoalCalculator],
 })
 export class HydrationModule {}

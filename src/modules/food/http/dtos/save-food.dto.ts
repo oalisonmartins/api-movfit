@@ -1,5 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsBoolean, IsEnum, IsInt, IsNotEmpty, IsOptional, IsString, Min } from "class-validator";
+import { Type } from "class-transformer";
+import { IsBoolean, IsEnum, IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
 import { FoodSource } from "generated/prisma/enums";
 import type { SaveFoodInput, SaveFoodOutput } from "src/modules/food/application/types/save-food.types";
 
@@ -24,21 +25,21 @@ export class SaveFoodRequestDto implements SaveFoodInput {
   @IsNotEmpty()
   readonly source: FoodSource;
 
-  @IsInt()
-  @Min(0)
-  readonly caloriePer100gInKcal: number;
+  @IsNumber()
+  @Type(() => Number)
+  readonly caloriesPer100gInKcal: number;
 
-  @IsInt()
-  @Min(0)
-  readonly proteinPer100gInGrams: number;
+  @IsNumber()
+  @Type(() => Number)
+  readonly proteinsPer100gInGrams: number;
 
-  @IsInt()
-  @Min(0)
-  readonly carbPer100gInGrams: number;
+  @IsNumber()
+  @Type(() => Number)
+  readonly carbsPer100gInGrams: number;
 
-  @IsInt()
-  @Min(0)
-  readonly fatPer100gInGrams: number;
+  @IsNumber()
+  @Type(() => Number)
+  readonly fatsPer100gInGrams: number;
 }
 
 export class SaveFoodResponseDto implements SaveFoodOutput {

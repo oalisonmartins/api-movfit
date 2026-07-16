@@ -13,40 +13,24 @@ export class HydrationLogService {
     const today = new Date();
     today.setUTCHours(0, 0, 0, 0);
 
-    const existentHydrationLog = await this.hydrationLogRepository.findOne(
-      userId,
-      today
-    );
-
-    if (existentHydrationLog) {
-      return existentHydrationLog;
-    }
-
-    const hydrationDailyGoalInMl =
-      await this.hydrationGoalCalculator.calculate(userId);
-
-    return this.hydrationLogRepository.create(userId, {
-      dailyGoalInMl: hydrationDailyGoalInMl,
-      date: today,
-    });
+    return this.findOrCreate(userId, today);
   }
 
   async findOrCreate(userId: string, date: Date) {
-    const existentHydrationLog = await this.hydrationLogRepository.findOne(
-      userId,
-      date
-    );
+    const normalizedDate = new Date(date);
+    normalizedDate.setUTCHours(0, 0, 0, 0);
+
+    const existentHydrationLog = await this.hydrationLogRepository.findOne(userId, normalizedDate);
 
     if (existentHydrationLog) {
       return existentHydrationLog;
     }
 
-    const hydrationDailyGoalInMl =
-      await this.hydrationGoalCalculator.calculate(userId);
+    const hydrationDailyGoalInMl = await this.hydrationGoalCalculator.calculate(userId);
 
     return this.hydrationLogRepository.create(userId, {
       dailyGoalInMl: hydrationDailyGoalInMl,
-      date,
+      date: normalizedDate,
     });
   }
 }

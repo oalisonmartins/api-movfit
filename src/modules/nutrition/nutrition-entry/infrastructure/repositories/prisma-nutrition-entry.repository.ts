@@ -1,8 +1,10 @@
 import { Injectable } from "@nestjs/common";
+import { NutritionEntry } from "generated/prisma/client";
+import { NutritionEntryWhereInput } from "generated/prisma/models";
 import { PrismaService } from "src/infra/database/prisma/prisma.service";
 import { BaseRepository } from "src/infra/database/repositories/base.repository";
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service";
-import { CreateNutritionEntryInput } from "src/modules/nutrition/nutrition-entry/application/types/create-entry.types";
+import { CreateNutritionEntryInput } from "src/modules/nutrition/nutrition-entry/application/types/create-nutrition-entry.type";
 import { NutritionEntryWithFood } from "src/modules/nutrition/nutrition-entry/application/types/entry-with-food.types";
 import { NutritionEntryRepository } from "src/modules/nutrition/nutrition-entry/domain/repositories/nutrition-entry.repository";
 
@@ -20,8 +22,8 @@ export class PrismaNutritionEntryRepository extends BaseRepository implements Nu
       const newEntry = await tx.nutritionEntry.create({
         data: {
           userId,
-          date: data.date,
-          amountInGrams: data.amountInGrams,
+          consumedAt: data.consumedAt,
+          amountInGrams: data.amountConsumedInGrams,
           dietId: data.dietId,
           foodId: data.foodId,
           mealId: data.mealId,
@@ -35,36 +37,43 @@ export class PrismaNutritionEntryRepository extends BaseRepository implements Nu
         where: {
           userId_date: {
             userId,
-            date: data.date,
+            date: data.consumedAt,
           },
         },
         create: {
           userId,
-          calorieInKcal: (newEntry.food.caloriePer100gInKcal * newEntry.amountInGrams) / 100,
-          proteinInGrams: (newEntry.food.proteinPer100gInGrams * newEntry.amountInGrams) / 100,
-          carbInGrams: (newEntry.food.carbPer100gInGrams * newEntry.amountInGrams) / 100,
-          fatInGrams: (newEntry.food.fatPer100gInGrams * newEntry.amountInGrams) / 100,
-          date: data.date,
+          caloriesInKcal: (newEntry.food.caloriePer100gInKcal * newEntry.amountInGrams) / 100,
+          proteinsInGrams: (newEntry.food.proteinPer100gInGrams * newEntry.amountInGrams) / 100,
+          carbsInGrams: (newEntry.food.carbPer100gInGrams * newEntry.amountInGrams) / 100,
+          fatsInGrams: (newEntry.food.fatPer100gInGrams * newEntry.amountInGrams) / 100,
+          date: data.consumedAt,
         },
         update: {
           userId,
-          date: newEntry.date,
-          calorieInKcal: {
+          date: newEntry.consumedAt,
+          caloriesInKcal: {
             increment: (newEntry.food.caloriePer100gInKcal * newEntry.amountInGrams) / 100,
           },
-          proteinInGrams: {
+          proteinsInGrams: {
             increment: (newEntry.food.proteinPer100gInGrams * newEntry.amountInGrams) / 100,
           },
-          carbInGrams: {
+          carbsInGrams: {
             increment: (newEntry.food.carbPer100gInGrams * newEntry.amountInGrams) / 100,
           },
-          fatInGrams: {
+          fatsInGrams: {
             increment: (newEntry.food.fatPer100gInGrams * newEntry.amountInGrams) / 100,
           },
         },
       });
 
       return newEntry;
+    });
+  }
+
+  async findManyWhere(input: NutritionEntryWhereInput): Promise<NutritionEntry[]> {
+    return this.db.nutritionEntry.findMany({
+      where: input,
+      orderBy: { consumedAt: "desc" },
     });
   }
 }

@@ -4,36 +4,25 @@ import { NutritionLogRepository } from "../../domain/repositories/nutrition-log.
 
 @Injectable()
 export class NutritionLogService {
-  constructor(
-    private readonly nutritionLogRepository: NutritionLogRepository
-  ) {}
+  constructor(private readonly nutritionLogRepository: NutritionLogRepository) {}
 
   async findOrCreateToday(userId: string) {
     const today = new Date();
     today.setUTCHours(0, 0, 0, 0);
 
-    const existentNutritionLog = await this.nutritionLogRepository.findOne(
-      userId,
-      today
-    );
+    const existentNutritionLog = await this.nutritionLogRepository.findOne(userId, today);
 
     if (existentNutritionLog) {
       return existentNutritionLog;
     }
 
-    const nutritionLog = await this.nutritionLogRepository.create(
-      userId,
-      today
-    );
+    const nutritionLog = await this.nutritionLogRepository.create(userId, today);
 
     return nutritionLog;
   }
 
   async findOrCreate(userId: string, date: Date) {
-    const existentNutritionLog = await this.nutritionLogRepository.findOne(
-      userId,
-      date
-    );
+    const existentNutritionLog = await this.nutritionLogRepository.findOne(userId, date);
 
     if (existentNutritionLog) {
       return existentNutritionLog;

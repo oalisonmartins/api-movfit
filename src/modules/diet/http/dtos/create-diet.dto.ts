@@ -44,16 +44,16 @@ class MealDTO {
 
 class MacrosDTO {
   @ApiProperty({ type: "integer" })
-  readonly calorieInKcal: number;
+  readonly caloriesInKcal: number;
 
   @ApiProperty({ type: "integer" })
-  readonly proteinInGrams: number;
+  readonly proteinsInGrams: number;
 
   @ApiProperty({ type: "integer" })
-  readonly carbInGrams: number;
+  readonly carbsInGrams: number;
 
   @ApiProperty({ type: "integer" })
-  readonly fatInGrams: number;
+  readonly fatsInGrams: number;
 }
 
 export class CreateDietRequestDTO {

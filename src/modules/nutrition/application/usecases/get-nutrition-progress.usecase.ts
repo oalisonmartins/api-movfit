@@ -1,57 +1,68 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import { ForbiddenException, Injectable } from "@nestjs/common";
 import { RequestContextService } from "src/common/services/request-context.service";
-import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository";
+import { DietPreferenceRepository } from "src/modules/diet/preference/domain/repositories/diet-preference.repository";
+import { MacroTargetService } from "src/modules/macro-target/application/services/macro-target.service";
 import { GetNutritionProgressInput } from "src/modules/nutrition/application/types/get-nutrition-progress.types";
+import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository";
+import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository";
 
 import { NutritionLogService } from "../../nutrition-log/application/services/nutrition-log.service";
+import { NutritionProgressPresenter } from "../../nutrition-log/http/presenters/nutrition-progress.presenter";
 
 @Injectable()
 export class GetNutritionProgressUsecase {
   constructor(
     private readonly requestContext: RequestContextService,
-    private readonly nutritionLog: NutritionLogService,
-    private readonly dietRepository: DietRepository
+    private readonly nutritionLogService: NutritionLogService,
+    private readonly macroTargetService: MacroTargetService,
+    private readonly dietPreferenceRepository: DietPreferenceRepository,
+    private readonly profileRepository: ProfileRepository,
+    private readonly workoutPreferenceRepository: WorkoutPreferenceRepository
   ) {}
 
   async execute(input: GetNutritionProgressInput) {
     const userId = this.requestContext.getUserId();
 
-    const activeDiet = await this.dietRepository.findOneWhere({ userId, isActive: true });
+    const [dietPreference, profile, workoutPreference] = await Promise.all([
+      this.dietPreferenceRepository.findOne(userId),
+      this.profileRepository.findOne(userId),
+      this.workoutPreferenceRepository.findOne(userId),
+    ]);
 
-    if (!activeDiet) {
-      throw new NotFoundException({
-        message: "Crie uma dieta para obter seus macronutrientes diários.",
-        code: "ACTIVE_DIET_NOT_FOUND",
+    const isIncompleteAccount = !dietPreference || !profile || !workoutPreference;
+
+    if (isIncompleteAccount) {
+      throw new ForbiddenException({
+        message: "Complete sua conta para continuar.",
+        code: "INCOMPLETE_ACCOUNT",
       });
     }
 
-    const nutritionLog = await this.nutritionLog.findOrCreate(userId, input.date);
+    const { macroTarget } = await this.macroTargetService.getOrCalculate(
+      userId,
+      profile,
+      dietPreference,
+      workoutPreference
+    );
+    const nutritionLog = await this.nutritionLogService.findOrCreate(userId, input.date);
 
-    // TODO: Criar um presenter:
-
-    const nutritionProgress = {
-      calorie: {
-        target: activeDiet.totalCalorieInKcal,
-        consumed: nutritionLog.calorieInKcal,
-        progress: Number(((nutritionLog.calorieInKcal / activeDiet.totalCalorieInKcal) * 100).toFixed(2)),
+    return NutritionProgressPresenter.toHttp({
+      caloriesInKcal: {
+        consumed: nutritionLog.caloriesInKcal,
+        target: macroTarget.caloriesInKcal,
       },
-      protein: {
-        target: activeDiet.totalProteinInGrams,
-        consumed: nutritionLog.proteinInGrams,
-        progress: Number(((nutritionLog.proteinInGrams / activeDiet.totalProteinInGrams) * 100).toFixed(2)),
+      proteinsInGrams: {
+        consumed: nutritionLog.proteinsInGrams,
+        target: macroTarget.proteinsInGrams,
       },
-      carb: {
-        target: activeDiet.totalCarbInGrams,
-        consumed: nutritionLog.carbInGrams,
-        progress: Number(((nutritionLog.carbInGrams / activeDiet.totalCarbInGrams) * 100).toFixed(2)),
+      carbsInGrams: {
+        consumed: nutritionLog.carbsInGrams,
+        target: macroTarget.carbsInGrams,
       },
-      fat: {
-        target: activeDiet.totalFatInGrams,
-        consumed: nutritionLog.fatInGrams,
-        progress: Number(((nutritionLog.fatInGrams / activeDiet.totalFatInGrams) * 100).toFixed(2)),
+      fatsInGrams: {
+        consumed: nutritionLog.fatsInGrams,
+        target: macroTarget.fatsInGrams,
       },
-    };
-
-    return nutritionProgress;
+    });
   }
 }

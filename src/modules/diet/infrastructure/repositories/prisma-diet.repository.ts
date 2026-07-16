@@ -19,11 +19,12 @@ export class PrismaDietRepository extends BaseRepository implements DietReposito
   async create(input: CreateDietRepositoryInput): Promise<Diet> {
     return await this.db.diet.create({
       data: {
+        macroTargetId: input.macroTargetId,
         userId: input.userId,
-        totalCalorieInKcal: input.totalCalorieInKcal,
-        totalProteinInGrams: input.totalProteinInGrams,
-        totalCarbInGrams: input.totalCarbInGrams,
-        totalFatInGrams: input.totalFatInGrams,
+        totalCaloriesInKcal: input.totalCaloriesInKcal,
+        totalProteinsInGrams: input.totalProteinsInGrams,
+        totalCarbsInGrams: input.totalCarbsInGrams,
+        totalFatsInGrams: input.totalFatsInGrams,
         goal: input.goal,
         isActive: true,
       },

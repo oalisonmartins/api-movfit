@@ -11,11 +11,7 @@ export class GetHydrationLogHistoryUsecase {
 
   async execute(from: Date, to: Date) {
     const userId = this.requestContext.getUserId();
-    const hydrationLogs = await this.hydrationLogRepository.findMany(
-      userId,
-      from,
-      to
-    );
+    const hydrationLogs = await this.hydrationLogRepository.findMany(userId, from, to);
 
     if (!hydrationLogs) {
       return [];
@@ -31,7 +27,7 @@ export class GetHydrationLogHistoryUsecase {
       entries: hydrationLog.hydrationEntries.map((hydrationEntry) => ({
         id: hydrationEntry.id,
         amountInMl: hydrationEntry.amountInMl,
-        time: hydrationEntry.createdAt.toLocaleTimeString("pt-BR", {
+        time: hydrationEntry.consumedAt.toLocaleTimeString("pt-BR", {
           timeZone: timezone,
         }),
       })),

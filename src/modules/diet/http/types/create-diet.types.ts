@@ -1,31 +1,32 @@
-import { DietGoal } from 'generated/prisma/enums'
+import type { DietGoal } from "generated/prisma/enums";
 
 export type CreateDietRepositoryInput = {
-  userId: string
-  goal: DietGoal
-  totalCalorieInKcal: number
-  totalProteinInGrams: number
-  totalCarbInGrams: number
-  totalFatInGrams: number
-}
+  userId: string;
+  macroTargetId: string;
+  goal: DietGoal;
+  totalCaloriesInKcal: number;
+  totalProteinsInGrams: number;
+  totalCarbsInGrams: number;
+  totalFatsInGrams: number;
+};
 
 export type CreateDietInput = {
-  goal: DietGoal
+  goal: DietGoal;
   meals: {
-    name: string
-    scheduledTimeInSeconds: number
+    name: string;
+    scheduledTimeInSeconds: number;
     foods: {
-      foodId: string
-      amountInGrams: number
-    }[]
-  }[]
-}
+      foodId: string;
+      amountInGrams: number;
+    }[];
+  }[];
+};
 
 export type CreateDietOutput = {
-  id: string
-  goal: DietGoal
-  totalCalorieInKcal: number
-  totalProteinInGrams: number
-  totalCarbInGrams: number
-  totalFatInGrams: number
-}
+  id: string;
+  goal: DietGoal;
+  totalCaloriesInKcal: number;
+  totalProteinsInGrams: number;
+  totalCarbsInGrams: number;
+  totalFatsInGrams: number;
+};

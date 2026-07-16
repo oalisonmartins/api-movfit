@@ -29,6 +29,7 @@ export class GetMacrosUsecase {
 
     const isCompleteAccount = dietPreference && profile && workoutPreference;
 
+    // TODO: Remover esse usecase
     if (!isCompleteAccount) {
       throw new ForbiddenException({
         message: "Complete sua conta para continuar.",
@@ -43,6 +44,7 @@ export class GetMacrosUsecase {
       });
     }
 
+    // TODO: Criar MacrosService, Macros (entidade) e reescrever parte de dietas
     const age = calculateAge(profile.birthDate);
 
     const tmb = calculateTmb({

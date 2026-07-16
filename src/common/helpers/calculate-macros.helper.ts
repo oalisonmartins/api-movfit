@@ -1,9 +1,9 @@
-import { DietGoal } from 'generated/prisma/enums'
+import type { DietGoal } from "generated/prisma/enums";
 
 type CalculateMacrosInput = {
-  adjustedTdee: number
-  dietGoal: DietGoal
-}
+  adjustedTdee: number;
+  dietGoal: DietGoal;
+};
 
 export const calculateMacros = ({ adjustedTdee, dietGoal }: CalculateMacrosInput) => {
   const macrosDistribuition = {
@@ -27,16 +27,16 @@ export const calculateMacros = ({ adjustedTdee, dietGoal }: CalculateMacrosInput
       carb: 0.4,
       fat: 0.3,
     },
-  }
+  };
 
-  const proteinInKcal = adjustedTdee * macrosDistribuition[dietGoal].protein
-  const carbInKcal = adjustedTdee * macrosDistribuition[dietGoal].carb
-  const fatInKcal = adjustedTdee * macrosDistribuition[dietGoal].fat
+  const proteinInKcal = adjustedTdee * macrosDistribuition[dietGoal].protein;
+  const carbInKcal = adjustedTdee * macrosDistribuition[dietGoal].carb;
+  const fatInKcal = adjustedTdee * macrosDistribuition[dietGoal].fat;
 
   return {
     caloriesInKcal: Math.round(adjustedTdee),
-    proteinInGrams: Math.round(proteinInKcal / 4),
-    carbInGrams: Math.round(carbInKcal / 4),
-    fatInGrams: Math.round(fatInKcal / 9),
-  }
-}
+    proteinsInGrams: Math.round(proteinInKcal / 4),
+    carbsInGrams: Math.round(carbInKcal / 4),
+    fatsInGrams: Math.round(fatInKcal / 9),
+  };
+};

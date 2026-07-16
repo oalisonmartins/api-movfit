@@ -7,10 +7,11 @@ import { NutritionEntryController } from "src/modules/nutrition/nutrition-entry/
 import { ProfileModule } from "src/modules/profile/profile.module";
 
 import { NutritionModule } from "../nutrition.module";
+import { GetNutritionEntriesUsecase } from "./application/usecases/get-nutrition-entries.usecase";
 
 @Module({
   imports: [ProfileModule, DietModule, MealModule, NutritionModule],
   controllers: [NutritionEntryController],
-  providers: [AddNutritionEntryUsecase, RequestContextService],
+  providers: [AddNutritionEntryUsecase, GetNutritionEntriesUsecase, RequestContextService],
 })
 export class NutritionEntryModule {}

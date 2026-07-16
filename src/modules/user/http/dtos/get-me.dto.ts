@@ -10,7 +10,7 @@ export class GetMeResponseDto implements GetMeOutput {
     readonly name: string;
     readonly email: string;
     readonly profile: Profile;
-    readonly workoutPreference: WorkoutPreference;
-    readonly dietPreference: DietPreference;
+    readonly workoutPreferences: WorkoutPreference;
+    readonly dietPreferences: DietPreference;
   };
 }

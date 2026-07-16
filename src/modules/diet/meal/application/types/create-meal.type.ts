@@ -1,13 +1,13 @@
-import { MealFood } from "../../domain/entities/meal-food.entity";
+import type { MealFood } from "../../domain/entities/meal-food.entity";
 
 export type CreateMealInput = {
   userId: string;
   dietId: string;
   scheduledTimeInSeconds: number;
   name: string;
-  totalCalorieInKcal: number;
-  totalCarbInGrams: number;
-  totalProteinInGrams: number;
-  totalFatInGrams: number;
+  totalcaloriesInKcal: number;
+  totalcarbsInGrams: number;
+  totalproteinsInGrams: number;
+  totalfatsInGrams: number;
   foods: Omit<MealFood, "id">[];
 };

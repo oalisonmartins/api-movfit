@@ -1,13 +1,18 @@
 import { Body, Controller, Post } from "@nestjs/common";
-import { IntakeWaterUseCase } from "src/modules/hydration/hydration-entry/application/usecases/intake-water.usecase";
-import { IntakeWaterDto } from "src/modules/hydration/hydration-entry/http/dtos/intake-water.dto";
+import { ApiCreatedResponse } from "@nestjs/swagger";
+import { AddHydrationEntryUsecase } from "src/modules/hydration/hydration-entry/application/usecases/add-hydration-entry.usecase";
+import {
+  AddHydrationEntryRequestDto,
+  AddHydrationEntryResponseDto,
+} from "src/modules/hydration/hydration-entry/http/dtos/add-hydration-entry.dto";
 
 @Controller("hydrations/entries")
 export class HydrationEntryController {
-  constructor(private readonly intakeWaterUseCase: IntakeWaterUseCase) {}
+  constructor(private readonly addHydrationEntryUsecase: AddHydrationEntryUsecase) {}
 
+  @ApiCreatedResponse({ type: AddHydrationEntryResponseDto })
   @Post()
-  intakeWater(@Body() body: IntakeWaterDto) {
-    return this.intakeWaterUseCase.execute(body.amountInMl);
+  addHydrationEntry(@Body() addHydrationEntryDto: AddHydrationEntryRequestDto) {
+    return this.addHydrationEntryUsecase.execute(addHydrationEntryDto.amountConsumedInMl);
   }
 }

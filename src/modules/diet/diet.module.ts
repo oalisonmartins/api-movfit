@@ -13,12 +13,13 @@ import { MealModule } from "src/modules/diet/meal/meal.module";
 import { FoodModule } from "src/modules/food/food.module";
 import { ProfileModule } from "src/modules/profile/profile.module";
 
+import { MacroTargetModule } from "../macro-target/macro-target.module";
 import { WorkoutModule } from "../workout/workout.module";
 import { DietPreferenceRepository } from "./preference/domain/repositories/diet-preference.repository";
 import { PrismaDietPreferencesRepository } from "./preference/infrastructure/repositories/prisma-diet-preference.repository";
 
 @Module({
-  imports: [DatabaseModule, ProfileModule, WorkoutModule, MealModule, FoodModule],
+  imports: [DatabaseModule, MacroTargetModule, ProfileModule, WorkoutModule, MealModule, FoodModule],
   controllers: [DietController],
   providers: [
     RequestContextService,

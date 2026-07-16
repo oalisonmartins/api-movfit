@@ -26,9 +26,14 @@ export class PrismaNutritionLogRepository extends BaseRepository implements Nutr
       create: {
         userId,
         date,
+        caloriesInKcal: macros?.caloriesInKcal ?? 0,
+        carbsInGrams: macros?.carbsInGrams ?? 0,
+        fatsInGrams: macros?.fatsInGrams ?? 0,
+        proteinsInGrams: macros?.proteinsInGrams ?? 0,
+      },
+      update: {
         ...macros,
       },
-      update: { ...macros },
     });
   }
 

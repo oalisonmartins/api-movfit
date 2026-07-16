@@ -1,8 +1,8 @@
 export const calculateAge = (birthDate: Date) => {
-  const today = new Date()
+  const today = new Date();
 
-  today.setUTCHours(0, 0, 0, 0)
-  birthDate.setUTCHours(0, 0, 0, 0)
+  today.setUTCHours(0, 0, 0, 0);
+  birthDate.setUTCHours(0, 0, 0, 0);
 
-  return today.getUTCFullYear() - birthDate.getUTCFullYear()
-}
+  return today.getUTCFullYear() - birthDate.getUTCFullYear();
+};

@@ -1,35 +1,29 @@
-import {
-  IsDate,
-  IsInt,
-  IsOptional,
-  IsString,
-  IsUUID,
-  Min,
-} from "class-validator";
+import { Type } from "class-transformer";
+import { IsDate, IsInt, IsOptional, IsString, IsUUID } from "class-validator";
 import { TransformDate } from "src/common/decorators/transform-date.decorator";
 
-import { AddNutritionEntryInput } from "../../application/types/add-entry.types";
+import { AddNutritionEntryInput } from "../../application/types/add-nutrition-entry.type";
 
 export class AddNutritionEntryRequestDto implements AddNutritionEntryInput {
   @IsDate()
   @TransformDate()
-  readonly date: Date;
+  consumedAt: Date;
 
   @IsInt()
-  @Min(0)
-  readonly amountInGrams: number;
+  @Type(() => Number)
+  amountConsumedInGrams: number;
 
   @IsString()
   @IsUUID()
-  readonly foodId: string;
-
-  @IsOptional()
-  @IsString()
-  @IsUUID()
-  readonly mealId?: string;
+  foodId: string;
 
   @IsOptional()
   @IsString()
   @IsUUID()
-  readonly dietId?: string;
+  mealId?: string;
+
+  @IsOptional()
+  @IsString()
+  @IsUUID()
+  dietId?: string;
 }

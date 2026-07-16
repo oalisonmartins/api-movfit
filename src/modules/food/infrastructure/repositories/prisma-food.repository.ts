@@ -39,7 +39,18 @@ export class PrismaFoodRepository extends BaseRepository implements FoodReposito
 
   async save(userId: string, input: SaveFoodInput): Promise<Food> {
     return this.db.food.create({
-      data: { userId, ...input },
+      data: {
+        userId,
+        name: input.name,
+        source: input.source,
+        coverImageUrl: input.coverImageUrl,
+        description: input.description,
+        isRecipe: input.isRecipe,
+        caloriePer100gInKcal: input.caloriesPer100gInKcal,
+        proteinPer100gInGrams: input.proteinsPer100gInGrams,
+        carbPer100gInGrams: input.carbsPer100gInGrams,
+        fatPer100gInGrams: input.fatsPer100gInGrams,
+      },
     });
   }
 }

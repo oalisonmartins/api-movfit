@@ -104,8 +104,30 @@ model User {
   nutritionEntries NutritionEntry[]
   nutritionLogs    NutritionLog[]
 
+  macroTarget MacroTarget?
+
   @@unique([email])
   @@map("users")
+}
+
+model MacroTarget {
+  id String @id @default(cuid())
+
+  caloriesInKcal  Float @map("calories_in_kcal")
+  proteinsInGrams Float @map("proteins_in_grams")
+  carbsInGrams    Float @map("carbs_in_grams")
+  fatsInGrams     Float @map("fats_in_grams")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
+
+  userId String @unique @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  diets Diet[]
+
+  @@index([userId])
+  @@map("macro_targets")
 }
 
 model Profile {
@@ -119,7 +141,7 @@ model Profile {
   weightInKg       Float        @map("weight_in_kg")
   targetWeightInKg Float        @map("target_weight_in_kg")
 
-  timezone String @default("America/Sao_Paulo")
+  timezone String
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
@@ -138,10 +160,10 @@ model NutritionLog {
   id   String   @id @default(uuid())
   date DateTime @db.Date
 
-  calorieInKcal  Float @default(0) @map("calorie_in_kcal")
-  proteinInGrams Float @default(0) @map("protein_in_grams")
-  carbInGrams    Float @default(0) @map("carb_in_grams")
-  fatInGrams     Float @default(0) @map("fat_in_grams")
+  caloriesInKcal  Float @map("calories_in_kcal")
+  proteinsInGrams Float @map("proteins_in_grams")
+  carbsInGrams    Float @map("carbs_in_grams")
+  fatsInGrams     Float @map("fats_in_grams")
 
   userId String @map("user_id")
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -158,7 +180,7 @@ model NutritionEntry {
   id String @id @default(uuid())
 
   amountInGrams Float    @map("amount_in_grams")
-  date          DateTime @db.Date
+  consumedAt    DateTime @map("consumed_at") @db.Timestamptz()
 
   userId String @map("user_id")
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -171,9 +193,6 @@ model NutritionEntry {
 
   mealId String @map("meal_id")
   meal   Meal   @relation(fields: [mealId], references: [id], onDelete: Cascade)
-
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
-  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
 
   @@index([userId, dietId])
   @@index([mealId, foodId])
@@ -205,19 +224,22 @@ model Diet {
   goal     DietGoal
   isActive Boolean  @default(true) @map("is_active")
 
-  totalCalorieInKcal  Float  @map("total_calorie_in_kcal")
-  totalProteinInGrams Float  @map("total_protein_in_grams")
-  totalCarbInGrams    Float  @map("total_carb_in_grams")
-  totalFatInGrams     Float  @map("total_fat_in_grams")
-  meals               Meal[]
-
+  totalCaloriesInKcal  Float  @map("total_calories_in_kcal")
+  totalProteinsInGrams Float  @map("total_proteins_in_grams")
+  totalCarbsInGrams    Float  @map("total_carbs_in_grams")
+  totalFatsInGrams     Float  @map("total_fats_in_grams")
+  
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
+  
+  meals               Meal[]
+  nutritionEntries NutritionEntry[]
 
   userId String @map("user_id")
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  nutritionEntries NutritionEntry[]
+  macroTargetId String      @unique @map("macro_target_id")
+  macroTarget   MacroTarget @relation(fields: [macroTargetId], references: [id], onDelete: Cascade)
 
   @@index([userId, isActive])
   @@map("diets")
@@ -427,10 +449,8 @@ model HydrationLog {
 model HydrationEntry {
   id String @id @default(uuid())
 
-  amountInMl Int @map("amount_in_ml")
-
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
-  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
+  amountInMl Int      @map("amount_in_ml")
+  consumedAt DateTime @map("consumed_at") @db.Timestamptz()
 
   userId String @map("user_id")
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)

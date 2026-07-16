@@ -2,7 +2,7 @@ import { Injectable, NotFoundException } from "@nestjs/common";
 import { RequestContextService } from "src/common/services/request-context.service";
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository";
 import { MealRepository } from "src/modules/diet/meal/domain/repositories/meal.repository";
-import { AddNutritionEntryInput } from "src/modules/nutrition/nutrition-entry/application/types/add-entry.types";
+import { AddNutritionEntryInput } from "src/modules/nutrition/nutrition-entry/application/types/add-nutrition-entry.type";
 import { NutritionEntryRepository } from "src/modules/nutrition/nutrition-entry/domain/repositories/nutrition-entry.repository";
 
 @Injectable()
@@ -32,7 +32,7 @@ export class AddNutritionEntryUsecase {
 
       if (!currentMeal) {
         throw new NotFoundException({
-          message: "Nenhuma refeição foi encontrada",
+          message: "Refeição atual não encontrada",
           code: "DIET_MEAL_NOT_FOUND",
         });
       }
@@ -58,8 +58,8 @@ export class AddNutritionEntryUsecase {
     }
 
     const nutritionEntry = await this.nutritionEntryRepository.create(userId, {
-      date: input.date,
-      amountInGrams: input.amountInGrams,
+      consumedAt: input.consumedAt,
+      amountConsumedInGrams: input.amountConsumedInGrams,
       foodId: input.foodId,
       dietId,
       mealId,
@@ -67,13 +67,11 @@ export class AddNutritionEntryUsecase {
 
     return {
       id: nutritionEntry.id,
-      date: nutritionEntry.date.toLocaleDateString("pt-BR", {
-        timeZone: "UTC",
-      }),
+      date: nutritionEntry.consumedAt,
       foodCoverImageUrl: nutritionEntry.food.coverImageUrl,
-      carbInGrams: (nutritionEntry.food.carbPer100gInGrams * nutritionEntry.amountInGrams) / 100,
-      fatInGrams: (nutritionEntry.food.fatPer100gInGrams * nutritionEntry.amountInGrams) / 100,
-      proteinInGrams: (nutritionEntry.food.proteinPer100gInGrams * nutritionEntry.amountInGrams) / 100,
+      carbsInGrams: (nutritionEntry.food.carbPer100gInGrams * nutritionEntry.amountInGrams) / 100,
+      fatsInGrams: (nutritionEntry.food.fatPer100gInGrams * nutritionEntry.amountInGrams) / 100,
+      proteinsInGrams: (nutritionEntry.food.proteinPer100gInGrams * nutritionEntry.amountInGrams) / 100,
     };
   }
 }

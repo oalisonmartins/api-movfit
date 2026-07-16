@@ -38,7 +38,9 @@ export class GetHydrationLogUsecase {
       entries: hydrationEntries.map((entry) => ({
         id: entry.id,
         amountInMl: entry.amountInMl,
-        time: entry.createdAt.toLocaleTimeString("pt-BR", { timeZone: timezone }),
+        time: entry.consumedAt.toLocaleTimeString("pt-BR", {
+          timeZone: timezone,
+        }),
       })),
     };
   }

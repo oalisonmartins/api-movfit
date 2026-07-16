@@ -31,7 +31,7 @@ export class GetMePresenter {
           createdAt: profile.createdAt,
           updatedAt: profile.updatedAt,
         },
-        workoutPreference: {
+        workoutPreferences: {
           id: workoutPreferences.id,
           emphasizedMuscles: workoutPreferences.emphasizedMuscles,
           availableDaysPerWeek: workoutPreferences.availableDaysPerWeek,
@@ -40,7 +40,7 @@ export class GetMePresenter {
           createdAt: workoutPreferences.createdAt,
           updatedAt: workoutPreferences.updatedAt,
         },
-        dietPreference: {
+        dietPreferences: {
           id: dietPreferences.id,
           goal: dietPreferences.goal,
           generationType: dietPreferences.generationType,

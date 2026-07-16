@@ -9,6 +9,9 @@ import { RequestContextService } from "src/common/services/request-context.servi
 import { TransactionRunner } from "src/infra/database/contracts/transaction.contract";
 import { CreateDietInput, CreateDietOutput } from "src/modules/diet/http/types/create-diet.types";
 import { FoodRepository } from "src/modules/food/domain/repositories/food.repository";
+import { MacroTargetService } from "src/modules/macro-target/application/services/macro-target.service";
+import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository";
+import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository";
 
 import { DietPreferenceRepository } from "../../preference/domain/repositories/diet-preference.repository";
 
@@ -18,15 +21,22 @@ export class CreateDietUsecase {
     private readonly foodRepository: FoodRepository,
     private readonly requestContext: RequestContextService,
     private readonly transaction: TransactionRunner,
-    private readonly dietPreference: DietPreferenceRepository
+    private readonly dietPreferenceRepository: DietPreferenceRepository,
+    private readonly profileRepository: ProfileRepository,
+    private readonly workoutPreferenceRepository: WorkoutPreferenceRepository,
+    private readonly macroTarget: MacroTargetService
   ) {}
 
   async execute(input: CreateDietInput): Promise<CreateDietOutput> {
     const userId = this.requestContext.getUserId();
 
-    const dietPreference = await this.dietPreference.findOne(userId);
+    const profile = await this.profileRepository.findOne(userId);
+    const dietPreference = await this.dietPreferenceRepository.findOne(userId);
+    const workoutPreference = await this.workoutPreferenceRepository.findOne(userId);
 
-    if (!dietPreference) {
+    const isIncompleteAccount = !profile || !dietPreference || !workoutPreference;
+
+    if (isIncompleteAccount) {
       throw new ForbiddenException({
         message: "Complete sua conta para continuar.",
         code: "INCOMPLETE_ACCOUNT",
@@ -83,12 +93,12 @@ export class CreateDietUsecase {
 
       const mealTotalMacros = mealFoods.reduce(
         (total, food) => ({
-          calorieInKcal: total.calorieInKcal + (food.caloriePer100gInKcal * food.amountInGrams) / 100,
-          proteinInGrams: total.proteinInGrams + (food.proteinPer100gInGrams * food.amountInGrams) / 100,
-          carbInGrams: total.carbInGrams + (food.carbPer100gInGrams * food.amountInGrams) / 100,
-          fatInGrams: total.fatInGrams + (food.fatPer100gInGrams * food.amountInGrams) / 100,
+          caloriesInKcal: total.caloriesInKcal + (food.caloriePer100gInKcal * food.amountInGrams) / 100,
+          proteinsInGrams: total.proteinsInGrams + (food.proteinPer100gInGrams * food.amountInGrams) / 100,
+          carbsInGrams: total.carbsInGrams + (food.carbPer100gInGrams * food.amountInGrams) / 100,
+          fatsInGrams: total.fatsInGrams + (food.fatPer100gInGrams * food.amountInGrams) / 100,
         }),
-        { calorieInKcal: 0, proteinInGrams: 0, carbInGrams: 0, fatInGrams: 0 }
+        { caloriesInKcal: 0, proteinsInGrams: 0, carbsInGrams: 0, fatsInGrams: 0 }
       );
 
       return {
@@ -101,12 +111,12 @@ export class CreateDietUsecase {
 
     const dietTotalMacros = computedMeals.reduce(
       (total, meal) => ({
-        calorieInKcal: total.calorieInKcal + meal.totalMacros.calorieInKcal,
-        carbInGrams: total.carbInGrams + meal.totalMacros.carbInGrams,
-        fatInGrams: total.fatInGrams + meal.totalMacros.fatInGrams,
-        proteinInGrams: total.proteinInGrams + meal.totalMacros.proteinInGrams,
+        caloriesInKcal: total.caloriesInKcal + meal.totalMacros.caloriesInKcal,
+        carbsInGrams: total.carbsInGrams + meal.totalMacros.carbsInGrams,
+        fatsInGrams: total.fatsInGrams + meal.totalMacros.fatsInGrams,
+        proteinsInGrams: total.proteinsInGrams + meal.totalMacros.proteinsInGrams,
       }),
-      { calorieInKcal: 0, carbInGrams: 0, fatInGrams: 0, proteinInGrams: 0 }
+      { caloriesInKcal: 0, carbsInGrams: 0, fatsInGrams: 0, proteinsInGrams: 0 }
     );
 
     return await this.transaction.run(async (tx) => {
@@ -121,14 +131,17 @@ export class CreateDietUsecase {
         });
       }
 
+      const { macroTarget } = await this.macroTarget.getOrCalculate(userId, profile, dietPreference, workoutPreference);
+
       const createdDiet = await tx.diet.create({
         data: {
           userId,
+          macroTargetId: macroTarget.id,
           goal: dietGoal,
-          totalCalorieInKcal: dietTotalMacros.calorieInKcal,
-          totalCarbInGrams: dietTotalMacros.carbInGrams,
-          totalFatInGrams: dietTotalMacros.fatInGrams,
-          totalProteinInGrams: dietTotalMacros.proteinInGrams,
+          totalCaloriesInKcal: dietTotalMacros.caloriesInKcal,
+          totalCarbsInGrams: dietTotalMacros.carbsInGrams,
+          totalFatsInGrams: dietTotalMacros.fatsInGrams,
+          totalProteinsInGrams: dietTotalMacros.proteinsInGrams,
           isActive: true,
         },
       });
@@ -157,10 +170,10 @@ export class CreateDietUsecase {
       return {
         id: createdDiet.id,
         goal: createdDiet.goal,
-        totalCalorieInKcal: createdDiet.totalCalorieInKcal,
-        totalProteinInGrams: createdDiet.totalProteinInGrams,
-        totalCarbInGrams: createdDiet.totalCarbInGrams,
-        totalFatInGrams: createdDiet.totalFatInGrams,
+        totalCaloriesInKcal: createdDiet.totalCaloriesInKcal,
+        totalProteinsInGrams: createdDiet.totalProteinsInGrams,
+        totalCarbsInGrams: createdDiet.totalCarbsInGrams,
+        totalFatsInGrams: createdDiet.totalFatsInGrams,
       };
     });
   }

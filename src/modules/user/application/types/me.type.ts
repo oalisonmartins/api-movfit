@@ -22,7 +22,7 @@ export type GetMeOutput = {
       createdAt: Date;
       updatedAt: Date;
     };
-    workoutPreference: {
+    workoutPreferences: {
       id: string;
       emphasizedMuscles: EmphasizedMuscle[];
       availableDaysPerWeek: number;
@@ -31,7 +31,7 @@ export type GetMeOutput = {
       createdAt: Date;
       updatedAt: Date;
     };
-    dietPreference: {
+    dietPreferences: {
       id: string;
       goal: DietGoal;
       generationType: GenerationType;

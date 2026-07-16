@@ -1,6 +1,6 @@
 export type NutritionMacros = {
-  calorieInKcal: number;
-  proteinInGrams: number;
-  fatInGrams: number;
-  carbInGrams: number;
+  caloriesInKcal: number;
+  proteinsInGrams: number;
+  fatsInGrams: number;
+  carbsInGrams: number;
 };
