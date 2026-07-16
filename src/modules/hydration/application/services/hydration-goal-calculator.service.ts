@@ -1,5 +1,4 @@
 import { Injectable } from '@nestjs/common'
-import { calculateAge } from 'src/common/helpers'
 import { HydrationDataProvider } from 'src/modules/hydration/domain/providers/hydration-data.provider'
 
 @Injectable()
@@ -12,26 +11,29 @@ export class HydrationGoalCalculator {
 
     const basalHydration = this.calculateBasalHydration(weightInKg, birthDate)
 
-    const exerciseHydration = this.calculateExerciseHydration(
-      availableDaysPerWeek,
-      availableTimePerDayInSeconds,
-    )
+    const exerciseHydration = this.calculateExerciseHydration(availableDaysPerWeek, availableTimePerDayInSeconds)
 
     return Math.round(basalHydration + exerciseHydration)
   }
 
+  private calculateAge(birthDate: Date) {
+    const today = new Date()
+
+    today.setUTCHours(0, 0, 0, 0)
+    birthDate.setUTCHours(0, 0, 0, 0)
+
+    return today.getUTCFullYear() - birthDate.getUTCFullYear()
+  }
+
   private calculateBasalHydration(weightInKg: number, birthDate: Date) {
-    const age = calculateAge(birthDate)
+    const age = this.calculateAge(birthDate)
 
     const mlPerKg = age >= 55 ? 30 : 35
 
     return weightInKg * mlPerKg
   }
 
-  private calculateExerciseHydration(
-    availableDaysPerWeek: number,
-    availableTimePerDayInSeconds: number,
-  ) {
+  private calculateExerciseHydration(availableDaysPerWeek: number, availableTimePerDayInSeconds: number) {
     const minutesPerDay = (availableDaysPerWeek * availableTimePerDayInSeconds) / 60 / 7
 
     const hydrationPerMinute = 600 / 60 // 600 mL/h

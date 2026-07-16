@@ -1,11 +1,11 @@
-export type ErrorResponse = {
+export interface ErrorResponse {
   status: number
   error: string
   message: string
   code: string
 }
 
-export type PayloadErrorResponse = {
+export interface PayloadErrorResponse {
   code: string
   message: string
 }
