@@ -1,42 +1,14 @@
-import type { DietGoal } from 'src/modules/diet/domain/enums/diet-goal.enum'
-import type { GenerationType } from 'src/modules/diet/domain/enums/generation-type.enum'
-import type { BiologicalSex } from 'src/modules/onboarding/domain/enums/biological-sexes.enum'
-import type { EmphasizedMuscle } from 'src/modules/onboarding/domain/enums/emphasized-muscles.enum'
-import type { FitnessLevel } from 'src/modules/onboarding/domain/enums/fitness-levels.enum'
-import type { WorkoutGoal } from 'src/modules/workout/workout-preference/domain/enums/workout-goal.enum'
+import { DietPreference } from "src/modules/diet/diet-preference/domain/entities/diet-preference.entity"
+import { Profile } from "src/modules/profile/domain/entities/profile.entity"
+import { WorkoutPreference } from "src/modules/workout/workout-preference/domain/entities/workout-preference.entity"
 
-export type GetMeOutput = {
+export interface GetMeResponse {
   user: {
     id: string
     name: string
     email: string
-    profile: {
-      id: string
-      biologicalSex: BiologicalSex
-      birthDate: Date
-      heightInCm: number
-      weightInKg: number
-      targetWeightInKg: number
-      fitnessLevel: FitnessLevel
-      timezone: string
-      createdAt: Date
-      updatedAt: Date
-    }
-    workoutPreferences: {
-      id: string
-      emphasizedMuscles: EmphasizedMuscle[]
-      availableDaysPerWeek: number
-      availableTimePerDayInSeconds: number
-      goal: WorkoutGoal
-      createdAt: Date
-      updatedAt: Date
-    }
-    dietPreferences: {
-      id: string
-      goal: DietGoal
-      generationType: GenerationType
-      createdAt: Date
-      updatedAt: Date
-    }
+    profile: Omit<Profile, "userId">
+    workoutPreferences: Omit<WorkoutPreference, "userId">
+    dietPreferences: Omit<DietPreference, "userId">
   }
 }

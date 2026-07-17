@@ -1,9 +1,9 @@
-import { Module } from "@nestjs/common";
-import { RequestContextService } from "src/common/services/request-context.service";
-import { GetWorkoutPreferencesUsecase } from "src/modules/workout/workout-preference/application/usecases/get-workout-preferences.usecase";
-import { WorkoutPreferenceController } from "src/modules/workout/workout-preference/http/workout-preference.controller";
+import { Module } from "@nestjs/common"
+import { RequestContextService } from "src/common/services/request-context.service"
+import { GetWorkoutPreferencesUsecase } from "src/modules/workout/workout-preference/application/usecases/get-workout-preferences.usecase"
+import { WorkoutPreferenceController } from "src/modules/workout/workout-preference/http/workout-preference.controller"
 
-import { WorkoutModule } from "../workout.module";
+import { WorkoutModule } from "../workout.module"
 
 @Module({
   imports: [WorkoutModule],

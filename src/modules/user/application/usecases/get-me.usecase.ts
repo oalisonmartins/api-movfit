@@ -1,15 +1,15 @@
-import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common'
-import { RequestContextService } from 'src/common/services/request-context.service'
-import { DietPreferenceRepository } from 'src/modules/diet/diet-preference/domain/repositories/diet-preference.repository'
-import { ProfileRepository } from 'src/modules/profile/domain/repositories/profile.repository'
-import { WorkoutPreferenceRepository } from 'src/modules/workout/workout-preference/domain/repositories/workout-preference.repository'
+import { ForbiddenException, Injectable, NotFoundException } from "@nestjs/common"
+import { RequestContextService } from "src/common/services/request-context.service"
+import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
+import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
+import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
 
-import { UserRepository } from '../../domain/repositories/user.repository'
-import { GetMePresenter } from '../../http/presenters/get-me.presenter'
-import { GetMeOutput } from '../types/me.type'
+import { UserRepository } from "../../domain/repositories/user.repository"
+import { GetMePresenter } from "../../http/presenters/get-me.presenter"
+import { GetMeResponse } from "../types/me.type"
 
 @Injectable()
-export class GetMeUsecase {
+export class GetMeUseCase {
   constructor(
     private readonly requestContext: RequestContextService,
     private readonly userRepository: UserRepository,
@@ -18,15 +18,15 @@ export class GetMeUsecase {
     private readonly dietPreferenceRepository: DietPreferenceRepository,
   ) {}
 
-  async execute(): Promise<GetMeOutput> {
+  async execute(): Promise<GetMeResponse> {
     const userId = this.requestContext.getUserId()
 
     const user = await this.userRepository.findOneById(userId)
 
     if (!user) {
       throw new NotFoundException({
-        message: 'Nenhum usuário encontrado.',
-        code: 'USER_NOT_FOUND',
+        message: "Nenhum usuário encontrado.",
+        code: "USER_NOT_FOUND",
       })
     }
 
@@ -40,8 +40,8 @@ export class GetMeUsecase {
 
     if (!isCompleteAccount) {
       throw new ForbiddenException({
-        message: 'Complete sua conta para continuar.',
-        code: 'INCOMPLETE_ACCOUNT',
+        message: "Complete sua conta para continuar.",
+        code: "INCOMPLETE_ACCOUNT",
       })
     }
 

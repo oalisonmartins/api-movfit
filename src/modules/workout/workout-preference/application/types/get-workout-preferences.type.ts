@@ -1,5 +1,5 @@
-import type { WorkoutPreference } from "../../domain/entities/workout-preference.entity";
+import type { WorkoutPreference } from "../../domain/entities/workout-preference.entity"
 
-export interface GetWorkoutPreferencesOutput {
-  workoutPreferences: Omit<WorkoutPreference, "userId">;
+export interface GetWorkoutPreferencesResponse {
+  workoutPreferences: WorkoutPreference
 }

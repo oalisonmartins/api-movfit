@@ -1,38 +1,48 @@
-import { Injectable, NotFoundException } from '@nestjs/common'
-import { RequestContextService } from 'src/common/services/request-context.service'
+import { ForbiddenException, Injectable } from "@nestjs/common"
+import { RequestContextService } from "src/common/services/request-context.service"
 import {
-  UpdateDietPreferenceInput,
-  UpdateDietPreferenceOutput,
-} from 'src/modules/diet/diet-preference/application/types/update-diet-preferences.types'
-import { DietPreferenceRepository } from 'src/modules/diet/diet-preference/domain/repositories/diet-preference.repository'
+  UpdateDietPreferenceRequest,
+  UpdateDietPreferenceResponse,
+} from "src/modules/diet/diet-preference/application/types/update-diet-preferences.types"
+import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
 
 @Injectable()
-export class UpdateDietPreferencesUsecase {
+export class UpdateDietPreferencesUseCase {
   constructor(
     private readonly dietPreferenceRepository: DietPreferenceRepository,
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(input: UpdateDietPreferenceInput): Promise<UpdateDietPreferenceOutput> {
+  async execute(data: UpdateDietPreferenceRequest): Promise<UpdateDietPreferenceResponse> {
     const userId = this.requestContext.getUserId()
 
-    const dietPreference = await this.dietPreferenceRepository.findOne(userId)
+    const dietPreferences = await this.dietPreferenceRepository.findOne(userId)
 
-    if (!dietPreference) {
-      throw new NotFoundException({
-        message: 'Nenhuma preferência alimentar encontrada.',
-        code: 'DIET_PREFERENCE_NOT_FOUND',
+    if (!dietPreferences) {
+      throw new ForbiddenException({
+        message: "Complete sua conta para continuar.",
+        code: "INCOMPLETE_ACCOUNT",
       })
     }
 
-    const updatedDietPreferences = await this.dietPreferenceRepository.update(userId, input)
+    const updatedDietPreferences = await this.dietPreferenceRepository.update(userId, {
+      allergies: data.allergies,
+      dietType: data.dietType,
+      generationType: data.generationType,
+      goal: data.goal,
+      mealsPerDay: data.mealsPerDay,
+      restrictions: data.restrictions,
+    })
 
     return {
       dietPreferences: {
         id: updatedDietPreferences.id,
         goal: updatedDietPreferences.goal,
         generationType: updatedDietPreferences.generationType,
-        updatedAt: updatedDietPreferences.updatedAt,
+        allergies: updatedDietPreferences.allergies,
+        dietType: updatedDietPreferences.dietType,
+        mealsPerDay: updatedDietPreferences.mealsPerDay,
+        restrictions: updatedDietPreferences.restrictions,
       },
     }
   }

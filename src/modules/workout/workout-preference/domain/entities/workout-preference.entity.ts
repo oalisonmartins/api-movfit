@@ -1,13 +1,17 @@
-import type { EmphasizedMuscle } from 'src/modules/onboarding/domain/enums/emphasized-muscles.enum'
-import type { WorkoutGoal } from 'src/modules/workout/workout-preference/domain/enums/workout-goal.enum'
+import type { EmphasizedMuscle } from "src/modules/workout/workout-preference/domain/enums/emphasized-muscle.enum"
+import type { WorkoutGoal } from "src/modules/workout/workout-preference/domain/enums/workout-goal.enum"
+import { ExperienceLevel } from "../enums/experience-level.enum"
+import { SessionsDuration } from "../enums/sessions-duration.enum"
 
 export class WorkoutPreference {
-  readonly id: string
-  readonly userId: string
-  readonly availableDaysPerWeek: number
-  readonly availableTimePerDayInSeconds: number
-  readonly emphasizedMuscles: EmphasizedMuscle[]
-  readonly goal: WorkoutGoal
-  readonly createdAt: Date
-  readonly updatedAt: Date
+  id: string
+  userId: string
+  experienceLevel: ExperienceLevel
+  sessionsDuration: SessionsDuration
+  availableDaysPerWeek: number
+  availableTimePerDayInSeconds: number
+  emphasizedMuscles: EmphasizedMuscle[]
+  goal: WorkoutGoal
+  createdAt: Date
+  updatedAt: Date
 }

@@ -1,25 +1,19 @@
-import { BiologicalSex } from '../../domain/enums/biological-sexes.enum'
-import { FitnessLevel } from '../../domain/enums/fitness-levels.enum'
+import { Profile } from "src/modules/profile/domain/entities/profile.entity"
+import { ActivityLevel } from "src/modules/profile/domain/enums/activity-level.enum"
+import { UnitSystem } from "src/modules/profile/domain/enums/unit-system.enum"
+import { BiologicalSex } from "../../../profile/domain/enums/biological-sex.enum"
 
 export interface SetPersonalInfosRequest {
   biologicalSex: BiologicalSex
+  unitSystem: UnitSystem
   birthDate: Date
   heightInCm: number
-  weightInKg: number
-  targetWeightInKg: number
+  currentWeightInKg: number
+  targetWeightInKg?: number
+  activityLevel: ActivityLevel
   timezone: string
-  fitnessLevel: FitnessLevel
 }
 
 export interface SetPersonalInfosResponse {
-  personalInfos: {
-    id: string
-    birthDate: Date
-    heightInCm: number
-    weightInKg: number
-    targetWeightInKg: number
-    timezone: string
-    fitnessLevel: FitnessLevel
-    biologicalSex: BiologicalSex
-  }
+  personalInfos: Profile
 }

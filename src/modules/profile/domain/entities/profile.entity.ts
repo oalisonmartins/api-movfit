@@ -1,15 +1,17 @@
-import type { BiologicalSex } from 'src/modules/onboarding/domain/enums/biological-sexes.enum'
-import type { FitnessLevel } from 'src/modules/onboarding/domain/enums/fitness-levels.enum'
+import type { BiologicalSex } from "src/modules/profile/domain/enums/biological-sex.enum"
+import { ActivityLevel } from "../enums/activity-level.enum"
+import { UnitSystem } from "../enums/unit-system.enum"
 
 export class Profile {
-  readonly id: string
-  readonly weightInKg: number
-  readonly fitnessLevel: FitnessLevel
-  readonly targetWeightInKg: number
-  readonly heightInCm: number
-  readonly biologicalSex: BiologicalSex
-  readonly timezone: string
-  readonly birthDate: Date
-  readonly createdAt: Date
-  readonly updatedAt: Date
+  id: string
+  activityLevel: ActivityLevel
+  unitSystem: UnitSystem
+  currentWeightInKg: number
+  targetWeightInKg: number | null
+  heightInCm: number
+  biologicalSex: BiologicalSex
+  timezone: string
+  birthDate: Date
+  createdAt: Date
+  updatedAt: Date
 }

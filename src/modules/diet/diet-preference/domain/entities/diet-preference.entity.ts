@@ -1,11 +1,16 @@
-import type { DietGoal } from 'src/modules/diet/domain/enums/diet-goal.enum'
-import type { GenerationType } from 'src/modules/diet/domain/enums/generation-type.enum'
+import type { DietGoal } from "src/modules/diet/domain/enums/diet-goal.enum"
+import type { GenerationType } from "src/modules/diet/domain/enums/generation-type.enum"
+import { DietType } from "../enums/diet-type.enum"
 
 export class DietPreference {
-  readonly id: string
-  readonly userId: string
-  readonly goal: DietGoal
-  readonly generationType: GenerationType
-  readonly createdAt: Date
-  readonly updatedAt: Date
+  id: string
+  userId: string
+  goal: DietGoal
+  generationType: GenerationType
+  dietType: DietType
+  allergies: string[]
+  restrictions: string[]
+  mealsPerDay: number
+  createdAt: Date
+  updatedAt: Date
 }

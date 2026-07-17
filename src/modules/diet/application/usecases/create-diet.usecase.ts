@@ -4,16 +4,16 @@ import {
   ForbiddenException,
   Injectable,
   NotFoundException,
-} from '@nestjs/common'
-import { RequestContextService } from 'src/common/services/request-context.service'
-import { TransactionRunner } from 'src/infra/database/contracts/transaction.contract'
-import { CreateDietInput, CreateDietOutput } from 'src/modules/diet/http/types/create-diet.types'
-import { FoodRepository } from 'src/modules/food/domain/repositories/food.repository'
-import { MacroTargetService } from 'src/modules/macro-target/application/services/macro-target.service'
-import { ProfileRepository } from 'src/modules/profile/domain/repositories/profile.repository'
-import { WorkoutPreferenceRepository } from 'src/modules/workout/workout-preference/domain/repositories/workout-preference.repository'
+} from "@nestjs/common"
+import { RequestContextService } from "src/common/services/request-context.service"
+import { TransactionRunner } from "src/infra/database/contracts/transaction.contract"
+import { CreateDietInput, CreateDietOutput } from "src/modules/diet/http/types/create-diet.types"
+import { FoodRepository } from "src/modules/food/domain/repositories/food.repository"
+import { MacroTargetService } from "src/modules/macro-target/application/services/macro-target.service"
+import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
+import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
 
-import { DietPreferenceRepository } from '../../diet-preference/domain/repositories/diet-preference.repository'
+import { DietPreferenceRepository } from "../../diet-preference/domain/repositories/diet-preference.repository"
 
 @Injectable()
 export class CreateDietUsecase {
@@ -38,15 +38,15 @@ export class CreateDietUsecase {
 
     if (isIncompleteAccount) {
       throw new ForbiddenException({
-        message: 'Complete sua conta para continuar.',
-        code: 'INCOMPLETE_ACCOUNT',
+        message: "Complete sua conta para continuar.",
+        code: "INCOMPLETE_ACCOUNT",
       })
     }
 
-    if (dietPreference.generationType !== 'MANUAL') {
+    if (dietPreference.generationType !== "MANUAL") {
       throw new BadRequestException({
-        message: 'Troque para a geração de dietas manual ou gere uma automática.',
-        code: 'INVALID_GENERATION_TYPE',
+        message: "Troque para a geração de dietas manual ou gere uma automática.",
+        code: "INVALID_GENERATION_TYPE",
       })
     }
 
@@ -59,8 +59,8 @@ export class CreateDietUsecase {
 
     if (mealsScheduleTimeSet.size !== mealsScheduleTime.length) {
       throw new ConflictException({
-        message: 'Já existe uma refeição nesse horário',
-        code: 'MEAL_TIME_CONFLICT',
+        message: "Já existe uma refeição nesse horário",
+        code: "MEAL_TIME_CONFLICT",
       })
     }
 
@@ -83,10 +83,10 @@ export class CreateDietUsecase {
 
         return {
           foodId: food.id,
-          caloriePer100gInKcal: food.caloriePer100gInKcal,
-          proteinPer100gInGrams: food.proteinPer100gInGrams,
-          carbPer100gInGrams: food.carbPer100gInGrams,
-          fatPer100gInGrams: food.fatPer100gInGrams,
+          caloriePer100gInKcal: food.caloriesPer100gInKcal,
+          proteinPer100gInGrams: food.proteinsPer100gInGrams,
+          carbPer100gInGrams: food.carbsPer100gInGrams,
+          fatPer100gInGrams: food.fatsPer100gInGrams,
           amountInGrams: dietMealFood.amountInGrams,
         }
       })

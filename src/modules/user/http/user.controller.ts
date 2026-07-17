@@ -1,16 +1,16 @@
-import { Controller, Get } from "@nestjs/common";
-import { ApiOkResponse } from "@nestjs/swagger";
+import { Controller, Get } from "@nestjs/common"
+import { ApiOkResponse } from "@nestjs/swagger"
 
-import { GetMeUsecase } from "../application/usecases/get-me.usecase";
-import { GetMeResponseDto } from "./dtos/get-me.dto";
+import { GetMeUseCase } from "../application/usecases/get-me.usecase"
+import { GetMeResponseDto } from "./dtos/get-me.dto"
 
 @Controller("users")
 export class UserController {
-  constructor(private readonly getMeUsecase: GetMeUsecase) {}
+  constructor(private readonly getMeUseCase: GetMeUseCase) {}
 
   @ApiOkResponse({ type: GetMeResponseDto })
   @Get("me")
   getMe() {
-    return this.getMeUsecase.execute();
+    return this.getMeUseCase.execute()
   }
 }

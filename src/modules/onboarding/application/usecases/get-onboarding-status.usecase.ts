@@ -1,15 +1,15 @@
-import { Injectable } from '@nestjs/common'
-import { RequestContextService } from 'src/common/services/request-context.service'
-import { DietPreferenceRepository } from 'src/modules/diet/diet-preference/domain/repositories/diet-preference.repository'
-import { ProfileRepository } from 'src/modules/profile/domain/repositories/profile.repository'
-import { UserRepository } from 'src/modules/user/domain/repositories/user.repository'
-import { WorkoutPreferenceRepository } from 'src/modules/workout/workout-preference/domain/repositories/workout-preference.repository'
+import { Injectable } from "@nestjs/common"
+import { RequestContextService } from "src/common/services/request-context.service"
+import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
+import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
+import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
+import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
 
-import { OnboardingService } from '../services/onboarding.service'
-import { OnboardingStatusResponse } from '../types/onboarding-status.type'
+import { OnboardingService } from "../services/onboarding.service"
+import { OnboardingStatusResponse } from "../types/onboarding-status.type"
 
 @Injectable()
-export class GetOnboardingStatusUsecase {
+export class GetOnboardingStatusUseCase {
   constructor(
     private readonly userRepository: UserRepository,
     private readonly profileRepository: ProfileRepository,

@@ -1,28 +1,43 @@
-import { Injectable } from "@nestjs/common";
-import { RequestContextService } from "src/common/services/request-context.service";
-import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository";
-import { UpdateProfileInput, UpdateProfileOutput } from "src/modules/profile/application/types/update-profile.type";
+import { Injectable } from "@nestjs/common"
+import { RequestContextService } from "src/common/services/request-context.service"
+import { UpdateProfileRequest, UpdateProfileResponse } from "src/modules/profile/application/types/update-profile.type"
+import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
 
 @Injectable()
-export class UpdateProfileUsecase {
+export class UpdateProfileUseCase {
   constructor(
     private readonly profileRepository: ProfileRepository,
-    private readonly requestContext: RequestContextService
+    private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(input: UpdateProfileInput): Promise<UpdateProfileOutput> {
-    const userId = this.requestContext.getUserId();
+  async execute(data: UpdateProfileRequest): Promise<UpdateProfileResponse> {
+    const userId = this.requestContext.getUserId()
 
-    const updatedProfile = await this.profileRepository.update(userId, input);
+    const updatedProfile = await this.profileRepository.update(userId, {
+      heightInCm: data.heightInCm,
+      targetWeightInKg: data.targetWeightInKg,
+      currentWeightInKg: data.currentWeightInKg,
+      activityLevel: data.activityLevel,
+      biologicalSex: data.biologicalSex,
+      birthDate: data.birthDate,
+      timezone: data.timezone,
+      unitSystem: data.unitSystem,
+    })
 
     return {
       profile: {
         id: updatedProfile.id,
         heightInCm: updatedProfile.heightInCm,
         targetWeightInKg: updatedProfile.targetWeightInKg,
-        weightInKg: updatedProfile.weightInKg,
-        fitnessLeveL: updatedProfile.fitnessLevel,
+        currentWeightInKg: updatedProfile.currentWeightInKg,
+        activityLevel: updatedProfile.activityLevel,
+        biologicalSex: updatedProfile.biologicalSex,
+        birthDate: updatedProfile.birthDate,
+        timezone: updatedProfile.timezone,
+        unitSystem: updatedProfile.unitSystem,
+        createdAt: updatedProfile.createdAt,
+        updatedAt: updatedProfile.updatedAt,
       },
-    };
+    }
   }
 }

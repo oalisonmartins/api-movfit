@@ -1,11 +1,11 @@
-import { Injectable } from '@nestjs/common'
-import { DietPreference } from 'src/modules/diet/diet-preference/domain/entities/diet-preference.entity'
-import { DietGoal } from 'src/modules/diet/domain/enums/diet-goal.enum'
-import { BiologicalSex } from 'src/modules/onboarding/domain/enums/biological-sexes.enum'
-import { Profile } from 'src/modules/profile/domain/entities/profile.entity'
-import { WorkoutPreference } from 'src/modules/workout/workout-preference/domain/entities/workout-preference.entity'
+import { Injectable } from "@nestjs/common"
+import type { DietPreference } from "src/modules/diet/diet-preference/domain/entities/diet-preference.entity"
+import type { DietGoal } from "src/modules/diet/domain/enums/diet-goal.enum"
+import type { Profile } from "src/modules/profile/domain/entities/profile.entity"
+import type { BiologicalSex } from "src/modules/profile/domain/enums/biological-sex.enum"
+import type { WorkoutPreference } from "src/modules/workout/workout-preference/domain/entities/workout-preference.entity"
 
-import { MacroTargetRepository } from '../../domain/repositories/macro-target.repository'
+import { MacroTargetRepository } from "../../domain/repositories/macro-target.repository"
 
 interface GetOrCreateMacroTargetOutput {
   macroTarget: {
@@ -43,7 +43,7 @@ export class MacroTargetService {
 
     const age = this.calculateAge(profile.birthDate)
 
-    const tmb = this.calculateTmb(profile.weightInKg, profile.heightInCm, age, profile.biologicalSex)
+    const tmb = this.calculateTmb(profile.currentWeightInKg, profile.heightInCm, age, profile.biologicalSex)
 
     const adjustedTdee = this.calculateTdee(workoutPreference.availableDaysPerWeek, tmb, dietPreference.goal)
 
@@ -76,12 +76,12 @@ export class MacroTargetService {
     return today.getUTCFullYear() - birthDate.getUTCFullYear()
   }
 
-  private calculateTmb(weightInKg: number, heightInCm: number, age: number, biologicalSex: BiologicalSex) {
-    if (biologicalSex === 'MALE') {
-      return 10 * weightInKg + 6.25 * heightInCm - 5 * age + 5
+  private calculateTmb(currentWeightInKg: number, heightInCm: number, age: number, biologicalSex: BiologicalSex) {
+    if (biologicalSex === "MALE") {
+      return 10 * currentWeightInKg + 6.25 * heightInCm - 5 * age + 5
     }
 
-    return 10 * weightInKg + 6.25 * heightInCm - 5 * age - 161
+    return 10 * currentWeightInKg + 6.25 * heightInCm - 5 * age - 161
   }
 
   private calculateTdee(availableDaysPerWeek: number, tmb: number, dietGoal: DietGoal) {

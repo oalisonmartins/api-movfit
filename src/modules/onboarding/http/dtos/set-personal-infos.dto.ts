@@ -1,8 +1,10 @@
-import { IsDate, IsEnum, IsInt, IsString, IsTimeZone } from 'class-validator'
-import { TransformDate } from 'src/common/decorators/transform-date.decorator'
-import { SetPersonalInfosRequest, SetPersonalInfosResponse } from '../../application/types/set-personal-infos.type'
-import { BIOLOGICAL_SEXES, type BiologicalSex } from '../../domain/enums/biological-sexes.enum'
-import { FITNESS_LEVELS, type FitnessLevel } from '../../domain/enums/fitness-levels.enum'
+import { IsDate, IsEnum, IsInt, IsString, IsTimeZone } from "class-validator"
+import { TransformDate } from "src/common/decorators/transform-date.decorator"
+import { Profile } from "src/modules/profile/domain/entities/profile.entity"
+import { ACTIVITY_LEVELS, type ActivityLevel } from "src/modules/profile/domain/enums/activity-level.enum"
+import { UNIT_SYSTEMS, type UnitSystem } from "src/modules/profile/domain/enums/unit-system.enum"
+import { BIOLOGICAL_SEXES, type BiologicalSex } from "../../../profile/domain/enums/biological-sex.enum"
+import { SetPersonalInfosRequest, SetPersonalInfosResponse } from "../../application/types/set-personal-infos.type"
 
 export class SetPersonalInfosRequestDto implements SetPersonalInfosRequest {
   @IsEnum(BIOLOGICAL_SEXES)
@@ -12,8 +14,13 @@ export class SetPersonalInfosRequestDto implements SetPersonalInfosRequest {
   @TransformDate()
   birthDate: Date
 
-  @IsEnum(FITNESS_LEVELS)
-  fitnessLevel: FitnessLevel
+  @IsEnum(ACTIVITY_LEVELS)
+  activityLevel: ActivityLevel
+
+  currentWeightInKg: number
+
+  @IsEnum(UNIT_SYSTEMS)
+  unitSystem: UnitSystem
 
   @IsInt()
   heightInCm: number
@@ -30,14 +37,5 @@ export class SetPersonalInfosRequestDto implements SetPersonalInfosRequest {
 }
 
 export class SetPersonalInfosResponseDto implements SetPersonalInfosResponse {
-  personalInfos: {
-    id: string
-    birthDate: Date
-    heightInCm: number
-    weightInKg: number
-    targetWeightInKg: number
-    timezone: string
-    fitnessLevel: FitnessLevel
-    biologicalSex: BiologicalSex
-  }
+  personalInfos: Profile
 }

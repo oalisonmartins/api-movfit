@@ -1,12 +1,12 @@
-import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common'
-import { RequestContextService } from 'src/common/services/request-context.service'
-import { DietPreferenceRepository } from 'src/modules/diet/diet-preference/domain/repositories/diet-preference.repository'
-import { ProfileRepository } from 'src/modules/profile/domain/repositories/profile.repository'
-import { UserRepository } from 'src/modules/user/domain/repositories/user.repository'
-import { WorkoutPreferenceRepository } from 'src/modules/workout/workout-preference/domain/repositories/workout-preference.repository'
+import { ForbiddenException, Injectable, NotFoundException } from "@nestjs/common"
+import { RequestContextService } from "src/common/services/request-context.service"
+import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
+import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
+import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
+import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
 
 @Injectable()
-export class CompleteOnboardingUsecase {
+export class CompleteOnboardingUseCase {
   constructor(
     private readonly userRepository: UserRepository,
     private readonly profileRepository: ProfileRepository,
@@ -21,8 +21,8 @@ export class CompleteOnboardingUsecase {
 
     if (!user) {
       throw new NotFoundException({
-        message: 'Usuário não encontrado.',
-        code: 'USER_NOT_FOUND',
+        message: "Usuário não encontrado.",
+        code: "USER_NOT_FOUND",
       })
     }
 
@@ -42,8 +42,8 @@ export class CompleteOnboardingUsecase {
 
     if (hasUserFilledoutAllOnboardingSteps) {
       throw new ForbiddenException({
-        message: 'Preencha todas as etapas do onboarding antes de finalizar.',
-        code: 'UNFILLED_OUT_ONBOARDING_STEPS',
+        message: "Preencha todas as etapas do onboarding antes de finalizar.",
+        code: "UNFILLED_OUT_ONBOARDING_STEPS",
       })
     }
 

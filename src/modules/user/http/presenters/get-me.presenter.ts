@@ -1,9 +1,9 @@
-import type { DietPreference } from 'src/modules/diet/diet-preference/domain/entities/diet-preference.entity'
-import type { Profile } from 'src/modules/profile/domain/entities/profile.entity'
+import type { DietPreference } from "src/modules/diet/diet-preference/domain/entities/diet-preference.entity"
+import type { Profile } from "src/modules/profile/domain/entities/profile.entity"
 
-import type { WorkoutPreference } from '../../../workout/workout-preference/domain/entities/workout-preference.entity'
-import type { GetMeOutput } from '../../application/types/me.type'
-import type { User } from '../../domain/entities/user.entity'
+import type { WorkoutPreference } from "../../../workout/workout-preference/domain/entities/workout-preference.entity"
+import type { GetMeResponse } from "../../application/types/me.type"
+import type { User } from "../../domain/entities/user.entity"
 
 interface ToHttpPresenterData {
   user: User
@@ -13,7 +13,7 @@ interface ToHttpPresenterData {
 }
 
 export class GetMePresenter {
-  static toHttp({ dietPreferences, profile, user, workoutPreferences }: ToHttpPresenterData): GetMeOutput {
+  static toHttp({ dietPreferences, profile, user, workoutPreferences }: ToHttpPresenterData): GetMeResponse {
     return {
       user: {
         id: user.id,
@@ -21,18 +21,21 @@ export class GetMePresenter {
         name: user.name,
         profile: {
           id: profile.id,
+          activityLevel: profile.activityLevel,
+          unitSystem: profile.unitSystem,
           timezone: profile.timezone,
           biologicalSex: profile.biologicalSex,
           birthDate: profile.birthDate,
           heightInCm: profile.heightInCm,
-          fitnessLevel: profile.fitnessLevel,
           targetWeightInKg: profile.targetWeightInKg,
-          weightInKg: profile.weightInKg,
+          currentWeightInKg: profile.currentWeightInKg,
           createdAt: profile.createdAt,
           updatedAt: profile.updatedAt,
         },
         workoutPreferences: {
           id: workoutPreferences.id,
+          experienceLevel: workoutPreferences.experienceLevel,
+          sessionsDuration: workoutPreferences.sessionsDuration,
           emphasizedMuscles: workoutPreferences.emphasizedMuscles,
           availableDaysPerWeek: workoutPreferences.availableDaysPerWeek,
           availableTimePerDayInSeconds: workoutPreferences.availableTimePerDayInSeconds,
@@ -43,6 +46,10 @@ export class GetMePresenter {
         dietPreferences: {
           id: dietPreferences.id,
           goal: dietPreferences.goal,
+          allergies: dietPreferences.allergies,
+          dietType: dietPreferences.dietType,
+          mealsPerDay: dietPreferences.mealsPerDay,
+          restrictions: dietPreferences.restrictions,
           generationType: dietPreferences.generationType,
           createdAt: dietPreferences.createdAt,
           updatedAt: dietPreferences.updatedAt,

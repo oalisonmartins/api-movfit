@@ -1,18 +1,8 @@
-import { FitnessLevel } from 'src/modules/onboarding/domain/enums/fitness-levels.enum'
+import { SetPersonalInfosRequest } from "src/modules/onboarding/application/types/set-personal-infos.type"
+import { Profile } from "../../domain/entities/profile.entity"
 
-export type UpdateProfileInput = Partial<{
-  heightInCm: number
-  weightInKg: number
-  targetWeightInKg: number
-  fitnessLeveL: FitnessLevel
-}>
+export interface UpdateProfileRequest extends Partial<SetPersonalInfosRequest> {}
 
-export type UpdateProfileOutput = {
-  profile: {
-    id: string
-    heightInCm: number
-    weightInKg: number
-    targetWeightInKg: number
-    fitnessLeveL: FitnessLevel
-  }
+export interface UpdateProfileResponse {
+  profile: Profile
 }
