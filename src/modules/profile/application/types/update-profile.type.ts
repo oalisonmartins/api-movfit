@@ -1,7 +1,7 @@
-import { SetPersonalInfosRequest } from "src/modules/onboarding/application/types/set-personal-infos.type"
 import { Profile } from "../../domain/entities/profile.entity"
+import { CreateProfileRequest } from "./create-profile.type"
 
-export interface UpdateProfileRequest extends Partial<SetPersonalInfosRequest> {}
+export interface UpdateProfileRequest extends Partial<CreateProfileRequest> {}
 
 export interface UpdateProfileResponse {
   profile: Profile

@@ -4,6 +4,7 @@ import { UnitSystem } from "../enums/unit-system.enum"
 
 export class Profile {
   id: string
+  userId: string
   activityLevel: ActivityLevel
   unitSystem: UnitSystem
   currentWeightInKg: number

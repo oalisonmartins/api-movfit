@@ -26,9 +26,7 @@ export class CompleteOnboardingUseCase {
       })
     }
 
-    const hasUserAlreadyCompletedOnboarding = user.hasCompletedOnboarding
-
-    if (hasUserAlreadyCompletedOnboarding) {
+    if (user.hasCompletedOnboarding) {
       return
     }
 
@@ -38,12 +36,12 @@ export class CompleteOnboardingUseCase {
       this.workoutPreferenceRepository.findOne(userId),
     ])
 
-    const hasUserFilledoutAllOnboardingSteps = profile && dietPreferences && workoutPreferences
+    const hasUserCompletedAllOnboardingSteps = profile && dietPreferences && workoutPreferences
 
-    if (hasUserFilledoutAllOnboardingSteps) {
+    if (!hasUserCompletedAllOnboardingSteps) {
       throw new ForbiddenException({
         message: "Preencha todas as etapas do onboarding antes de finalizar.",
-        code: "UNFILLED_OUT_ONBOARDING_STEPS",
+        code: "INCOMPLETE_ONBOARDING_STEPS",
       })
     }
 

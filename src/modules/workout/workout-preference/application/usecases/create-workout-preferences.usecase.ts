@@ -1,24 +1,24 @@
 import { ConflictException, Injectable } from "@nestjs/common"
 import { RequestContextService } from "src/common/services/request-context.service"
-import {
-  SetWorkoutPreferencesRequest,
-  SetWorkoutPreferencesResponse,
-} from "src/modules/onboarding/application/types/set-workout-preferences.type"
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
+import {
+  CreateWorkoutPreferencesRequest,
+  CreateWorkoutPreferencesResponse,
+} from "../types/create-workout-preferences.type"
 
 @Injectable()
-export class SetWorkoutPreferencesUseCase {
+export class CreateWorkoutPreferencesUseCase {
   constructor(
     private readonly workoutPreferenceRepository: WorkoutPreferenceRepository,
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(data: SetWorkoutPreferencesRequest): Promise<SetWorkoutPreferencesResponse> {
+  async execute(data: CreateWorkoutPreferencesRequest): Promise<CreateWorkoutPreferencesResponse> {
     const userId = this.requestContext.getUserId()
 
-    const existingWorkoutPreferences = await this.workoutPreferenceRepository.findOne(userId)
+    const existentWorkoutPreferences = await this.workoutPreferenceRepository.findOne(userId)
 
-    if (existingWorkoutPreferences) {
+    if (existentWorkoutPreferences) {
       throw new ConflictException({
         message: "Você já tem preferências de treino definidas.",
         code: "WORKOUT_PREFERENCES_ALREADY_DEFINED",

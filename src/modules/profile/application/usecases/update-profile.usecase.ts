@@ -27,6 +27,7 @@ export class UpdateProfileUseCase {
     return {
       profile: {
         id: updatedProfile.id,
+        userId: updatedProfile.userId,
         heightInCm: updatedProfile.heightInCm,
         targetWeightInKg: updatedProfile.targetWeightInKg,
         currentWeightInKg: updatedProfile.currentWeightInKg,

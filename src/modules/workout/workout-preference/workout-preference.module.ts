@@ -4,10 +4,11 @@ import { GetWorkoutPreferencesUsecase } from "src/modules/workout/workout-prefer
 import { WorkoutPreferenceController } from "src/modules/workout/workout-preference/http/workout-preference.controller"
 
 import { WorkoutModule } from "../workout.module"
+import { CreateWorkoutPreferencesUseCase } from "./application/usecases/create-workout-preferences.usecase"
 
 @Module({
   imports: [WorkoutModule],
   controllers: [WorkoutPreferenceController],
-  providers: [GetWorkoutPreferencesUsecase, RequestContextService],
+  providers: [CreateWorkoutPreferencesUseCase, GetWorkoutPreferencesUsecase, RequestContextService],
 })
 export class WorkoutPreferenceModule {}

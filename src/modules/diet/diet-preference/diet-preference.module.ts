@@ -5,10 +5,16 @@ import { UpdateDietPreferencesUseCase } from "src/modules/diet/diet-preference/a
 import { DietPreferencesController } from "src/modules/diet/diet-preference/http/diet-preferences.controller"
 
 import { DietModule } from "../diet.module"
+import { CreateDietPreferencesUseCase } from "./application/usecases/create-diet-preferences.usecase"
 
 @Module({
   imports: [DietModule],
   controllers: [DietPreferencesController],
-  providers: [UpdateDietPreferencesUseCase, GetDietPreferencesUseCase, RequestContextService],
+  providers: [
+    CreateDietPreferencesUseCase,
+    UpdateDietPreferencesUseCase,
+    GetDietPreferencesUseCase,
+    RequestContextService,
+  ],
 })
 export class DietPreferenceModule {}

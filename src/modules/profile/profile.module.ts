@@ -5,11 +5,13 @@ import { UpdateProfileUseCase } from "src/modules/profile/application/usecases/u
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
 import { ProfileController } from "src/modules/profile/http/profile.controller"
 import { PrismaProfileRepository } from "src/modules/profile/infrastructure/repositories/prisma-profile.repository"
+import { CreateProfileUseCase } from "./application/usecases/create-profile.usecase"
 
 @Module({
   imports: [DatabaseModule],
   controllers: [ProfileController],
   providers: [
+    CreateProfileUseCase,
     UpdateProfileUseCase,
     RequestContextService,
     {

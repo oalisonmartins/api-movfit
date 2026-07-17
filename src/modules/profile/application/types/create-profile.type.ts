@@ -3,7 +3,7 @@ import { ActivityLevel } from "src/modules/profile/domain/enums/activity-level.e
 import { UnitSystem } from "src/modules/profile/domain/enums/unit-system.enum"
 import { BiologicalSex } from "../../../profile/domain/enums/biological-sex.enum"
 
-export interface SetPersonalInfosRequest {
+export interface CreateProfileRequest {
   biologicalSex: BiologicalSex
   unitSystem: UnitSystem
   birthDate: Date
@@ -14,6 +14,6 @@ export interface SetPersonalInfosRequest {
   timezone: string
 }
 
-export interface SetPersonalInfosResponse {
-  personalInfos: Profile
+export interface CreateProfileResponse {
+  profile: Profile
 }
