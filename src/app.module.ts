@@ -33,9 +33,7 @@ import { WorkoutPreferenceModule } from "./modules/workout/workout-preference/wo
   imports: [
     ClsModule.forRoot({
       global: true,
-      middleware: {
-        mount: true,
-      },
+      middleware: { mount: true },
     }),
     ThrottlerModule.forRoot([
       {
@@ -63,6 +61,7 @@ import { WorkoutPreferenceModule } from "./modules/workout/workout-preference/wo
     ]),
     ConfigModule.forRoot({
       isGlobal: true,
+      envFilePath: process.env.NODE_ENV ? `.env.${process.env.NODE_ENV}` : ".env",
     }),
     RedisModule.forRoot({
       type: "single",
