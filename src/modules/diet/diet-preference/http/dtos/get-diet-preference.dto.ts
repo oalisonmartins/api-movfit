@@ -1,6 +1,6 @@
-import type { GetDietPreferenceResponse } from "../../application/types/get-diet-preferences.type"
-import type { DietPreference } from "../../domain/entities/diet-preference.entity"
+import type { GetDietPreferenceResponse } from "../../application/types/get-diet-preference.type"
+import { DietPreferenceDto } from "./diet-preference.dto"
 
 export class GetDietPreferenceResponseDto implements GetDietPreferenceResponse {
-  dietPreferences: DietPreference
+  dietPreference: DietPreferenceDto
 }

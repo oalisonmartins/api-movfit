@@ -1,7 +1,7 @@
-import { Profile } from "src/modules/profile/domain/entities/profile.entity"
 import { ActivityLevel } from "src/modules/profile/domain/enums/activity-level.enum"
 import { UnitSystem } from "src/modules/profile/domain/enums/unit-system.enum"
 import { BiologicalSex } from "../../../profile/domain/enums/biological-sex.enum"
+import { ProfileHttpResponse } from "../../http/presenters/profile.presenter"
 
 export interface CreateProfileRequest {
   biologicalSex: BiologicalSex
@@ -15,5 +15,5 @@ export interface CreateProfileRequest {
 }
 
 export interface CreateProfileResponse {
-  profile: Profile
+  profile: ProfileHttpResponse
 }

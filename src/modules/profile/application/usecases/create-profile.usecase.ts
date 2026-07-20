@@ -1,6 +1,7 @@
 import { ConflictException, Injectable } from "@nestjs/common"
 import { RequestContextService } from "src/common/services/request-context.service"
 import { ProfileRepository } from "../../domain/repositories/profile.repository"
+import { ProfilePresenter } from "../../http/presenters/profile.presenter"
 import { CreateProfileRequest, CreateProfileResponse } from "../types/create-profile.type"
 
 @Injectable()
@@ -34,20 +35,7 @@ export class CreateProfileUseCase {
     })
 
     return {
-      profile: {
-        id: createdProfile.id,
-        userId: createdProfile.userId,
-        currentWeightInKg: createdProfile.currentWeightInKg,
-        targetWeightInKg: createdProfile.targetWeightInKg,
-        heightInCm: createdProfile.heightInCm,
-        biologicalSex: createdProfile.biologicalSex,
-        timezone: createdProfile.timezone,
-        unitSystem: createdProfile.unitSystem,
-        activityLevel: createdProfile.activityLevel,
-        birthDate: createdProfile.birthDate,
-        createdAt: createdProfile.createdAt,
-        updatedAt: createdProfile.updatedAt,
-      },
+      profile: ProfilePresenter.toHttp(createdProfile),
     }
   }
 }

@@ -2,6 +2,7 @@ import { Injectable } from "@nestjs/common"
 import { RequestContextService } from "src/common/services/request-context.service"
 import { UpdateProfileRequest, UpdateProfileResponse } from "src/modules/profile/application/types/update-profile.type"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
+import { ProfilePresenter } from "../../http/presenters/profile.presenter"
 
 @Injectable()
 export class UpdateProfileUseCase {
@@ -25,20 +26,7 @@ export class UpdateProfileUseCase {
     })
 
     return {
-      profile: {
-        id: updatedProfile.id,
-        userId: updatedProfile.userId,
-        heightInCm: updatedProfile.heightInCm,
-        targetWeightInKg: updatedProfile.targetWeightInKg,
-        currentWeightInKg: updatedProfile.currentWeightInKg,
-        activityLevel: updatedProfile.activityLevel,
-        biologicalSex: updatedProfile.biologicalSex,
-        birthDate: updatedProfile.birthDate,
-        timezone: updatedProfile.timezone,
-        unitSystem: updatedProfile.unitSystem,
-        createdAt: updatedProfile.createdAt,
-        updatedAt: updatedProfile.updatedAt,
-      },
+      profile: ProfilePresenter.toHttp(updatedProfile),
     }
   }
 }
