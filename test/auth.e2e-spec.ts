@@ -27,12 +27,14 @@ import { WorkoutPreferenceModule } from "../src/modules/workout/workout-preferen
 import { PrismaService } from '../src/infra/database/prisma/prisma.service'
 import { NestFastifyApplication, FastifyAdapter } from '@nestjs/platform-fastify'
 import { SignupInput } from 'src/modules/auth/application/types/signup.types'
+import { PasswordHasher } from 'src/modules/auth/domain/contracts/password-hasher.contract'
 
 dotenv.config({ path: ".env.test"})
 
 describe("AuthModule (e2e)", () => {
   let app: NestFastifyApplication
   let prismaService: PrismaService
+  let passwordHasher: PasswordHasher
 
   beforeAll(() => {
     execSync("cross-env DATABASE_URL=\"postgresql://neondb_owner:npg_M0hn4HGuxTfC@ep-crimson-voice-acd9rdp5-pooler.sa-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require\" pnpm dlx prisma migrate deploy")
@@ -83,6 +85,7 @@ describe("AuthModule (e2e)", () => {
     )
 
     prismaService = app.get<PrismaService>(PrismaService)
+    passwordHasher = app.get<PasswordHasher>(PasswordHasher)
 
     await app.init()
     await app.getHttpAdapter().getInstance().ready()
@@ -101,10 +104,25 @@ describe("AuthModule (e2e)", () => {
         password: "12345678aA@"
       }
 
+      const passwordHashMock = "password_hash"
+
+      jest.spyOn(prismaService.user, "create")
+      jest.spyOn(passwordHasher, "hash").mockResolvedValue(passwordHashMock)
+
       const signupUserResponse = await request(app.getHttpServer())
       .post("/auth/signup")
       .send(signupUserRequestDto)
       .expect(201)
+
+      expect(passwordHasher.hash).toHaveBeenCalledWith(signupUserRequestDto.password)
+
+      expect(prismaService.user.create).toHaveBeenCalledWith({
+        data: {
+          name: signupUserRequestDto.name,
+          email: signupUserRequestDto.email,
+          passwordHash: passwordHashMock
+        }
+      })
 
       expect(signupUserResponse.body).toEqual({
         accessToken: signupUserResponse.body.accessToken,
