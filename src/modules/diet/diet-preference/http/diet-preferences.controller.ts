@@ -2,38 +2,38 @@ import { Body, Controller, Get, Patch, Post } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler"
 import { SkipOnboarding } from "src/common/decorators/skip-onboarding.decorator"
-import { GetDietPreferencesUseCase } from "src/modules/diet/diet-preference/application/usecases/get-diet-preferences.usecase"
-import { UpdateDietPreferencesUseCase } from "src/modules/diet/diet-preference/application/usecases/update-diet-preferences.usecase"
+import { GetDietPreferenceUseCase } from "src/modules/diet/diet-preference/application/usecases/get-diet-preference.usecase"
+import { UpdateDietPreferenceUseCase } from "src/modules/diet/diet-preference/application/usecases/update-diet-preference.usecase"
 import { UpdateDietPreferenceRequestDto } from "src/modules/diet/diet-preference/http/dtos/update-diet-preference.dto"
-import { CreateDietPreferencesUseCase } from "../application/usecases/create-diet-preferences.usecase"
-import { CreateDietPreferencesRequestDto, CreateDietPreferencesResponseDto } from "./dtos/create-diet-preferences.dto"
+import { CreateDietPreferenceUseCase } from "../application/usecases/create-diet-preference.usecase"
+import { CreateDietPreferenceRequestDto, CreateDietPreferenceResponseDto } from "./dtos/create-diet-preferences.dto"
 import { GetDietPreferenceResponseDto } from "./dtos/get-diet-preference.dto"
 
-@Controller("diet-preferences")
+@Controller()
 export class DietPreferencesController {
   constructor(
-    private readonly createDietPreferencesUseCase: CreateDietPreferencesUseCase,
-    private readonly updateDietPreferencesUseCase: UpdateDietPreferencesUseCase,
-    private readonly getDietPreferencesUseCase: GetDietPreferencesUseCase,
+    private readonly createDietPreferenceUseCase: CreateDietPreferenceUseCase,
+    private readonly updateDietPreferenceUseCase: UpdateDietPreferenceUseCase,
+    private readonly getDietPreferenceUseCase: GetDietPreferenceUseCase,
   ) {}
 
   @SkipOnboarding()
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
-  @ApiCreatedResponse({ type: CreateDietPreferencesResponseDto })
-  @Post()
-  createDietPreferences(@Body() createDietPreferencesDto: CreateDietPreferencesRequestDto) {
-    return this.createDietPreferencesUseCase.execute(createDietPreferencesDto)
-  }
-
-  @Throttle({ heavy: { ttl: 60000, limit: 5 } })
-  @Patch()
-  updateDietsPreference(@Body() updateDietPreferenceDto: UpdateDietPreferenceRequestDto) {
-    return this.updateDietPreferencesUseCase.execute(updateDietPreferenceDto)
+  @ApiCreatedResponse({ type: CreateDietPreferenceResponseDto })
+  @Post("diet-preferences")
+  createDietPreference(@Body() createDietPreferenceDto: CreateDietPreferenceRequestDto) {
+    return this.createDietPreferenceUseCase.execute(createDietPreferenceDto)
   }
 
   @ApiOkResponse({ type: GetDietPreferenceResponseDto })
-  @Get()
+  @Get("me/diet-preference")
   getDietPreference() {
-    return this.getDietPreferencesUseCase.execute()
+    return this.getDietPreferenceUseCase.execute()
+  }
+
+  @Throttle({ heavy: { ttl: 60000, limit: 5 } })
+  @Patch("me/diet-preference")
+  updateDietsPreference(@Body() updateDietPreferenceDto: UpdateDietPreferenceRequestDto) {
+    return this.updateDietPreferenceUseCase.execute(updateDietPreferenceDto)
   }
 }

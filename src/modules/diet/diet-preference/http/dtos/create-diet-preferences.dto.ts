@@ -3,13 +3,13 @@ import { IsArray, IsEnum, IsInt, IsOptional, IsString } from "class-validator"
 import { DIET_GOALS, type DietGoal } from "src/modules/diet/domain/enums/diet-goal.enum"
 import { GENERATION_TYPES, type GenerationType } from "src/modules/diet/domain/enums/generation-type.enum"
 import {
-  CreateDietPreferencesRequest,
-  CreateDietPreferencesResponse,
-} from "../../application/types/create-diet-preferences.type"
-import { DietPreference } from "../../domain/entities/diet-preference.entity"
+  CreateDietPreferenceRequest,
+  CreateDietPreferenceResponse,
+} from "../../application/types/create-diet-preference.type"
 import { DIET_TYPES, type DietType } from "../../domain/enums/diet-type.enum"
+import { DietPreferenceDto } from "./diet-preference.dto"
 
-export class CreateDietPreferencesRequestDto implements CreateDietPreferencesRequest {
+export class CreateDietPreferenceRequestDto implements CreateDietPreferenceRequest {
   @IsOptional()
   @IsArray()
   @IsString({ each: true })
@@ -34,6 +34,6 @@ export class CreateDietPreferencesRequestDto implements CreateDietPreferencesReq
   restrictions?: string[]
 }
 
-export class CreateDietPreferencesResponseDto implements CreateDietPreferencesResponse {
-  dietPreferences: DietPreference
+export class CreateDietPreferenceResponseDto implements CreateDietPreferenceResponse {
+  dietPreference: DietPreferenceDto
 }

@@ -44,11 +44,13 @@ export class GetMeUseCase {
       })
     }
 
-    return GetMePresenter.toHttp({
-      user,
-      profile,
-      dietPreference,
-      workoutPreference,
-    })
+    return {
+      user: GetMePresenter.toHttp({
+        user,
+        profile,
+        dietPreference,
+        workoutPreference,
+      }),
+    }
   }
 }

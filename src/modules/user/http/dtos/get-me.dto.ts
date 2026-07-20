@@ -1,6 +1,6 @@
-import { DietPreferenceHttpResponse } from "src/modules/diet/diet-preference/http/presenters/diet-preference.presenter"
-import { ProfileHttpResponse } from "src/modules/profile/http/presenters/profile.presenter"
-import { WorkoutPreferenceHttpResponse } from "src/modules/workout/workout-preference/http/presenters/workout-preference.presenter"
+import { DietPreferenceDto } from "src/modules/diet/diet-preference/http/dtos/diet-preference.dto"
+import { ProfileDto } from "src/modules/profile/http/dtos/profile.dto"
+import { WorkoutPreferenceDto } from "src/modules/workout/workout-preference/http/dtos/workout-preference.dto"
 import type { GetMeResponse } from "../../application/types/get-me.type"
 
 export class GetMeResponseDto implements GetMeResponse {
@@ -8,8 +8,8 @@ export class GetMeResponseDto implements GetMeResponse {
     id: string
     name: string
     email: string
-    profile: ProfileHttpResponse
-    workoutPreference: WorkoutPreferenceHttpResponse
-    dietPreference: DietPreferenceHttpResponse
+    profile: ProfileDto
+    workoutPreference: WorkoutPreferenceDto
+    dietPreference: DietPreferenceDto
   }
 }

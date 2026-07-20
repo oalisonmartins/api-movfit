@@ -2,33 +2,33 @@ import { Body, Controller, Get, Post } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler"
 import { SkipOnboarding } from "src/common/decorators/skip-onboarding.decorator"
-import { GetWorkoutPreferencesUsecase } from "src/modules/workout/workout-preference/application/usecases/get-workout-preferences.usecase"
-import { GetWorkoutPreferencesResponseDto } from "src/modules/workout/workout-preference/http/dtos/get-workout-preferences.dto"
-import { CreateWorkoutPreferencesUseCase } from "../application/usecases/create-workout-preferences.usecase"
+import { CreateWorkoutPreferenceUseCase } from "src/modules/workout/workout-preference/application/usecases/create-workout-preference.usecase"
+import { GetWorkoutPreferenceUseCase } from "src/modules/workout/workout-preference/application/usecases/get-workout-preference.usecase"
 import {
-  CreateWorkoutPreferencesRequestDto,
-  CreateWorkoutPreferencesResponseDto,
-} from "./dtos/create-workout-preferences.dto"
+  CreateWorkoutPreferenceRequestDto,
+  CreateWorkoutPreferenceResponseDto,
+} from "src/modules/workout/workout-preference/http/dtos/create-workout-preference.dto"
+import { GetWorkoutPreferenceResponseDto } from "src/modules/workout/workout-preference/http/dtos/get-workout-preference.dto"
 
-@Controller("workout-preferences")
+@Controller()
 export class WorkoutPreferenceController {
   constructor(
-    private readonly createWorkoutPreferencesUseCase: CreateWorkoutPreferencesUseCase,
-    private readonly getWorkoutPreferencesUsecase: GetWorkoutPreferencesUsecase,
+    private readonly createWorkoutPreferenceUseCase: CreateWorkoutPreferenceUseCase,
+    private readonly getWorkoutPreferenceUseCase: GetWorkoutPreferenceUseCase,
   ) {}
 
   @SkipOnboarding()
   @Throttle({ heavy: { ttl: 60000, limit: 10 } })
-  @ApiCreatedResponse({ type: CreateWorkoutPreferencesResponseDto })
-  @Post()
-  createWorkoutPreferences(@Body() createWorkoutPreferencesDto: CreateWorkoutPreferencesRequestDto) {
-    return this.createWorkoutPreferencesUseCase.execute(createWorkoutPreferencesDto)
+  @ApiCreatedResponse({ type: CreateWorkoutPreferenceResponseDto })
+  @Post("workout-preferences")
+  createWorkoutPreference(@Body() createWorkoutPreferenceDto: CreateWorkoutPreferenceRequestDto) {
+    return this.createWorkoutPreferenceUseCase.execute(createWorkoutPreferenceDto)
   }
 
   @Throttle({ heavy: { ttl: 60000, limit: 10 } })
-  @ApiOkResponse({ type: GetWorkoutPreferencesResponseDto })
-  @Get()
+  @ApiOkResponse({ type: GetWorkoutPreferenceResponseDto })
+  @Get("me/workout-preference")
   getWorkoutPreference() {
-    return this.getWorkoutPreferencesUsecase.execute()
+    return this.getWorkoutPreferenceUseCase.execute()
   }
 }

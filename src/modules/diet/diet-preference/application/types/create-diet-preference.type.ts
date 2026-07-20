@@ -1,9 +1,9 @@
-import type { DietPreference } from "src/modules/diet/diet-preference/domain/entities/diet-preference.entity"
 import type { DietType } from "src/modules/diet/diet-preference/domain/enums/diet-type.enum"
 import { DietGoal } from "src/modules/diet/domain/enums/diet-goal.enum"
 import { GenerationType } from "src/modules/diet/domain/enums/generation-type.enum"
+import { DietPreferenceHttpResponse } from "../../http/presenters/diet-preference.presenter"
 
-export interface CreateDietPreferencesRequest {
+export interface CreateDietPreferenceRequest {
   goal: DietGoal
   allergies?: string[]
   restrictions?: string[]
@@ -12,6 +12,6 @@ export interface CreateDietPreferencesRequest {
   generationType: GenerationType
 }
 
-export interface CreateDietPreferencesResponse {
-  dietPreferences: DietPreference
+export interface CreateDietPreferenceResponse {
+  dietPreference: DietPreferenceHttpResponse
 }

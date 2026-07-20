@@ -1,8 +1,8 @@
-import { Profile } from "../../domain/entities/profile.entity"
+import { ProfileHttpResponse } from "../../http/presenters/profile.presenter"
 import { CreateProfileRequest } from "./create-profile.type"
 
 export interface UpdateProfileRequest extends Partial<CreateProfileRequest> {}
 
 export interface UpdateProfileResponse {
-  profile: Profile
+  profile: ProfileHttpResponse
 }

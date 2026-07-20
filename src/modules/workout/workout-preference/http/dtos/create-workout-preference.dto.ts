@@ -1,18 +1,18 @@
 import { Type } from "class-transformer"
 import { ArrayMaxSize, IsArray, IsEnum, IsInt, IsOptional, Max } from "class-validator"
 import {
-  CreateWorkoutPreferencesRequest,
-  CreateWorkoutPreferencesResponse,
-} from "../../application/types/create-workout-preferences.type"
-import { WorkoutPreference } from "../../domain/entities/workout-preference.entity"
+  CreateWorkoutPreferenceRequest,
+  CreateWorkoutPreferenceResponse,
+} from "../../application/types/create-workout-preference.type"
 import { EMPHASIZED_MUSCLES, type EmphasizedMuscle } from "../../domain/enums/emphasized-muscle.enum"
 import { EXPERIENCE_LEVELS, type ExperienceLevel } from "../../domain/enums/experience-level.enum"
 import { SESSIONS_DURATIONS, type SessionsDuration } from "../../domain/enums/sessions-duration.enum"
 import { WORKOUT_GOALS, type WorkoutGoal } from "../../domain/enums/workout-goal.enum"
+import { WorkoutPreferenceDto } from "./workout-preference.dto"
 
 const ONE_DAY_IN_SECONDS = 86400 as const
 
-export class CreateWorkoutPreferencesRequestDto implements CreateWorkoutPreferencesRequest {
+export class CreateWorkoutPreferenceRequestDto implements CreateWorkoutPreferenceRequest {
   @IsInt()
   @Type(() => Number)
   @Max(7)
@@ -39,6 +39,6 @@ export class CreateWorkoutPreferencesRequestDto implements CreateWorkoutPreferen
   sessionsDuration: SessionsDuration
 }
 
-export class CreateWorkoutPreferencesResponseDto implements CreateWorkoutPreferencesResponse {
-  workoutPreferences: WorkoutPreference
+export class CreateWorkoutPreferenceResponseDto implements CreateWorkoutPreferenceResponse {
+  workoutPreference: WorkoutPreferenceDto
 }

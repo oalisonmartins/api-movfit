@@ -3,11 +3,12 @@ import { RequestContextService } from "src/common/services/request-context.servi
 import {
   UpdateDietPreferenceRequest,
   UpdateDietPreferenceResponse,
-} from "src/modules/diet/diet-preference/application/types/update-diet-preferences.types"
+} from "src/modules/diet/diet-preference/application/types/update-diet-preference.types"
 import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
+import { DietPreferencePresenter } from "../../http/presenters/diet-preference.presenter"
 
 @Injectable()
-export class UpdateDietPreferencesUseCase {
+export class UpdateDietPreferenceUseCase {
   constructor(
     private readonly dietPreferenceRepository: DietPreferenceRepository,
     private readonly requestContext: RequestContextService,
@@ -25,7 +26,7 @@ export class UpdateDietPreferencesUseCase {
       })
     }
 
-    const updatedDietPreferences = await this.dietPreferenceRepository.update(userId, {
+    const updatedDietPreference = await this.dietPreferenceRepository.update(userId, {
       allergies: data.allergies,
       dietType: data.dietType,
       generationType: data.generationType,
@@ -35,15 +36,7 @@ export class UpdateDietPreferencesUseCase {
     })
 
     return {
-      dietPreferences: {
-        id: updatedDietPreferences.id,
-        goal: updatedDietPreferences.goal,
-        generationType: updatedDietPreferences.generationType,
-        allergies: updatedDietPreferences.allergies,
-        dietType: updatedDietPreferences.dietType,
-        mealsPerDay: updatedDietPreferences.mealsPerDay,
-        restrictions: updatedDietPreferences.restrictions,
-      },
+      dietPreference: DietPreferencePresenter.toHttp(updatedDietPreference),
     }
   }
 }

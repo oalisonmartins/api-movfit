@@ -1,19 +1,19 @@
 import { Module } from "@nestjs/common"
 import { RequestContextService } from "src/common/services/request-context.service"
-import { GetDietPreferencesUseCase } from "src/modules/diet/diet-preference/application/usecases/get-diet-preferences.usecase"
-import { UpdateDietPreferencesUseCase } from "src/modules/diet/diet-preference/application/usecases/update-diet-preferences.usecase"
+import { GetDietPreferenceUseCase } from "src/modules/diet/diet-preference/application/usecases/get-diet-preference.usecase"
+import { UpdateDietPreferenceUseCase } from "src/modules/diet/diet-preference/application/usecases/update-diet-preference.usecase"
 import { DietPreferencesController } from "src/modules/diet/diet-preference/http/diet-preferences.controller"
 
 import { DietModule } from "../diet.module"
-import { CreateDietPreferencesUseCase } from "./application/usecases/create-diet-preferences.usecase"
+import { CreateDietPreferenceUseCase } from "./application/usecases/create-diet-preference.usecase"
 
 @Module({
   imports: [DietModule],
   controllers: [DietPreferencesController],
   providers: [
-    CreateDietPreferencesUseCase,
-    UpdateDietPreferencesUseCase,
-    GetDietPreferencesUseCase,
+    CreateDietPreferenceUseCase,
+    UpdateDietPreferenceUseCase,
+    GetDietPreferenceUseCase,
     RequestContextService,
   ],
 })

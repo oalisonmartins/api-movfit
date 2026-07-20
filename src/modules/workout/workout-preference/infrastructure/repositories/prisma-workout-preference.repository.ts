@@ -3,7 +3,7 @@ import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
-import { CreateWorkoutPreferencesRequest } from "../../application/types/create-workout-preferences.type"
+import { CreateWorkoutPreferenceRequest } from "../../application/types/create-workout-preference.type"
 import { WorkoutPreference } from "../../domain/entities/workout-preference.entity"
 
 @Injectable()
@@ -21,7 +21,7 @@ export class PrismaWorkoutPreferenceRepository extends BaseRepository implements
     })
   }
 
-  async create(userId: string, data: CreateWorkoutPreferencesRequest): Promise<WorkoutPreference> {
+  async create(userId: string, data: CreateWorkoutPreferenceRequest): Promise<WorkoutPreference> {
     return this.db.workoutPreference.create({
       data: {
         userId,
