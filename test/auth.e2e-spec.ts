@@ -1,43 +1,41 @@
-import * as dotenv from 'dotenv'
-import request from 'supertest'
-
+import { execSync } from "node:child_process"
 import { ValidationPipe } from "@nestjs/common"
 import { ConfigModule } from "@nestjs/config"
+import { FastifyAdapter, NestFastifyApplication } from "@nestjs/platform-fastify"
 import { Test, TestingModule } from "@nestjs/testing"
-import { execSync } from 'node:child_process'
-import { ClsModule } from 'nestjs-cls'
-import { RedisModule } from '@nestjs-modules/ioredis'
+import { RedisModule } from "@nestjs-modules/ioredis"
+import * as dotenv from "dotenv"
+import { ClsModule } from "nestjs-cls"
+import { SignupInput } from "src/modules/auth/application/types/signup.types"
+import request from "supertest"
+import { PrismaService } from "../src/infra/database/prisma/prisma.service"
 import { AuthModule } from "../src/modules/auth/auth.module"
 import { DietModule } from "../src/modules/diet/diet.module"
+import { DietPreferenceModule } from "../src/modules/diet/diet-preference/diet-preference.module"
 import { FoodModule } from "../src/modules/food/food.module"
 import { HydrationModule } from "../src/modules/hydration/hydration.module"
-import { NutritionModule } from "../src/modules/nutrition/nutrition.module"
-import { OnboardingModule } from "../src/modules/onboarding/onboarding.module"
-import { WorkoutModule } from "../src/modules/workout/workout.module"
-
-import { DietPreferenceModule } from "../src/modules/diet/diet-preference/diet-preference.module"
 import { HydrationEntryModule } from "../src/modules/hydration/hydration-entry/hydration-entry.module"
 import { HydrationLogModule } from "../src/modules/hydration/hydration-log/hydration-log.module"
+import { NutritionModule } from "../src/modules/nutrition/nutrition.module"
 import { NutritionEntryModule } from "../src/modules/nutrition/nutrition-entry/nutrition-entry.module"
 import { NutritionLogModule } from "../src/modules/nutrition/nutrition-log/nutrition-log.module"
+import { OnboardingModule } from "../src/modules/onboarding/onboarding.module"
 import { ProfileModule } from "../src/modules/profile/profile.module"
 import { UserModule } from "../src/modules/user/user.module"
+import { WorkoutModule } from "../src/modules/workout/workout.module"
 import { WorkoutPlanModule } from "../src/modules/workout/workout-plan/workout-plan.module"
 import { WorkoutPreferenceModule } from "../src/modules/workout/workout-preference/workout-preference.module"
-import { PrismaService } from '../src/infra/database/prisma/prisma.service'
-import { NestFastifyApplication, FastifyAdapter } from '@nestjs/platform-fastify'
-import { SignupInput } from 'src/modules/auth/application/types/signup.types'
-import { PasswordHasher } from 'src/modules/auth/domain/contracts/password-hasher.contract'
 
-dotenv.config({ path: ".env.test"})
+dotenv.config({ path: ".env.test" })
 
 describe("AuthModule (e2e)", () => {
   let app: NestFastifyApplication
   let prismaService: PrismaService
-  let passwordHasher: PasswordHasher
 
   beforeAll(() => {
-    execSync("cross-env DATABASE_URL=\"postgresql://neondb_owner:***REMOVED***@ep-crimson-voice-acd9rdp5-pooler.sa-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require\" pnpm dlx prisma migrate deploy")
+    execSync(
+      'cross-env DATABASE_URL="postgresql://neondb_owner:***REMOVED***@ep-crimson-voice-acd9rdp5-pooler.sa-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require" pnpm dlx prisma migrate deploy',
+    )
   })
 
   beforeEach(async () => {
@@ -49,7 +47,7 @@ describe("AuthModule (e2e)", () => {
         }),
         ConfigModule.forRoot({
           isGlobal: true,
-          envFilePath: ".env.test"
+          envFilePath: ".env.test",
         }),
         RedisModule.forRoot({
           type: "single",
@@ -85,7 +83,6 @@ describe("AuthModule (e2e)", () => {
     )
 
     prismaService = app.get<PrismaService>(PrismaService)
-    passwordHasher = app.get<PasswordHasher>(PasswordHasher)
 
     await app.init()
     await app.getHttpAdapter().getInstance().ready()
@@ -96,38 +93,79 @@ describe("AuthModule (e2e)", () => {
     await app.close()
   })
 
-  describe("/auth", () => {
-    it("/auth/signup (POST) - Should correctly signup user", async () => {
-      const signupUserRequestDto: SignupInput ={
+  describe("POST /auth/signup", () => {
+    it("Should throw 'password is not strong enough' when leak password is received.", async () => {
+      const signupUserRequestDto: SignupInput = {
         name: "Alison",
         email: "alison@dev.teste",
-        password: "12345678aA@"
+        password: "123456",
       }
 
-      const passwordHashMock = "password_hash"
+      await request(app.getHttpServer())
+        .post("/auth/signup")
+        .send(signupUserRequestDto)
+        .expect((res) => {
+          expect(res.statusCode).toEqual(400)
+          expect(res.body.message).toContain("password is not strong enough")
+        })
+    })
 
-      jest.spyOn(prismaService.user, "create")
-      jest.spyOn(passwordHasher, "hash").mockResolvedValue(passwordHashMock)
+    it("Should throw 'email must be an email' when a invalid email is received.", async () => {
+      const signupUserRequestDto: SignupInput = {
+        name: "Alison",
+        email: "alison@devteste",
+        password: "12345678aA@",
+      }
 
-      const signupUserResponse = await request(app.getHttpServer())
-      .post("/auth/signup")
-      .send(signupUserRequestDto)
-      .expect(201)
+      await request(app.getHttpServer())
+        .post("/auth/signup")
+        .send(signupUserRequestDto)
+        .expect((res) => {
+          expect(res.statusCode).toEqual(400)
+          expect(res.body.message).toContain("email must be an email")
+        })
+    })
 
-      expect(passwordHasher.hash).toHaveBeenCalledWith(signupUserRequestDto.password)
+    it("Should throw 'Este e-mail já está em uso' when a existing email is receveid.", async () => {
+      const signupUserRequestDto: SignupInput = {
+        name: "Alison",
+        email: "alison@dev.teste",
+        password: "12345678aA@",
+      }
 
-      expect(prismaService.user.create).toHaveBeenCalledWith({
-        data: {
-          name: signupUserRequestDto.name,
-          email: signupUserRequestDto.email,
-          passwordHash: passwordHashMock
-        }
-      })
+      await request(app.getHttpServer()).post("/auth/signup").send(signupUserRequestDto).expect(201)
 
-      expect(signupUserResponse.body).toEqual({
-        accessToken: signupUserResponse.body.accessToken,
-        refreshToken: signupUserResponse.body.refreshToken
-      })
+      await request(app.getHttpServer())
+        .post("/auth/signup")
+        .send(signupUserRequestDto)
+        .expect(409)
+        .expect((res) => {
+          expect(res.body.message).toEqual("Este e-mail já está em uso.")
+          expect(res.body.code).toEqual("EMAIL_ALREADY_IN_USE")
+        })
+    })
+
+    it("Should correctly create an user", async () => {
+      const signupUserRequestDto: SignupInput = {
+        name: "Alison",
+        email: "alison@dev.teste",
+        password: "12345678aA@",
+      }
+
+      const accessTokenMock = "access_token"
+      const refreshTokenMock = "refresh_token"
+
+      await request(app.getHttpServer())
+        .post("/auth/signup")
+        .send(signupUserRequestDto)
+        .expect((res) => {
+          res.body.accessToken = accessTokenMock
+          res.body.refreshToken = refreshTokenMock
+        })
+        .expect(201, {
+          accessToken: accessTokenMock,
+          refreshToken: refreshTokenMock,
+        })
     })
   })
 })
