@@ -1,13 +1,13 @@
-import { ForbiddenException, Injectable } from '@nestjs/common'
-import { RequestContextService } from 'src/common/services/request-context.service'
-import { DietPreferenceRepository } from 'src/modules/diet/diet-preference/domain/repositories/diet-preference.repository'
-import { MacroTargetService } from 'src/modules/macro-target/application/services/macro-target.service'
-import { GetNutritionProgressInput } from 'src/modules/nutrition/application/types/get-nutrition-progress.types'
-import { ProfileRepository } from 'src/modules/profile/domain/repositories/profile.repository'
-import { WorkoutPreferenceRepository } from 'src/modules/workout/workout-preference/domain/repositories/workout-preference.repository'
+import { ForbiddenException, Injectable } from "@nestjs/common"
+import { RequestContextService } from "src/common/services/request-context.service"
+import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
+import { MacroTargetService } from "src/modules/macro-target/application/services/macro-target.service"
+import { GetNutritionProgressInput } from "src/modules/nutrition/application/types/get-nutrition-progress.types"
+import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
+import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
 
-import { NutritionLogService } from '../../nutrition-log/application/services/nutrition-log.service'
-import { NutritionProgressPresenter } from '../../nutrition-log/http/presenters/nutrition-progress.presenter'
+import { NutritionLogService } from "../../nutrition-log/application/services/nutrition-log.service"
+import { NutritionProgressPresenter } from "../../nutrition-log/http/presenters/nutrition-progress.presenter"
 
 @Injectable()
 export class GetNutritionProgressUsecase {
@@ -33,8 +33,8 @@ export class GetNutritionProgressUsecase {
 
     if (isIncompleteAccount) {
       throw new ForbiddenException({
-        message: 'Complete sua conta para continuar.',
-        code: 'INCOMPLETE_ACCOUNT',
+        message: "Complete sua conta para continuar.",
+        code: "INCOMPLETE_ACCOUNT",
       })
     }
 
@@ -44,6 +44,7 @@ export class GetNutritionProgressUsecase {
       dietPreference,
       workoutPreference,
     )
+
     const nutritionLog = await this.nutritionLogService.findOrCreate(userId, input.date)
 
     return NutritionProgressPresenter.toHttp({

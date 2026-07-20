@@ -10,7 +10,7 @@ import {
   CreateWorkoutPreferencesResponseDto,
 } from "./dtos/create-workout-preferences.dto"
 
-@Controller("workouts/preferences")
+@Controller("workout-preferences")
 export class WorkoutPreferenceController {
   constructor(
     private readonly createWorkoutPreferencesUseCase: CreateWorkoutPreferencesUseCase,

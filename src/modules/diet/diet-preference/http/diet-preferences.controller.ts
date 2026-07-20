@@ -9,7 +9,7 @@ import { CreateDietPreferencesUseCase } from "../application/usecases/create-die
 import { CreateDietPreferencesRequestDto, CreateDietPreferencesResponseDto } from "./dtos/create-diet-preferences.dto"
 import { GetDietPreferenceResponseDto } from "./dtos/get-diet-preference.dto"
 
-@Controller("diets/preferences")
+@Controller("diet-preferences")
 export class DietPreferencesController {
   constructor(
     private readonly createDietPreferencesUseCase: CreateDietPreferencesUseCase,
