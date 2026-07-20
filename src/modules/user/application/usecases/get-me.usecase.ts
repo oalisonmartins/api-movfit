@@ -2,11 +2,10 @@ import { ForbiddenException, Injectable, NotFoundException } from "@nestjs/commo
 import { RequestContextService } from "src/common/services/request-context.service"
 import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
+import { GetMeResponse } from "src/modules/user/application/types/get-me.type"
+import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
+import { GetMePresenter } from "src/modules/user/http/presenters/get-me.presenter"
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
-
-import { UserRepository } from "../../domain/repositories/user.repository"
-import { GetMePresenter } from "../../http/presenters/get-me.presenter"
-import { GetMeResponse } from "../types/me.type"
 
 @Injectable()
 export class GetMeUseCase {
@@ -30,13 +29,13 @@ export class GetMeUseCase {
       })
     }
 
-    const [profile, workoutPreferences, dietPreferences] = await Promise.all([
+    const [profile, workoutPreference, dietPreference] = await Promise.all([
       this.profileRepository.findOne(userId),
       this.workoutPreferenceRepository.findOne(userId),
       this.dietPreferenceRepository.findOne(userId),
     ])
 
-    const isCompleteAccount = profile && workoutPreferences && dietPreferences
+    const isCompleteAccount = profile && workoutPreference && dietPreference
 
     if (!isCompleteAccount) {
       throw new ForbiddenException({
@@ -48,8 +47,8 @@ export class GetMeUseCase {
     return GetMePresenter.toHttp({
       user,
       profile,
-      dietPreferences,
-      workoutPreferences,
+      dietPreference,
+      workoutPreference,
     })
   }
 }
