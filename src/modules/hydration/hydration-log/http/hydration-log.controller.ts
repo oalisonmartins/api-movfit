@@ -1,40 +1,44 @@
-import { Controller, Get, HttpCode, HttpStatus, Post, Query, UseInterceptors } from "@nestjs/common"
-import { ApiCreatedResponse } from "@nestjs/swagger"
-import { CreateHydrationLogUsecase } from "src/modules/hydration/hydration-log/application/usecases/create-hydration-log.usecase"
-import { GetHydrationLogHistoryUsecase } from "src/modules/hydration/hydration-log/application/usecases/get-hydration-history.usecase"
-import { GetHydrationLogUsecase } from "src/modules/hydration/hydration-log/application/usecases/get-hydration-log.usecase"
-import { Timezone } from "src/modules/hydration/hydration-log/http/decorators/timezone.decorator"
-import { CreateHydrationLogDto } from "src/modules/hydration/hydration-log/http/dtos/create-log.dto"
-import { GetHydrationLogHistoryDto } from "src/modules/hydration/hydration-log/http/dtos/get-history.dto"
-import { GetHydrationLogDto } from "src/modules/hydration/hydration-log/http/dtos/get-log.dto"
-import { TimezoneInterceptor } from "src/modules/hydration/hydration-log/http/interceptors/timezone.interceptor"
+import { Controller, Get, HttpCode, HttpStatus, Post, Query } from "@nestjs/common"
+import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
+import { CreateHydrationLogUseCase } from "src/modules/hydration/hydration-log/application/usecases/create-hydration-log.usecase"
+import { GetHydrationLogHistoryUseCase } from "src/modules/hydration/hydration-log/application/usecases/get-hydration-history.usecase"
+import { GetHydrationLogUseCase } from "src/modules/hydration/hydration-log/application/usecases/get-hydration-log.usecase"
+import { CreateHydrationLogResponseDto } from "src/modules/hydration/hydration-log/http/dtos/create-hydration-log.dto"
+import {
+  GetHydrationLogRequestDto,
+  GetHydrationLogResponseDto,
+} from "src/modules/hydration/hydration-log/http/dtos/get-hydration-log.dto"
+import {
+  GetHydrationLogHistoryRequestDto,
+  GetHydrationLogHistoryResponseDto,
+} from "src/modules/hydration/hydration-log/http/dtos/get-hydration-log-history.dto"
 
-@Controller("hydration-logs")
+@Controller()
 export class HydrationLogController {
   constructor(
-    private readonly createHydrationLogUsecase: CreateHydrationLogUsecase,
-    private readonly getHydrationLogUsecase: GetHydrationLogUsecase,
-    private readonly getHydrationLogHistoryUsecase: GetHydrationLogHistoryUsecase,
+    private readonly createHydrationLogUseCase: CreateHydrationLogUseCase,
+    private readonly getHydrationLogUseCase: GetHydrationLogUseCase,
+    private readonly getHydrationLogHistoryUseCase: GetHydrationLogHistoryUseCase,
   ) {}
 
-  @ApiCreatedResponse({ type: CreateHydrationLogDto })
-  @Post()
+  @ApiCreatedResponse({ type: CreateHydrationLogResponseDto })
   @HttpCode(HttpStatus.CREATED)
+  @Post("hydration-logs")
   createHydrationLog() {
-    return this.createHydrationLogUsecase.execute()
+    return this.createHydrationLogUseCase.execute()
   }
 
-  @Timezone()
-  @UseInterceptors(TimezoneInterceptor)
-  @Get()
-  getHydrationLog(@Query() query: GetHydrationLogDto) {
-    return this.getHydrationLogUsecase.execute(query.date)
+  @ApiOkResponse({ type: GetHydrationLogResponseDto })
+  @HttpCode(HttpStatus.OK)
+  @Get("me/hydration-log")
+  getHydrationLog(@Query() query: GetHydrationLogRequestDto) {
+    return this.getHydrationLogUseCase.execute(query.date)
   }
 
-  @Timezone()
-  @UseInterceptors(TimezoneInterceptor)
-  @Get("history")
-  getHydrationLogHistory(@Query() getHydrationLogHistoryDto: GetHydrationLogHistoryDto) {
-    return this.getHydrationLogHistoryUsecase.execute(getHydrationLogHistoryDto.from, getHydrationLogHistoryDto.to)
+  @ApiOkResponse({ type: GetHydrationLogHistoryResponseDto })
+  @Get("me/hydration-logs")
+  @HttpCode(HttpStatus.OK)
+  getHydrationLogHistory(@Query() getHydrationLogHistoryDto: GetHydrationLogHistoryRequestDto) {
+    return this.getHydrationLogHistoryUseCase.execute(getHydrationLogHistoryDto.from, getHydrationLogHistoryDto.to)
   }
 }

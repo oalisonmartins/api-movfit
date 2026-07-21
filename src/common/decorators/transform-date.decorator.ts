@@ -1,10 +1,12 @@
-import { Transform } from "class-transformer";
+import { Transform } from "class-transformer"
 
-export const TransformDate = () => {
-  return Transform(({ value }) => {
-    if (!value || typeof value !== "string") return value;
+export const TransformDate = () =>
+  Transform(({ value }) => {
+    if (value === undefined || typeof value !== "string") {
+      return value
+    }
 
-    const [day, month, year] = value.split("/").map(Number);
-    return new Date(Date.UTC(year, month - 1, day));
-  });
-};
+    const [day, month, year] = value.split("/").map(Number)
+
+    return new Date(Date.UTC(year, month - 1, day))
+  })

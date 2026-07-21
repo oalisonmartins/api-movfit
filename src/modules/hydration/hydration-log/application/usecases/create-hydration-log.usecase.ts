@@ -1,35 +1,28 @@
-import { Injectable } from "@nestjs/common";
-import { RequestContextService } from "src/common/services/request-context.service";
-import { HydrationGoalCalculator } from "src/modules/hydration/application/services/hydration-goal-calculator.service";
-import { HydrationLogRepository } from "src/modules/hydration/hydration-log/domain/repositories/hydration-log.repository";
+import { Injectable } from "@nestjs/common"
+import { RequestContextService } from "src/common/services/request-context.service"
+import { HydrationLogService } from "../services/hydration-log.service"
+import { CreateHydrationLogResponse } from "../types/create-hydration-log.type"
 
 @Injectable()
-export class CreateHydrationLogUsecase {
+export class CreateHydrationLogUseCase {
   constructor(
-    private readonly hydrationLogRepository: HydrationLogRepository,
+    private readonly hydrationLogService: HydrationLogService,
     private readonly requestContext: RequestContextService,
-    private readonly hydrationGoalCalculator: HydrationGoalCalculator
   ) {}
 
-  async execute() {
-    const userId = this.requestContext.getUserId();
+  async execute(): Promise<CreateHydrationLogResponse> {
+    const userId = this.requestContext.getUserId()
 
-    const today = new Date();
-    today.setUTCHours(0, 0, 0, 0);
+    const createdHydrationLog = await this.hydrationLogService.findOrCreateToday(userId)
 
-    const todayHydrationLog = await this.hydrationLogRepository.findOne(userId, today);
-
-    if (todayHydrationLog) {
-      return { hydrationGoalInMl: todayHydrationLog.dailyGoalInMl };
+    return {
+      hydrationLog: {
+        id: createdHydrationLog.id,
+        userId: createdHydrationLog.userId,
+        date: createdHydrationLog.date,
+        targetConsumptionInMl: createdHydrationLog.dailyGoalInMl,
+        totalConsumedInMl: createdHydrationLog.totalConsumedInMl,
+      },
     }
-
-    const hydrationGoal = await this.hydrationGoalCalculator.calculate(userId);
-
-    await this.hydrationLogRepository.create(userId, {
-      dailyGoalInMl: hydrationGoal,
-      date: today,
-    });
-
-    return { hydrationGoalInMl: hydrationGoal };
   }
 }

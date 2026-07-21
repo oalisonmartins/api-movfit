@@ -1,47 +1,47 @@
-import { Injectable } from "@nestjs/common";
-import { RequestContextService } from "src/common/services/request-context.service";
-import { HydrationEntryRepository } from "src/modules/hydration/hydration-entry/domain/repositories/entry.repository";
-import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service";
+import { Injectable } from "@nestjs/common"
+import { RequestContextService } from "src/common/services/request-context.service"
+import { HydrationEntryRepository } from "src/modules/hydration/hydration-entry/domain/repositories/entry.repository"
+import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service"
+import { GetHydrationLogResponse } from "../types/get-hydration-log.type"
 
 @Injectable()
-export class GetHydrationLogUsecase {
+export class GetHydrationLogUseCase {
   constructor(
-    private readonly hydrationLog: HydrationLogService,
     private readonly hydrationEntryRepository: HydrationEntryRepository,
-    private readonly requestContext: RequestContextService
+    private readonly hydrationLogService: HydrationLogService,
+    private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(date?: Date) {
-    let queryDate: Date;
+  async execute(date?: Date): Promise<GetHydrationLogResponse> {
+    let queryDate: Date
 
     if (!date) {
-      const today = new Date();
-      today.setUTCHours(0, 0, 0, 0);
+      const today = new Date()
+      today.setUTCHours(0, 0, 0, 0)
 
-      queryDate = today;
+      queryDate = today
     } else {
-      queryDate = date;
+      queryDate = date
     }
 
-    const userId = this.requestContext.getUserId();
+    const userId = this.requestContext.getUserId()
 
-    const hydrationLog = await this.hydrationLog.findOrCreate(userId, queryDate);
-    const hydrationEntries = await this.hydrationEntryRepository.findMany(hydrationLog.id, userId);
-
-    const timezone = this.requestContext.getTimezone();
+    const hydrationLog = await this.hydrationLogService.findOrCreate(userId, queryDate)
+    const hydrationEntries = await this.hydrationEntryRepository.findMany(hydrationLog.id, userId)
 
     return {
-      id: hydrationLog.id,
-      date: hydrationLog.date.toLocaleDateString("pt-BR", { timeZone: "UTC" }),
-      dailyGoalInMl: hydrationLog.dailyGoalInMl,
-      totalConsumedInMl: hydrationLog.totalConsumedInMl,
-      entries: hydrationEntries.map((entry) => ({
-        id: entry.id,
-        amountInMl: entry.amountInMl,
-        time: entry.consumedAt.toLocaleTimeString("pt-BR", {
-          timeZone: timezone,
-        }),
-      })),
-    };
+      hydrationLog: {
+        id: hydrationLog.id,
+        userId: hydrationLog.userId,
+        date: hydrationLog.date,
+        targetConsumptionInMl: hydrationLog.dailyGoalInMl,
+        totalConsumedInMl: hydrationLog.totalConsumedInMl,
+        hydrationEntries: hydrationEntries.map(hydrationEntry => ({
+          id: hydrationEntry.id,
+          consumedAt: hydrationEntry.consumedAt,
+          amountConsumedInMl: hydrationEntry.amountInMl,
+        })),
+      },
+    }
   }
 }

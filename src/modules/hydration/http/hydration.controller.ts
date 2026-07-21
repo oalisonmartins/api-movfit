@@ -1,12 +1,12 @@
-import { Controller, Get } from "@nestjs/common";
-import { GetHydrationProgressUsecase } from "src/modules/hydration/application/usecases/get-hydration-progress.usecase";
+import { Controller, Get } from "@nestjs/common"
+import { GetHydrationProgressUsecase } from "src/modules/hydration/application/usecases/get-hydration-progress.usecase"
 
-@Controller("hydrations")
+@Controller()
 export class HydrationController {
   constructor(private readonly getHydrationProgressUsecase: GetHydrationProgressUsecase) {}
 
-  @Get("progress")
+  @Get("me/hydration/progress")
   getHydrationProgress() {
-    return this.getHydrationProgressUsecase.execute();
+    return this.getHydrationProgressUsecase.execute()
   }
 }
