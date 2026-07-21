@@ -2,6 +2,7 @@ import { BadRequestException, Injectable } from "@nestjs/common"
 import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
+import { HydrationDataPresenter } from "../../http/presenters/hydration-data.presenter"
 
 @Injectable()
 export class HydrationDataProvider {
@@ -12,24 +13,19 @@ export class HydrationDataProvider {
   ) {}
 
   async get(userId: string) {
-    const [profile, workoutPreferences, dietPreferences] = await Promise.all([
+    const [profile, workoutPreference, dietPreference] = await Promise.all([
       this.profileRepository.findOne(userId),
       this.workoutPreferenceRepository.findOne(userId),
       this.dietPreferenceRepository.findOne(userId),
     ])
 
-    if (!profile || !workoutPreferences || !dietPreferences) {
+    if (!profile || !workoutPreference || !dietPreference) {
       throw new BadRequestException({
         message: "Complete sua conta para continuar",
         code: "INCOMPLETE_ACCOUNT",
       })
     }
 
-    return {
-      availableDaysPerWeek: workoutPreferences.availableDaysPerWeek,
-      availableTimePerDayInSeconds: workoutPreferences.availableTimePerDayInSeconds,
-      weightInKg: profile.currentWeightInKg,
-      birthDate: profile.birthDate,
-    }
+    return HydrationDataPresenter.toHttp({ profile, workoutPreference })
   }
 }
