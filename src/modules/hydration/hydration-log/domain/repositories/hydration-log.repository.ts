@@ -1,4 +1,4 @@
-import type { HydrationLog } from "generated/prisma/client"
+import type { HydrationLog } from "src/modules/hydration/hydration-log/domain/entities/hydration-log.entity"
 
 export abstract class HydrationLogRepository {
   abstract create(userId: string, input: { dailyGoalInMl: number; date: Date }): Promise<HydrationLog>

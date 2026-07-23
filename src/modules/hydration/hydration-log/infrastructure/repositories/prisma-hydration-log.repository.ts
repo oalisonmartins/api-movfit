@@ -1,9 +1,9 @@
 import { Injectable } from "@nestjs/common"
-import { HydrationLog } from "generated/prisma/client"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
 import { HydrationLogRepository } from "src/modules/hydration/hydration-log/domain/repositories/hydration-log.repository"
+import { HydrationLog } from "../../domain/entities/hydration-log.entity"
 
 @Injectable()
 export class PrismaHydrationLogRepository extends BaseRepository implements HydrationLogRepository {
@@ -38,9 +38,12 @@ export class PrismaHydrationLogRepository extends BaseRepository implements Hydr
       where: {
         userId,
         date: {
-          gte: from,
           lte: to,
+          gte: from,
         },
+      },
+      orderBy: {
+        date: "desc",
       },
       include: {
         hydrationEntries: {

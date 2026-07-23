@@ -8,24 +8,22 @@ import { HydrationDataProvider } from "src/modules/hydration/domain/providers/hy
 import { HydrationModule } from "src/modules/hydration/hydration.module"
 import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service"
 import { CreateHydrationLogUseCase } from "src/modules/hydration/hydration-log/application/usecases/create-hydration-log.usecase"
-import { GetHydrationLogHistoryUseCase } from "src/modules/hydration/hydration-log/application/usecases/get-hydration-history.usecase"
 import { GetHydrationLogUseCase } from "src/modules/hydration/hydration-log/application/usecases/get-hydration-log.usecase"
+import { GetHydrationLogsHistoryUseCase } from "src/modules/hydration/hydration-log/application/usecases/get-hydration-logs-history.usecase"
 import { HydrationLogController } from "src/modules/hydration/hydration-log/http/hydration-log.controller"
 import { ProfileModule } from "src/modules/profile/profile.module"
 import { WorkoutModule } from "src/modules/workout/workout.module"
 import { GetHydrationLogProgressUseCase } from "./application/usecases/get-hydration-log-progress.usecase"
-import { GetLast7DaysHydrationLogsUseCase } from "./application/usecases/get-last-7-days-hydration-logs.usecase"
 
 @Module({
   imports: [DatabaseModule, ProfileModule, WorkoutModule, DietModule, HydrationModule],
   controllers: [HydrationLogController],
   providers: [
     CreateHydrationLogUseCase,
-    GetLast7DaysHydrationLogsUseCase,
     GetHydrationLogProgressUseCase,
     GetHydrationLogUseCase,
     GetHydrationProgressUsecase,
-    GetHydrationLogHistoryUseCase,
+    GetHydrationLogsHistoryUseCase,
     RequestContextService,
     HydrationLogService,
     HydrationDataProvider,
