@@ -13,12 +13,16 @@ import { GetHydrationLogUseCase } from "src/modules/hydration/hydration-log/appl
 import { HydrationLogController } from "src/modules/hydration/hydration-log/http/hydration-log.controller"
 import { ProfileModule } from "src/modules/profile/profile.module"
 import { WorkoutModule } from "src/modules/workout/workout.module"
+import { GetHydrationLogProgressUseCase } from "./application/usecases/get-hydration-log-progress.usecase"
+import { GetLast7DaysHydrationLogsUseCase } from "./application/usecases/get-last-7-days-hydration-logs.usecase"
 
 @Module({
   imports: [DatabaseModule, ProfileModule, WorkoutModule, DietModule, HydrationModule],
   controllers: [HydrationLogController],
   providers: [
     CreateHydrationLogUseCase,
+    GetLast7DaysHydrationLogsUseCase,
+    GetHydrationLogProgressUseCase,
     GetHydrationLogUseCase,
     GetHydrationProgressUsecase,
     GetHydrationLogHistoryUseCase,

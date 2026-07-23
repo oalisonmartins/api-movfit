@@ -12,8 +12,13 @@ import {
   GetHydrationLogHistoryRequestDto,
   GetHydrationLogHistoryResponseDto,
 } from "src/modules/hydration/hydration-log/http/dtos/get-hydration-log-history.dto"
+import { GetHydrationLogProgressUseCase } from "../application/usecases/get-hydration-log-progress.usecase"
 import { GetLast7DaysHydrationLogsUseCase } from "../application/usecases/get-last-7-days-hydration-logs.usecase"
-import { Last7DaysHydrationLogsResponseDto } from "./dtos/last-7-days-hydration-logs.dto"
+import {
+  GetHydrationLogProgressRequestDto,
+  GetHydrationLogProgressResponseDto,
+} from "./dtos/get-hydration-log-progress.dto"
+import { GetLast7DaysHydrationLogsResponseDto } from "./dtos/get-last-7-days-hydration-logs.dto"
 
 @Controller()
 export class HydrationLogController {
@@ -22,6 +27,7 @@ export class HydrationLogController {
     private readonly getHydrationLogUseCase: GetHydrationLogUseCase,
     private readonly getHydrationLogHistoryUseCase: GetHydrationLogHistoryUseCase,
     private readonly getLast7DaysHydrationLogsUseCase: GetLast7DaysHydrationLogsUseCase,
+    private readonly getHydrationLogProgressUseCase: GetHydrationLogProgressUseCase,
   ) {}
 
   @ApiCreatedResponse({ type: CreateHydrationLogResponseDto })
@@ -45,7 +51,16 @@ export class HydrationLogController {
     return this.getHydrationLogHistoryUseCase.execute(getHydrationLogHistoryDto.from, getHydrationLogHistoryDto.to)
   }
 
-  @ApiOkResponse({ type: Last7DaysHydrationLogsResponseDto })
+  @ApiOkResponse({ type: GetHydrationLogProgressResponseDto })
+  @HttpCode(HttpStatus.OK)
+  @Get("me/hydration-log/progress")
+  getHydrationLogProgress(@Query() getHydrationLogProgressDto: GetHydrationLogProgressRequestDto) {
+    return this.getHydrationLogProgressUseCase.execute({
+      date: getHydrationLogProgressDto.date,
+    })
+  }
+
+  @ApiOkResponse({ type: GetLast7DaysHydrationLogsResponseDto })
   @HttpCode(HttpStatus.OK)
   @Get("me/hydration-logs/recent")
   getLast7DaysHydrationLogs() {
