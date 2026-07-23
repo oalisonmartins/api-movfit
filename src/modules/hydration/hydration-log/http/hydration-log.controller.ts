@@ -1,9 +1,7 @@
-import { Controller, Get, HttpCode, HttpStatus, Post, Query } from "@nestjs/common"
-import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
-import { CreateHydrationLogUseCase } from "src/modules/hydration/hydration-log/application/usecases/create-hydration-log.usecase"
+import { Controller, Get, HttpCode, HttpStatus, Query } from "@nestjs/common"
+import { ApiOkResponse } from "@nestjs/swagger"
 import { GetHydrationLogUseCase } from "src/modules/hydration/hydration-log/application/usecases/get-hydration-log.usecase"
 import { GetHydrationLogsHistoryUseCase } from "src/modules/hydration/hydration-log/application/usecases/get-hydration-logs-history.usecase"
-import { CreateHydrationLogResponseDto } from "src/modules/hydration/hydration-log/http/dtos/create-hydration-log.dto"
 import {
   GetHydrationLogRequestDto,
   GetHydrationLogResponseDto,
@@ -21,18 +19,10 @@ import {
 @Controller()
 export class HydrationLogController {
   constructor(
-    private readonly createHydrationLogUseCase: CreateHydrationLogUseCase,
     private readonly getHydrationLogUseCase: GetHydrationLogUseCase,
     private readonly getHydrationLogsHistoryUseCase: GetHydrationLogsHistoryUseCase,
     private readonly getHydrationLogProgressUseCase: GetHydrationLogProgressUseCase,
   ) {}
-
-  @ApiCreatedResponse({ type: CreateHydrationLogResponseDto })
-  @HttpCode(HttpStatus.CREATED)
-  @Post("hydration-logs")
-  createHydrationLog() {
-    return this.createHydrationLogUseCase.execute()
-  }
 
   @ApiOkResponse({ type: GetHydrationLogResponseDto })
   @HttpCode(HttpStatus.OK)
