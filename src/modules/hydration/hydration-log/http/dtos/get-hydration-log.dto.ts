@@ -1,25 +1,15 @@
+import { Type } from "class-transformer"
 import { IsDate, IsOptional } from "class-validator"
-import { TransformDate } from "src/common/decorators/transform-date.decorator"
 import { GetHydrationLogResponse } from "../../application/types/get-hydration-log.type"
+import { HydrationLogDto } from "./hydration-log.dto"
 
 export class GetHydrationLogRequestDto {
   @IsOptional()
   @IsDate()
-  @TransformDate()
+  @Type(() => Date)
   date?: Date
 }
 
 export class GetHydrationLogResponseDto implements GetHydrationLogResponse {
-  hydrationLog: {
-    id: string
-    userId: string
-    date: Date
-    targetConsumptionInMl: number
-    totalConsumedInMl: number
-    hydrationEntries: {
-      id: string
-      consumedAt: Date
-      amountConsumedInMl: number
-    }[]
-  }
+  hydrationLog: HydrationLogDto
 }
