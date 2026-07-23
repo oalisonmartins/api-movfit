@@ -7,7 +7,6 @@ import { GetHydrationProgressUsecase } from "src/modules/hydration/application/u
 import { HydrationDataProvider } from "src/modules/hydration/domain/providers/hydration-data.provider"
 import { HydrationModule } from "src/modules/hydration/hydration.module"
 import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service"
-import { CreateHydrationLogUseCase } from "src/modules/hydration/hydration-log/application/usecases/create-hydration-log.usecase"
 import { GetHydrationLogUseCase } from "src/modules/hydration/hydration-log/application/usecases/get-hydration-log.usecase"
 import { GetHydrationLogsHistoryUseCase } from "src/modules/hydration/hydration-log/application/usecases/get-hydration-logs-history.usecase"
 import { HydrationLogController } from "src/modules/hydration/hydration-log/http/hydration-log.controller"
@@ -19,7 +18,6 @@ import { GetHydrationLogProgressUseCase } from "./application/usecases/get-hydra
   imports: [DatabaseModule, ProfileModule, WorkoutModule, DietModule, HydrationModule],
   controllers: [HydrationLogController],
   providers: [
-    CreateHydrationLogUseCase,
     GetHydrationLogProgressUseCase,
     GetHydrationLogUseCase,
     GetHydrationProgressUsecase,
