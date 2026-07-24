@@ -1,26 +1,26 @@
-import 'dotenv/config'
+import "dotenv/config"
 
-import { ValidationPipe, VersioningType } from '@nestjs/common'
-import { NestFactory } from '@nestjs/core'
-import type { NestFastifyApplication } from '@nestjs/platform-fastify'
-import { FastifyAdapter } from '@nestjs/platform-fastify'
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
-import { apiReference } from '@scalar/nestjs-api-reference'
+import { ValidationPipe, VersioningType } from "@nestjs/common"
+import { NestFactory } from "@nestjs/core"
+import type { NestFastifyApplication } from "@nestjs/platform-fastify"
+import { FastifyAdapter } from "@nestjs/platform-fastify"
+import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger"
+// import { apiReference } from '@scalar/nestjs-api-reference'
 
-import { AppModule } from './app.module'
+import { AppModule } from "./app.module"
 
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(AppModule, new FastifyAdapter())
 
   app.enableCors({
-    origin: '*',
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+    origin: "*",
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     credentials: true,
   })
 
   app.enableVersioning({
     type: VersioningType.URI,
-    defaultVersion: '1',
+    defaultVersion: "1",
   })
 
   app.useGlobalPipes(
@@ -31,36 +31,17 @@ async function bootstrap() {
     }),
   )
 
-  const config = new DocumentBuilder()
-    .setTitle('API Movfit')
-    .setDescription('Documentação da API do Saas Movfit')
-    .setVersion('1.0')
+  const swaggerConfig = new DocumentBuilder()
+    .setTitle("API Movfit")
+    .setDescription("Documentação da API do Saas Movfit")
+    .setVersion("1.0")
+    .addBearerAuth()
     .build()
 
-  const document = SwaggerModule.createDocument(app, config)
+  const documentFactory = () => SwaggerModule.createDocument(app, swaggerConfig)
+  SwaggerModule.setup("docs", app, documentFactory)
 
-  app.use(
-    '/docs',
-    apiReference({
-      _integration: 'fastify',
-      theme: 'kepler',
-      darkMode: true,
-      authentication: {
-        preferredSecurityScheme: 'BearerAuth',
-        securitySchemes: {
-          BearerAuth: {
-            type: 'http',
-            scheme: 'bearer',
-            bearerFormat: 'JWT',
-          },
-        },
-      },
-      content: document,
-      withFastify: true,
-    }),
-  )
-
-  await app.register(require('@fastify/helmet'))
+  await app.register(require("@fastify/helmet"))
   await app.listen(process.env.PORT ?? 4949)
 }
 bootstrap()
