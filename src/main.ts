@@ -5,7 +5,6 @@ import { NestFactory } from "@nestjs/core"
 import type { NestFastifyApplication } from "@nestjs/platform-fastify"
 import { FastifyAdapter } from "@nestjs/platform-fastify"
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger"
-// import { apiReference } from '@scalar/nestjs-api-reference'
 
 import { AppModule } from "./app.module"
 
