@@ -6,7 +6,7 @@ interface ToHttpPresenterInput {
   workoutPreference: WorkoutPreference
 }
 
-export type HydrationDataHttpResponse = ReturnType<typeof HydrationDataPresenter.toHttp>
+export type HydrationDataHttpOuput = ReturnType<typeof HydrationDataPresenter.toHttp>
 
 export class HydrationDataPresenter {
   static toHttp({ profile, workoutPreference }: ToHttpPresenterInput) {

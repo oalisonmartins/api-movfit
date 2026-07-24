@@ -3,8 +3,6 @@ import { RequestContextService } from "src/common/services/request-context.servi
 import { DatabaseModule } from "src/infra/database/database.module"
 import { DietModule } from "src/modules/diet/diet.module"
 import { HydrationGoalCalculator } from "src/modules/hydration/application/services/hydration-goal-calculator.service"
-import { GetHydrationProgressUsecase } from "src/modules/hydration/application/usecases/get-hydration-progress.usecase"
-import { HydrationDataProvider } from "src/modules/hydration/domain/providers/hydration-data.provider"
 import { HydrationModule } from "src/modules/hydration/hydration.module"
 import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service"
 import { GetHydrationLogUseCase } from "src/modules/hydration/hydration-log/application/usecases/get-hydration-log.usecase"
@@ -20,11 +18,9 @@ import { GetHydrationLogProgressUseCase } from "./application/usecases/get-hydra
   providers: [
     GetHydrationLogProgressUseCase,
     GetHydrationLogUseCase,
-    GetHydrationProgressUsecase,
     GetHydrationLogsHistoryUseCase,
     RequestContextService,
     HydrationLogService,
-    HydrationDataProvider,
     HydrationGoalCalculator,
   ],
   exports: [HydrationLogService],
