@@ -1,18 +1,53 @@
-import { Body, Controller, Post } from "@nestjs/common"
+import { Body, Controller, Get, HttpCode, HttpStatus, Param, Patch, Post, Query } from "@nestjs/common"
 import { ApiCreatedResponse } from "@nestjs/swagger"
-import { AddHydrationEntryUsecase } from "src/modules/hydration/hydration-entry/application/usecases/add-hydration-entry.usecase"
+import { CreateHydrationEntryUseCase } from "src/modules/hydration/hydration-entry/application/usecases/create-hydration-entry.usecase"
 import {
-  AddHydrationEntryRequestDto,
-  AddHydrationEntryResponseDto,
-} from "src/modules/hydration/hydration-entry/http/dtos/add-hydration-entry.dto"
+  CreateHydrationEntryRequestDto,
+  CreateHydrationEntryResponseDto,
+} from "src/modules/hydration/hydration-entry/http/dtos/create-hydration-entry.dto"
+import { GetHydrationEntriesHistoryUseCase } from "../application/usecases/get-hydration-entries-history.usecase"
+import { UpdateHydrationEntryUseCase } from "../application/usecases/update-hydration-entry.usecase"
+import { GetHydrationEntriesHistoryRequestDto } from "./dtos/get-hydration-entries-history.dto"
+import { UpdateHydrationEntryParamsDto, UpdateHydrationEntryRequestDto } from "./dtos/update-hydration-entry.dto"
 
-@Controller("hydration-entries")
+@Controller()
 export class HydrationEntryController {
-  constructor(private readonly addHydrationEntryUsecase: AddHydrationEntryUsecase) {}
+  constructor(
+    private readonly createHydrationEntryUseCase: CreateHydrationEntryUseCase,
+    private readonly updateHydrationEntryUseCase: UpdateHydrationEntryUseCase,
+    private readonly getHydrationEntriesHistoryUseCase: GetHydrationEntriesHistoryUseCase,
+  ) {}
 
-  @ApiCreatedResponse({ type: AddHydrationEntryResponseDto })
-  @Post()
-  addHydrationEntry(@Body() addHydrationEntryDto: AddHydrationEntryRequestDto) {
-    return this.addHydrationEntryUsecase.execute(addHydrationEntryDto.amountConsumedInMl)
+  @ApiCreatedResponse({ type: CreateHydrationEntryResponseDto })
+  @HttpCode(HttpStatus.CREATED)
+  @Post("me/hydration-entries")
+  createHydrationEntry(@Body() createHydrationEntryDto: CreateHydrationEntryRequestDto) {
+    return this.createHydrationEntryUseCase.execute({
+      amountConsumedInMl: createHydrationEntryDto.amountConsumedInMl,
+      dateOfConsumption: createHydrationEntryDto.dateOfConsumption,
+    })
+  }
+
+  @HttpCode(HttpStatus.CREATED)
+  @Patch("me/hydration-entries/:hydrationLogId/:hydrationEntryId")
+  updateHydrationEntry(
+    @Body() updateHydrationEntryDto: UpdateHydrationEntryRequestDto,
+    @Param() params: UpdateHydrationEntryParamsDto,
+  ) {
+    return this.updateHydrationEntryUseCase.execute({
+      hydrationEntryId: params.hydrationEntryId,
+      hydrationLogId: params.hydrationLogId,
+      amountConsumedInMl: updateHydrationEntryDto.amountConsumedInMl,
+      dateOfConsumption: updateHydrationEntryDto.dateOfConsumption,
+    })
+  }
+
+  @HttpCode(HttpStatus.OK)
+  @Get("me/hydration-entries/recent")
+  getHydrationEntriesHistory(@Query() getHydrationEntriesHistoryDto: GetHydrationEntriesHistoryRequestDto) {
+    return this.getHydrationEntriesHistoryUseCase.execute({
+      from: getHydrationEntriesHistoryDto.from,
+      to: getHydrationEntriesHistoryDto.to,
+    })
   }
 }
