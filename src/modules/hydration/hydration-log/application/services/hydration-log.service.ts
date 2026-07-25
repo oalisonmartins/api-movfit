@@ -20,7 +20,7 @@ export class HydrationLogService {
     const normalizedDate = new Date(date)
     normalizedDate.setUTCHours(0, 0, 0, 0)
 
-    const existentHydrationLog = await this.hydrationLogRepository.findOne(userId, normalizedDate)
+    const existentHydrationLog = await this.hydrationLogRepository.findOne({ userId, date: normalizedDate })
 
     if (existentHydrationLog) {
       return existentHydrationLog

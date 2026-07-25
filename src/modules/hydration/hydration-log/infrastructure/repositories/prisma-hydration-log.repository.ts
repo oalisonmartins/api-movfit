@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common"
+import { HydrationLogWhereInput } from "generated/prisma/models"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
@@ -24,12 +25,9 @@ export class PrismaHydrationLogRepository extends BaseRepository implements Hydr
     })
   }
 
-  async findOne(userId: string, date?: Date): Promise<HydrationLog | null> {
+  async findOne(where: HydrationLogWhereInput): Promise<HydrationLog | null> {
     return this.db.hydrationLog.findFirst({
-      where: {
-        userId,
-        ...(date !== undefined && { date }),
-      },
+      where,
     })
   }
 

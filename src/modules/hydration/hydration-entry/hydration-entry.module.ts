@@ -6,12 +6,14 @@ import { CreateHydrationEntryUseCase } from "src/modules/hydration/hydration-ent
 import { HydrationEntryController } from "src/modules/hydration/hydration-entry/http/hydration-entry.controller"
 import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service"
 import { GetHydrationEntriesHistoryUseCase } from "./application/usecases/get-hydration-entries-history.usecase"
+import { UpdateHydrationEntryUseCase } from "./application/usecases/update-hydration-entry.usecase"
 
 @Module({
   imports: [DatabaseModule, HydrationModule],
   controllers: [HydrationEntryController],
   providers: [
     CreateHydrationEntryUseCase,
+    UpdateHydrationEntryUseCase,
     GetHydrationEntriesHistoryUseCase,
     RequestContextService,
     HydrationLogService,
