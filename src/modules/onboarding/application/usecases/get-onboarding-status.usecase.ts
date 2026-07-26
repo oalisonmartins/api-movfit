@@ -40,7 +40,7 @@ export class GetOnboardingStatusUseCase {
       }
     }
 
-    const totalCompletedSteps = steps.map((step) => step !== null).length
+    const totalCompletedSteps = steps.filter(step => step !== null).length
     const totalRemainingSteps = totalSteps - totalCompletedSteps
 
     if (totalCompletedSteps === totalSteps && !isOnboardingCompleted) {
