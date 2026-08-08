@@ -9,9 +9,9 @@ datasource db {
 }
 
 enum FoodSource {
+  OPENFOODFACTS
   TACO
   USDA
-  CUSTOM
 }
 
 enum BiologicalSex {
@@ -116,7 +116,6 @@ model User {
 
   diets Diet[]
   meals Meal[]
-  foods Food[]
 
   workoutPlans    WorkoutPlan[]
   workoutSessions WorkoutSession[]
@@ -136,10 +135,12 @@ model User {
 model MacroTarget {
   id String @id @default(uuid())
 
-  caloriesInKcal  Float @map("calories_in_kcal")
-  proteinsInGrams Float @map("proteins_in_grams")
-  carbsInGrams    Float @map("carbs_in_grams")
-  fatsInGrams     Float @map("fats_in_grams")
+  calories  Float @map("calories")
+  proteins Float @map("proteins")
+  carbs    Float @map("carbs")
+  fats     Float @map("fats")
+  fibers   Float @map("fibers")
+  sugars   Float @map("sugars")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
@@ -178,12 +179,15 @@ model Profile {
 
 model NutritionLog {
   id   String   @id @default(uuid())
+  
   date DateTime @db.Date
 
-  caloriesInKcal  Float @map("calories_in_kcal")
-  proteinsInGrams Float @map("proteins_in_grams")
-  carbsInGrams    Float @map("carbs_in_grams")
-  fatsInGrams     Float @map("fats_in_grams")
+  totalCalories  Float @map("totalcalories")
+  totalProteins Float @map("total_proteins")
+  totalCarbs    Float @map("total_carbs")
+  totalFats     Float @map("total_fats")
+  totalFibers   Float? @default(0) @map("total_fibers")
+  totalSugars   Float? @default(0) @map("total_sugars")
 
   userId String @map("user_id")
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -199,7 +203,7 @@ model NutritionLog {
 model NutritionEntry {
   id String @id @default(uuid())
 
-  amountInGrams Float    @map("amount_in_grams")
+  amountInGrams Float    @map("amount")
   consumedAt    DateTime @map("consumed_at") @db.Timestamptz()
 
   userId String @map("user_id")
@@ -245,10 +249,12 @@ model Diet {
   goal     DietGoal
   isActive Boolean  @default(true) @map("is_active")
 
-  totalCaloriesInKcal  Float @map("total_calories_in_kcal")
-  totalProteinsInGrams Float @map("total_proteins_in_grams")
-  totalCarbsInGrams    Float @map("total_carbs_in_grams")
-  totalFatsInGrams     Float @map("total_fats_in_grams")
+  totalCalories  Float @map("total_calories")
+  totalProteins Float @map("total_proteins")
+  totalCarbs    Float @map("total_carbs")
+  totalFats     Float @map("total_fats")
+  totalFibers   Float? @default(0) @map("total_fibers")
+  totalSugars   Float? @default(0) @map("total_sugars")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
@@ -290,7 +296,7 @@ model Meal {
 }
 
 model MealFood {
-  amountInGrams Float @map("amount_in_grams")
+  amountInGrams Float @map("amount")
 
   mealId String @map("meal_id")
   meal   Meal   @relation(fields: [mealId], references: [id], onDelete: Cascade)
@@ -304,28 +310,28 @@ model MealFood {
 
 model Food {
   id            String  @id @default(uuid())
-  name          String
-  description   String?
-  coverImageUrl String? @map("cover_image_url")
+  
+  name          Json
+  barcode       String?
+  brand         String?
+  imageUrl      String? @map("image_url")
+  nutriScore    String? @map("nutri_score")
+  source        FoodSource
 
-  source   FoodSource @default(CUSTOM)
-  isRecipe Boolean    @default(false) @map("is_recipe")
-
-  caloriesPer100gInKcal  Float @map("calories_per_100g_in_kcal")
-  proteinsPer100gInGrams Float @map("proteins_per_100g_in_grams")
-  carbsPer100gInGrams    Float @map("carbs_per_100g_in_grams")
-  fatsPer100gInGrams     Float @map("fats_per_100g_in_grams")
+  caloriesPer100g  Float @map("calories_per_100g")
+  proteinsPer100g  Float @map("proteins_per_100g")
+  carbsPer100g     Float @map("carbs_per_100g")
+  fatsPer100g      Float @map("fats_per_100g")
+  fibersPer100g    Float? @default(0) @map("fibers_per_100g")
+  sugarsPer100g    Float? @default(0) @map("sugars_per_100g")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
 
-  userId String? @map("user_id")
-  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
-
   mealFoods        MealFood[]
   nutritionEntries NutritionEntry[]
 
-  @@index([userId, name])
+  @@index([source, barcode])
   @@map("foods")
 }
 
