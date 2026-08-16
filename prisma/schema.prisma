@@ -116,6 +116,7 @@ model User {
 
   diets Diet[]
   meals Meal[]
+  recipes Recipe[]
 
   workoutPlans    WorkoutPlan[]
   workoutSessions WorkoutSession[]
@@ -160,12 +161,16 @@ model Profile {
   activityLevel     ActivityLevel @map("activity_level")
   biologicalSex     BiologicalSex @map("biological_sex")
   unitSystem        UnitSystem    @default(METRIC) @map("unit_system")
+  
   birthDate         DateTime      @map("birth_date") @db.Date()
   heightInCm        Int           @map("height_in_cm")
-  currentWeightInKg Float         @map("current_weight_in_kg")
-  targetWeightInKg  Float?        @map("target_weight_in_kg")
+
+  currentWeight Float         @map("current_weight")
+  targetWeight  Float?        @map("target_weight")
 
   timezone String
+  locale   String
+  language String
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
@@ -272,6 +277,19 @@ model Diet {
   @@map("diets")
 }
 
+model MealFood {
+  amount Float
+
+  mealId String @map("meal_id")
+  meal   Meal   @relation(fields: [mealId], references: [id], onDelete: Cascade)
+
+  foodId String @map("food_id")
+  food   Food   @relation(fields: [foodId], references: [id], onDelete: Cascade)
+
+  @@id([mealId, foodId])
+  @@map("meals_foods")
+}
+
 model Meal {
   id String @id @default(uuid())
 
@@ -289,23 +307,11 @@ model Meal {
 
   nutritionEntires NutritionEntry[]
   foods            MealFood[]
+  recipes          Recipe[]
 
   @@unique([dietId, name])
   @@index([userId, dietId])
   @@map("meals")
-}
-
-model MealFood {
-  amountInGrams Float @map("amount")
-
-  mealId String @map("meal_id")
-  meal   Meal   @relation(fields: [mealId], references: [id], onDelete: Cascade)
-
-  foodId String @map("food_id")
-  food   Food   @relation(fields: [foodId], references: [id], onDelete: Cascade)
-
-  @@id([mealId, foodId])
-  @@map("meals_foods")
 }
 
 model Food {
@@ -314,7 +320,7 @@ model Food {
   name          Json
   barcode       String?
   brand         String?
-  imageUrl      String? @map("image_url")
+  coverImageUrl String? @map("cover_image_url")
   nutriScore    String? @map("nutri_score")
   source        FoodSource
 
@@ -329,16 +335,53 @@ model Food {
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
 
   mealFoods        MealFood[]
+  recipeFoods      RecipeFood[]
   nutritionEntries NutritionEntry[]
 
   @@index([source, barcode])
   @@map("foods")
 }
 
+model RecipeFood {
+  amount Float
+
+  recipeId String @map("recipe_id")
+  recipe   Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  foodId String @map("food_id")
+  food   Food   @relation(fields: [foodId], references: [id], onDelete: Cascade)
+
+  @@id([recipeId, foodId])
+  @@map("recipe_foods")
+}
+
+model Recipe {
+  id String @id @default(uuid())
+
+  name String
+  description String?
+  coverImageUrl String? @map("cover_image_url")
+  category String?
+
+  createdAt DateTime @default(now()) @db.Timestamptz() @map("created_at")
+  updatedAt DateTime @updatedAt @db.Timestamptz() @map("updated_at")
+
+  userId String @map("user_id")
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  mealId String @map("meal_id")
+  meal Meal @relation(fields: [mealId], references: [id], onDelete: Cascade)
+
+  ingredientFoods RecipeFood[]
+
+  @@index([userId, mealId])
+  @@map("recipes")
+}
+
 model WeightLog {
   id String @id @default(uuid())
 
-  weightInKg Float    @map("weight_in_kg")
+  weight Float
   date       DateTime @db.Date
 
   userId String @map("user_id")

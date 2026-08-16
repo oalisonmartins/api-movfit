@@ -71,6 +71,6 @@
     }
   ],
   "files": {
-    "includes": ["src/**/*.ts", "test/*.ts", "prisma/schema.prisma"]
+    "includes": ["src/**/*.ts", "test/*.ts", "prisma/schema.prisma", "prisma/migrations/**/*.sql"]
   }
 }
