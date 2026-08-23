@@ -1,25 +1,23 @@
 import { Injectable } from "@nestjs/common"
 import { RequestContextService } from "src/common/services/request-context.service"
-import { SearchFoodInput, SearchFoodOutput } from "src/modules/food/application/types/search-food.types"
+import { ListFoodsInput, ListFoodsOutput } from "src/modules/food/application/types/list-foods.type"
 import { FoodRepository } from "src/modules/food/domain/repositories/food.repository"
 import { FoodPresenter } from "../../http/presenters/food.presenter"
 
 @Injectable()
-export class SearchFoodUsecase {
+export class ListFoodsUseCase {
   constructor(
     private readonly foodRepository: FoodRepository,
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(input: SearchFoodInput): Promise<SearchFoodOutput> {
+  async execute(input: ListFoodsInput): Promise<ListFoodsOutput> {
     const language = this.requestContext.getLanguage()
-
-    const { limit, offset } = input
 
     const foods = await this.foodRepository.findMany(language, {
       name: input.name,
-      limit,
-      offset,
+      limit: input.limit,
+      offset: input.offset,
     })
 
     return {

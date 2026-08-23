@@ -9,10 +9,12 @@ export class FoodDto implements FoodHttpOutput {
   coverImageUrl: string | null
   nutriScore: string | null
   source: FoodSource
-  addedSugarsPer100g: number
-  totalSugarsPer100g: number
-  proteinsPer100g: number
-  caloriesPer100g: number
-  carbsPer100g: number
-  fibersPer100g: number
+  macros: {
+    addedSugarsPer100g: number
+    totalSugarsPer100g: number
+    proteinsPer100g: number
+    caloriesPer100g: number
+    carbsPer100g: number
+    fibersPer100g: number
+  }
 }
