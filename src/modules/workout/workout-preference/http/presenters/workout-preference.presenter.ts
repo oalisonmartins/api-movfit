@@ -1,6 +1,6 @@
 import { WorkoutPreference } from "../../domain/entities/workout-preference.entity"
 
-export type WorkoutPreferenceHttpResponse = ReturnType<typeof WorkoutPreferencePresenter.toHttp>
+export type WorkoutPreferenceHttpOutput = ReturnType<typeof WorkoutPreferencePresenter.toHttp>
 
 export class WorkoutPreferencePresenter {
   static toHttp(workoutPreference: WorkoutPreference) {

@@ -16,33 +16,33 @@ export class PrismaHydrationEntryRepository extends BaseRepository implements Hy
     super(prisma, transactionService)
   }
 
-  async create(userId: string, data: CreateHydrationEntryData): Promise<HydrationEntry> {
-    return await this.db.$transaction(async tx => {
-      const hydrationEntry = await tx.hydrationEntry.create({
+  async create(userId: string, input: CreateHydrationEntryData): Promise<HydrationEntry> {
+    return this.db.$transaction(async tx => {
+      const createdHydrationEntry = await tx.hydrationEntry.create({
         data: {
           userId,
-          amountInMl: data.amountConsumedInMl,
-          hydrationLogId: data.hydrationLogId,
-          consumedAt: data.consumedAt,
+          amountInMl: input.amountConsumedInMl,
+          hydrationLogId: input.hydrationLogId,
+          consumedAt: input.consumedAt,
         },
       })
 
       await tx.hydrationLog.update({
         where: {
-          id: data.hydrationLogId,
+          id: input.hydrationLogId,
           userId_date: {
             userId,
-            date: data.consumedAt,
+            date: input.consumedAt,
           },
         },
         data: {
           totalConsumedInMl: {
-            increment: hydrationEntry.amountInMl,
+            increment: createdHydrationEntry.amountInMl,
           },
         },
       })
 
-      return hydrationEntry
+      return createdHydrationEntry
     })
   }
 

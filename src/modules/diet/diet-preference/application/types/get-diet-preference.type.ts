@@ -1,5 +1,5 @@
-import { DietPreferenceHttpResponse } from "../../http/presenters/diet-preference.presenter"
+import { DietPreferenceHttpOutput } from "../../http/presenters/diet-preference.presenter"
 
 export interface GetDietPreferenceResponse {
-  dietPreference: DietPreferenceHttpResponse
+  dietPreference: DietPreferenceHttpOutput
 }

@@ -1,6 +1,6 @@
 import { Profile } from "../../domain/entities/profile.entity"
 
-export type ProfileHttpResponse = ReturnType<typeof ProfilePresenter.toHttp>
+export type ProfileHttpOutput = ReturnType<typeof ProfilePresenter.toHttp>
 
 export class ProfilePresenter {
   static toHttp(profile: Profile) {
@@ -14,6 +14,8 @@ export class ProfilePresenter {
       heightInCm: profile.heightInCm,
       targetWeightInKg: profile.targetWeightInKg,
       currentWeightInKg: profile.currentWeightInKg,
+      language: profile.language,
+      locale: profile.locale,
     }
   }
 }

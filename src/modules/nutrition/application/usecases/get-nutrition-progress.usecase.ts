@@ -38,31 +38,43 @@ export class GetNutritionProgressUsecase {
       })
     }
 
-    const { macroTarget } = await this.macroTargetService.getOrCalculate(
+    const { macroTarget } = await this.macroTargetService.getOrCalculate({
       userId,
       profile,
       dietPreference,
       workoutPreference,
-    )
+    })
 
     const nutritionLog = await this.nutritionLogService.findOrCreate(userId, input.date)
 
     return NutritionProgressPresenter.toHttp({
-      caloriesInKcal: {
-        consumed: nutritionLog.caloriesInKcal,
-        target: macroTarget.caloriesInKcal,
+      calories: {
+        consumed: nutritionLog.totalCalories,
+        target: macroTarget.calories,
       },
       proteinsInGrams: {
-        consumed: nutritionLog.proteinsInGrams,
+        consumed: nutritionLog.totalProteinsInGrams,
         target: macroTarget.proteinsInGrams,
       },
-      carbsInGrams: {
-        consumed: nutritionLog.carbsInGrams,
-        target: macroTarget.carbsInGrams,
+      carbohydratesInGrams: {
+        consumed: nutritionLog.totalCarbohydratesInGrams,
+        target: macroTarget.carbohydratesInGrams,
       },
       fatsInGrams: {
-        consumed: nutritionLog.fatsInGrams,
+        consumed: nutritionLog.totalFatsInGrams,
         target: macroTarget.fatsInGrams,
+      },
+      fibersInGrams: {
+        consumed: nutritionLog.totalFibersInGrams,
+        target: macroTarget.fibersInGrams,
+      },
+      addedSugarsInGrams: {
+        consumed: nutritionLog.totalAddedSugarsInGrams,
+        target: macroTarget.addedSugarsInGrams,
+      },
+      totalSugarsInGrams: {
+        consumed: nutritionLog.totalSugarsInGrams,
+        target: macroTarget.totalSugarsInGrams,
       },
     })
   }

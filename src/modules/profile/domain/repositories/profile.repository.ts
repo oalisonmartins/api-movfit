@@ -1,9 +1,9 @@
-import type { Profile } from "generated/prisma/client"
-import type { UpdateProfileRequest } from "src/modules/profile/application/types/update-profile.type"
-import { CreateProfileRequest } from "../../application/types/create-profile.type"
+import { CreateProfileInput } from "../../application/types/create-profile.type"
+import { UpdateProfileInput } from "../../application/types/update-profile.type"
+import { Profile } from "../entities/profile.entity"
 
 export abstract class ProfileRepository {
   abstract findOne(userId: string): Promise<Profile | null>
-  abstract create(userId: string, data: CreateProfileRequest): Promise<Profile>
-  abstract update(userId: string, data: UpdateProfileRequest): Promise<Profile>
+  abstract create(userId: string, input: CreateProfileInput): Promise<Profile>
+  abstract update(userId: string, input: UpdateProfileInput): Promise<Profile>
 }

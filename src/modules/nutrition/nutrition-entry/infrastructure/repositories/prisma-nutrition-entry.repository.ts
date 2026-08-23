@@ -17,16 +17,23 @@ export class PrismaNutritionEntryRepository extends BaseRepository implements Nu
     super(prisma, transactionContext)
   }
 
-  async create(userId: string, data: CreateNutritionEntryInput): Promise<NutritionEntryWithFood> {
-    return await this.db.$transaction(async (tx) => {
+  async create(userId: string, input: CreateNutritionEntryInput): Promise<NutritionEntryWithFood> {
+    return await this.db.$transaction(async tx => {
       const newEntry = await tx.nutritionEntry.create({
         data: {
           userId,
-          consumedAt: data.consumedAt,
-          amountInGrams: data.amountConsumedInGrams,
-          dietId: data.dietId,
-          foodId: data.foodId,
-          mealId: data.mealId,
+          consumedAt: input.consumedAt,
+          amountInGrams: input.amountConsumedInGrams,
+          dietId: input.dietId,
+          foodId: input.foodId,
+          mealId: input.mealId,
+          calories: input.calories,
+          addedSugarsInGrams: input.addedSugarsInGrams,
+          carbohydratesInGrams: input.carbohydratesInGrams,
+          fatsInGrams: input.fatsInGrams,
+          fibersInGrams: input.fibersInGrams,
+          proteinsInGrams: input.proteinsInGrams,
+          totalSugarsInGrams: input.totalSugarsInGrams,
         },
         include: {
           food: true,
@@ -37,31 +44,43 @@ export class PrismaNutritionEntryRepository extends BaseRepository implements Nu
         where: {
           userId_date: {
             userId,
-            date: data.consumedAt,
+            date: input.consumedAt,
           },
         },
         create: {
           userId,
-          caloriesInKcal: (newEntry.food.caloriesPer100gInKcal * newEntry.amountInGrams) / 100,
-          proteinsInGrams: (newEntry.food.proteinsPer100gInGrams * newEntry.amountInGrams) / 100,
-          carbsInGrams: (newEntry.food.carbsPer100gInGrams * newEntry.amountInGrams) / 100,
-          fatsInGrams: (newEntry.food.fatsPer100gInGrams * newEntry.amountInGrams) / 100,
-          date: data.consumedAt,
+          date: input.consumedAt,
+          totalCalories: input.calories,
+          totalProteinsInGrams: newEntry.proteinsInGrams ?? 0,
+          totalCarbohydratesInGrams: newEntry.carbohydratesInGrams ?? 0,
+          totalFatsInGrams: newEntry.fatsInGrams ?? 0,
+          totalFibersInGrams: newEntry.fibersInGrams ?? 0,
+          totalAddedSugarsInGrams: newEntry.addedSugarsInGrams ?? 0,
+          totalSugarsInGrams: newEntry.totalSugarsInGrams ?? 0,
         },
         update: {
           userId,
           date: newEntry.consumedAt,
-          caloriesInKcal: {
-            increment: (newEntry.food.caloriesPer100gInKcal * newEntry.amountInGrams) / 100,
+          totalCalories: {
+            increment: newEntry.calories,
           },
-          proteinsInGrams: {
-            increment: (newEntry.food.proteinsPer100gInGrams * newEntry.amountInGrams) / 100,
+          totalProteinsInGrams: {
+            increment: newEntry.proteinsInGrams ?? 0,
           },
-          carbsInGrams: {
-            increment: (newEntry.food.carbsPer100gInGrams * newEntry.amountInGrams) / 100,
+          totalCarbohydratesInGrams: {
+            increment: newEntry.carbohydratesInGrams ?? 0,
           },
-          fatsInGrams: {
-            increment: (newEntry.food.fatsPer100gInGrams * newEntry.amountInGrams) / 100,
+          totalFatsInGrams: {
+            increment: newEntry.fatsInGrams ?? 0,
+          },
+          totalFibersInGrams: {
+            increment: newEntry.fibersInGrams ?? 0,
+          },
+          totalAddedSugarsInGrams: {
+            increment: newEntry.addedSugarsInGrams ?? 0,
+          },
+          totalSugarsInGrams: {
+            increment: newEntry.totalSugarsInGrams ?? 0,
           },
         },
       })

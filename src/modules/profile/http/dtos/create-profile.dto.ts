@@ -1,13 +1,13 @@
 import { Type } from "class-transformer"
 import { IsDate, IsEnum, IsInt, IsNumber, IsOptional, IsString, IsTimeZone } from "class-validator"
 
-import { CreateProfileRequest, CreateProfileResponse } from "src/modules/profile/application/types/create-profile.type"
+import { CreateProfileInput, CreateProfileOutput } from "src/modules/profile/application/types/create-profile.type"
 import { ACTIVITY_LEVELS, type ActivityLevel } from "src/modules/profile/domain/enums/activity-level.enum"
 import { BIOLOGICAL_SEXES, type BiologicalSex } from "src/modules/profile/domain/enums/biological-sex.enum"
 import { UNIT_SYSTEMS, type UnitSystem } from "src/modules/profile/domain/enums/unit-system.enum"
 import { ProfileDto } from "./profile.dto"
 
-export class CreateProfileRequestDto implements CreateProfileRequest {
+export class CreateProfileRequestDto implements CreateProfileInput {
   @IsEnum(ACTIVITY_LEVELS)
   activityLevel: ActivityLevel
 
@@ -35,10 +35,16 @@ export class CreateProfileRequestDto implements CreateProfileRequest {
   @IsTimeZone()
   timezone: string
 
+  @IsString()
+  language: string
+
+  @IsString()
+  locale: string
+
   @IsEnum(UNIT_SYSTEMS)
   unitSystem: UnitSystem
 }
 
-export class CreateProfileResponseDto implements CreateProfileResponse {
+export class CreateProfileResponseDto implements CreateProfileOutput {
   profile: ProfileDto
 }

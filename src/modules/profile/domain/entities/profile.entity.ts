@@ -1,10 +1,11 @@
-import type { BiologicalSex } from "src/modules/profile/domain/enums/biological-sex.enum"
 import { ActivityLevel } from "../enums/activity-level.enum"
+import { BiologicalSex } from "../enums/biological-sex.enum"
 import { UnitSystem } from "../enums/unit-system.enum"
 
 export class Profile {
   id: string
   userId: string
+  birthDate: Date
   activityLevel: ActivityLevel
   unitSystem: UnitSystem
   currentWeightInKg: number
@@ -12,7 +13,8 @@ export class Profile {
   heightInCm: number
   biologicalSex: BiologicalSex
   timezone: string
-  birthDate: Date
+  locale: string
+  language: string
   createdAt: Date
   updatedAt: Date
 }

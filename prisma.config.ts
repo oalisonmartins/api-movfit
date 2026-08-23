@@ -6,6 +6,7 @@ export default({
   schema: "prisma/schema.prisma",
   migrations: {
     path: "prisma/migrations",
+    seed: "src/infra/database/prisma/seed.ts"
   },
   datasource: {
     url: env("DATABASE_URL"),

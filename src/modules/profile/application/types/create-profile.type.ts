@@ -1,9 +1,9 @@
-import { ActivityLevel } from "src/modules/profile/domain/enums/activity-level.enum"
-import { UnitSystem } from "src/modules/profile/domain/enums/unit-system.enum"
 import { BiologicalSex } from "../../../profile/domain/enums/biological-sex.enum"
-import { ProfileHttpResponse } from "../../http/presenters/profile.presenter"
+import { ActivityLevel } from "../../domain/enums/activity-level.enum"
+import { UnitSystem } from "../../domain/enums/unit-system.enum"
+import { ProfileHttpOutput } from "../../http/presenters/profile.presenter"
 
-export interface CreateProfileRequest {
+export interface CreateProfileInput {
   biologicalSex: BiologicalSex
   unitSystem: UnitSystem
   birthDate: Date
@@ -12,8 +12,10 @@ export interface CreateProfileRequest {
   targetWeightInKg?: number
   activityLevel: ActivityLevel
   timezone: string
+  language: string
+  locale: string
 }
 
-export interface CreateProfileResponse {
-  profile: ProfileHttpResponse
+export interface CreateProfileOutput {
+  profile: ProfileHttpOutput
 }

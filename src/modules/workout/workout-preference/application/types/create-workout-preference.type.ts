@@ -2,9 +2,9 @@ import { ExperienceLevel } from "src/modules/workout/workout-preference/domain/e
 import { SessionsDuration } from "src/modules/workout/workout-preference/domain/enums/sessions-duration.enum"
 import { EmphasizedMuscle } from "../../domain/enums/emphasized-muscle.enum"
 import { WorkoutGoal } from "../../domain/enums/workout-goal.enum"
-import { WorkoutPreferenceHttpResponse } from "../../http/presenters/workout-preference.presenter"
+import { WorkoutPreferenceHttpOutput } from "../../http/presenters/workout-preference.presenter"
 
-export interface CreateWorkoutPreferenceRequest {
+export interface CreateWorkoutPreferenceInput {
   goal: WorkoutGoal
   experienceLevel: ExperienceLevel
   sessionsDuration: SessionsDuration
@@ -13,6 +13,6 @@ export interface CreateWorkoutPreferenceRequest {
   emphasizedMuscles?: EmphasizedMuscle[]
 }
 
-export interface CreateWorkoutPreferenceResponse {
-  workoutPreference: WorkoutPreferenceHttpResponse
+export interface CreateWorkoutPreferenceOutput {
+  workoutPreference: WorkoutPreferenceHttpOutput
 }

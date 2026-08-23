@@ -1,6 +1,6 @@
 import { DietPreference } from "../../domain/entities/diet-preference.entity"
 
-export type DietPreferenceHttpResponse = ReturnType<typeof DietPreferencePresenter.toHttp>
+export type DietPreferenceHttpOutput = ReturnType<typeof DietPreferencePresenter.toHttp>
 
 export class DietPreferencePresenter {
   static toHttp(dietPreference: DietPreference) {

@@ -1,6 +1,9 @@
-export interface CreateMacroTargetRequest {
+export interface CreateMacroTargetInput {
+  calories: number
   proteinsInGrams: number
-  carbsInGrams: number
+  carbohydratesInGrams: number
   fatsInGrams: number
-  caloriesInKcal: number
+  fibersInGrams: number
+  addedSugarsInGrams: number
+  totalSugarsInGrams: number
 }

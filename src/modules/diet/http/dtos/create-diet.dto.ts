@@ -1,5 +1,4 @@
-import { ApiProperty } from "@nestjs/swagger";
-import { Type } from "class-transformer";
+import { Type } from "class-transformer"
 import {
   ArrayMinSize,
   IsArray,
@@ -12,71 +11,57 @@ import {
   Min,
   MinLength,
   ValidateNested,
-} from "class-validator";
-import { DietGoal } from "generated/prisma/enums";
+} from "class-validator"
+import { DietGoal } from "generated/prisma/enums"
+import { CreateDietInput } from "../../application/types/create-diet.types"
 
-class FoodDTO {
+class FoodDto {
   @IsUUID()
-  readonly foodId: string;
+  foodId: string
 
   @IsInt()
   @Min(1)
-  readonly amountInGrams: number;
+  amountInGrams: number
 }
 
-class MealDTO {
+class MealDto {
   @IsString()
   @IsNotEmpty()
   @MinLength(3)
-  readonly name: string;
+  name: string
 
   @IsInt()
   @Min(0)
   @Max(86399)
-  readonly scheduledTimeInSeconds: number;
+  scheduledTimeInSeconds: number
 
   @IsArray()
   @ArrayMinSize(1)
   @ValidateNested({ each: true })
-  @Type(() => FoodDTO)
-  readonly foods: FoodDTO[];
+  @Type(() => FoodDto)
+  foods: FoodDto[]
 }
 
-class MacrosDTO {
-  @ApiProperty({ type: "integer" })
-  readonly caloriesInKcal: number;
-
-  @ApiProperty({ type: "integer" })
-  readonly proteinsInGrams: number;
-
-  @ApiProperty({ type: "integer" })
-  readonly carbsInGrams: number;
-
-  @ApiProperty({ type: "integer" })
-  readonly fatsInGrams: number;
-}
-
-export class CreateDietRequestDTO {
+export class CreateDietRequestDto implements CreateDietInput {
   @IsEnum(DietGoal)
-  readonly goal: DietGoal;
+  goal: DietGoal
 
   @IsArray()
   @ArrayMinSize(1)
   @ValidateNested({ each: true })
-  @Type(() => MealDTO)
-  readonly meals: MealDTO[];
+  @Type(() => MealDto)
+  meals: MealDto[]
 }
 
-export class CreateDietResponseDTO {
-  @ApiProperty({ type: "string", format: "uuid" })
-  readonly id: string;
-
-  @ApiProperty({ type: "boolean", default: false })
-  readonly isActive: boolean;
-
-  @ApiProperty({ enum: DietGoal })
-  readonly goal: DietGoal;
-
-  @ApiProperty({ type: MacrosDTO })
-  readonly macros: MacrosDTO;
+export class CreateDietResponseDto {
+  id: string
+  isActive: boolean
+  goal: DietGoal
+  totalCalories: number
+  totalProteinsInGrams: number
+  totalCarbohydratesInGrams: number
+  totalFatsInGrams: number
+  totalFibersInGrams: number
+  totalAddedSugarsInGrams: number
+  totalSugarsInGrams: number
 }

@@ -1,0 +1,183 @@
+[
+  {
+    "barcode": "7891000100103",
+    "name": {
+      "pt": "Nutella",
+      "en": "Nutella",
+      "fr": "Nutella"
+    },
+    "brand": "Ferrero",
+    "caloriesPer100g": 539,
+    "proteinsPer100g": 6.3,
+    "carbohydratesPer100g": 57.5,
+    "fatsPer100g": 30.9,
+    "totalSugarsPer100g": 56.3,
+    "addedSugarsPer100g": 56.3,
+    "fibersPer100g": 3.4,
+    "nutriScore": "e",
+    "coverImageUrl": "https://images.openfoodfacts.org/images/products/301/762/401/0701/front_pt.4.400.jpg",
+    "source": "OPENFOODFACTS"
+  },
+  {
+    "barcode": "7891910000197",
+    "name": {
+      "pt": "Achocolatado em Pó Nescau",
+      "en": "Nescau Chocolate Powder"
+    },
+    "brand": "Nestlé",
+    "caloriesPer100g": 383,
+    "proteinsPer100g": 5.5,
+    "carbohydratesPer100g": 82,
+    "fatsPer100g": 3.3,
+    "totalSugarsPer100g": 72,
+    "addedSugarsPer100g": 68,
+    "fibersPer100g": 4.1,
+    "nutriScore": "e",
+    "coverImageUrl": null,
+    "source": "OPENFOODFACTS"
+  },
+  {
+    "barcode": "7896004004501",
+    "name": {
+      "pt": "Feijão Carioca",
+      "en": "Carioca Beans"
+    },
+    "brand": "Camil",
+    "caloriesPer100g": 76,
+    "proteinsPer100g": 4.8,
+    "carbohydratesPer100g": 13.6,
+    "fatsPer100g": 0.5,
+    "totalSugarsPer100g": 0.3,
+    "addedSugarsPer100g": null,
+    "fibersPer100g": 8.5,
+    "nutriScore": "a",
+    "coverImageUrl": null,
+    "source": "OPENFOODFACTS"
+  },
+  {
+    "barcode": "7896005800012",
+    "name": {
+      "pt": "Arroz Branco Tipo 1",
+      "en": "White Rice"
+    },
+    "brand": "Tio João",
+    "caloriesPer100g": 128,
+    "proteinsPer100g": 2.5,
+    "carbohydratesPer100g": 28,
+    "fatsPer100g": 0.2,
+    "totalSugarsPer100g": 0.1,
+    "addedSugarsPer100g": null,
+    "fibersPer100g": 1.6,
+    "nutriScore": "b",
+    "coverImageUrl": null,
+    "source": "OPENFOODFACTS"
+  },
+  {
+    "barcode": "7891962057105",
+    "name": {
+      "pt": "Whey Protein Concentrado",
+      "en": "Concentrate Whey Protein"
+    },
+    "brand": "Growth Supplements",
+    "caloriesPer100g": 377,
+    "proteinsPer100g": 75,
+    "carbohydratesPer100g": 8,
+    "fatsPer100g": 5.5,
+    "totalSugarsPer100g": 4,
+    "addedSugarsPer100g": 4,
+    "fibersPer100g": 1.2,
+    "nutriScore": null,
+    "coverImageUrl": null,
+    "source": "OPENFOODFACTS"
+  },
+  {
+    "barcode": "7896023300012",
+    "name": {
+      "pt": "Pão de Forma Integral",
+      "en": "Whole Wheat Bread"
+    },
+    "brand": "Wickbold",
+    "caloriesPer100g": 253,
+    "proteinsPer100g": 10,
+    "carbohydratesPer100g": 43,
+    "fatsPer100g": 3.8,
+    "totalSugarsPer100g": 5.2,
+    "addedSugarsPer100g": 4.5,
+    "fibersPer100g": 6.8,
+    "nutriScore": "c",
+    "coverImageUrl": null,
+    "source": "OPENFOODFACTS"
+  },
+  {
+    "barcode": "7896102900017",
+    "name": {
+      "pt": "Refrigerante Guaraná",
+      "en": "Guarana Soda"
+    },
+    "brand": "Antarctica",
+    "caloriesPer100g": 42,
+    "proteinsPer100g": 0,
+    "carbohydratesPer100g": 10.5,
+    "fatsPer100g": 0,
+    "totalSugarsPer100g": 10.5,
+    "addedSugarsPer100g": 10.5,
+    "fibersPer100g": 0,
+    "nutriScore": "e",
+    "coverImageUrl": null,
+    "source": "OPENFOODFACTS"
+  },
+  {
+    "barcode": "7891149101013",
+    "name": {
+      "pt": "Aveia em Flocos Finos",
+      "en": "Fine Oat Flakes"
+    },
+    "brand": "Quaker",
+    "caloriesPer100g": 394,
+    "proteinsPer100g": 13.9,
+    "carbohydratesPer100g": 67,
+    "fatsPer100g": 7,
+    "totalSugarsPer100g": 0.8,
+    "addedSugarsPer100g": null,
+    "fibersPer100g": 9.1,
+    "nutriScore": "a",
+    "coverImageUrl": null,
+    "source": "OPENFOODFACTS"
+  },
+  {
+    "barcode": "7896029501015",
+    "name": {
+      "pt": "Peito de Frango Congelado",
+      "en": "Frozen Chicken Breast"
+    },
+    "brand": "Sadia",
+    "caloriesPer100g": 120,
+    "proteinsPer100g": 22,
+    "carbohydratesPer100g": 0,
+    "fatsPer100g": 3,
+    "totalSugarsPer100g": 0,
+    "addedSugarsPer100g": null,
+    "fibersPer100g": 0,
+    "nutriScore": "a",
+    "coverImageUrl": null,
+    "source": "OPENFOODFACTS"
+  },
+  {
+    "barcode": "7896336510018",
+    "name": {
+      "pt": "Ovos Brancos Grandes",
+      "en": "Large White Eggs"
+    },
+    "brand": "Mantiqueira",
+    "caloriesPer100g": 143,
+    "proteinsPer100g": 13,
+    "carbohydratesPer100g": 1.1,
+    "fatsPer100g": 9.5,
+    "totalSugarsPer100g": 1.1,
+    "addedSugarsPer100g": null,
+    "fibersPer100g": 0,
+    "nutriScore": "a",
+    "coverImageUrl": null,
+    "source": "OPENFOODFACTS"
+  }
+]
