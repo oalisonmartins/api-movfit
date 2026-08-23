@@ -1,12 +1,19 @@
 import { Injectable } from "@nestjs/common"
-import { GetDietsOutput } from "src/modules/diet/application/types/get-diets.types"
+import { RequestContextService } from "src/common/services/request-context.service"
+import { GetDietsInput, GetDietsOutput } from "src/modules/diet/application/types/get-diets.type"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
+import { DietPresenter } from "../../http/presenters/diet.presenter"
 
 @Injectable()
-export class GetDietsUsecase {
-  constructor(private readonly dietRepository: DietRepository) {}
+export class GetDietsUseCase {
+  constructor(
+    private readonly dietRepository: DietRepository,
+    private readonly requestContext: RequestContextService,
+  ) {}
 
-  async execute(userId: string, isActive?: boolean): Promise<GetDietsOutput> {
+  async execute({ isActive }: GetDietsInput): Promise<GetDietsOutput> {
+    const userId = this.requestContext.getUserId()
+
     const diets = await this.dietRepository.findMany(userId, isActive)
 
     if (diets.length === 0) {
@@ -16,20 +23,7 @@ export class GetDietsUsecase {
     }
 
     return {
-      diets: diets.map(diet => ({
-        id: diet.id,
-        isActive: diet.isActive,
-        goal: diet.goal,
-        totalCalories: diet.totalCalories,
-        totalProteinsInGrams: diet.totalProteinsInGrams,
-        totalCarbohydratesInGrams: diet.totalCarbohydratesInGrams,
-        totalFatsInGrams: diet.totalFatsInGrams,
-        totalAddedSugarsInGrams: diet.totalAddedSugarsInGrams,
-        totalFibersInGrams: diet.totalFibersInGrams,
-        totalSugarsInGrams: diet.totalSugarsInGrams,
-        updatedAt: diet.updatedAt,
-        createdAt: diet.createdAt,
-      })),
+      diets: diets.map(diet => DietPresenter.toHttp({ diet })),
     }
   }
 }

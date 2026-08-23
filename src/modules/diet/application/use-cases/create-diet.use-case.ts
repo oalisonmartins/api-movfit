@@ -7,15 +7,17 @@ import {
 } from "@nestjs/common"
 import { RequestContextService } from "src/common/services/request-context.service"
 import { TransactionRunner } from "src/infra/database/contracts/transaction.contract"
-import { CreateDietInput, CreateDietOutput } from "src/modules/diet/application/types/create-diet.types"
+import { CreateDietInput, CreateDietOutput } from "src/modules/diet/application/types/create-diet.type"
 import { FoodRepository } from "src/modules/food/domain/repositories/food.repository"
 import { MacroTargetService } from "src/modules/macro-target/application/services/macro-target.service"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
 import { DietPreferenceRepository } from "../../diet-preference/domain/repositories/diet-preference.repository"
+import { DietPresenter } from "../../http/presenters/diet.presenter"
+import { MealRepository } from "../../meal/domain/repositories/meal.repository"
 
 @Injectable()
-export class CreateDietUsecase {
+export class CreateDietUseCase {
   constructor(
     private readonly foodRepository: FoodRepository,
     private readonly requestContext: RequestContextService,
@@ -23,15 +25,18 @@ export class CreateDietUsecase {
     private readonly dietPreferenceRepository: DietPreferenceRepository,
     private readonly profileRepository: ProfileRepository,
     private readonly workoutPreferenceRepository: WorkoutPreferenceRepository,
+    private readonly mealRepository: MealRepository,
     private readonly macroTarget: MacroTargetService,
   ) {}
 
   async execute(input: CreateDietInput): Promise<CreateDietOutput> {
     const userId = this.requestContext.getUserId()
 
-    const profile = await this.profileRepository.findOne(userId)
-    const dietPreference = await this.dietPreferenceRepository.findOne(userId)
-    const workoutPreference = await this.workoutPreferenceRepository.findOne(userId)
+    const [profile, dietPreference, workoutPreference] = await Promise.all([
+      this.profileRepository.findOne(userId),
+      this.dietPreferenceRepository.findOne(userId),
+      this.workoutPreferenceRepository.findOne(userId),
+    ])
 
     const isIncompleteAccount = !profile || !dietPreference || !workoutPreference
 
@@ -49,9 +54,7 @@ export class CreateDietUsecase {
       })
     }
 
-    const { goal: dietGoal, meals: dietMeals } = input
-
-    const mealsScheduleTime = dietMeals.map(dietMeal => dietMeal.scheduledTimeInSeconds)
+    const mealsScheduleTime = input.meals.map(dietMeal => dietMeal.scheduledTimeInSeconds)
     const mealsScheduleTimeSet = new Set(mealsScheduleTime)
 
     if (mealsScheduleTimeSet.size !== mealsScheduleTime.length) {
@@ -61,7 +64,9 @@ export class CreateDietUsecase {
       })
     }
 
-    const mealsSortedByScheduleTime = [...dietMeals].sort((a, b) => a.scheduledTimeInSeconds - b.scheduledTimeInSeconds)
+    const mealsSortedByScheduleTime = [...input.meals].sort(
+      (a, b) => a.scheduledTimeInSeconds - b.scheduledTimeInSeconds,
+    )
 
     for (const dietMeal of mealsSortedByScheduleTime) {
       const foodIds = dietMeal.foods.map(food => food.foodId)
@@ -70,7 +75,7 @@ export class CreateDietUsecase {
       if (foodIdsSet.size !== foodIds.length) {
         throw new ConflictException({
           message: `Alimento duplicado na refeição "${dietMeal.name}"`,
-          code: "DUPLICATE_FOOD_IN_MEAL",
+          code: "DUPLICATE_FOOD_INTO_MEAL",
         })
       }
     }
@@ -105,33 +110,28 @@ export class CreateDietUsecase {
 
         const mealTotalMacros = mealFoods.reduce(
           (total, food) => ({
-            calories: total.calories + (food.caloriesPer100g * food.amountInGrams) / 100,
-            proteinsInGrams: food.proteinsPer100g
-              ? total.proteinsInGrams + (food.proteinsPer100g * food.amountInGrams) / 100
-              : total.proteinsInGrams,
-            carbohydratesInGrams: food.carbohydratesPer100g
-              ? total.carbohydratesInGrams + (food.carbohydratesPer100g * food.amountInGrams) / 100
-              : total.carbohydratesInGrams,
-            fatsInGrams: food.fatsPer100g
-              ? total.fatsInGrams + (food.fatsPer100g * food.amountInGrams) / 100
-              : total.fatsInGrams,
-            fibersInGrams: food.fibersPer100g
-              ? total.fibersInGrams + (food.fibersPer100g * food.amountInGrams) / 100
-              : total.fibersInGrams,
-            addedSugarsInGrams: food.addedSugarsPer100g
-              ? total.addedSugarsInGrams + (food.addedSugarsPer100g * food.amountInGrams) / 100
-              : total.addedSugarsInGrams,
+            totalCalories: total.totalCalories + (food.caloriesPer100g * food.amountInGrams) / 100,
+            totalProteinsInGrams: total.totalProteinsInGrams + (food.proteinsPer100g * food.amountInGrams) / 100,
+            totalCarbohydratesInGrams:
+              total.totalCarbohydratesInGrams + (food.carbohydratesPer100g * food.amountInGrams) / 100,
+            totalFatsInGrams: total.totalFatsInGrams + (food.fatsPer100g * food.amountInGrams) / 100,
+            totalFibersInGrams: food.fibersPer100g
+              ? total.totalFibersInGrams + (food.fibersPer100g * food.amountInGrams) / 100
+              : total.totalFibersInGrams,
+            totalAddedSugarsInGrams: food.addedSugarsPer100g
+              ? total.totalAddedSugarsInGrams + (food.addedSugarsPer100g * food.amountInGrams) / 100
+              : total.totalAddedSugarsInGrams,
             totalSugarsInGrams: food.totalSugarsPer100g
               ? total.totalSugarsInGrams + (food.totalSugarsPer100g * food.amountInGrams) / 100
               : total.totalSugarsInGrams,
           }),
           {
-            calories: 0,
-            proteinsInGrams: 0,
-            carbohydratesInGrams: 0,
-            fatsInGrams: 0,
-            fibersInGrams: 0,
-            addedSugarsInGrams: 0,
+            totalCalories: 0,
+            totalProteinsInGrams: 0,
+            totalCarbohydratesInGrams: 0,
+            totalFatsInGrams: 0,
+            totalFibersInGrams: 0,
+            totalAddedSugarsInGrams: 0,
             totalSugarsInGrams: 0,
           },
         )
@@ -140,28 +140,28 @@ export class CreateDietUsecase {
           name: dietMeal.name,
           scheduledTimeInSeconds: dietMeal.scheduledTimeInSeconds,
           foods: mealFoods,
-          totalMacros: mealTotalMacros,
+          macros: mealTotalMacros,
         }
       }),
     )
 
     const dietTotalMacros = computedMeals.reduce(
       (total, meal) => ({
-        calories: total.calories + meal.totalMacros.calories,
-        carbohydratesInGrams: total.carbohydratesInGrams + meal.totalMacros.carbohydratesInGrams,
-        proteinsInGrams: total.proteinsInGrams + meal.totalMacros.proteinsInGrams,
-        fatsInGrams: total.fatsInGrams + meal.totalMacros.fatsInGrams,
-        fibersInGrams: total.fibersInGrams + meal.totalMacros.fibersInGrams,
-        addedSugarsInGrams: total.addedSugarsInGrams + meal.totalMacros.addedSugarsInGrams,
-        totalSugarsInGrams: total.totalSugarsInGrams + meal.totalMacros.totalSugarsInGrams,
+        totalCalories: total.totalCalories + meal.macros.totalCalories,
+        totalCarbohydratesInGrams: total.totalCarbohydratesInGrams + meal.macros.totalCarbohydratesInGrams,
+        totalProteinsInGrams: total.totalProteinsInGrams + meal.macros.totalProteinsInGrams,
+        totalFatsInGrams: total.totalFatsInGrams + meal.macros.totalFatsInGrams,
+        totalFibersInGrams: total.totalFibersInGrams + meal.macros.totalFibersInGrams,
+        totalAddedSugarsInGrams: total.totalAddedSugarsInGrams + meal.macros.totalAddedSugarsInGrams,
+        totalSugarsInGrams: total.totalSugarsInGrams + meal.macros.totalSugarsInGrams,
       }),
       {
-        calories: 0,
-        proteinsInGrams: 0,
-        carbohydratesInGrams: 0,
-        fatsInGrams: 0,
-        fibersInGrams: 0,
-        addedSugarsInGrams: 0,
+        totalCalories: 0,
+        totalProteinsInGrams: 0,
+        totalCarbohydratesInGrams: 0,
+        totalFatsInGrams: 0,
+        totalFibersInGrams: 0,
+        totalAddedSugarsInGrams: 0,
         totalSugarsInGrams: 0,
       },
     )
@@ -189,49 +189,35 @@ export class CreateDietUsecase {
         data: {
           userId,
           macroTargetId: macroTarget.id,
-          goal: dietGoal,
-          totalCalories: dietTotalMacros.calories,
-          totalCarbohydratesInGrams: dietTotalMacros.carbohydratesInGrams,
-          totalFatsInGrams: dietTotalMacros.fatsInGrams,
-          totalProteinsInGrams: dietTotalMacros.proteinsInGrams,
-          totalFibersInGrams: dietTotalMacros.fibersInGrams,
-          totalAddedSugarsInGrams: dietTotalMacros.addedSugarsInGrams,
-          totalSugarsInGrams: dietTotalMacros.totalSugarsInGrams,
+          goal: input.goal,
           isActive: true,
+          ...dietTotalMacros,
         },
       })
 
-      await Promise.all(
-        computedMeals.map(meal =>
-          tx.meal.create({
-            data: {
-              userId,
-              dietId: createdDiet.id,
-              name: meal.name,
-              scheduledTimeInSeconds: meal.scheduledTimeInSeconds,
-              foods: {
-                createMany: {
-                  data: meal.foods.map(food => ({
-                    amountInGrams: food.amountInGrams,
-                    foodId: food.foodId,
-                  })),
-                },
-              },
-            },
-          }),
-        ),
-      )
+      for (const meal of computedMeals) {
+        await this.mealRepository.create({
+          userId,
+          dietId: createdDiet.id,
+          name: meal.name,
+          foods: meal.foods.map(food => ({
+            foodId: food.foodId,
+            amountInGrams: food.amountInGrams,
+            addedSugarsInGrams: food.addedSugarsPer100g ? (food.addedSugarsPer100g * food.amountInGrams) / 100 : null,
+            calories: (food.caloriesPer100g * food.amountInGrams) / 100,
+            carbohydratesInGrams: (food.carbohydratesPer100g * food.amountInGrams) / 100,
+            fatsInGrams: (food.fatsPer100g * food.amountInGrams) / 100,
+            fibersInGrams: food.fibersPer100g ? (food.fibersPer100g * food.amountInGrams) / 100 : null,
+            proteinsInGrams: (food.proteinsPer100g * food.amountInGrams) / 100,
+            totalSugarsInGrams: food.totalSugarsPer100g ? (food.totalSugarsPer100g * food.amountInGrams) / 100 : null,
+          })),
+          scheduledTimeInSeconds: meal.scheduledTimeInSeconds,
+          ...meal.macros,
+        })
+      }
 
       return {
-        id: createdDiet.id,
-        goal: createdDiet.goal,
-        totalCalories: createdDiet.totalCalories,
-        totalCarbohydratesInGrams: createdDiet.totalCarbohydratesInGrams,
-        totalFatsInGrams: createdDiet.totalFatsInGrams,
-        totalProteinsInGrams: createdDiet.totalProteinsInGrams,
-        totalFibersInGrams: createdDiet.totalFibersInGrams,
-        totalAddedSugarsInGrams: createdDiet.totalAddedSugarsInGrams,
-        totalSugarsInGrams: createdDiet.totalSugarsInGrams,
+        diet: DietPresenter.toHttp({ diet: createdDiet }),
       }
     })
   }

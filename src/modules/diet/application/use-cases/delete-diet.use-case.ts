@@ -1,18 +1,23 @@
 import { Injectable, NotFoundException } from "@nestjs/common"
 import { RequestContextService } from "src/common/services/request-context.service"
-import { DeleteDietOutput } from "src/modules/diet/application/types/delete-diet.types"
+import { DeleteDietInput, DeleteDietOutput } from "src/modules/diet/application/types/delete-diet.type"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
 
 @Injectable()
-export class DeleteDietUsecase {
+export class DeleteDietUseCase {
   constructor(
     private readonly dietRepository: DietRepository,
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(dietId: string): Promise<DeleteDietOutput> {
+  async execute({ dietId }: DeleteDietInput): Promise<DeleteDietOutput> {
     const userId = this.requestContext.getUserId()
-    const diet = await this.dietRepository.findOne(dietId, userId)
+
+    const diet = await this.dietRepository.findOne({
+      userId,
+      id: dietId,
+      isActive: true,
+    })
 
     if (!diet) {
       throw new NotFoundException({

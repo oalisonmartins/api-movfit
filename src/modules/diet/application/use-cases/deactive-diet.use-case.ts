@@ -1,12 +1,19 @@
 import { BadRequestException, Injectable } from "@nestjs/common"
+import { RequestContextService } from "src/common/services/request-context.service"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
+import { DeactiveDietOutput } from "../types/deactive-diet.type"
 
 @Injectable()
-export class DeactiveDietUsecase {
-  constructor(private readonly dietRepository: DietRepository) {}
+export class DeactiveDietUseCase {
+  constructor(
+    private readonly dietRepository: DietRepository,
+    private readonly requestContext: RequestContextService,
+  ) {}
 
-  async execute(userId: string) {
-    const activeDiet = await this.dietRepository.findOneWhere({
+  async execute(): Promise<DeactiveDietOutput> {
+    const userId = this.requestContext.getUserId()
+
+    const activeDiet = await this.dietRepository.findOne({
       userId,
       isActive: true,
     })
@@ -22,6 +29,8 @@ export class DeactiveDietUsecase {
       isActive: false,
     })
 
-    return { dietId: nonActiveDiet.id }
+    return {
+      dietId: nonActiveDiet.id,
+    }
   }
 }

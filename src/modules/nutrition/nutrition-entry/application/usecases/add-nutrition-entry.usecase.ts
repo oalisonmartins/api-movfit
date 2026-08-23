@@ -46,7 +46,14 @@ export class AddNutritionEntryUsecase {
     }
 
     if (!input.dietId) {
-      const mealDiet = await this.dietRepository.findOneByMealAndUserId(mealId, userId)
+      const mealDiet = await this.dietRepository.findOne({
+        userId,
+        meals: {
+          some: {
+            id: mealId,
+          },
+        },
+      })
 
       if (!mealDiet) {
         throw new NotFoundException({

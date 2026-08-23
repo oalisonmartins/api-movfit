@@ -5,6 +5,7 @@ import {
   IsEnum,
   IsInt,
   IsNotEmpty,
+  IsOptional,
   IsString,
   IsUUID,
   Max,
@@ -13,55 +14,57 @@ import {
   ValidateNested,
 } from "class-validator"
 import { DietGoal } from "generated/prisma/enums"
-import { CreateDietInput } from "../../application/types/create-diet.types"
+import { CreateDietInput, CreateDietOutput } from "../../application/types/create-diet.type"
+import { DietDto } from "./diet.dto"
 
-class FoodDto {
+const ONE_DAY_IN_SECONDS = 86_399 as const
+
+class MealFood {
+  @IsString()
+  @IsNotEmpty()
   @IsUUID()
   foodId: string
 
   @IsInt()
+  @Type(() => Number)
   @Min(1)
   amountInGrams: number
 }
 
-class MealDto {
+class DietMeal {
   @IsString()
   @IsNotEmpty()
   @MinLength(3)
   name: string
 
   @IsInt()
+  @Type(() => Number)
   @Min(0)
-  @Max(86399)
+  @Max(ONE_DAY_IN_SECONDS)
   scheduledTimeInSeconds: number
 
   @IsArray()
   @ArrayMinSize(1)
   @ValidateNested({ each: true })
-  @Type(() => FoodDto)
-  foods: FoodDto[]
+  @Type(() => MealFood)
+  foods: MealFood[]
 }
 
 export class CreateDietRequestDto implements CreateDietInput {
+  @IsOptional()
+  @IsString()
+  name?: string
+
   @IsEnum(DietGoal)
   goal: DietGoal
 
   @IsArray()
   @ArrayMinSize(1)
   @ValidateNested({ each: true })
-  @Type(() => MealDto)
-  meals: MealDto[]
+  @Type(() => DietMeal)
+  meals: DietMeal[]
 }
 
-export class CreateDietResponseDto {
-  id: string
-  isActive: boolean
-  goal: DietGoal
-  totalCalories: number
-  totalProteinsInGrams: number
-  totalCarbohydratesInGrams: number
-  totalFatsInGrams: number
-  totalFibersInGrams: number
-  totalAddedSugarsInGrams: number
-  totalSugarsInGrams: number
+export class CreateDietResponseDto implements CreateDietOutput {
+  diet: DietDto
 }
