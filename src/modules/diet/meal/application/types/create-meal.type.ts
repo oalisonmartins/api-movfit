@@ -3,11 +3,14 @@ import type { MealFood } from "../../domain/entities/meal-food.entity"
 export interface CreateMealInput {
   userId: string
   dietId: string
-  scheduledTimeInSeconds: number
   name: string
-  totalcaloriesInKcal: number
-  totalcarbsInGrams: number
-  totalproteinsInGrams: number
-  totalfatsInGrams: number
-  foods: Omit<MealFood, "id">[]
+  scheduledTimeInSeconds: number
+  totalCalories: number
+  totalCarbohydratesInGrams: number
+  totalProteinsInGrams: number
+  totalFatsInGrams: number
+  totalFibersInGrams: number | null
+  totalAddedSugarsInGrams: number | null
+  totalSugarsInGrams: number | null
+  foods: Omit<MealFood, "id" | "mealId">[]
 }

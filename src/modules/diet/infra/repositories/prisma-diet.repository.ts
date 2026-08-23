@@ -4,7 +4,7 @@ import { DietUpdateInput, DietWhereInput } from "generated/prisma/models"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
-import { CreateDietRepositoryInput } from "src/modules/diet/application/types/create-diet.types"
+import { CreateDietRepositoryInput } from "src/modules/diet/application/types/create-diet.type"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
 
 @Injectable()
@@ -34,26 +34,9 @@ export class PrismaDietRepository extends BaseRepository implements DietReposito
     })
   }
 
-  async findOne(dietId: string, userId: string): Promise<Diet | null> {
-    return this.db.diet.findUnique({
-      where: { id: dietId, userId },
-    })
-  }
-
-  async findOneWhere(where: DietWhereInput): Promise<Diet | null> {
+  async findOne(where: DietWhereInput): Promise<Diet | null> {
     return this.db.diet.findFirst({
       where,
-    })
-  }
-
-  async findOneByMealAndUserId(mealId: string, userId: string): Promise<Diet | null> {
-    return this.db.diet.findFirst({
-      where: {
-        userId,
-        meals: {
-          some: { id: mealId },
-        },
-      },
     })
   }
 

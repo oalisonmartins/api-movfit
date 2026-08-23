@@ -1,6 +1,7 @@
 import { IsBoolean, IsOptional } from "class-validator"
-import { DietGoal } from "generated/prisma/enums"
 import { TransformBooleanQuery } from "src/common/decorators/transform-boolean-query.decorator"
+import { GetDietsOutput } from "../../application/types/get-diets.type"
+import { DietDto } from "./diet.dto"
 
 export class GetDietsQueryDto {
   @IsOptional()
@@ -9,13 +10,6 @@ export class GetDietsQueryDto {
   isActive?: boolean
 }
 
-export class GetDietsResponseDto {
-  id: string
-  isActive: boolean
-  goal: DietGoal
-  createdAt: string
-  totalCaloriesInKcal: number
-  totalProteinsInGrams: number
-  totalCarbsInGrams: number
-  totalFatsInGrams: number
+export class GetDietsResponseDto implements GetDietsOutput {
+  diets: DietDto[]
 }

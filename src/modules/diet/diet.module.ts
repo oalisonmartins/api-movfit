@@ -1,10 +1,10 @@
 import { Module } from "@nestjs/common"
 import { RequestContextService } from "src/common/services/request-context.service"
 import { DatabaseModule } from "src/infra/database/database.module"
-import { CreateDietUsecase } from "src/modules/diet/application/use-cases/create-diet.use-case"
-import { DeactiveDietUsecase } from "src/modules/diet/application/use-cases/deactive-diet.use-case"
-import { DeleteDietUsecase } from "src/modules/diet/application/use-cases/delete-diet.use-case"
-import { GetDietsUsecase } from "src/modules/diet/application/use-cases/get-diets.use-case"
+import { CreateDietUseCase } from "src/modules/diet/application/use-cases/create-diet.use-case"
+import { DeactiveDietUseCase } from "src/modules/diet/application/use-cases/deactive-diet.use-case"
+import { DeleteDietUseCase } from "src/modules/diet/application/use-cases/delete-diet.use-case"
+import { GetDietsUseCase } from "src/modules/diet/application/use-cases/get-diets.use-case"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
 import { DietController } from "src/modules/diet/http/diet.controller"
 import { PrismaDietRepository } from "src/modules/diet/infra/repositories/prisma-diet.repository"
@@ -21,10 +21,10 @@ import { PrismaDietPreferencesRepository } from "./diet-preference/infra/reposit
   controllers: [DietController],
   providers: [
     RequestContextService,
-    GetDietsUsecase,
-    CreateDietUsecase,
-    DeleteDietUsecase,
-    DeactiveDietUsecase,
+    GetDietsUseCase,
+    CreateDietUseCase,
+    DeleteDietUseCase,
+    DeactiveDietUseCase,
     {
       provide: DietRepository,
       useClass: PrismaDietRepository,

@@ -1,5 +1,5 @@
 import { IsString, IsUUID } from "class-validator"
-import { DeleteDietOutput } from "../../application/types/delete-diet.types"
+import { DeleteDietOutput } from "../../application/types/delete-diet.type"
 
 export class DeleteDietRequestDto {
   @IsString()

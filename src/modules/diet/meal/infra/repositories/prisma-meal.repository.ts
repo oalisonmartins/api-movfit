@@ -48,8 +48,15 @@ export class PrismaMealRepository extends BaseRepository implements MealReposito
         await tx.mealFood.create({
           data: {
             foodId: food.foodId,
-            amountInGrams: food.amountInGrams,
             mealId: createdMeal.id,
+            amountInGrams: food.amountInGrams,
+            calories: food.calories,
+            carbohydratesInGrams: food.carbohydratesInGrams,
+            fatsInGrams: food.fatsInGrams,
+            proteinsInGrams: food.proteinsInGrams,
+            addedSugarsInGrams: food.addedSugarsInGrams,
+            fibersInGrams: food.fibersInGrams,
+            totalSugarsInGrams: food.totalSugarsInGrams,
           },
         })
       }

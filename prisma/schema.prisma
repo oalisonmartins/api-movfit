@@ -261,6 +261,7 @@ model DietPreference {
 model Diet {
   id String @id @default(uuid())
 
+  name String?
   goal     DietGoal
   isActive Boolean  @default(true) @map("is_active")
 
@@ -268,9 +269,9 @@ model Diet {
   totalProteinsInGrams      Float @default(0) @map("total_proteins_in_grams")
   totalCarbohydratesInGrams Float @default(0) @map("total_carbohydrates_in_grams")
   totalFatsInGrams          Float @default(0) @map("total_fats_in_grams")
-  totalFibersInGrams        Float @default(0) @map("total_fibers_in_grams")
-  totalSugarsInGrams        Float @default(0) @map("total_sugars_in_grams")
-  totalAddedSugarsInGrams   Float @default(0) @map("total_added_sugars_in_grams")
+  totalFibersInGrams        Float? @default(0) @map("total_fibers_in_grams")
+  totalSugarsInGrams        Float? @default(0) @map("total_sugars_in_grams")
+  totalAddedSugarsInGrams   Float? @default(0) @map("total_added_sugars_in_grams")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
@@ -290,6 +291,14 @@ model Diet {
 
 model MealFood {
   amountInGrams Float @map("amount_in_grams")
+
+  calories Float
+  proteinsInGrams Float @map("proteins_in_grams")
+  carbohydratesInGrams Float @map("carbohydrates_in_grams")
+  fatsInGrams Float @map("fats_in_grams")
+  fibersInGrams Float? @default(0) @map("fibers_in_grams")
+  addedSugarsInGrams Float? @default(0) @map("added_sugars_in_grams")
+  totalSugarsInGrams Float? @default(0) @map("total_sugars_in_grams")
 
   mealId String @map("meal_id")
   meal   Meal   @relation(fields: [mealId], references: [id], onDelete: Cascade)
@@ -316,7 +325,7 @@ model Meal {
   dietId String @map("diet_id")
   diet   Diet   @relation(fields: [dietId], references: [id], onDelete: Cascade)
 
-  nutritionEntires NutritionEntry[]
+  nutritionEntries NutritionEntry[]
   foods            MealFood[]
   recipes          Recipe[]
 
@@ -336,9 +345,9 @@ model Food {
   source        FoodSource
 
   caloriesPer100g      Float  @map("calories_per_100g")
-  proteinsPer100g      Float? @map("proteins_per_100g")
-  carbohydratesPer100g Float? @map("carbohydrates_per_100g")
-  fatsPer100g          Float? @map("fats_per_100g")
+  proteinsPer100g      Float @map("proteins_per_100g")
+  carbohydratesPer100g Float @map("carbohydrates_per_100g")
+  fatsPer100g          Float @map("fats_per_100g")
   fibersPer100g        Float? @map("fibers_per_100g")
   totalSugarsPer100g   Float? @map("total_sugars_per_100g")
   addedSugarsPer100g   Float? @map("added_sugars_per_100g")
@@ -358,9 +367,9 @@ model RecipeFood {
   amountInGrams Float @map("amount_in_grams")
 
   calories             Float
-  proteinsInGrams      Float? @map("proteins_in_grams")
-  carbohydratesInGrams Float? @map("carbohydrates_in_grams")
-  fatsInGrams          Float? @map("fats_in_grams")
+  proteinsInGrams      Float @map("proteins_in_grams")
+  carbohydratesInGrams Float @map("carbohydrates_in_grams")
+  fatsInGrams          Float @map("fats_in_grams")
   fibersInGrams        Float? @map("fibers_in_grams")
   totalSugarsInGrams   Float? @map("total_sugars_in_grams")
   addedSugarsInGrams   Float? @map("added_sugars_in_grams")

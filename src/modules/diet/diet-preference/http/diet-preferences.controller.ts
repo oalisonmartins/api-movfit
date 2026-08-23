@@ -4,7 +4,10 @@ import { Throttle } from "@nestjs/throttler"
 import { SkipOnboarding } from "src/common/decorators/skip-onboarding.decorator"
 import { GetDietPreferenceUseCase } from "src/modules/diet/diet-preference/application/use-cases/get-diet-preference.use-case"
 import { UpdateDietPreferenceUseCase } from "src/modules/diet/diet-preference/application/use-cases/update-diet-preference.use-case"
-import { UpdateDietPreferenceRequestDto } from "src/modules/diet/diet-preference/http/dtos/update-diet-preference.dto"
+import {
+  UpdateDietPreferenceRequestDto,
+  UpdateDietPreferenceResponseDto,
+} from "src/modules/diet/diet-preference/http/dtos/update-diet-preference.dto"
 import { CreateDietPreferenceUseCase } from "../application/use-cases/create-diet-preference.use-case"
 import { CreateDietPreferenceRequestDto, CreateDietPreferenceResponseDto } from "./dtos/create-diet-preferences.dto"
 import { GetDietPreferenceResponseDto } from "./dtos/get-diet-preference.dto"
@@ -22,7 +25,14 @@ export class DietPreferencesController {
   @ApiCreatedResponse({ type: CreateDietPreferenceResponseDto })
   @Post("diet-preferences")
   createDietPreference(@Body() createDietPreferenceDto: CreateDietPreferenceRequestDto) {
-    return this.createDietPreferenceUseCase.execute(createDietPreferenceDto)
+    return this.createDietPreferenceUseCase.execute({
+      dietType: createDietPreferenceDto.dietType,
+      allergies: createDietPreferenceDto.allergies,
+      generationType: createDietPreferenceDto.generationType,
+      goal: createDietPreferenceDto.goal,
+      mealsPerDay: createDietPreferenceDto.mealsPerDay,
+      restrictions: createDietPreferenceDto.restrictions,
+    })
   }
 
   @ApiOkResponse({ type: GetDietPreferenceResponseDto })
@@ -32,8 +42,16 @@ export class DietPreferencesController {
   }
 
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
+  @ApiCreatedResponse({ type: UpdateDietPreferenceResponseDto })
   @Patch("me/diet-preference")
   updateDietsPreference(@Body() updateDietPreferenceDto: UpdateDietPreferenceRequestDto) {
-    return this.updateDietPreferenceUseCase.execute(updateDietPreferenceDto)
+    return this.updateDietPreferenceUseCase.execute({
+      dietType: updateDietPreferenceDto.dietType,
+      allergies: updateDietPreferenceDto.allergies,
+      generationType: updateDietPreferenceDto.generationType,
+      goal: updateDietPreferenceDto.goal,
+      mealsPerDay: updateDietPreferenceDto.mealsPerDay,
+      restrictions: updateDietPreferenceDto.restrictions,
+    })
   }
 }

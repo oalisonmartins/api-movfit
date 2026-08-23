@@ -1,4 +1,5 @@
 import type { DietGoal } from "generated/prisma/enums"
+import { DietHttpOutput } from "../../http/presenters/diet.presenter"
 
 export interface CreateDietRepositoryInput {
   userId: string
@@ -14,6 +15,7 @@ export interface CreateDietRepositoryInput {
 }
 
 export interface CreateDietInput {
+  name?: string
   goal: DietGoal
   meals: {
     name: string
@@ -26,13 +28,5 @@ export interface CreateDietInput {
 }
 
 export interface CreateDietOutput {
-  id: string
-  goal: DietGoal
-  totalCalories: number
-  totalProteinsInGrams: number
-  totalCarbohydratesInGrams: number
-  totalFatsInGrams: number
-  totalFibersInGrams: number
-  totalAddedSugarsInGrams: number
-  totalSugarsInGrams: number
+  diet: DietHttpOutput
 }
