@@ -1,7 +1,7 @@
 import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Patch, Post, Query } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
 import { CurrentUser } from "src/common/decorators/current-user.decorator"
-import type { AuthenticatedUser } from "src/modules/auth/types/authenticated-user.type"
+import type { AuthUser } from "src/modules/auth/types/auth-user.type"
 import { CreateDietUsecase } from "src/modules/diet/application/use-cases/create-diet.use-case"
 import { DeactiveDietUsecase } from "src/modules/diet/application/use-cases/deactive-diet.use-case"
 import { DeleteDietUsecase } from "src/modules/diet/application/use-cases/delete-diet.use-case"
@@ -21,7 +21,7 @@ export class DietController {
 
   @ApiOkResponse({ type: GetDietsResponseDto })
   @Get("me/diets")
-  getDiets(@CurrentUser() user: AuthenticatedUser, @Query() query: GetDietsQueryDto) {
+  getDiets(@CurrentUser() user: AuthUser, @Query() query: GetDietsQueryDto) {
     return this.getDietsUsecase.execute(user.id, query.isActive)
   }
 
@@ -43,7 +43,7 @@ export class DietController {
   }
 
   @Patch("me/diets")
-  deactiveDiet(@CurrentUser() user: AuthenticatedUser) {
+  deactiveDiet(@CurrentUser() user: AuthUser) {
     return this.deactiveDietUsecase.execute(user.id)
   }
 }

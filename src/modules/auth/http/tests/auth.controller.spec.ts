@@ -1,9 +1,9 @@
-import { AuthOutput } from "../application/types/auth.types"
-import { RefreshTokensInput } from "../application/types/refresh-tokens.types"
-import { SigninInput } from "../application/types/signin.types"
-import { SignoutInput } from "../application/types/signout.types"
-import { SignupInput } from "../application/types/signup.types"
-import { AuthController } from "./auth.controller"
+import { AuthOutput } from "../../application/types/auth.types"
+import { RefreshTokensInput } from "../../application/types/refresh-tokens.types"
+import { SigninInput } from "../../application/types/signin.types"
+import { SignoutInput } from "../../application/types/signout.types"
+import { SignupInput } from "../../application/types/signup.types"
+import { AuthController } from "../auth.controller"
 
 describe("AuthController", () => {
   let controller: AuthController

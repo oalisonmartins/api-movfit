@@ -2,10 +2,10 @@ import { Module } from "@nestjs/common"
 import { ConfigModule, ConfigService } from "@nestjs/config"
 import { JwtModule } from "@nestjs/jwt"
 import { PassportModule } from "@nestjs/passport"
-import { RefreshTokensUsecase } from "src/modules/auth/application/usecases/refresh-tokens.usecase"
-import { SigninUsecase } from "src/modules/auth/application/usecases/signin.usecase"
-import { SignoutUsecase } from "src/modules/auth/application/usecases/signout.usecase"
-import { SignupUsecase } from "src/modules/auth/application/usecases/signup.usecase"
+import { RefreshTokensUseCase } from "src/modules/auth/application/use-cases/refresh-tokens.use-case"
+import { SigninUseCase } from "src/modules/auth/application/use-cases/signin.use-case"
+import { SignoutUseCase } from "src/modules/auth/application/use-cases/signout.use-case"
+import { SignupUseCase } from "src/modules/auth/application/use-cases/signup.use-case"
 import { PasswordHasher } from "src/modules/auth/domain/contracts/password-hasher.contract"
 import { TokenBlacklist } from "src/modules/auth/domain/contracts/token-blacklist.contract"
 import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generator.contract"
@@ -45,10 +45,10 @@ import { UserModule } from "../user/user.module"
   ],
   controllers: [AuthController],
   providers: [
-    SigninUsecase,
-    SignupUsecase,
-    SignoutUsecase,
-    RefreshTokensUsecase,
+    SigninUseCase,
+    SignupUseCase,
+    SignoutUseCase,
+    RefreshTokensUseCase,
     JwtStrategy,
     {
       provide: TokenVerificator,
@@ -67,6 +67,6 @@ import { UserModule } from "../user/user.module"
       useClass: RedisTokenBlacklist,
     },
   ],
-  exports: [SigninUsecase, SignupUsecase],
+  exports: [SigninUseCase, SignupUseCase],
 })
 export class AuthModule {}
