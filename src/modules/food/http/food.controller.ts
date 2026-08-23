@@ -1,9 +1,9 @@
 import { Controller, Get, HttpCode, HttpStatus, Query, UseInterceptors } from "@nestjs/common"
 import { ApiOkResponse } from "@nestjs/swagger"
+import { RequireLanguage } from "src/common/decorators/require-language.decorator"
 import { SearchFoodUsecase } from "src/modules/food/application/usecases/search-food.usecase"
 import { SearchFoodRequestDto, SearchFoodResponseDto } from "src/modules/food/http/dtos/search-food.dto"
-import { RequireLanguage } from "./decorators/require-language.decorator"
-import { RequireLanguageInterceptor } from "./interceptors/require-language.interceptor"
+import { RequireLanguageInterceptor } from "../../../common/interceptors/require-language.interceptor"
 
 @Controller()
 export class FoodController {

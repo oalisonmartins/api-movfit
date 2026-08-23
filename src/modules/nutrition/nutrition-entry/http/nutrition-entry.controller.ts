@@ -1,6 +1,6 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, Post, Query, UseInterceptors } from "@nestjs/common"
-import { RequireLanguage } from "src/modules/food/http/decorators/require-language.decorator"
-import { RequireLanguageInterceptor } from "src/modules/food/http/interceptors/require-language.interceptor"
+import { RequireLanguage } from "src/common/decorators/require-language.decorator"
+import { RequireLanguageInterceptor } from "src/common/interceptors/require-language.interceptor"
 import { RequireTimezone } from "src/modules/hydration/hydration-log/http/decorators/require-timezone.decorator"
 import { RequireTimezoneInterceptor } from "src/modules/hydration/hydration-log/http/interceptors/require-timezone.interceptor"
 import { AddNutritionEntryUsecase } from "src/modules/nutrition/nutrition-entry/application/usecases/add-nutrition-entry.usecase"
