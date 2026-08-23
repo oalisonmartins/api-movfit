@@ -16,12 +16,14 @@ export class FoodPresenter {
       source: food.source,
       coverImageUrl: food.coverImageUrl,
       nutriScore: food.nutriScore,
-      caloriesPer100g: food.caloriesPer100g,
-      proteinsPer100g: food.proteinsPer100g,
-      carbsPer100g: food.carbohydratesPer100g,
-      fibersPer100g: food.fibersPer100g,
-      addedSugarsPer100g: food.addedSugarsPer100g,
-      totalSugarsPer100g: food.totalSugarsPer100g,
+      macros: {
+        caloriesPer100g: food.caloriesPer100g,
+        proteinsPer100g: food.proteinsPer100g,
+        carbsPer100g: food.carbohydratesPer100g,
+        fibersPer100g: food.fibersPer100g,
+        addedSugarsPer100g: food.addedSugarsPer100g,
+        totalSugarsPer100g: food.totalSugarsPer100g,
+      },
     }
   }
 }

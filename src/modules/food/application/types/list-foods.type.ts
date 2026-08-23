@@ -1,11 +1,11 @@
 import { FoodHttpOutput } from "../../http/presenters/food.presenter"
 
-export interface SearchFoodInput {
-  name: string
+export interface ListFoodsInput {
+  name?: string
   limit: number
   offset: number
 }
 
-export interface SearchFoodOutput {
+export interface ListFoodsOutput {
   foods: FoodHttpOutput[]
 }

@@ -1,10 +1,11 @@
 import { Injectable } from "@nestjs/common"
-import { Food as PrismaFood } from "generated/prisma/client"
+import { Prisma, Food as PrismaFood } from "generated/prisma/client"
+import { toCamelCase } from "src/common/utils/case-converter.util"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
 import { FoodRepository } from "src/modules/food/domain/repositories/food.repository"
-import { SearchFoodInput } from "../../application/types/search-food.types"
+import { ListFoodsInput } from "../../application/types/list-foods.type"
 import { Food } from "../../domain/entities/food.entity"
 
 @Injectable()
@@ -29,38 +30,46 @@ export class PrismaFoodRepository extends BaseRepository implements FoodReposito
 
   async findOne(language: string, foodId: string): Promise<Food | null> {
     const result = await this.db.$queryRaw<PrismaFood[]>`
-    SELECT *
-    FROM "foods"
-    WHERE id = ${foodId}
-      AND name ? ${language}
-    LIMIT 1
-  `
+      SELECT *
+      FROM "foods"
+      WHERE id = ${foodId}
+        AND name ? ${language}
+      LIMIT 1
+    `
 
-    const food = result[0]
-    if (!food) return null
+    const row = result[0]
+    if (!row) return null
 
+    const food = toCamelCase<PrismaFood>(row)
     return this.resolveName(food, language)
   }
 
-  async findMany(language: string, input: SearchFoodInput): Promise<Food[]> {
+  async findMany(language: string, input: ListFoodsInput): Promise<Food[]> {
     const result = await this.db.$queryRaw<PrismaFood[]>`
-    SELECT *
-    FROM "foods"
-    WHERE EXISTS (
-      SELECT 1
-      FROM jsonb_array_elements_text(
-        CASE
-          WHEN jsonb_typeof(name -> ${language}) = 'array' THEN name -> ${language}
-          ELSE jsonb_build_array(name -> ${language})
-        END
-      ) AS elem
-      WHERE elem ILIKE ${`%${input.name}%`}
-    )
-    ORDER BY name ->> ${language} ASC
-    LIMIT ${input.limit}
-    OFFSET ${input.offset}
+      SELECT *
+      FROM "foods"
+      WHERE name ? ${language}
+        ${
+          input.name
+            ? Prisma.sql`AND EXISTS (
+                SELECT 1
+                FROM jsonb_array_elements_text(
+                  CASE
+                    WHEN jsonb_typeof(name -> ${language}) = 'array' THEN name -> ${language}
+                    ELSE jsonb_build_array(name -> ${language})
+                  END
+                ) AS elem
+                WHERE elem ILIKE ${`%${input.name}%`}
+              )`
+            : Prisma.empty
+        }
+      LIMIT ${input.limit}
+      OFFSET ${input.offset}
     `
 
-    return result.map(food => this.resolveName(food, language))
+    return result
+      .map(row => toCamelCase<PrismaFood>(row))
+      .map(food => this.resolveName(food, language))
+      .sort((a, b) => (a.name as string).localeCompare(b.name as string))
   }
 }
