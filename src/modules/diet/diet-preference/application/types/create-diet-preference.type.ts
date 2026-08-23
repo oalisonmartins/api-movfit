@@ -1,17 +1,17 @@
 import type { DietType } from "src/modules/diet/diet-preference/domain/enums/diet-type.enum"
 import { DietGoal } from "src/modules/diet/domain/enums/diet-goal.enum"
 import { GenerationType } from "src/modules/diet/domain/enums/generation-type.enum"
-import { DietPreferenceHttpResponse } from "../../http/presenters/diet-preference.presenter"
+import { DietPreferenceHttpOutput } from "../../http/presenters/diet-preference.presenter"
 
-export interface CreateDietPreferenceRequest {
+export interface CreateDietPreferenceInput {
   goal: DietGoal
-  allergies?: string[]
-  restrictions?: string[]
   dietType: DietType
   mealsPerDay: number
   generationType: GenerationType
+  allergies?: string[]
+  restrictions?: string[]
 }
 
-export interface CreateDietPreferenceResponse {
-  dietPreference: DietPreferenceHttpResponse
+export interface CreateDietPreferenceOutput {
+  dietPreference: DietPreferenceHttpOutput
 }

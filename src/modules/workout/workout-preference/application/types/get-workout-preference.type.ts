@@ -1,5 +1,5 @@
-import { WorkoutPreferenceHttpResponse } from "../../http/presenters/workout-preference.presenter"
+import { WorkoutPreferenceHttpOutput } from "../../http/presenters/workout-preference.presenter"
 
-export interface GetWorkoutPreferenceResponse {
-  workoutPreference: WorkoutPreferenceHttpResponse
+export interface GetWorkoutPreferenceOutput {
+  workoutPreference: WorkoutPreferenceHttpOutput
 }

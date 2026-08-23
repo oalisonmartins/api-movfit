@@ -2,13 +2,13 @@ import { IsArray, IsEnum, IsInt, IsOptional, IsString, Min } from "class-validat
 import { DIET_GOALS, type DietGoal } from "src/modules/diet/domain/enums/diet-goal.enum"
 import { GENERATION_TYPES, type GenerationType } from "src/modules/diet/domain/enums/generation-type.enum"
 import {
-  UpdateDietPreferenceRequest,
-  UpdateDietPreferenceResponse,
+  UpdateDietPreferenceInput,
+  UpdateDietPreferenceOutput,
 } from "../../application/types/update-diet-preference.types"
 import { DIET_TYPES, type DietType } from "../../domain/enums/diet-type.enum"
 import { DietPreferenceDto } from "./diet-preference.dto"
 
-export class UpdateDietPreferenceRequestDto implements UpdateDietPreferenceRequest {
+export class UpdateDietPreferenceRequestDto implements UpdateDietPreferenceInput {
   @IsOptional()
   @IsEnum(DIET_GOALS)
   goal?: DietGoal
@@ -37,6 +37,6 @@ export class UpdateDietPreferenceRequestDto implements UpdateDietPreferenceReque
   restrictions?: string[]
 }
 
-export class UpdateDietPreferenceResponseDto implements UpdateDietPreferenceResponse {
+export class UpdateDietPreferenceResponseDto implements UpdateDietPreferenceOutput {
   dietPreference: DietPreferenceDto
 }

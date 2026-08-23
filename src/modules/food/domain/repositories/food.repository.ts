@@ -1,10 +1,7 @@
-import { Food } from "generated/prisma/client"
-import { FindAllFoodsInput } from "src/modules/food/application/types/find-all-foods.types"
-import { SaveFoodInput } from "src/modules/food/application/types/save-food.types"
+import { SearchFoodInput } from "../../application/types/search-food.types"
+import { Food } from "../entities/food.entity"
 
 export abstract class FoodRepository {
-  abstract findManyByIds(foodsIds: string[]): Promise<Food[]>
-  abstract findOne(foodId: string): Promise<Food | null>
-  abstract findAll(userId: string, input: FindAllFoodsInput): Promise<Food[]>
-  abstract save(userId: string, input: SaveFoodInput): Promise<Food>
+  abstract findOne(language: string, foodId: string): Promise<Food | null>
+  abstract findMany(language: string, input: SearchFoodInput): Promise<Food[]>
 }

@@ -1,7 +1,7 @@
-import { Injectable } from '@nestjs/common'
-import { Diet } from 'generated/prisma/client'
-import { DietUpdateInput, DietWhereInput } from 'generated/prisma/models'
-import { CreateDietRepositoryInput } from 'src/modules/diet/http/types/create-diet.types'
+import { Injectable } from "@nestjs/common"
+import { Diet } from "generated/prisma/client"
+import { DietUpdateInput, DietWhereInput } from "generated/prisma/models"
+import { CreateDietRepositoryInput } from "src/modules/diet/application/types/create-diet.types"
 
 @Injectable()
 export abstract class DietRepository {

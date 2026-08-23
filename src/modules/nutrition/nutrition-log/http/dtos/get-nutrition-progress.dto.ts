@@ -1,8 +1,8 @@
-import { IsDate } from "class-validator";
-import { TransformDate } from "src/common/decorators/transform-date.decorator";
+import { IsDate } from "class-validator"
+import { TransformDate } from "src/common/decorators/transform-date.decorator"
 
-export class GetNutritionProgressDto {
+export class GetNutritionProgressRequestDto {
   @IsDate()
   @TransformDate()
-  readonly date: Date;
+  date: Date
 }

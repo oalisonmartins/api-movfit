@@ -1,9 +1,9 @@
-import { CreateDietPreferenceRequest } from "../../application/types/create-diet-preference.type"
-import { UpdateDietPreferenceRequest } from "../../application/types/update-diet-preference.types"
+import { CreateDietPreferenceInput } from "../../application/types/create-diet-preference.type"
+import { UpdateDietPreferenceInput } from "../../application/types/update-diet-preference.types"
 import { DietPreference } from "../entities/diet-preference.entity"
 
 export abstract class DietPreferenceRepository {
   abstract findOne(userId: string): Promise<DietPreference | null>
-  abstract create(userId: string, data: CreateDietPreferenceRequest): Promise<DietPreference>
-  abstract update(userId: string, data: UpdateDietPreferenceRequest): Promise<DietPreference>
+  abstract create(userId: string, input: CreateDietPreferenceInput): Promise<DietPreference>
+  abstract update(userId: string, input: UpdateDietPreferenceInput): Promise<DietPreference>
 }

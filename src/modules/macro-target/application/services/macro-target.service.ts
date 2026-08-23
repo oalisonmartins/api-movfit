@@ -1,91 +1,110 @@
 import { Injectable } from "@nestjs/common"
-import type { DietPreference } from "src/modules/diet/diet-preference/domain/entities/diet-preference.entity"
 import type { DietGoal } from "src/modules/diet/domain/enums/diet-goal.enum"
-import type { Profile } from "src/modules/profile/domain/entities/profile.entity"
-import type { BiologicalSex } from "src/modules/profile/domain/enums/biological-sex.enum"
-import type { WorkoutPreference } from "src/modules/workout/workout-preference/domain/entities/workout-preference.entity"
-
 import { MacroTargetRepository } from "../../domain/repositories/macro-target.repository"
-
-interface GetOrCreateMacroTargetOutput {
-  macroTarget: {
-    id: string
-    caloriesInKcal: number
-    proteinsInGrams: number
-    carbsInGrams: number
-    fatsInGrams: number
-  }
-}
+import {
+  CalculateAgeInput,
+  CalculateMacrosInput,
+  CalculateMacrosOutput,
+  CalculateTdeeInput,
+  CalculateTmbInput,
+  GetOrCalculateMacroTargetInput,
+  GetOrCalculateMacroTargetOutput,
+  MacrosDistribuition,
+} from "../../domain/types/macro-target-service.type"
 
 @Injectable()
 export class MacroTargetService {
   constructor(private readonly macroTargetRepository: MacroTargetRepository) {}
 
-  async getOrCalculate(
-    userId: string,
-    profile: Profile,
-    dietPreference: DietPreference,
-    workoutPreference: WorkoutPreference,
-  ): Promise<GetOrCreateMacroTargetOutput> {
+  async getOrCalculate({
+    userId,
+    profile,
+    dietPreference,
+    workoutPreference,
+  }: GetOrCalculateMacroTargetInput): Promise<GetOrCalculateMacroTargetOutput> {
     const existentMacroTarget = await this.macroTargetRepository.findOne(userId)
 
     if (existentMacroTarget) {
       return {
         macroTarget: {
           id: existentMacroTarget.id,
-          caloriesInKcal: existentMacroTarget.caloriesInKcal,
+          calories: existentMacroTarget.calories,
           proteinsInGrams: existentMacroTarget.proteinsInGrams,
-          carbsInGrams: existentMacroTarget.carbsInGrams,
+          carbohydratesInGrams: existentMacroTarget.carbohydratesInGrams,
           fatsInGrams: existentMacroTarget.fatsInGrams,
+          fibersInGrams: existentMacroTarget.fibersInGrams,
+          addedSugarsInGrams: existentMacroTarget.addedSugarsInGrams,
+          totalSugarsInGrams: existentMacroTarget.totalSugarsInGrams,
         },
       }
     }
 
-    const age = this.calculateAge(profile.birthDate)
+    const age = this.calculateAge({ birthDate: profile.birthDate })
 
-    const tmb = this.calculateTmb(profile.currentWeightInKg, profile.heightInCm, age, profile.biologicalSex)
+    const tmb = this.calculateTmb({
+      currentWeightInKg: profile.currentWeightInKg,
+      heightInCm: profile.heightInCm,
+      age,
+      biologicalSex: profile.biologicalSex,
+    })
 
-    const adjustedTdee = this.calculateTdee(workoutPreference.availableDaysPerWeek, tmb, dietPreference.goal)
+    const adjustedTdee = this.calculateTdee({
+      availableDaysPerWeek: workoutPreference.availableDaysPerWeek,
+      tmb,
+      dietGoal: dietPreference.goal,
+    })
 
-    const macros = this.calculateMacros(adjustedTdee, dietPreference.goal)
+    const macros = this.calculateMacros({
+      adjustedTdee,
+      dietGoal: dietPreference.goal,
+      biologicalSex: profile.biologicalSex,
+    })
 
     const createdMacroTarget = await this.macroTargetRepository.create(userId, {
-      caloriesInKcal: macros.caloriesInKcal,
+      calories: macros.calories,
       proteinsInGrams: macros.proteinsInGrams,
-      carbsInGrams: macros.carbsInGrams,
+      carbohydratesInGrams: macros.carbohydratesInGrams,
       fatsInGrams: macros.fatsInGrams,
+      addedSugarsInGrams: macros.addedSugarsInGrams,
+      fibersInGrams: macros.fibersInGrams,
+      totalSugarsInGrams: macros.totalSugarsInGrams,
     })
 
     return {
       macroTarget: {
         id: createdMacroTarget.id,
-        caloriesInKcal: createdMacroTarget.caloriesInKcal,
+        calories: createdMacroTarget.calories,
         proteinsInGrams: createdMacroTarget.proteinsInGrams,
-        carbsInGrams: createdMacroTarget.carbsInGrams,
+        carbohydratesInGrams: createdMacroTarget.carbohydratesInGrams,
         fatsInGrams: createdMacroTarget.fatsInGrams,
+        fibersInGrams: createdMacroTarget.fibersInGrams,
+        addedSugarsInGrams: createdMacroTarget.addedSugarsInGrams,
+        totalSugarsInGrams: createdMacroTarget.totalSugarsInGrams,
       },
     }
   }
 
-  private calculateAge(birthDate: Date) {
+  private calculateAge({ birthDate }: CalculateAgeInput): number {
     const today = new Date()
+    let age = today.getUTCFullYear() - birthDate.getUTCFullYear()
 
-    today.setUTCHours(0, 0, 0, 0)
-    birthDate.setUTCHours(0, 0, 0, 0)
+    const hasHadBirthdayThisYear =
+      today.getUTCMonth() > birthDate.getUTCMonth() ||
+      (today.getUTCMonth() === birthDate.getUTCMonth() && today.getUTCDate() >= birthDate.getUTCDate())
 
-    return today.getUTCFullYear() - birthDate.getUTCFullYear()
+    if (!hasHadBirthdayThisYear) age--
+
+    return age
   }
 
-  private calculateTmb(currentWeightInKg: number, heightInCm: number, age: number, biologicalSex: BiologicalSex) {
-    if (biologicalSex === "MALE") {
-      return 10 * currentWeightInKg + 6.25 * heightInCm - 5 * age + 5
-    }
+  private calculateTmb({ currentWeightInKg, heightInCm, age, biologicalSex }: CalculateTmbInput): number {
+    if (biologicalSex === "MALE") return 10 * currentWeightInKg + 6.25 * heightInCm - 5 * age + 5
 
     return 10 * currentWeightInKg + 6.25 * heightInCm - 5 * age - 161
   }
 
-  private calculateTdee(availableDaysPerWeek: number, tmb: number, dietGoal: DietGoal) {
-    const activityFactor = {
+  private calculateTdee({ availableDaysPerWeek, tmb, dietGoal }: CalculateTdeeInput): number {
+    const activityFactor: Record<typeof availableDaysPerWeek, number> = {
       0: 1.2,
       1: 1.375,
       2: 1.375,
@@ -96,7 +115,7 @@ export class MacroTargetService {
       7: 1.9,
     }
 
-    const goalKcalAdjustment = {
+    const goalKcalAdjustment: Record<DietGoal, number> = {
       BULKING: 300,
       CUTTING: -300,
       WEIGHT_LOSS: -500,
@@ -109,39 +128,47 @@ export class MacroTargetService {
     return adjustedTdee
   }
 
-  private calculateMacros(adjustedTdee: number, dietGoal: DietGoal) {
-    const macrosDistribuition = {
+  private calculateMacros({ adjustedTdee, dietGoal, biologicalSex }: CalculateMacrosInput): CalculateMacrosOutput {
+    const SUGAR_PERCENTAGE_OF_CALORIES = 0.15
+
+    const macrosDistribuition: Record<DietGoal, MacrosDistribuition> = {
       BULKING: {
-        protein: 0.3,
-        carb: 0.5,
-        fat: 0.2,
+        proteins: 0.3,
+        carbohydrates: 0.5,
+        fats: 0.2,
       },
       CUTTING: {
-        protein: 0.4,
-        carb: 0.3,
-        fat: 0.3,
+        proteins: 0.4,
+        carbohydrates: 0.3,
+        fats: 0.3,
       },
       WEIGHT_LOSS: {
-        protein: 0.35,
-        carb: 0.35,
-        fat: 0.3,
+        proteins: 0.35,
+        carbohydrates: 0.35,
+        fats: 0.3,
       },
       MAINTENANCE: {
-        protein: 0.3,
-        carb: 0.4,
-        fat: 0.3,
+        proteins: 0.3,
+        carbohydrates: 0.4,
+        fats: 0.3,
       },
     }
 
-    const proteinInKcal = adjustedTdee * macrosDistribuition[dietGoal].protein
-    const carbInKcal = adjustedTdee * macrosDistribuition[dietGoal].carb
-    const fatInKcal = adjustedTdee * macrosDistribuition[dietGoal].fat
+    const proteinsInKcal = adjustedTdee * macrosDistribuition[dietGoal].proteins
+    const carbohydratesInKcal = adjustedTdee * macrosDistribuition[dietGoal].carbohydrates
+    const fatsInKcal = adjustedTdee * macrosDistribuition[dietGoal].fats
+    const sugarsInKcal = adjustedTdee * SUGAR_PERCENTAGE_OF_CALORIES
+
+    const sugarsInGrams = Math.round(sugarsInKcal / 4)
 
     return {
-      caloriesInKcal: Math.round(adjustedTdee),
-      proteinsInGrams: Math.round(proteinInKcal / 4),
-      carbsInGrams: Math.round(carbInKcal / 4),
-      fatsInGrams: Math.round(fatInKcal / 9),
+      calories: Math.round(adjustedTdee),
+      proteinsInGrams: Math.round(proteinsInKcal / 4),
+      carbohydratesInGrams: Math.round(carbohydratesInKcal / 4),
+      fatsInGrams: Math.round(fatsInKcal / 9),
+      addedSugarsInGrams: sugarsInGrams,
+      totalSugarsInGrams: sugarsInGrams,
+      fibersInGrams: biologicalSex === "MALE" ? 38 : 25,
     }
   }
 }

@@ -1,7 +1,7 @@
-import { Module } from "@nestjs/common";
-import { DatabaseModule } from "src/infra/database/database.module";
-import { MealRepository } from "src/modules/diet/meal/domain/repositories/meal.repository";
-import { PrismaMealRepository } from "src/modules/diet/meal/infrastructure/repositories/prisma-meal.repository";
+import { Module } from "@nestjs/common"
+import { DatabaseModule } from "src/infra/database/database.module"
+import { MealRepository } from "src/modules/diet/meal/domain/repositories/meal.repository"
+import { PrismaMealRepository } from "src/modules/diet/meal/infra/repositories/prisma-meal.repository"
 
 @Module({
   imports: [DatabaseModule],

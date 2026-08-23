@@ -1,8 +1,9 @@
 import { Type } from "class-transformer"
-import { ArrayMaxSize, IsArray, IsEnum, IsInt, IsOptional, Max } from "class-validator"
+import { ArrayMaxSize, IsArray, IsEnum, IsInt, IsOptional, Max, Min } from "class-validator"
+import type { AvailableDaysPerWeek } from "../../application/types/available-days-per-week.type"
 import {
-  CreateWorkoutPreferenceRequest,
-  CreateWorkoutPreferenceResponse,
+  CreateWorkoutPreferenceInput,
+  CreateWorkoutPreferenceOutput,
 } from "../../application/types/create-workout-preference.type"
 import { EMPHASIZED_MUSCLES, type EmphasizedMuscle } from "../../domain/enums/emphasized-muscle.enum"
 import { EXPERIENCE_LEVELS, type ExperienceLevel } from "../../domain/enums/experience-level.enum"
@@ -12,11 +13,12 @@ import { WorkoutPreferenceDto } from "./workout-preference.dto"
 
 const ONE_DAY_IN_SECONDS = 86400 as const
 
-export class CreateWorkoutPreferenceRequestDto implements CreateWorkoutPreferenceRequest {
+export class CreateWorkoutPreferenceRequestDto implements CreateWorkoutPreferenceInput {
   @IsInt()
   @Type(() => Number)
+  @Min(0)
   @Max(7)
-  availableDaysPerWeek: number
+  availableDaysPerWeek: AvailableDaysPerWeek
 
   @IsInt()
   @Type(() => Number)
@@ -39,6 +41,6 @@ export class CreateWorkoutPreferenceRequestDto implements CreateWorkoutPreferenc
   sessionsDuration: SessionsDuration
 }
 
-export class CreateWorkoutPreferenceResponseDto implements CreateWorkoutPreferenceResponse {
+export class CreateWorkoutPreferenceResponseDto implements CreateWorkoutPreferenceOutput {
   workoutPreference: WorkoutPreferenceDto
 }

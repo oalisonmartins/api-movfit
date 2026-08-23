@@ -3,8 +3,8 @@ import { ApiCreatedResponse } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler/dist"
 
 import { SkipOnboarding } from "src/common/decorators/skip-onboarding.decorator"
-import { CreateProfileUseCase } from "src/modules/profile/application/usecases/create-profile.usecase"
-import { UpdateProfileUseCase } from "src/modules/profile/application/usecases/update-profile.usecase"
+import { CreateProfileUseCase } from "src/modules/profile/application/use-cases/create-profile.use-case"
+import { UpdateProfileUseCase } from "src/modules/profile/application/use-cases/update-profile.use-case"
 import { CreateProfileRequestDto, CreateProfileResponseDto } from "src/modules/profile/http/dtos/create-profile.dto"
 import { UpdateProfileRequestDto, UpdateProfileResponseDto } from "src/modules/profile/http/dtos/update-profile.dto"
 

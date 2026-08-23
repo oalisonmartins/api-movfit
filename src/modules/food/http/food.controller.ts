@@ -1,33 +1,24 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Post, Query } from "@nestjs/common";
-import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger";
-import { Throttle } from "@nestjs/throttler/dist";
-import { SaveFoodUsecase } from "src/modules/food/application/usecases/save-food.usecase";
-import { SearchFoodsUsecase } from "src/modules/food/application/usecases/search-foods.usecase";
-import { SaveFoodRequestDto, SaveFoodResponseDto } from "src/modules/food/http/dtos/save-food.dto";
-import { SearchFoodsRequestDto, SearchFoodsResponseDto } from "src/modules/food/http/dtos/search-foods.dto";
+import { Controller, Get, HttpCode, HttpStatus, Query, UseInterceptors } from "@nestjs/common"
+import { ApiOkResponse } from "@nestjs/swagger"
+import { SearchFoodUsecase } from "src/modules/food/application/usecases/search-food.usecase"
+import { SearchFoodRequestDto, SearchFoodResponseDto } from "src/modules/food/http/dtos/search-food.dto"
+import { RequireLanguage } from "./decorators/require-language.decorator"
+import { RequireLanguageInterceptor } from "./interceptors/require-language.interceptor"
 
-@Controller("foods")
+@Controller()
 export class FoodController {
-  constructor(
-    private readonly searchFoodsUsecase: SearchFoodsUsecase,
-    private readonly saveFoodUsecase: SaveFoodUsecase
-  ) {}
+  constructor(private readonly searchFoodUsecase: SearchFoodUsecase) {}
 
-  @ApiOkResponse({ type: SearchFoodsResponseDto })
-  @Get()
-  searchFoods(@Query() searchFoodsDto: SearchFoodsRequestDto) {
-    return this.searchFoodsUsecase.execute({
-      isRecipe: searchFoodsDto.isRecipe,
-      limit: searchFoodsDto.limit ?? 10,
-      offset: searchFoodsDto.offset ?? 0,
-    });
-  }
-
-  @Throttle({ heavy: { ttl: 60000, limit: 5 } })
-  @ApiCreatedResponse({ type: SaveFoodResponseDto })
-  @HttpCode(HttpStatus.CREATED)
-  @Post()
-  saveFood(@Body() saveFoodDto: SaveFoodRequestDto) {
-    return this.saveFoodUsecase.execute(saveFoodDto);
+  @RequireLanguage()
+  @UseInterceptors(RequireLanguageInterceptor)
+  @ApiOkResponse({ type: SearchFoodResponseDto })
+  @HttpCode(HttpStatus.OK)
+  @Get("foods")
+  searchFood(@Query() searchFoodDto: SearchFoodRequestDto) {
+    return this.searchFoodUsecase.execute({
+      name: searchFoodDto.name,
+      limit: searchFoodDto.limit ?? 10,
+      offset: searchFoodDto.offset ?? 0,
+    })
   }
 }

@@ -1,8 +1,8 @@
-import { ProfileHttpResponse } from "../../http/presenters/profile.presenter"
-import { CreateProfileRequest } from "./create-profile.type"
+import { ProfileHttpOutput } from "../../http/presenters/profile.presenter"
+import { CreateProfileInput } from "./create-profile.type"
 
-export interface UpdateProfileRequest extends Partial<CreateProfileRequest> {}
+export interface UpdateProfileInput extends Partial<CreateProfileInput> {}
 
-export interface UpdateProfileResponse {
-  profile: ProfileHttpResponse
+export interface UpdateProfileOutput {
+  profile: ProfileHttpOutput
 }

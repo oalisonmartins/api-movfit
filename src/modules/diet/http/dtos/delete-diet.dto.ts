@@ -1,8 +1,12 @@
-import { Type } from 'class-transformer'
-import { IsUUID } from 'class-validator'
+import { IsString, IsUUID } from "class-validator"
+import { DeleteDietOutput } from "../../application/types/delete-diet.types"
 
-export class DeleteDietDTO {
+export class DeleteDietRequestDto {
+  @IsString()
   @IsUUID()
-  @Type(() => String)
+  dietId: string
+}
+
+export class DeleteDietResponseDto implements DeleteDietOutput {
   dietId: string
 }
