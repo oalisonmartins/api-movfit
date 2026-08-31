@@ -1,7 +1,7 @@
 import { CallHandler, ExecutionContext, Injectable, NestInterceptor, UnauthorizedException } from "@nestjs/common"
 import { Reflector } from "@nestjs/core"
+import { REQUIRE_TIMEZONE_KEY } from "src/common/decorators/require-timezone.decorator"
 import { RequestContextService } from "src/common/services/request-context.service"
-import { REQUIRE_TIMEZONE_KEY } from "src/modules/hydration/hydration-log/http/decorators/require-timezone.decorator"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
 
 @Injectable()
