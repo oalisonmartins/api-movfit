@@ -11,10 +11,14 @@ export type HydrationDataHttpOuput = ReturnType<typeof HydrationDataPresenter.to
 export class HydrationDataPresenter {
   static toHttp({ profile, workoutPreference }: ToHttpPresenterInput) {
     return {
-      availableDaysPerWeek: workoutPreference.availableDaysPerWeek,
-      availableTimePerDayInSeconds: workoutPreference.availableTimePerDayInSeconds,
-      currentWeightInKg: profile.currentWeightInKg,
-      birthDate: profile.birthDate,
+      profile: {
+        currentWeightInKg: profile.currentWeightInKg,
+        birthDate: profile.birthDate,
+      },
+      workoutPreference: {
+        availableDaysPerWeek: workoutPreference.availableDaysPerWeek,
+        availableTimePerDayInSeconds: workoutPreference.availableTimePerDayInSeconds,
+      },
     }
   }
 }
