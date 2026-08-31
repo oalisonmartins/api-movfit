@@ -1,8 +1,8 @@
 import { Injectable } from "@nestjs/common"
+import { ageCalculator } from "src/common/utils/age-calculator.util"
 import type { DietGoal } from "src/modules/diet/domain/enums/diet-goal.enum"
 import { MacroTargetRepository } from "../../domain/repositories/macro-target.repository"
 import {
-  CalculateAgeInput,
   CalculateMacrosInput,
   CalculateMacrosOutput,
   CalculateTdeeInput,
@@ -39,7 +39,7 @@ export class MacroTargetService {
       }
     }
 
-    const age = this.calculateAge({ birthDate: profile.birthDate })
+    const age = ageCalculator({ birthDate: profile.birthDate })
 
     const tmb = this.calculateTmb({
       currentWeightInKg: profile.currentWeightInKg,
@@ -82,19 +82,6 @@ export class MacroTargetService {
         totalSugarsInGrams: createdMacroTarget.totalSugarsInGrams,
       },
     }
-  }
-
-  private calculateAge({ birthDate }: CalculateAgeInput): number {
-    const today = new Date()
-    let age = today.getUTCFullYear() - birthDate.getUTCFullYear()
-
-    const hasHadBirthdayThisYear =
-      today.getUTCMonth() > birthDate.getUTCMonth() ||
-      (today.getUTCMonth() === birthDate.getUTCMonth() && today.getUTCDate() >= birthDate.getUTCDate())
-
-    if (!hasHadBirthdayThisYear) age--
-
-    return age
   }
 
   private calculateTmb({ currentWeightInKg, heightInCm, age, biologicalSex }: CalculateTmbInput): number {

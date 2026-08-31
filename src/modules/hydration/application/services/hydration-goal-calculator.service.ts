@@ -1,32 +1,26 @@
 import { Injectable } from "@nestjs/common"
-import { HydrationDataProvider } from "src/modules/hydration/domain/providers/hydration-data.provider"
+import { ageCalculator } from "src/common/utils/age-calculator.util"
+import { GetHydrationDataUseCase } from "../use-cases/get-hydration-data.use-case"
 
 @Injectable()
 export class HydrationGoalCalculator {
-  constructor(private readonly hydrationDataProvider: HydrationDataProvider) {}
+  constructor(private readonly getHydrationDataUseCase: GetHydrationDataUseCase) {}
 
-  async calculate(userId: string) {
-    const { availableDaysPerWeek, availableTimePerDayInSeconds, birthDate, currentWeightInKg } =
-      await this.hydrationDataProvider.get(userId)
+  async calculate() {
+    const { profile, workoutPreference } = await this.getHydrationDataUseCase.execute()
 
-    const basalHydration = this.calculateBasalHydration(currentWeightInKg, birthDate)
+    const basalHydration = this.calculateBasalHydration(profile.currentWeightInKg, profile.birthDate)
 
-    const exerciseHydration = this.calculateExerciseHydration(availableDaysPerWeek, availableTimePerDayInSeconds)
+    const exerciseHydration = this.calculateExerciseHydration(
+      workoutPreference.availableDaysPerWeek,
+      workoutPreference.availableTimePerDayInSeconds,
+    )
 
     return Math.round(basalHydration + exerciseHydration)
   }
 
-  private calculateAge(birthDate: Date) {
-    const today = new Date()
-
-    today.setUTCHours(0, 0, 0, 0)
-    birthDate.setUTCHours(0, 0, 0, 0)
-
-    return today.getUTCFullYear() - birthDate.getUTCFullYear()
-  }
-
   private calculateBasalHydration(weightInKg: number, birthDate: Date) {
-    const age = this.calculateAge(birthDate)
+    const age = ageCalculator({ birthDate })
 
     const mlPerKg = age >= 55 ? 30 : 35
 
