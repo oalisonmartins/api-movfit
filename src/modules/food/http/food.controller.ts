@@ -1,9 +1,9 @@
 import { Controller, Get, Query, UseInterceptors } from "@nestjs/common"
 import { ApiOkResponse } from "@nestjs/swagger"
-import { RequireLanguage } from "src/common/decorators/require-language.decorator"
+import { RequireLanguage } from "src/http/decorators/require-language.decorator"
+import { RequireLanguageInterceptor } from "src/http/interceptors/require-language.interceptor"
 import { ListFoodsUseCase } from "src/modules/food/application/use-cases/list-foods.use-case"
 import { ListFoodsRequestDto, ListFoodsResponseDto } from "src/modules/food/http/dtos/list-foods.dto"
-import { RequireLanguageInterceptor } from "../../../common/interceptors/require-language.interceptor"
 
 @Controller()
 export class FoodController {

@@ -1,10 +1,10 @@
 import { Injectable } from "@nestjs/common"
 import { Prisma, Food as PrismaFood } from "generated/prisma/client"
-import { toCamelCase } from "src/common/utils/case-converter.util"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
 import { FoodRepository } from "src/modules/food/domain/repositories/food.repository"
+import { toCamelCase } from "src/shared/utils/case-converter.util"
 import { ListFoodsInput } from "../../application/types/list-foods.type"
 import { Food } from "../../domain/entities/food.entity"
 

@@ -1,4 +1,4 @@
-import type { MealFood } from "../../domain/entities/meal-food.entity"
+import { MealFood } from "../../entities/meal-food.entity"
 
 export interface CreateMealInput {
   userId: string

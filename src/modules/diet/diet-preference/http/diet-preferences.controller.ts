@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Patch, Post } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler"
-import { SkipOnboarding } from "src/common/decorators/skip-onboarding.decorator"
+import { SkipOnboarding } from "src/http/decorators/skip-onboarding.decorator"
 import { GetDietPreferenceUseCase } from "src/modules/diet/diet-preference/application/use-cases/get-diet-preference.use-case"
 import { UpdateDietPreferenceUseCase } from "src/modules/diet/diet-preference/application/use-cases/update-diet-preference.use-case"
 import {
