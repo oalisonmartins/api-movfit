@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common"
-import { ageCalculator } from "src/common/utils/age-calculator.util"
 import type { DietGoal } from "src/modules/diet/domain/enums/diet-goal.enum"
+import { ageCalculator } from "src/shared/utils/age-calculator.util"
 import { MacroTargetRepository } from "../../domain/repositories/macro-target.repository"
 import {
   CalculateMacrosInput,
@@ -10,7 +10,7 @@ import {
   GetOrCalculateMacroTargetInput,
   GetOrCalculateMacroTargetOutput,
   MacrosDistribuition,
-} from "../../domain/types/macro-target-service.type"
+} from "../types/macro-target-service.type"
 
 @Injectable()
 export class MacroTargetService {

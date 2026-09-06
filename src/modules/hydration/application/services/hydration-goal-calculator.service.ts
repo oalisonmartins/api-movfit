@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common"
-import { ageCalculator } from "src/common/utils/age-calculator.util"
+import { ageCalculator } from "src/shared/utils/age-calculator.util"
 import { GetHydrationDataUseCase } from "../use-cases/get-hydration-data.use-case"
 
 @Injectable()

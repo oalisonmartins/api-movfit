@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common"
-import { RequestContextService } from "src/common/services/request-context.service"
 import { HydrationEntryRepository } from "src/modules/hydration/hydration-entry/domain/repositories/hydration-entry.repository"
+import { RequestContextService } from "src/shared/context/request-context.service"
 import { HydrationLogsHistoryPresenter } from "../../http/presenters/hydration-logs-history.presenter"
 import { HydrationLogService } from "../services/hydration-log.service"
 import { GetHydrationLogsHistoryInput, GetHydrationLogsHistoryOutput } from "../types/get-hydration-logs-history.type"
