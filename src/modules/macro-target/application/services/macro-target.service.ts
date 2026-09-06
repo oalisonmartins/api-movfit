@@ -22,7 +22,7 @@ export class MacroTargetService {
     dietPreference,
     workoutPreference,
   }: GetOrCalculateMacroTargetInput): Promise<GetOrCalculateMacroTargetOutput> {
-    const existentMacroTarget = await this.macroTargetRepository.findOne(userId)
+    const existentMacroTarget = await this.macroTargetRepository.findOne({ userId })
 
     if (existentMacroTarget) {
       return {
@@ -60,7 +60,8 @@ export class MacroTargetService {
       biologicalSex: profile.biologicalSex,
     })
 
-    const createdMacroTarget = await this.macroTargetRepository.create(userId, {
+    const createdMacroTarget = await this.macroTargetRepository.create({
+      userId,
       calories: macros.calories,
       proteinsInGrams: macros.proteinsInGrams,
       carbohydratesInGrams: macros.carbohydratesInGrams,
