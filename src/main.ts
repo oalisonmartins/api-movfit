@@ -37,7 +37,7 @@ async function bootstrap() {
     .addBearerAuth()
     .build()
 
-  const documentFactory = () => SwaggerModule.createDocument(app, swaggerConfig)
+  const documentFactory = SwaggerModule.createDocument(app, swaggerConfig)
   SwaggerModule.setup("docs", app, documentFactory)
 
   await app.register(require("@fastify/helmet"))
