@@ -1,13 +1,20 @@
 import { Controller, Get, Query } from "@nestjs/common"
-import { GetNutritionProgressUsecase } from "src/modules/nutrition/application/usecases/get-nutrition-progress.usecase"
-import { GetNutritionProgressRequestDto } from "src/modules/nutrition/nutrition-log/http/dtos/get-nutrition-progress.dto"
+import { ApiOkResponse } from "@nestjs/swagger"
+import { GetNutritionProgressUseCase } from "src/modules/nutrition/application/use-cases/get-nutrition-progress.use-case"
+import {
+  GetNutritionProgressRequestDto,
+  GetNutritionProgressResponseDto,
+} from "src/modules/nutrition/nutrition-log/http/dtos/get-nutrition-progress.dto"
 
-@Controller("nutritions/logs")
+@Controller()
 export class NutritionLogController {
-  constructor(private readonly getNutritionProgressUsecase: GetNutritionProgressUsecase) {}
+  constructor(private readonly getNutritionProgressUseCase: GetNutritionProgressUseCase) {}
 
-  @Get("progress")
-  getNutritionProgress(@Query() getNutritionProgressDto: GetNutritionProgressRequestDto) {
-    return this.getNutritionProgressUsecase.execute(getNutritionProgressDto)
+  @ApiOkResponse({ type: GetNutritionProgressResponseDto })
+  @Get("me/nutrition-logs/progress")
+  getNutritionProgress(@Query() getNutritionProgressRequestDto: GetNutritionProgressRequestDto) {
+    return this.getNutritionProgressUseCase.execute({
+      date: getNutritionProgressRequestDto.date,
+    })
   }
 }

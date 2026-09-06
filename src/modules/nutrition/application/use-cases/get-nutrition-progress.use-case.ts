@@ -1,16 +1,16 @@
-import { ForbiddenException, Injectable } from "@nestjs/common"
-import { RequestContextService } from "src/common/services/request-context.service"
+import { Injectable } from "@nestjs/common"
+import { IncompleteAccountError } from "src/application/errors/incomplete-account.error"
 import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
 import { MacroTargetService } from "src/modules/macro-target/application/services/macro-target.service"
-import { GetNutritionProgressInput } from "src/modules/nutrition/application/types/get-nutrition-progress.types"
+import { GetNutritionProgressInput } from "src/modules/nutrition/application/types/get-nutrition-progress.type"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
-
+import { RequestContextService } from "src/shared/context/request-context.service"
 import { NutritionLogService } from "../../nutrition-log/application/services/nutrition-log.service"
 import { NutritionProgressPresenter } from "../../nutrition-log/http/presenters/nutrition-progress.presenter"
 
 @Injectable()
-export class GetNutritionProgressUsecase {
+export class GetNutritionProgressUseCase {
   constructor(
     private readonly requestContext: RequestContextService,
     private readonly nutritionLogService: NutritionLogService,
@@ -32,10 +32,7 @@ export class GetNutritionProgressUsecase {
     const isIncompleteAccount = !dietPreference || !profile || !workoutPreference
 
     if (isIncompleteAccount) {
-      throw new ForbiddenException({
-        message: "Complete sua conta para continuar.",
-        code: "INCOMPLETE_ACCOUNT",
-      })
+      throw new IncompleteAccountError()
     }
 
     const { macroTarget } = await this.macroTargetService.getOrCalculate({
@@ -47,35 +44,11 @@ export class GetNutritionProgressUsecase {
 
     const nutritionLog = await this.nutritionLogService.findOrCreate(userId, input.date)
 
-    return NutritionProgressPresenter.toHttp({
-      calories: {
-        consumed: nutritionLog.totalCalories,
-        target: macroTarget.calories,
-      },
-      proteinsInGrams: {
-        consumed: nutritionLog.totalProteinsInGrams,
-        target: macroTarget.proteinsInGrams,
-      },
-      carbohydratesInGrams: {
-        consumed: nutritionLog.totalCarbohydratesInGrams,
-        target: macroTarget.carbohydratesInGrams,
-      },
-      fatsInGrams: {
-        consumed: nutritionLog.totalFatsInGrams,
-        target: macroTarget.fatsInGrams,
-      },
-      fibersInGrams: {
-        consumed: nutritionLog.totalFibersInGrams,
-        target: macroTarget.fibersInGrams,
-      },
-      addedSugarsInGrams: {
-        consumed: nutritionLog.totalAddedSugarsInGrams,
-        target: macroTarget.addedSugarsInGrams,
-      },
-      totalSugarsInGrams: {
-        consumed: nutritionLog.totalSugarsInGrams,
-        target: macroTarget.totalSugarsInGrams,
-      },
-    })
+    return {
+      nutritionProgress: NutritionProgressPresenter.toHttp({
+        nutritionLog,
+        macroTarget,
+      }),
+    }
   }
 }
