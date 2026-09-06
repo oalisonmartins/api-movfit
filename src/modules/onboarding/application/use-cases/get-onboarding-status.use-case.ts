@@ -37,6 +37,17 @@ export class GetOnboardingStatusUseCase {
         totalCompletedSteps: totalSteps,
         totalRemainingSteps: 0,
         isOnboardingCompleted,
+        statusByStep: {
+          profile: {
+            isCompleted: Boolean(steps[0]),
+          },
+          dietPreference: {
+            isCompleted: Boolean(steps[1]),
+          },
+          workoutPreference: {
+            isCompleted: Boolean(steps[2]),
+          },
+        },
       }
     }
 
@@ -53,6 +64,17 @@ export class GetOnboardingStatusUseCase {
         totalCompletedSteps,
         totalRemainingSteps,
         isOnboardingCompleted: true,
+        statusByStep: {
+          profile: {
+            isCompleted: Boolean(steps[0]),
+          },
+          dietPreference: {
+            isCompleted: Boolean(steps[1]),
+          },
+          workoutPreference: {
+            isCompleted: Boolean(steps[2]),
+          },
+        },
       }
     }
 
@@ -61,6 +83,17 @@ export class GetOnboardingStatusUseCase {
       totalCompletedSteps,
       totalRemainingSteps,
       isOnboardingCompleted,
+      statusByStep: {
+        profile: {
+          isCompleted: Boolean(steps[0]),
+        },
+        dietPreference: {
+          isCompleted: Boolean(steps[1]),
+        },
+        workoutPreference: {
+          isCompleted: Boolean(steps[2]),
+        },
+      },
     }
   }
 }
