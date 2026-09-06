@@ -1,5 +1,4 @@
 import { Module } from "@nestjs/common"
-import { RequestContextService } from "src/common/services/request-context.service"
 import { DatabaseModule } from "src/infra/database/database.module"
 import { DietModule } from "src/modules/diet/diet.module"
 import { HydrationGoalCalculator } from "src/modules/hydration/application/services/hydration-goal-calculator.service"
@@ -10,6 +9,7 @@ import { GetHydrationLogsHistoryUseCase } from "src/modules/hydration/hydration-
 import { HydrationLogController } from "src/modules/hydration/hydration-log/http/hydration-log.controller"
 import { ProfileModule } from "src/modules/profile/profile.module"
 import { WorkoutModule } from "src/modules/workout/workout.module"
+import { RequestContextService } from "src/shared/context/request-context.service"
 import { GetHydrationLogProgressUseCase } from "./application/use-cases/get-hydration-log-progress.use-case"
 
 @Module({

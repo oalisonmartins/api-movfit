@@ -3,7 +3,7 @@ import { NutritionLog } from "generated/prisma/client"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
-import { NutritionMacros } from "src/modules/nutrition/application/types/nutrition-macros.types"
+import { NutritionMacros } from "src/modules/nutrition/application/types/nutrition-macros.type"
 import { NutritionLogRepository } from "src/modules/nutrition/nutrition-log/domain/repositories/nutrition-log.repository"
 
 @Injectable()

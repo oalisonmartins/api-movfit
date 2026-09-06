@@ -1,8 +1,9 @@
-import { ForbiddenException, Injectable } from "@nestjs/common"
-import { RequestContextService } from "src/common/services/request-context.service"
+import { Injectable } from "@nestjs/common"
+import { IncompleteAccountError } from "src/application/errors/incomplete-account.error"
 import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
+import { RequestContextService } from "src/shared/context/request-context.service"
 import { HydrationDataPresenter } from "../../http/presenters/hydration-data.presenter"
 
 @Injectable()
@@ -23,11 +24,10 @@ export class GetHydrationDataUseCase {
       this.dietPreferenceRepository.findOne(userId),
     ])
 
-    if (!profile || !workoutPreference || !dietPreference) {
-      throw new ForbiddenException({
-        message: "Complete sua conta para continuar.",
-        code: "COMPLETE_ACCOUNT_TO_CONTINUE",
-      })
+    const isIncompleteAccount = !profile || !workoutPreference || !dietPreference
+
+    if (isIncompleteAccount) {
+      throw new IncompleteAccountError()
     }
 
     return HydrationDataPresenter.toHttp({ profile, workoutPreference })

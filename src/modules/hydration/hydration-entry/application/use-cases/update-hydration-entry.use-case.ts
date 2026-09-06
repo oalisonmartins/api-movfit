@@ -1,8 +1,10 @@
-import { Injectable, NotFoundException } from "@nestjs/common"
-import { RequestContextService } from "src/common/services/request-context.service"
-import { TransactionRunner } from "src/infra/database/contracts/transaction.contract"
+import { Injectable } from "@nestjs/common"
+import { HydrationEntryNotFoundError } from "src/modules/hydration/application/errors/hydration-entry-not-found.error"
+import { HydrationLogNotFoundError } from "src/modules/hydration/application/errors/hydration-log-not-found.error"
 import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service"
 import { HydrationLogRepository } from "src/modules/hydration/hydration-log/domain/repositories/hydration-log.repository"
+import { RequestContextService } from "src/shared/context/request-context.service"
+import { TransactionRunner } from "src/shared/contracts/transaction.contract"
 import { HydrationEntryRepository } from "../../domain/repositories/hydration-entry.repository"
 import { UpdateHydrationEntryInput } from "../types/update-hydration-entry.type"
 
@@ -32,17 +34,11 @@ export class UpdateHydrationEntryUseCase {
     ])
 
     if (!hydrationEntry) {
-      throw new NotFoundException({
-        message: "Registro de hidratação não encontrado.",
-        code: "HYDRATION_ENTRY_NOT_FOUND",
-      })
+      throw new HydrationEntryNotFoundError()
     }
 
     if (!hydrationLog) {
-      throw new NotFoundException({
-        message: "Registro diário de hidratação não encontrado.",
-        code: "HYDRATION_LOG_NOT_FOUND",
-      })
+      throw new HydrationLogNotFoundError()
     }
 
     const normalizedDateOfConsumption = new Date(input.consumedAt ?? hydrationEntry.consumedAt)
