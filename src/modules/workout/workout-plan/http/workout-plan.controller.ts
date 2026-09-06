@@ -1,8 +1,8 @@
 import { Body, Controller, Get, Post } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler"
-import { CreateWorkoutPlanUsecase } from "src/modules/workout/workout-plan/application/usecases/create-workout-plan.usecase"
-import { GetActiveWorkoutPlanUsecase } from "src/modules/workout/workout-plan/application/usecases/get-active-workout-plan.usecase"
+import { CreateWorkoutPlanUseCase } from "src/modules/workout/workout-plan/application/use-cases/create-workout-plan.use-case"
+import { GetActiveWorkoutPlanUseCase } from "src/modules/workout/workout-plan/application/use-cases/get-active-workout-plan.use-case"
 import {
   CreateWorkoutPlanRequestDto,
   CreateWorkoutPlanResponseDto,
@@ -13,20 +13,20 @@ import { GetActiveWorkoutPlanResponseDto } from "./dtos/get-active-workout-plan.
 @Controller("workout-plans")
 export class WorkoutPlanController {
   constructor(
-    private readonly createWorkoutPlanUsecase: CreateWorkoutPlanUsecase,
-    private readonly getActiveWorkoutPlanUsecase: GetActiveWorkoutPlanUsecase,
+    private readonly createWorkoutPlanUseCase: CreateWorkoutPlanUseCase,
+    private readonly getActiveWorkoutPlanUseCase: GetActiveWorkoutPlanUseCase,
   ) {}
 
   @ApiCreatedResponse({ type: CreateWorkoutPlanResponseDto })
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
   @Post()
   createWorkoutPlan(@Body() createWorkoutPlanDto: CreateWorkoutPlanRequestDto) {
-    return this.createWorkoutPlanUsecase.execute(createWorkoutPlanDto)
+    return this.createWorkoutPlanUseCase.execute(createWorkoutPlanDto)
   }
 
   @ApiOkResponse({ type: GetActiveWorkoutPlanResponseDto })
   @Get("active")
   getActiveWorkoutPlan() {
-    return this.getActiveWorkoutPlanUsecase.execute()
+    return this.getActiveWorkoutPlanUseCase.execute()
   }
 }

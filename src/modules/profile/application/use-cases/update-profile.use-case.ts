@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common"
-import { RequestContextService } from "src/common/services/request-context.service"
 import { UpdateProfileInput, UpdateProfileOutput } from "src/modules/profile/application/types/update-profile.type"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
+import { RequestContextService } from "src/shared/context/request-context.service"
 import { ProfilePresenter } from "../../http/presenters/profile.presenter"
 
 @Injectable()

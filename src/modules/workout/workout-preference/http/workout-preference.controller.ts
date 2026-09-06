@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Post } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler"
-import { SkipOnboarding } from "src/common/decorators/skip-onboarding.decorator"
+import { SkipOnboarding } from "src/http/decorators/skip-onboarding.decorator"
 import { CreateWorkoutPreferenceUseCase } from "src/modules/workout/workout-preference/application/use-cases/create-workout-preference.use-case"
 import { GetWorkoutPreferenceUseCase } from "src/modules/workout/workout-preference/application/use-cases/get-workout-preference.use-case"
 import {

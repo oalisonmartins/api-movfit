@@ -1,9 +1,11 @@
-import { ForbiddenException, Injectable, NotFoundException } from "@nestjs/common"
-import { RequestContextService } from "src/common/services/request-context.service"
+import { Injectable } from "@nestjs/common"
+import { IncompleteOnboardingError } from "src/application/errors/incomplete-onboarding.error"
+import { UserNotFoundError } from "src/application/errors/user-not-found.error"
 import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
+import { RequestContextService } from "src/shared/context/request-context.service"
 
 @Injectable()
 export class CompleteOnboardingUseCase {
@@ -20,10 +22,7 @@ export class CompleteOnboardingUseCase {
     const user = await this.userRepository.findOneById(userId)
 
     if (!user) {
-      throw new NotFoundException({
-        message: "Usuário não encontrado.",
-        code: "USER_NOT_FOUND",
-      })
+      throw new UserNotFoundError()
     }
 
     if (user.hasCompletedOnboarding) {
@@ -39,10 +38,7 @@ export class CompleteOnboardingUseCase {
     const hasUserCompletedAllOnboardingSteps = profile && dietPreferences && workoutPreferences
 
     if (!hasUserCompletedAllOnboardingSteps) {
-      throw new ForbiddenException({
-        message: "Preencha todas as etapas do onboarding antes de finalizar.",
-        code: "INCOMPLETE_ONBOARDING_STEPS",
-      })
+      throw new IncompleteOnboardingError()
     }
 
     await this.userRepository.update(userId, {

@@ -1,89 +1,80 @@
-import { BadRequestException, ForbiddenException, Injectable } from "@nestjs/common";
-import { RequestContextService } from "src/common/services/request-context.service";
-import { TransactionRunner } from "src/infra/database/contracts/transaction.contract";
-import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository";
-
-import { WeekDay } from "../../domain/enums/week-day.enum";
-import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository";
-import { CreateWorkoutPlanInput, CreateWorkoutPlanOutput } from "../types/create-workout-plan.type";
+import { Injectable } from "@nestjs/common"
+import { IncompleteAccountError } from "src/application/errors/incomplete-account.error"
+import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
+import { RequestContextService } from "src/shared/context/request-context.service"
+import { TransactionRunner } from "src/shared/contracts/transaction.contract"
+import { InvalidExerciseInRestDayError } from "../../../application/errors/invalid-exercise-in-rest-day.error"
+import { InvalidWorkoutDaysQuantityError } from "../../../application/errors/invalid-workout-days-quantity.error"
+import { TooLongWorkoutDayDurationError } from "../../../application/errors/too-long-workout-day-duration.error"
+import { WeekDay } from "../../domain/enums/week-day.enum"
+import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository"
+import { CreateWorkoutPlanInput, CreateWorkoutPlanOutput } from "../types/create-workout-plan.type"
 
 @Injectable()
-export class CreateWorkoutPlanUsecase {
+export class CreateWorkoutPlanUseCase {
   constructor(
     private readonly workoutPlanRepository: WorkoutPlanRepository,
     private readonly workoutPreferenceRepository: WorkoutPreferenceRepository,
     private readonly requestContext: RequestContextService,
-    private readonly transactionService: TransactionRunner
+    private readonly transactionService: TransactionRunner,
   ) {}
 
   async execute(input: CreateWorkoutPlanInput): Promise<CreateWorkoutPlanOutput> {
-    const userId = this.requestContext.getUserId();
+    const userId = this.requestContext.getUserId()
 
-    const workoutPreferences = await this.workoutPreferenceRepository.findOne(userId);
+    const workoutPreferences = await this.workoutPreferenceRepository.findOne(userId)
 
     if (!workoutPreferences) {
-      throw new ForbiddenException({
-        message: "Complete sua conta para continuar.",
-        code: "INCOMPLETE_ACCOUNT",
-      });
+      throw new IncompleteAccountError()
     }
 
-    const restDays = input.workoutDays.filter((workoutDay) => workoutDay.isRest);
-    const workoutDays = input.workoutDays.filter((workoutDay) => !workoutDay.isRest);
+    const restDays = input.workoutDays.filter(workoutDay => workoutDay.isRest)
+    const workoutDays = input.workoutDays.filter(workoutDay => !workoutDay.isRest)
 
-    const trainingDays = workoutDays.length - restDays.length;
+    const trainingDays = workoutDays.length - restDays.length
 
-    if (trainingDays > workoutPreferences.availableDaysPerWeek) {
-      throw new BadRequestException({
-        message: "Diminua a quantidade de treinos na semana",
-        code: "INVALID_WORKOUT_DAYS",
-      });
+    if (trainingDays > workoutPreferences.availableDaysPerWeek || trainingDays > 7) {
+      throw new InvalidWorkoutDaysQuantityError()
     }
 
     const trainingDurationByWeekDayInSeconds = input.workoutDays.reduce(
       (acc, current) => {
-        acc[current.weekDay] += current.estimatedDurationInSeconds;
-        return acc;
+        acc[current.weekDay] += current.estimatedDurationInSeconds
+        return acc
       },
-      {} as Record<WeekDay, number>
-    );
+      {} as Record<WeekDay, number>,
+    )
 
-    return await this.transactionService.run(async (tx) => {
-      const activeWorkoutPlan = await this.workoutPlanRepository.findOne(userId, true);
+    return await this.transactionService.run(async tx => {
+      const activeWorkoutPlan = await this.workoutPlanRepository.findOne(userId, true)
 
       if (activeWorkoutPlan) {
         await tx.workoutPlan.update({
           where: { userId, id: activeWorkoutPlan.id },
           data: { isActive: false },
-        });
+        })
       }
 
       if (input.goal !== workoutPreferences.goal) {
         await tx.workoutPreference.update({
           where: { userId },
           data: { goal: input.goal },
-        });
+        })
       }
 
       for (const workoutDay of input.workoutDays) {
         const isTrainingDurationTooLong =
-          trainingDurationByWeekDayInSeconds[workoutDay.weekDay] > workoutPreferences.availableTimePerDayInSeconds;
+          trainingDurationByWeekDayInSeconds[workoutDay.weekDay] > workoutPreferences.availableTimePerDayInSeconds
 
         if (isTrainingDurationTooLong) {
-          throw new BadRequestException({
-            message: "Diminua o tempo de um dos treinos ou atualize suas preferências de treino.",
-            code: "WORKOUT_TOO_LONG",
-          });
+          throw new TooLongWorkoutDayDurationError()
         }
 
         const isRestDayAndHasExercisesToDo =
-          workoutDay.isRest && (workoutDay.exercises.length || workoutDay.estimatedDurationInSeconds > 0);
+          workoutDay.isRest && (workoutDay.exercises.length || workoutDay.estimatedDurationInSeconds > 0)
 
         if (isRestDayAndHasExercisesToDo) {
-          throw new BadRequestException({
-            message: "Você não pode ter exercícios em dias de descanso.",
-            code: "INVALID_REST_DAY",
-          });
+          throw new InvalidExerciseInRestDayError()
         }
       }
 
@@ -94,14 +85,14 @@ export class CreateWorkoutPlanUsecase {
           goal: input.goal,
           isActive: true,
           workoutDays: {
-            create: input.workoutDays.map((day) => ({
+            create: input.workoutDays.map(day => ({
               name: day.name,
               weekDay: day.weekDay,
               estimatedDurationInSeconds: day.estimatedDurationInSeconds,
               coverImageUrl: day.coverImageUrl,
               isRest: day.isRest,
               workoutExercises: {
-                create: day.exercises.map((exercise) => ({
+                create: day.exercises.map(exercise => ({
                   name: exercise.name,
                   order: exercise.order,
                   reps: exercise.reps,
@@ -119,7 +110,7 @@ export class CreateWorkoutPlanUsecase {
             },
           },
         },
-      });
+      })
 
       return {
         workoutPlan: {
@@ -128,7 +119,7 @@ export class CreateWorkoutPlanUsecase {
           goal: createdWorkoutPlan.goal,
           createdAt: createdWorkoutPlan.createdAt,
           updatedAt: createdWorkoutPlan.updatedAt,
-          workoutDays: createdWorkoutPlan.workoutDays.map((workoutDay) => ({
+          workoutDays: createdWorkoutPlan.workoutDays.map(workoutDay => ({
             id: workoutDay.id,
             name: workoutDay.name,
             isRest: workoutDay.isRest,
@@ -137,7 +128,7 @@ export class CreateWorkoutPlanUsecase {
             weekDay: workoutDay.weekDay,
             createdAt: workoutDay.createdAt,
             updatedAt: workoutDay.updatedAt,
-            exercises: workoutDay.exercises.map((exercise) => ({
+            exercises: workoutDay.exercises.map(exercise => ({
               id: exercise.id,
               name: exercise.name,
               order: exercise.order,
@@ -149,7 +140,7 @@ export class CreateWorkoutPlanUsecase {
             })),
           })),
         },
-      };
-    });
+      }
+    })
   }
 }

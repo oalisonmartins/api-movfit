@@ -1,6 +1,6 @@
 import { Controller, Get, HttpCode, HttpStatus, Patch } from "@nestjs/common"
 import { ApiNoContentResponse } from "@nestjs/swagger"
-import { SkipOnboarding } from "src/common/decorators/skip-onboarding.decorator"
+import { SkipOnboarding } from "src/http/decorators/skip-onboarding.decorator"
 
 import { CompleteOnboardingUseCase } from "../application/use-cases/complete-onboarding.use-case"
 import { GetOnboardingStatusUseCase } from "../application/use-cases/get-onboarding-status.use-case"

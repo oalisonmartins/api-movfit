@@ -6,7 +6,7 @@ import { Test, TestingModule } from "@nestjs/testing"
 import { RedisModule } from "@nestjs-modules/ioredis"
 import * as dotenv from "dotenv"
 import { ClsModule } from "nestjs-cls"
-import { SignupInput } from "src/modules/auth/application/types/signup.types"
+import { SignupInput } from "src/modules/auth/application/types/signup.type"
 import request from "supertest"
 import { PrismaService } from "../src/infra/database/prisma/prisma.service"
 import { AuthModule } from "../src/modules/auth/auth.module"
@@ -104,7 +104,7 @@ describe("AuthModule (e2e)", () => {
       await request(app.getHttpServer())
         .post("/auth/signup")
         .send(signupUserRequestDto)
-        .expect((res) => {
+        .expect(res => {
           expect(res.statusCode).toEqual(400)
           expect(res.body.message).toContain("password is not strong enough")
         })
@@ -120,7 +120,7 @@ describe("AuthModule (e2e)", () => {
       await request(app.getHttpServer())
         .post("/auth/signup")
         .send(signupUserRequestDto)
-        .expect((res) => {
+        .expect(res => {
           expect(res.statusCode).toEqual(400)
           expect(res.body.message).toContain("email must be an email")
         })
@@ -139,7 +139,7 @@ describe("AuthModule (e2e)", () => {
         .post("/auth/signup")
         .send(signupUserRequestDto)
         .expect(409)
-        .expect((res) => {
+        .expect(res => {
           expect(res.body.message).toEqual("Este e-mail já está em uso.")
           expect(res.body.code).toEqual("EMAIL_ALREADY_IN_USE")
         })
@@ -158,7 +158,7 @@ describe("AuthModule (e2e)", () => {
       await request(app.getHttpServer())
         .post("/auth/signup")
         .send(signupUserRequestDto)
-        .expect((res) => {
+        .expect(res => {
           res.body.accessToken = accessTokenMock
           res.body.refreshToken = refreshTokenMock
         })
