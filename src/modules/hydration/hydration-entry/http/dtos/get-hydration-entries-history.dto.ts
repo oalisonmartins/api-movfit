@@ -4,7 +4,6 @@ import {
   GetHydrationEntriesHistoryInput,
   GetHydrationEntriesHistoryOutput,
 } from "../../application/types/get-hydration-entries-history.type"
-import { HydrationEntriesHistoryHttpOutput } from "../presenters/hydration-entries-history.presenter"
 
 export class GetHydrationEntriesHistoryRequestDto implements GetHydrationEntriesHistoryInput {
   @IsOptional()
@@ -19,5 +18,11 @@ export class GetHydrationEntriesHistoryRequestDto implements GetHydrationEntries
 }
 
 export class GetHydrationEntriesHistoryResponseDto implements GetHydrationEntriesHistoryOutput {
-  hydrationEntries: HydrationEntriesHistoryHttpOutput
+  hydrationEntries: {
+    hydrationLogId: string
+    id: string
+    userId: string
+    amountConsumedInMl: number
+    dateOfConsumption: Date
+  }[]
 }
