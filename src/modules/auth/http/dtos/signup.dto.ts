@@ -1,15 +1,15 @@
-import { IsEmail, IsString, IsStrongPassword } from "class-validator";
-import { SignupInput } from "src/modules/auth/application/types/signup.types";
+import { IsEmail, IsString, IsStrongPassword } from "class-validator"
+import { SignupInput } from "src/modules/auth/application/types/signup.type"
 
 export class SignupRequestDto implements SignupInput {
   @IsString()
-  readonly name: string;
+  readonly name: string
 
   @IsEmail({
     allow_underscores: true,
     domain_specific_validation: true,
   })
-  readonly email: string;
+  readonly email: string
 
   @IsStrongPassword({
     minLength: 8,
@@ -18,5 +18,5 @@ export class SignupRequestDto implements SignupInput {
     minSymbols: 1,
     minUppercase: 1,
   })
-  readonly password: string;
+  readonly password: string
 }

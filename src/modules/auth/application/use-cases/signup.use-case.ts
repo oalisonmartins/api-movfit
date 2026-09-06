@@ -1,9 +1,10 @@
-import { ConflictException, Injectable } from "@nestjs/common"
-import { AuthOutput } from "src/modules/auth/application/types/auth.types"
-import { SignupInput } from "src/modules/auth/application/types/signup.types"
+import { Injectable } from "@nestjs/common"
+import { AuthOutput } from "src/modules/auth/application/types/auth.type"
+import { SignupInput } from "src/modules/auth/application/types/signup.type"
 import { PasswordHasher } from "src/modules/auth/domain/contracts/password-hasher.contract"
 import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generator.contract"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
+import { EmailAlreadyInUseError } from "../errors/email-already-in-use.error"
 
 @Injectable()
 export class SignupUseCase {
@@ -20,10 +21,7 @@ export class SignupUseCase {
     ])
 
     if (existingUser) {
-      throw new ConflictException({
-        message: "Este e-mail já está em uso.",
-        code: "EMAIL_ALREADY_IN_USE",
-      })
+      throw new EmailAlreadyInUseError()
     }
 
     const user = await this.userRepository.create({

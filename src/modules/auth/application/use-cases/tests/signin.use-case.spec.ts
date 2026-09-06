@@ -1,13 +1,12 @@
-import { BadRequestException } from "@nestjs/common"
 import type { TestingModule } from "@nestjs/testing"
 import { Test } from "@nestjs/testing"
+import { InvalidEmailOrPasswordError } from "src/modules/auth/application/errors/invalid-email-or-password.error"
 import { SigninUseCase } from "src/modules/auth/application/use-cases/signin.use-case"
 import { PasswordHasher } from "src/modules/auth/domain/contracts/password-hasher.contract"
 import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generator.contract"
 import type { User } from "src/modules/user/domain/entities/user.entity"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
-
-import type { SigninInput } from "../../types/signin.types"
+import type { SigninInput } from "../../types/signin.type"
 
 describe("SigninUseCase", () => {
   let signinUseCase: SigninUseCase
@@ -76,12 +75,7 @@ describe("SigninUseCase", () => {
   it("Deve lançar erro se usuário não for encontrado/credenciais inválidas", async () => {
     jest.spyOn(userRepository, "findOneByEmail").mockResolvedValue(null)
 
-    await expect(signinUseCase.execute(mockInput)).rejects.toThrow(
-      new BadRequestException({
-        message: "E-mail ou senha inválidos.",
-        code: "INVALID_EMAIL_OR_PASSWORD",
-      }),
-    )
+    await expect(signinUseCase.execute(mockInput)).rejects.toThrow(new InvalidEmailOrPasswordError())
 
     expect(userRepository.findOneByEmail).toHaveBeenCalledWith(mockInput.email)
     expect(passwordHasher.compare).not.toHaveBeenCalled()
@@ -93,12 +87,7 @@ describe("SigninUseCase", () => {
     jest.spyOn(userRepository, "findOneByEmail").mockResolvedValue(mockedUser)
     jest.spyOn(passwordHasher, "compare").mockResolvedValue(false)
 
-    await expect(signinUseCase.execute(mockInput)).rejects.toThrow(
-      new BadRequestException({
-        message: "E-mail ou senha inválidos.",
-        code: "INVALID_EMAIL_OR_PASSWORD",
-      }),
-    )
+    await expect(signinUseCase.execute(mockInput)).rejects.toThrow(new InvalidEmailOrPasswordError())
 
     expect(userRepository.findOneByEmail).toHaveBeenCalledWith(mockInput.email)
     expect(passwordHasher.compare).toHaveBeenCalledWith(mockInput.password, mockedUser.passwordHash)

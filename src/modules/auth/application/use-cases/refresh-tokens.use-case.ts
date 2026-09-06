@@ -1,6 +1,7 @@
-import { Injectable, NotFoundException } from "@nestjs/common"
-import { AuthOutput } from "src/modules/auth/application/types/auth.types"
-import { RefreshTokensInput } from "src/modules/auth/application/types/refresh-tokens.types"
+import { Injectable } from "@nestjs/common"
+import { UserNotFoundError } from "src/application/errors/user-not-found.error"
+import { AuthOutput } from "src/modules/auth/application/types/auth.type"
+import { RefreshTokensInput } from "src/modules/auth/application/types/refresh-tokens.type"
 import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generator.contract"
 import { TokenVerificator } from "src/modules/auth/domain/contracts/token-verificator.contract"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
@@ -19,10 +20,7 @@ export class RefreshTokensUseCase {
     const user = await this.userReUserRepository.findOneById(sub)
 
     if (!user) {
-      throw new NotFoundException({
-        message: "Usuário não encontrado",
-        code: "USER_NOT_FOUND",
-      })
+      throw new UserNotFoundError()
     }
 
     const [accessToken, refreshToken] = await Promise.all([
