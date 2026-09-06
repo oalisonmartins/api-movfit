@@ -1,6 +1,6 @@
-import { HydrationEntryPresenterHttpOutput } from "../presenters/hydration-entry.presenter"
+import { HydrationEntryHttpOutput } from "../presenters/hydration-entry.presenter"
 
-export class HydrationEntryDto implements HydrationEntryPresenterHttpOutput {
+export class HydrationEntryDto implements HydrationEntryHttpOutput {
   id: string
   userId: string
   hydrationLogId: string

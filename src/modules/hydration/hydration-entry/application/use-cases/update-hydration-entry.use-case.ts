@@ -4,7 +4,7 @@ import { TransactionRunner } from "src/infra/database/contracts/transaction.cont
 import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service"
 import { HydrationLogRepository } from "src/modules/hydration/hydration-log/domain/repositories/hydration-log.repository"
 import { HydrationEntryRepository } from "../../domain/repositories/hydration-entry.repository"
-import { UpdateHydrationEntryData } from "../types/update-hydration-entry.type"
+import { UpdateHydrationEntryInput } from "../types/update-hydration-entry.type"
 
 @Injectable()
 export class UpdateHydrationEntryUseCase {
@@ -16,25 +16,18 @@ export class UpdateHydrationEntryUseCase {
     private readonly transaction: TransactionRunner,
   ) {}
 
-  async execute({
-    hydrationEntryId,
-    hydrationLogId,
-    amountConsumedInMl,
-    dateOfConsumption,
-  }: UpdateHydrationEntryData): Promise<void> {
+  async execute(input: UpdateHydrationEntryInput): Promise<void> {
     const userId = this.requestContext.getUserId()
 
     const [hydrationEntry, hydrationLog] = await Promise.all([
-      this.hydrationEntryRepository.findOne(hydrationLogId, userId),
-      this.hydrationLogRepository.findOne({
+      this.hydrationEntryRepository.findOne({
+        hydrationLogId: input.hydrationLogId,
         userId,
-        id: hydrationLogId,
-        hydrationEntries: {
-          some: {
-            id: hydrationEntryId,
-            userId,
-          },
-        },
+      }),
+      this.hydrationLogRepository.findOneByEntry({
+        userId,
+        id: input.hydrationLogId,
+        hydrationEntryId: input.hydrationEntryId,
       }),
     ])
 
@@ -52,11 +45,11 @@ export class UpdateHydrationEntryUseCase {
       })
     }
 
-    const normalizedDateOfConsumption = new Date(dateOfConsumption ?? hydrationEntry.consumedAt)
+    const normalizedDateOfConsumption = new Date(input.consumedAt ?? hydrationEntry.consumedAt)
     normalizedDateOfConsumption.setUTCHours(0, 0, 0, 0)
 
-    const finalAmountInMl = amountConsumedInMl ?? hydrationEntry.amountInMl
-    const dateHasChanged = dateOfConsumption && normalizedDateOfConsumption.getTime() !== hydrationLog.date.getTime()
+    const finalAmountInMl = input.amountInMl ?? hydrationEntry.amountInMl
+    const dateHasChanged = input.consumedAt && normalizedDateOfConsumption.getTime() !== hydrationLog.date.getTime()
 
     await this.transaction.run(async tx => {
       if (dateHasChanged) {
@@ -65,7 +58,7 @@ export class UpdateHydrationEntryUseCase {
             id: hydrationLog.id,
             hydrationEntries: {
               some: {
-                id: hydrationEntryId,
+                id: input.hydrationEntryId,
                 userId,
               },
             },
@@ -76,14 +69,17 @@ export class UpdateHydrationEntryUseCase {
             },
             hydrationEntries: {
               delete: {
-                id: hydrationEntryId,
+                id: input.hydrationEntryId,
                 userId,
               },
             },
           },
         })
 
-        const newHydrationLog = await this.hydrationLogService.findOrCreate(userId, normalizedDateOfConsumption)
+        const newHydrationLog = await this.hydrationLogService.findOrCreate({
+          userId,
+          date: normalizedDateOfConsumption,
+        })
 
         await tx.hydrationLog.update({
           where: { id: newHydrationLog.id },
@@ -107,7 +103,7 @@ export class UpdateHydrationEntryUseCase {
       await tx.hydrationEntry.update({
         where: {
           userId: hydrationEntry.userId,
-          id: hydrationEntryId,
+          id: input.hydrationEntryId,
           hydrationLogId: hydrationEntry.hydrationLogId,
         },
         data: {

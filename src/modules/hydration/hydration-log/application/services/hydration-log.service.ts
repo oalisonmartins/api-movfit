@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common"
 import { HydrationGoalCalculator } from "src/modules/hydration/application/services/hydration-goal-calculator.service"
 import { HydrationLogRepository } from "src/modules/hydration/hydration-log/domain/repositories/hydration-log.repository"
+import { FindOrCreateHydrationLogInput, FindOrCreateManyHydrationLogsInput } from "./types/hydration-log-service.type"
 
 @Injectable()
 export class HydrationLogService {
@@ -9,32 +10,38 @@ export class HydrationLogService {
     private readonly hydrationGoalCalculator: HydrationGoalCalculator,
   ) {}
 
-  async findOrCreateToday(userId: string) {
-    const today = new Date()
-    today.setUTCHours(0, 0, 0, 0)
-
-    return this.findOrCreate(userId, today)
-  }
-
-  async findOrCreate(userId: string, date: Date) {
+  async findOrCreate({ userId, date }: FindOrCreateHydrationLogInput) {
     const normalizedDate = new Date(date)
     normalizedDate.setUTCHours(0, 0, 0, 0)
 
-    const existentHydrationLog = await this.hydrationLogRepository.findOne({ userId, date: normalizedDate })
+    const existentHydrationLog = await this.hydrationLogRepository.findOneByDate({
+      userId,
+      date: normalizedDate,
+    })
 
     if (existentHydrationLog) {
       return existentHydrationLog
     }
 
-    const hydrationDailyGoalInMl = await this.hydrationGoalCalculator.calculate(userId)
+    const hydrationDailyGoalInMl = await this.hydrationGoalCalculator.calculate()
 
-    return this.hydrationLogRepository.create(userId, {
-      dailyGoalInMl: hydrationDailyGoalInMl,
-      date: normalizedDate,
+    return this.hydrationLogRepository.create({
+      userId,
+      data: {
+        dailyGoalInMl: hydrationDailyGoalInMl,
+        date: normalizedDate,
+      },
     })
   }
 
-  async findOrCreateMany(userId: string, from: Date, to: Date) {
+  async findOrCreateToday({ userId }: Omit<FindOrCreateHydrationLogInput, "date">) {
+    const today = new Date()
+    today.setUTCHours(0, 0, 0, 0)
+
+    return this.findOrCreate({ userId, date: today })
+  }
+
+  async findOrCreateMany({ userId, range: { from, to } }: FindOrCreateManyHydrationLogsInput) {
     const normalizedFrom = new Date(from)
     const normalizedTo = new Date(to)
 
@@ -51,7 +58,13 @@ export class HydrationLogService {
     })
 
     const existentHydrationLogs =
-      (await this.hydrationLogRepository.findMany(userId, normalizedFrom, normalizedTo)) ?? []
+      (await this.hydrationLogRepository.findMany({
+        userId,
+        date: {
+          from: normalizedFrom,
+          to: normalizedTo,
+        },
+      })) ?? []
 
     const existentDatesSet = new Set(existentHydrationLogs.map(hydrationLog => hydrationLog.date.toISOString()))
 
@@ -61,13 +74,16 @@ export class HydrationLogService {
       return existentHydrationLogs
     }
 
-    const hydrationDailyGoalInMl = await this.hydrationGoalCalculator.calculate(userId)
+    const hydrationDailyGoalInMl = await this.hydrationGoalCalculator.calculate()
 
     const createdHydrationLogs = await Promise.all(
       missingDates.map(date =>
-        this.hydrationLogRepository.create(userId, {
-          dailyGoalInMl: hydrationDailyGoalInMl,
-          date,
+        this.hydrationLogRepository.create({
+          userId,
+          data: {
+            dailyGoalInMl: hydrationDailyGoalInMl,
+            date,
+          },
         }),
       ),
     )

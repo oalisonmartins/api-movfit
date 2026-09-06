@@ -3,10 +3,7 @@ import { RequestContextService } from "src/common/services/request-context.servi
 import { HydrationEntryRepository } from "src/modules/hydration/hydration-entry/domain/repositories/hydration-entry.repository"
 import { HydrationLogsHistoryPresenter } from "../../http/presenters/hydration-logs-history.presenter"
 import { HydrationLogService } from "../services/hydration-log.service"
-import {
-  GetHydrationLogsHistoryRequest,
-  GetHydrationLogsHistoryResponse,
-} from "../types/get-hydration-logs-history.type"
+import { GetHydrationLogsHistoryInput, GetHydrationLogsHistoryOutput } from "../types/get-hydration-logs-history.type"
 
 @Injectable()
 export class GetHydrationLogsHistoryUseCase {
@@ -16,25 +13,34 @@ export class GetHydrationLogsHistoryUseCase {
     private readonly hydrationLogService: HydrationLogService,
   ) {}
 
-  async execute({ from, to }: GetHydrationLogsHistoryRequest): Promise<GetHydrationLogsHistoryResponse> {
+  async execute(input: GetHydrationLogsHistoryInput): Promise<GetHydrationLogsHistoryOutput> {
     const userId = this.requestContext.getUserId()
 
     const today = new Date()
 
-    const fromDate = from ?? new Date(today)
-    const toDate = to ?? new Date(today)
+    const fromDate = input.from ?? new Date(today)
+    const toDate = input.to ?? new Date(today)
 
     fromDate.setUTCHours(0, 0, 0, 0)
     toDate.setUTCHours(0, 0, 0, 0)
 
-    !from && fromDate.setDate(today.getDate() - 7)
+    !input.from && fromDate.setDate(today.getDate() - 7)
 
-    const hydrationLogs = await this.hydrationLogService.findOrCreateMany(userId, fromDate, toDate)
+    const hydrationLogs = await this.hydrationLogService.findOrCreateMany({
+      userId,
+      range: {
+        from: fromDate,
+        to: toDate,
+      },
+    })
 
     const hydrationEntries = new Map(
       await Promise.all(
         hydrationLogs.map(async hydrationLog => {
-          const hydrationEntries = await this.hydrationEntryRepository.findMany(hydrationLog.id, userId)
+          const hydrationEntries = await this.hydrationEntryRepository.findMany({
+            userId,
+            hydrationLogId: hydrationLog.id,
+          })
 
           return [hydrationLog.id, hydrationEntries] as const
         }),
