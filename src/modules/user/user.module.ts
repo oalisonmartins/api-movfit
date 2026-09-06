@@ -1,12 +1,12 @@
 import { Module } from "@nestjs/common"
-import { RequestContextService } from "src/common/services/request-context.service"
 import { DatabaseModule } from "src/infra/database/database.module"
 import { ProfileModule } from "src/modules/profile/profile.module"
 import { PrismaUserRepository } from "src/modules/user/infrastructure/repositories/prisma-user.repository"
+import { RequestContextService } from "src/shared/context/request-context.service"
 
 import { DietModule } from "../diet/diet.module"
 import { WorkoutModule } from "../workout/workout.module"
-import { GetMeUseCase } from "./application/usecases/get-me.usecase"
+import { GetMeUseCase } from "./application/use-cases/get-me.use-case"
 import { UserRepository } from "./domain/repositories/user.repository"
 import { UserController } from "./http/user.controller"
 

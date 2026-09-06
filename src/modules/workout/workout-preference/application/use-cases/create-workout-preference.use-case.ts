@@ -1,6 +1,8 @@
-import { BadRequestException, ConflictException, Injectable } from "@nestjs/common"
-import { RequestContextService } from "src/common/services/request-context.service"
+import { Injectable } from "@nestjs/common"
+import { InconsistentAvailableDaysPerWeekError } from "src/modules/workout/application/errors/inconsistent-available-days-per-week.error"
+import { WorkoutPreferenceAlreadyExistsError } from "src/modules/workout/application/errors/workout-preference-already-exists.error"
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
+import { RequestContextService } from "src/shared/context/request-context.service"
 import { WorkoutPreferencePresenter } from "../../http/presenters/workout-preference.presenter"
 import { CreateWorkoutPreferenceInput, CreateWorkoutPreferenceOutput } from "../types/create-workout-preference.type"
 
@@ -17,17 +19,11 @@ export class CreateWorkoutPreferenceUseCase {
     const existentWorkoutPreference = await this.workoutPreferenceRepository.findOne(userId)
 
     if (existentWorkoutPreference) {
-      throw new ConflictException({
-        message: "Você já tem preferências de treino definidas.",
-        code: "WORKOUT_PREFERENCE_ALREADY_DEFINED",
-      })
+      throw new WorkoutPreferenceAlreadyExistsError()
     }
 
     if (input.availableDaysPerWeek < 0 || input.availableDaysPerWeek > 7) {
-      throw new BadRequestException({
-        message: "Dias disponíveis por semana inválidos.",
-        code: "INVALID_AVAILABLE_DAYS_PER_WEEK",
-      })
+      throw new InconsistentAvailableDaysPerWeekError()
     }
 
     const createdWorkoutPreference = await this.workoutPreferenceRepository.create(userId, {

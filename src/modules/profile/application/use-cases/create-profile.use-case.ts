@@ -1,7 +1,8 @@
-import { ConflictException, Injectable } from "@nestjs/common"
-import { RequestContextService } from "src/common/services/request-context.service"
+import { Injectable } from "@nestjs/common"
+import { RequestContextService } from "src/shared/context/request-context.service"
 import { ProfileRepository } from "../../domain/repositories/profile.repository"
 import { ProfilePresenter } from "../../http/presenters/profile.presenter"
+import { ProfileAlreadyExistsError } from "../errors/profile-already-exists.error"
 import { CreateProfileInput, CreateProfileOutput } from "../types/create-profile.type"
 
 @Injectable()
@@ -17,10 +18,7 @@ export class CreateProfileUseCase {
     const existentProfile = await this.profileRepository.findOne(userId)
 
     if (existentProfile) {
-      throw new ConflictException({
-        message: "Você já tem um perfil criado.",
-        code: "PROFILE_ALREADY_CREATED",
-      })
+      throw new ProfileAlreadyExistsError()
     }
 
     const createdProfile = await this.profileRepository.create(userId, {

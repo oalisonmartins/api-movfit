@@ -2,7 +2,7 @@ import { Body, Controller, HttpCode, HttpStatus, Patch, Post } from "@nestjs/com
 import { ApiCreatedResponse } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler/dist"
 
-import { SkipOnboarding } from "src/common/decorators/skip-onboarding.decorator"
+import { SkipOnboarding } from "src/http/decorators/skip-onboarding.decorator"
 import { CreateProfileUseCase } from "src/modules/profile/application/use-cases/create-profile.use-case"
 import { UpdateProfileUseCase } from "src/modules/profile/application/use-cases/update-profile.use-case"
 import { CreateProfileRequestDto, CreateProfileResponseDto } from "src/modules/profile/http/dtos/create-profile.dto"

@@ -1,7 +1,7 @@
 import { Controller, Get } from "@nestjs/common"
 import { ApiOkResponse } from "@nestjs/swagger"
 
-import { GetMeUseCase } from "../application/usecases/get-me.usecase"
+import { GetMeUseCase } from "../application/use-cases/get-me.use-case"
 import { GetMeResponseDto } from "./dtos/get-me.dto"
 
 @Controller("users")

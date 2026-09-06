@@ -1,11 +1,13 @@
-import { ForbiddenException, Injectable, NotFoundException } from "@nestjs/common"
-import { RequestContextService } from "src/common/services/request-context.service"
+import { Injectable } from "@nestjs/common"
+import { IncompleteAccountError } from "src/application/errors/incomplete-account.error"
+import { UserNotFoundError } from "src/application/errors/user-not-found.error"
 import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
 import { GetMeResponse } from "src/modules/user/application/types/get-me.type"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
 import { GetMePresenter } from "src/modules/user/http/presenters/get-me.presenter"
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
+import { RequestContextService } from "src/shared/context/request-context.service"
 
 @Injectable()
 export class GetMeUseCase {
@@ -23,10 +25,7 @@ export class GetMeUseCase {
     const user = await this.userRepository.findOneById(userId)
 
     if (!user) {
-      throw new NotFoundException({
-        message: "Nenhum usuário encontrado.",
-        code: "USER_NOT_FOUND",
-      })
+      throw new UserNotFoundError()
     }
 
     const [profile, workoutPreference, dietPreference] = await Promise.all([
@@ -38,10 +37,7 @@ export class GetMeUseCase {
     const isCompleteAccount = profile && workoutPreference && dietPreference
 
     if (!isCompleteAccount) {
-      throw new ForbiddenException({
-        message: "Complete sua conta para continuar.",
-        code: "INCOMPLETE_ACCOUNT",
-      })
+      throw new IncompleteAccountError()
     }
 
     return {
