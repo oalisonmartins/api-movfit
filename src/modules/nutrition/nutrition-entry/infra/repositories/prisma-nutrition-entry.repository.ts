@@ -1,12 +1,16 @@
 import { Injectable } from "@nestjs/common"
-import { NutritionEntry } from "generated/prisma/client"
-import { NutritionEntryWhereInput } from "generated/prisma/models"
+import { NutritionEntry, Food as PrismaFood } from "generated/prisma/client"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
-import { CreateNutritionEntryInput } from "src/modules/nutrition/nutrition-entry/application/types/create-nutrition-entry.type"
-import { NutritionEntryWithFood } from "src/modules/nutrition/nutrition-entry/application/types/entry-with-food.types"
+import { Food } from "src/modules/food/domain/entities/food.entity"
+import { FoodPresenter } from "src/modules/food/http/presenters/food.presenter"
 import { NutritionEntryRepository } from "src/modules/nutrition/nutrition-entry/domain/repositories/nutrition-entry.repository"
+import {
+  CreateNutritionEntryInput,
+  CreateNutritionEntryOutput,
+} from "../../domain/repositories/types/create-nutrition-entry.type"
+import { FindManyNutritionEntriesInput } from "../../domain/repositories/types/find-many-nutrition-entries.type"
 
 @Injectable()
 export class PrismaNutritionEntryRepository extends BaseRepository implements NutritionEntryRepository {
@@ -17,7 +21,18 @@ export class PrismaNutritionEntryRepository extends BaseRepository implements Nu
     super(prisma, transactionContext)
   }
 
-  async create(userId: string, input: CreateNutritionEntryInput): Promise<NutritionEntryWithFood> {
+  private resolveName(food: PrismaFood, language: string): Food {
+    const rawValue = (food.name as Record<string, string | string[]>)[language]
+
+    const resolvedName = Array.isArray(rawValue) ? rawValue[0] : rawValue
+
+    return {
+      ...food,
+      name: resolvedName ?? "",
+    }
+  }
+
+  async create({ userId, ...input }: CreateNutritionEntryInput): Promise<CreateNutritionEntryOutput> {
     return await this.db.$transaction(async tx => {
       const newEntry = await tx.nutritionEntry.create({
         data: {
@@ -35,9 +50,7 @@ export class PrismaNutritionEntryRepository extends BaseRepository implements Nu
           proteinsInGrams: input.proteinsInGrams,
           totalSugarsInGrams: input.totalSugarsInGrams,
         },
-        include: {
-          food: true,
-        },
+        include: { food: true },
       })
 
       await tx.nutritionLog.upsert({
@@ -85,14 +98,21 @@ export class PrismaNutritionEntryRepository extends BaseRepository implements Nu
         },
       })
 
-      return newEntry
+      return {
+        ...newEntry,
+        food: FoodPresenter.toHttp({
+          food: this.resolveName(newEntry.food, input.language),
+        }),
+      }
     })
   }
 
-  async findManyWhere(input: NutritionEntryWhereInput): Promise<NutritionEntry[]> {
+  async findMany(input: FindManyNutritionEntriesInput): Promise<NutritionEntry[]> {
     return this.db.nutritionEntry.findMany({
       where: input,
-      orderBy: { consumedAt: "desc" },
+      orderBy: {
+        consumedAt: "desc",
+      },
     })
   }
 }

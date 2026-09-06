@@ -1,6 +1,6 @@
 import { Module } from "@nestjs/common"
 import { DatabaseModule } from "src/infra/database/database.module"
-import { PrismaNutritionEntryRepository } from "src/modules/nutrition/nutrition-entry/infrastructure/repositories/prisma-nutrition-entry.repository"
+import { PrismaNutritionEntryRepository } from "src/modules/nutrition/nutrition-entry/infra/repositories/prisma-nutrition-entry.repository"
 import { PrismaNutritionLogRepository } from "src/modules/nutrition/nutrition-log/infra/repositories/prisma-nutrition-log.repository"
 import { NutritionEntryRepository } from "./nutrition-entry/domain/repositories/nutrition-entry.repository"
 import { NutritionLogService } from "./nutrition-log/application/services/nutrition-log.service"
