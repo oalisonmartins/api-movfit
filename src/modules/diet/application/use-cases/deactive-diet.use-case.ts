@@ -1,6 +1,7 @@
-import { BadRequestException, Injectable } from "@nestjs/common"
-import { RequestContextService } from "src/common/services/request-context.service"
+import { Injectable } from "@nestjs/common"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
+import { RequestContextService } from "src/shared/context/request-context.service"
+import { ActiveDietNotFoundError } from "../errors/active-diet-not-found.error"
 import { DeactiveDietOutput } from "../types/deactive-diet.type"
 
 @Injectable()
@@ -19,10 +20,7 @@ export class DeactiveDietUseCase {
     })
 
     if (!activeDiet) {
-      throw new BadRequestException({
-        message: "Nenhuma dieta ativa foi encontrada, tente novamente.",
-        code: "ACTIVE_DIET_NOT_FOUND",
-      })
+      throw new ActiveDietNotFoundError()
     }
 
     const nonActiveDiet = await this.dietRepository.update(activeDiet.id, {

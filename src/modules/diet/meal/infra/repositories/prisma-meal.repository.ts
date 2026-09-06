@@ -4,8 +4,9 @@ import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
 
-import { CreateMealInput } from "../../application/types/create-meal.type"
 import { MealRepository } from "../../domain/repositories/meal.repository"
+import { CreateMealInput } from "../../domain/repositories/types/create-meal.type"
+import { FindOneMealInput } from "../../domain/repositories/types/find-one-meal.type"
 
 @Injectable()
 export class PrismaMealRepository extends BaseRepository implements MealRepository {
@@ -16,12 +17,12 @@ export class PrismaMealRepository extends BaseRepository implements MealReposito
     super(prisma, transactionContext)
   }
 
-  async findOne(userId: string, scheduledTimeInSeconds: number): Promise<Meal | null> {
+  async findOne({ userId, ...input }: FindOneMealInput): Promise<Meal | null> {
     return this.db.meal.findFirst({
       where: {
         userId,
         scheduledTimeInSeconds: {
-          lte: scheduledTimeInSeconds,
+          lte: input.scheduledTimeInSeconds,
         },
         diet: {
           isActive: true,

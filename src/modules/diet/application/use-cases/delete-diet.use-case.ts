@@ -1,7 +1,8 @@
-import { Injectable, NotFoundException } from "@nestjs/common"
-import { RequestContextService } from "src/common/services/request-context.service"
+import { Injectable } from "@nestjs/common"
 import { DeleteDietInput, DeleteDietOutput } from "src/modules/diet/application/types/delete-diet.type"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
+import { RequestContextService } from "src/shared/context/request-context.service"
+import { ActiveDietNotFoundError } from "../errors/active-diet-not-found.error"
 
 @Injectable()
 export class DeleteDietUseCase {
@@ -20,10 +21,7 @@ export class DeleteDietUseCase {
     })
 
     if (!diet) {
-      throw new NotFoundException({
-        message: "Você não possuí dieta ativa.",
-        code: "ACTIVE_DIET_NOT_FOUND",
-      })
+      throw new ActiveDietNotFoundError()
     }
 
     const deletedDiet = await this.dietRepository.delete(diet.id, userId)

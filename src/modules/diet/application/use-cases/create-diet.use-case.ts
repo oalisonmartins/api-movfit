@@ -1,20 +1,19 @@
-import {
-  BadRequestException,
-  ConflictException,
-  ForbiddenException,
-  Injectable,
-  NotFoundException,
-} from "@nestjs/common"
-import { RequestContextService } from "src/common/services/request-context.service"
-import { TransactionRunner } from "src/infra/database/contracts/transaction.contract"
+import { Injectable } from "@nestjs/common"
+import { IncompleteAccountError } from "src/application/errors/incomplete-account.error"
 import { CreateDietInput, CreateDietOutput } from "src/modules/diet/application/types/create-diet.type"
+import { FoodNotFoundError } from "src/modules/food/application/errors/food-not-found.error"
 import { FoodRepository } from "src/modules/food/domain/repositories/food.repository"
 import { MacroTargetService } from "src/modules/macro-target/application/services/macro-target.service"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
+import { RequestContextService } from "src/shared/context/request-context.service"
+import { TransactionRunner } from "src/shared/contracts/transaction.contract"
 import { DietPreferenceRepository } from "../../diet-preference/domain/repositories/diet-preference.repository"
 import { DietPresenter } from "../../http/presenters/diet.presenter"
 import { MealRepository } from "../../meal/domain/repositories/meal.repository"
+import { DuplicatedFoodIntoMealError } from "../errors/duplicated-food-into-meal.error"
+import { InconsistentGenerationTypeError } from "../errors/inconsistent-generation-type.error"
+import { MealTimeConflictError } from "../errors/meal-time-conflict.error"
 
 @Injectable()
 export class CreateDietUseCase {
@@ -41,27 +40,18 @@ export class CreateDietUseCase {
     const isIncompleteAccount = !profile || !dietPreference || !workoutPreference
 
     if (isIncompleteAccount) {
-      throw new ForbiddenException({
-        message: "Complete sua conta para continuar.",
-        code: "INCOMPLETE_ACCOUNT",
-      })
+      throw new IncompleteAccountError()
     }
 
     if (dietPreference.generationType !== "MANUAL") {
-      throw new BadRequestException({
-        message: "Troque para a geração de dietas manual ou gere uma automática.",
-        code: "INVALID_GENERATION_TYPE",
-      })
+      throw new InconsistentGenerationTypeError()
     }
 
     const mealsScheduleTime = input.meals.map(dietMeal => dietMeal.scheduledTimeInSeconds)
     const mealsScheduleTimeSet = new Set(mealsScheduleTime)
 
     if (mealsScheduleTimeSet.size !== mealsScheduleTime.length) {
-      throw new ConflictException({
-        message: "Já existe uma refeição nesse horário",
-        code: "MEAL_TIME_CONFLICT",
-      })
+      throw new MealTimeConflictError()
     }
 
     const mealsSortedByScheduleTime = [...input.meals].sort(
@@ -73,10 +63,7 @@ export class CreateDietUseCase {
       const foodIdsSet = new Set(foodIds)
 
       if (foodIdsSet.size !== foodIds.length) {
-        throw new ConflictException({
-          message: `Alimento duplicado na refeição "${dietMeal.name}"`,
-          code: "DUPLICATE_FOOD_INTO_MEAL",
-        })
+        throw new DuplicatedFoodIntoMealError()
       }
     }
 
@@ -87,10 +74,7 @@ export class CreateDietUseCase {
             const food = await this.foodRepository.findOne(profile.language, dietMealFood.foodId)
 
             if (!food) {
-              throw new NotFoundException({
-                message: `Alimento de ID ${dietMealFood.foodId} não foi encontrado`,
-                code: `FOOD_NOT_FOUND`,
-              })
+              throw new FoodNotFoundError()
             }
 
             return {

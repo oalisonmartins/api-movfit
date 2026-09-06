@@ -1,5 +1,5 @@
 import { IsBoolean, IsOptional } from "class-validator"
-import { TransformBooleanQuery } from "src/common/decorators/transform-boolean-query.decorator"
+import { TransformBooleanQuery } from "src/http/decorators/transform-boolean-query.decorator"
 import { GetDietsOutput } from "../../application/types/get-diets.type"
 import { DietDto } from "./diet.dto"
 

@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common"
-import { RequestContextService } from "src/common/services/request-context.service"
 import { GetDietsInput, GetDietsOutput } from "src/modules/diet/application/types/get-diets.type"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
+import { RequestContextService } from "src/shared/context/request-context.service"
 import { DietPresenter } from "../../http/presenters/diet.presenter"
 
 @Injectable()

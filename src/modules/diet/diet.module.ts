@@ -1,5 +1,4 @@
 import { Module } from "@nestjs/common"
-import { RequestContextService } from "src/common/services/request-context.service"
 import { DatabaseModule } from "src/infra/database/database.module"
 import { CreateDietUseCase } from "src/modules/diet/application/use-cases/create-diet.use-case"
 import { DeactiveDietUseCase } from "src/modules/diet/application/use-cases/deactive-diet.use-case"
@@ -11,6 +10,7 @@ import { PrismaDietRepository } from "src/modules/diet/infra/repositories/prisma
 import { MealModule } from "src/modules/diet/meal/meal.module"
 import { FoodModule } from "src/modules/food/food.module"
 import { ProfileModule } from "src/modules/profile/profile.module"
+import { RequestContextService } from "src/shared/context/request-context.service"
 import { MacroTargetModule } from "../macro-target/macro-target.module"
 import { WorkoutModule } from "../workout/workout.module"
 import { DietPreferenceRepository } from "./diet-preference/domain/repositories/diet-preference.repository"
