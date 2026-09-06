@@ -1,0 +1,142 @@
+import { ArgumentsHost, Catch, ExceptionFilter, HttpException } from "@nestjs/common"
+import { FastifyReply } from "fastify"
+import { AppError } from "../../shared/errors/app.error"
+import { AuthorizationError } from "../errors/authorization.error"
+import { BadRequestError } from "../errors/bad-request.error"
+import { ConflictError } from "../errors/conflict.error"
+import { NotFoundError } from "../errors/not-found.error"
+import { UnauthorizedError } from "../errors/unauthorized.error"
+import { ErrorResponse } from "../types/error-response.types"
+
+const ERROR_TYPES_BY_STATUS: Record<number, string> = {
+  400: "BAD_REQUEST",
+  401: "UNAUTHORIZED",
+  403: "FORBIDDEN",
+  404: "NOT_FOUND",
+  409: "CONFLICT",
+  422: "UNPROCESSABLE_ENTITY",
+  500: "INTERNAL_SERVER_ERROR",
+}
+
+interface ResolvedError {
+  status: number
+  message: string
+  code: string
+}
+
+@Catch()
+export class HttpExceptionFilter implements ExceptionFilter {
+  catch(exception: unknown, host: ArgumentsHost) {
+    const http = host.switchToHttp()
+    const reply = http.getResponse<FastifyReply>()
+
+    const error = this.resolve(exception)
+
+    return reply.status(error.status).send({
+      error: this.getErrorType(error.status),
+      status: error.status,
+      message: error.message,
+      code: error.code,
+    })
+  }
+
+  private getErrorType(status: number) {
+    return ERROR_TYPES_BY_STATUS[status] ?? "Error"
+  }
+
+  private resolveAppError(exception: AppError): ResolvedError {
+    if (exception instanceof AuthorizationError) {
+      return {
+        status: 403,
+        message: exception.message,
+        code: exception.code,
+      }
+    }
+
+    if (exception instanceof UnauthorizedError) {
+      return {
+        status: 401,
+        message: exception.message,
+        code: exception.code,
+      }
+    }
+
+    if (exception instanceof BadRequestError) {
+      return {
+        status: 400,
+        message: exception.message,
+        code: exception.code,
+      }
+    }
+
+    if (exception instanceof ConflictError) {
+      return {
+        status: 409,
+        message: exception.message,
+        code: exception.code,
+      }
+    }
+
+    if (exception instanceof NotFoundError) {
+      return {
+        status: 404,
+        message: exception.message,
+        code: exception.code,
+      }
+    }
+
+    return {
+      status: 500,
+      message: exception.message,
+      code: exception.code,
+    }
+  }
+
+  private resolveHttpException(exception: HttpException): ResolvedError {
+    const response = exception.getResponse()
+
+    if (typeof response === "string") {
+      return {
+        status: exception.getStatus(),
+        message: response,
+        code: "HTTP_ERROR",
+      }
+    }
+
+    const payload = response as Record<string, unknown>
+
+    return {
+      status: exception.getStatus(),
+      message: this.resolveMessage(payload.message),
+      code: typeof payload.code === "string" ? payload.code : "HTTP_ERROR",
+    }
+  }
+
+  private resolveMessage(message: unknown): string {
+    if (typeof message === "string") {
+      return message
+    }
+
+    if (Array.isArray(message)) {
+      return message.join("; ")
+    }
+
+    return "Erro inesperado"
+  }
+
+  private resolve(exception: unknown): ErrorResponse {
+    if (exception instanceof AppError) {
+      return this.resolveAppError(exception)
+    }
+
+    if (exception instanceof HttpException) {
+      return this.resolveHttpException(exception)
+    }
+
+    return {
+      status: 500,
+      message: "Erro desconhecido no servidor",
+      code: "UNKNOWN_SERVER_ERROR",
+    }
+  }
+}

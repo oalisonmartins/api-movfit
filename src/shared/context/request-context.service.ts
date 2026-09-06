@@ -1,9 +1,10 @@
 import { Injectable } from "@nestjs/common"
 import { ClsService } from "nestjs-cls"
+import { RequestContextStorage } from "./request-context.type"
 
 @Injectable()
 export class RequestContextService {
-  constructor(private readonly cls: ClsService) {}
+  constructor(private readonly cls: ClsService<RequestContextStorage>) {}
 
   setUserId(userId: string) {
     this.cls.set("userId", userId)

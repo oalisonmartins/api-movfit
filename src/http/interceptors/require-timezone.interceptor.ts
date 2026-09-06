@@ -1,8 +1,9 @@
-import { CallHandler, ExecutionContext, Injectable, NestInterceptor, UnauthorizedException } from "@nestjs/common"
+import { CallHandler, ExecutionContext, Injectable, NestInterceptor } from "@nestjs/common"
 import { Reflector } from "@nestjs/core"
-import { REQUIRE_TIMEZONE_KEY } from "src/common/decorators/require-timezone.decorator"
-import { RequestContextService } from "src/common/services/request-context.service"
+import { IncompleteAccountError } from "src/application/errors/incomplete-account.error"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
+import { RequestContextService } from "src/shared/context/request-context.service"
+import { REQUIRE_TIMEZONE_KEY } from "../decorators/require-timezone.decorator"
 
 @Injectable()
 export class RequireTimezoneInterceptor implements NestInterceptor {
@@ -29,10 +30,7 @@ export class RequireTimezoneInterceptor implements NestInterceptor {
     const profile = await this.profileRepository.findOne(user.id)
 
     if (!profile) {
-      throw new UnauthorizedException({
-        message: "Crie um perfil para prosseguir.",
-        code: "REQUIRE_PROFILE",
-      })
+      throw new IncompleteAccountError()
     }
 
     this.requestContext.setTimezone(profile.timezone)

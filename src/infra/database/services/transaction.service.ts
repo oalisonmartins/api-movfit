@@ -1,20 +1,20 @@
-import { Injectable } from "@nestjs/common";
-import { TransactionClient } from "generated/prisma/internal/prismaNamespace";
-import { TransactionRunner } from "src/infra/database/contracts/transaction.contract";
-import { PrismaService } from "src/infra/database/prisma/prisma.service";
+import { Injectable } from "@nestjs/common"
+import { TransactionClient } from "generated/prisma/internal/prismaNamespace"
+import { PrismaService } from "src/infra/database/prisma/prisma.service"
+import { TransactionRunner } from "src/shared/contracts/transaction.contract"
 
-import { TransactionContextService } from "./transaction-context.service";
+import { TransactionContextService } from "./transaction-context.service"
 
 @Injectable()
 export class TransactionService implements TransactionRunner {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly transactionContext: TransactionContextService
+    private readonly transactionContext: TransactionContextService,
   ) {}
 
   async run<T>(callback: (tx: TransactionClient) => Promise<T>): Promise<T> {
-    return this.prisma.$transaction(async (tx) => {
-      return this.transactionContext.run(tx, () => callback(tx));
-    });
+    return this.prisma.$transaction(async tx => {
+      return this.transactionContext.run(tx, () => callback(tx))
+    })
   }
 }
