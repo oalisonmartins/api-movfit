@@ -1,7 +1,7 @@
 import { Body, Controller, HttpCode, HttpStatus, Post } from "@nestjs/common"
 import { ApiCreatedResponse, ApiNoContentResponse } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler/dist"
-import { SkipOnboarding } from "src/common/decorators/skip-onboarding.decorator"
+import { SkipOnboarding } from "src/http/decorators/skip-onboarding.decorator"
 import { RefreshTokensUseCase } from "src/modules/auth/application/use-cases/refresh-tokens.use-case"
 import { SigninUseCase } from "src/modules/auth/application/use-cases/signin.use-case"
 import { SignoutUseCase } from "src/modules/auth/application/use-cases/signout.use-case"

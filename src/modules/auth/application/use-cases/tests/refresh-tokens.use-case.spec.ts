@@ -1,14 +1,13 @@
-import { NotFoundException } from "@nestjs/common"
 import type { TestingModule } from "@nestjs/testing"
 import { Test } from "@nestjs/testing"
+import { UserNotFoundError } from "src/application/errors/user-not-found.error"
 import { RefreshTokensUseCase } from "src/modules/auth/application/use-cases/refresh-tokens.use-case"
 import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generator.contract"
 import { TokenVerificator } from "src/modules/auth/domain/contracts/token-verificator.contract"
 import type { User } from "src/modules/user/domain/entities/user.entity"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
-
 import type { Payload } from "../../../types/payload.type"
-import type { RefreshTokensInput } from "../../types/refresh-tokens.types"
+import type { RefreshTokensInput } from "../../types/refresh-tokens.type"
 
 describe("RefreshTokensUseCase", () => {
   let refreshTokenUseCase: RefreshTokensUseCase
@@ -83,12 +82,7 @@ describe("RefreshTokensUseCase", () => {
     jest.spyOn(tokenVerificator, "verify").mockResolvedValue(mockPayload)
     jest.spyOn(userRepository, "findOneById").mockResolvedValue(null)
 
-    await expect(refreshTokenUseCase.execute(mockInput)).rejects.toThrow(
-      new NotFoundException({
-        message: "Usuário não encontrado",
-        code: "USER_NOT_FOUND",
-      }),
-    )
+    await expect(refreshTokenUseCase.execute(mockInput)).rejects.toThrow(new UserNotFoundError())
 
     expect(tokenVerificator.verify).toHaveBeenCalledWith(mockInput.refreshToken)
     expect(userRepository.findOneById).toHaveBeenCalledWith(mockPayload.sub)

@@ -1,6 +1,7 @@
-import { BadRequestException, Injectable } from "@nestjs/common"
-import { AuthOutput } from "src/modules/auth/application/types/auth.types"
-import { SigninInput } from "src/modules/auth/application/types/signin.types"
+import { Injectable } from "@nestjs/common"
+import { InvalidEmailOrPasswordError } from "src/modules/auth/application/errors/invalid-email-or-password.error"
+import { AuthOutput } from "src/modules/auth/application/types/auth.type"
+import { SigninInput } from "src/modules/auth/application/types/signin.type"
 import { PasswordHasher } from "src/modules/auth/domain/contracts/password-hasher.contract"
 import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generator.contract"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
@@ -17,19 +18,13 @@ export class SigninUseCase {
     const user = await this.userRepository.findOneByEmail(input.email)
 
     if (!user) {
-      throw new BadRequestException({
-        message: "E-mail ou senha inválidos.",
-        code: "INVALID_EMAIL_OR_PASSWORD",
-      })
+      throw new InvalidEmailOrPasswordError()
     }
 
     const isHashPassword = await this.passwordHasher.compare(input.password, user.passwordHash)
 
     if (!isHashPassword) {
-      throw new BadRequestException({
-        message: "E-mail ou senha inválidos.",
-        code: "INVALID_EMAIL_OR_PASSWORD",
-      })
+      throw new InvalidEmailOrPasswordError()
     }
 
     const [accessToken, refreshToken] = await Promise.all([

@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common"
-import { SignoutInput } from "src/modules/auth/application/types/signout.types"
+import { SignoutInput } from "src/modules/auth/application/types/signout.type"
 import { TokenBlacklist } from "src/modules/auth/domain/contracts/token-blacklist.contract"
 import { TokenVerificator } from "src/modules/auth/domain/contracts/token-verificator.contract"
 

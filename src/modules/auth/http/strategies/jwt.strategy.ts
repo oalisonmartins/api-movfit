@@ -1,10 +1,11 @@
-import { Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common'
-import { PassportStrategy } from '@nestjs/passport'
-import { ExtractJwt, Strategy } from 'passport-jwt'
-import { TokenBlacklist } from 'src/modules/auth/domain/contracts/token-blacklist.contract'
-import { UserRepository } from 'src/modules/user/domain/repositories/user.repository'
-
-import { Payload } from '../../types/payload.type'
+import { Injectable } from "@nestjs/common"
+import { PassportStrategy } from "@nestjs/passport"
+import { ExtractJwt, Strategy } from "passport-jwt"
+import { RevokedJsonWebTokenError } from "src/application/errors/revoked-json-web-token.error"
+import { UserNotFoundError } from "src/application/errors/user-not-found.error"
+import { TokenBlacklist } from "src/modules/auth/domain/contracts/token-blacklist.contract"
+import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
+import { Payload } from "../../types/payload.type"
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
@@ -25,19 +26,13 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     const isBlacklisted = await this.tokenBlacklist.has(payload.jti)
 
     if (isBlacklisted) {
-      throw new UnauthorizedException({
-        message: 'Seu token foi revogado.',
-        code: 'REVOKED_TOKEN',
-      })
+      throw new RevokedJsonWebTokenError()
     }
 
     const user = await this.userRepository.findOneById(payload.sub)
 
     if (!user) {
-      throw new NotFoundException({
-        message: 'Usuário não encontrado',
-        code: 'USER_NOT_FOUND',
-      })
+      throw new UserNotFoundError()
     }
 
     return {

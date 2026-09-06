@@ -1,13 +1,13 @@
-import { IsEmail, IsStrongPassword } from "class-validator";
-import { SigninInput } from "src/modules/auth/application/types/signin.types";
-import { Match } from "src/modules/auth/http/decorators/match.decorator";
+import { IsEmail, IsStrongPassword } from "class-validator"
+import { SigninInput } from "src/modules/auth/application/types/signin.type"
+import { Match } from "src/modules/auth/http/decorators/match.decorator"
 
 export class SigninRequestDto implements SigninInput {
   @IsEmail({
     allow_underscores: true,
     domain_specific_validation: true,
   })
-  readonly email: string;
+  readonly email: string
 
   @IsStrongPassword({
     minLength: 6,
@@ -16,8 +16,8 @@ export class SigninRequestDto implements SigninInput {
     minSymbols: 1,
     minUppercase: 1,
   })
-  readonly password: string;
+  readonly password: string
 
   @Match("password")
-  readonly passwordConfirmation: string;
+  readonly passwordConfirmation: string
 }

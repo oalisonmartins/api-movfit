@@ -4,7 +4,7 @@ import { SignoutUseCase } from "src/modules/auth/application/use-cases/signout.u
 import { TokenBlacklist } from "src/modules/auth/domain/contracts/token-blacklist.contract"
 import { TokenVerificator } from "src/modules/auth/domain/contracts/token-verificator.contract"
 
-import type { SignoutInput } from "../../types/signout.types"
+import type { SignoutInput } from "../../types/signout.type"
 
 describe("SignoutUseCase", () => {
   let signoutUseCase: SignoutUseCase

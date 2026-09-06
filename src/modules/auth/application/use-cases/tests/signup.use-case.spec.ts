@@ -1,4 +1,3 @@
-import { ConflictException } from "@nestjs/common"
 import type { TestingModule } from "@nestjs/testing"
 import { Test } from "@nestjs/testing"
 import { SignupUseCase } from "src/modules/auth/application/use-cases/signup.use-case"
@@ -6,8 +5,8 @@ import { PasswordHasher } from "src/modules/auth/domain/contracts/password-hashe
 import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generator.contract"
 import type { User } from "src/modules/user/domain/entities/user.entity"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
-
-import type { SignupInput } from "../../types/signup.types"
+import { EmailAlreadyInUseError } from "../../errors/email-already-in-use.error"
+import type { SignupInput } from "../../types/signup.type"
 
 describe("SignupUseCase", () => {
   let signupUseCase: SignupUseCase
@@ -71,12 +70,7 @@ describe("SignupUseCase", () => {
   it("Deve lançar uma exceção caso o e-mail recebido já estiver em uso.", async () => {
     jest.spyOn(userRepository, "findOneByEmail").mockResolvedValue(mockUser)
 
-    await expect(signupUseCase.execute(mockInput)).rejects.toThrow(
-      new ConflictException({
-        message: "Este e-mail já está em uso.",
-        code: "EMAIL_ALREADY_IN_USE",
-      }),
-    )
+    await expect(signupUseCase.execute(mockInput)).rejects.toThrow(new EmailAlreadyInUseError())
 
     expect(passwordHasher.hash).toHaveBeenCalledWith(mockInput.password)
     expect(userRepository.findOneByEmail).toHaveBeenCalledWith(mockInput.email)
