@@ -1,9 +1,9 @@
 import { HydrationLogHttpOutput } from "../../http/presenters/hydration-log.presenter"
 
-export interface GetHydrationLogRequest {
+export interface GetHydrationLogInput {
   date?: Date
 }
 
-export interface GetHydrationLogResponse {
+export interface GetHydrationLogOutput {
   hydrationLog: HydrationLogHttpOutput
 }

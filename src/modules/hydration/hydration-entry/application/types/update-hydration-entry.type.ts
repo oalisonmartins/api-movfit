@@ -1,11 +1,6 @@
-export interface UpdateHydrationEntryData {
+export interface UpdateHydrationEntryInput {
   hydrationLogId: string
   hydrationEntryId: string
-  amountConsumedInMl?: number
-  dateOfConsumption?: Date
-}
-
-export interface UpdateHydrationEntryRequest {
-  amountConsumedInMl?: number
-  dateOfConsumption?: Date
+  amountInMl?: number
+  consumedAt?: Date
 }

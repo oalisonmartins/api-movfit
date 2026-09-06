@@ -1,27 +1,30 @@
 import type { HydrationLog } from "../../domain/entities/hydration-log.entity"
 
-interface HydrationLogProgressPresenterInput {
+interface HydrationLogProgressHttpInput {
   hydrationLog: HydrationLog
 }
 
 export type HydrationLogProgressHttpOutput = ReturnType<typeof HydrationLogProgressPresenter.toHttp>
 
 export class HydrationLogProgressPresenter {
-  static toHttp({ hydrationLog }: HydrationLogProgressPresenterInput) {
+  static toHttp(input: HydrationLogProgressHttpInput) {
     return {
-      id: hydrationLog.id,
-      date: hydrationLog.date,
-      targetConsumptionInMl: hydrationLog.dailyGoalInMl,
+      id: input.hydrationLog.id,
+      date: input.hydrationLog.date,
+      targetConsumptionInMl: input.hydrationLog.dailyGoalInMl,
       totalRemaining: {
         inMl: Math.min(
-          Math.max(hydrationLog.dailyGoalInMl - hydrationLog.totalConsumedInMl, 0),
-          hydrationLog.dailyGoalInMl,
+          Math.max(input.hydrationLog.dailyGoalInMl - input.hydrationLog.totalConsumedInMl, 0),
+          input.hydrationLog.dailyGoalInMl,
         ),
-        inPercentage: Math.max(Math.min(1 - hydrationLog.totalConsumedInMl / hydrationLog.dailyGoalInMl, 1), 0),
+        inPercentage: Math.max(
+          Math.min(1 - input.hydrationLog.totalConsumedInMl / input.hydrationLog.dailyGoalInMl, 1),
+          0,
+        ),
       },
       totalConsumed: {
-        inMl: Math.max(hydrationLog.totalConsumedInMl, 0),
-        inPercentage: Math.max(Math.min(hydrationLog.totalConsumedInMl / hydrationLog.dailyGoalInMl, 1), 0),
+        inMl: Math.max(input.hydrationLog.totalConsumedInMl, 0),
+        inPercentage: Math.max(Math.min(input.hydrationLog.totalConsumedInMl / input.hydrationLog.dailyGoalInMl, 1), 0),
       },
     }
   }

@@ -1,6 +1,7 @@
 import { Type } from "class-transformer"
 import { IsDate, IsOptional } from "class-validator"
-import { GetHydrationLogsHistoryResponse } from "../../application/types/get-hydration-logs-history.type"
+import { HydrationEntryHttpOutput } from "src/modules/hydration/hydration-entry/http/presenters/hydration-entry.presenter"
+import { GetHydrationLogsHistoryOutput } from "../../application/types/get-hydration-logs-history.type"
 
 export class GetHydrationLogsHistoryRequestDto {
   @IsOptional()
@@ -14,17 +15,13 @@ export class GetHydrationLogsHistoryRequestDto {
   to?: Date
 }
 
-export class GetHydrationLogsHistoryResponseDto implements GetHydrationLogsHistoryResponse {
+export class GetHydrationLogsHistoryResponseDto implements GetHydrationLogsHistoryOutput {
   hydrationLogs: {
     id: string
     userId: string
     date: Date
     targetConsumptionInMl: number
     totalConsumedInMl: number
-    hydrationEntries: {
-      id: string
-      consumedAt: Date
-      amountConsumedInMl: number
-    }[]
+    hydrationEntries: HydrationEntryHttpOutput[]
   }[]
 }

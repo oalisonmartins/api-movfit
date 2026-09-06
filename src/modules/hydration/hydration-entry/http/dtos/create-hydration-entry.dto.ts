@@ -1,20 +1,20 @@
 import { Type } from "class-transformer"
 import { IsDate, IsInt, IsOptional } from "class-validator"
 
-import { CreateHydrationEntryResponse } from "../../application/types/create-hydration-entry.type"
+import { CreateHydrationEntryOutput } from "../../application/types/create-hydration-entry.type"
 import { HydrationEntryDto } from "./hydration-entry.dto"
 
 export class CreateHydrationEntryRequestDto {
   @IsInt()
   @Type(() => Number)
-  amountConsumedInMl: number
+  amountInMl: number
 
   @IsOptional()
   @IsDate()
   @Type(() => Date)
-  dateOfConsumption?: Date
+  consumedAt?: Date
 }
 
-export class CreateHydrationEntryResponseDto implements CreateHydrationEntryResponse {
+export class CreateHydrationEntryResponseDto implements CreateHydrationEntryOutput {
   hydrationEntry: HydrationEntryDto
 }

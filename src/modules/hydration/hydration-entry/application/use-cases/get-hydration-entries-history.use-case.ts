@@ -4,7 +4,10 @@ import { HydrationLogService } from "src/modules/hydration/hydration-log/applica
 import { HydrationEntry } from "../../domain/entities/hydration-entry.entity"
 import { HydrationEntryRepository } from "../../domain/repositories/hydration-entry.repository"
 import { HydrationEntriesHistoryPresenter } from "../../http/presenters/hydration-entries-history.presenter"
-import { GetHydrationEntriesHistoryRequest } from "../types/get-hydration-entries-history.type"
+import {
+  GetHydrationEntriesHistoryInput,
+  GetHydrationEntriesHistoryOutput,
+} from "../types/get-hydration-entries-history.type"
 
 @Injectable()
 export class GetHydrationEntriesHistoryUseCase {
@@ -14,31 +17,43 @@ export class GetHydrationEntriesHistoryUseCase {
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute({ from, to }: GetHydrationEntriesHistoryRequest) {
+  async execute(input: GetHydrationEntriesHistoryInput): Promise<GetHydrationEntriesHistoryOutput> {
     const userId = this.requestContext.getUserId()
 
     const today = new Date()
 
-    const fromDate = from ?? new Date(today)
-    const toDate = to ?? new Date(today)
+    const fromDate = input.from ?? new Date(today)
+    const toDate = input.to ?? new Date(today)
 
     fromDate.setUTCHours(0, 0, 0, 0)
     toDate.setUTCHours(0, 0, 0, 0)
 
-    !from && fromDate.setDate(today.getDate() - 7)
+    !input.from && fromDate.setDate(today.getDate() - 7)
 
-    const hydrationLogs = await this.hydrationLogService.findOrCreateMany(userId, fromDate, toDate)
-
+    const hydrationLogs = await this.hydrationLogService.findOrCreateMany({
+      userId,
+      range: {
+        from: fromDate,
+        to: toDate,
+      },
+    })
     const hydrationEntriesMap = new Map<string, HydrationEntry[]>()
 
     for (const hydrationLog of hydrationLogs) {
-      const hydrationEntries = await this.hydrationEntryRepository.findMany(hydrationLog.id, userId)
+      const hydrationEntries = await this.hydrationEntryRepository.findMany({
+        userId,
+        hydrationLogId: hydrationLog.id,
+      })
 
       if (hydrationEntries.length > 0) {
         hydrationEntriesMap.set(hydrationLog.id, hydrationEntries)
       }
     }
 
-    return HydrationEntriesHistoryPresenter.toHttp({ hydrationEntries: hydrationEntriesMap })
+    return {
+      hydrationEntries: HydrationEntriesHistoryPresenter.toHttp({
+        hydrationEntries: hydrationEntriesMap,
+      }),
+    }
   }
 }

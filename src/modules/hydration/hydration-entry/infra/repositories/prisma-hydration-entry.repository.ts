@@ -4,8 +4,10 @@ import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
 import { HydrationEntryRepository } from "src/modules/hydration/hydration-entry/domain/repositories/hydration-entry.repository"
 
-import { CreateHydrationEntryData } from "../../application/types/create-hydration-entry.type"
 import { HydrationEntry } from "../../domain/entities/hydration-entry.entity"
+import { CreateHydrationEntryInput } from "../../domain/repositories/types/create-hydration-entry.type"
+import { FindManyHydrationEntryInput } from "../../domain/repositories/types/find-many-hydration-entry.type"
+import { FindOneHydrationEntryInput } from "../../domain/repositories/types/find-one-hydration-entry.type"
 
 @Injectable()
 export class PrismaHydrationEntryRepository extends BaseRepository implements HydrationEntryRepository {
@@ -16,12 +18,12 @@ export class PrismaHydrationEntryRepository extends BaseRepository implements Hy
     super(prisma, transactionService)
   }
 
-  async create(userId: string, input: CreateHydrationEntryData): Promise<HydrationEntry> {
+  async create(input: CreateHydrationEntryInput): Promise<HydrationEntry> {
     return this.db.$transaction(async tx => {
       const createdHydrationEntry = await tx.hydrationEntry.create({
         data: {
-          userId,
-          amountInMl: input.amountConsumedInMl,
+          userId: input.userId,
+          amountInMl: input.amountInMl,
           hydrationLogId: input.hydrationLogId,
           consumedAt: input.consumedAt,
         },
@@ -31,7 +33,7 @@ export class PrismaHydrationEntryRepository extends BaseRepository implements Hy
         where: {
           id: input.hydrationLogId,
           userId_date: {
-            userId,
+            userId: input.userId,
             date: input.consumedAt,
           },
         },
@@ -46,22 +48,24 @@ export class PrismaHydrationEntryRepository extends BaseRepository implements Hy
     })
   }
 
-  async findOne(hydrationLogId: string, userId: string): Promise<HydrationEntry | null> {
+  async findOne(input: FindOneHydrationEntryInput): Promise<HydrationEntry | null> {
     return this.db.hydrationEntry.findFirst({
       where: {
-        userId,
-        hydrationLogId,
+        userId: input.userId,
+        hydrationLogId: input.hydrationLogId,
       },
     })
   }
 
-  async findMany(hydrationLogId: string, userId: string): Promise<HydrationEntry[]> {
+  async findMany(input: FindManyHydrationEntryInput): Promise<HydrationEntry[]> {
     return this.db.hydrationEntry.findMany({
       where: {
-        hydrationLogId,
-        userId,
+        userId: input.userId,
+        hydrationLogId: input.hydrationLogId,
       },
-      orderBy: { consumedAt: "desc" },
+      orderBy: {
+        consumedAt: "desc",
+      },
     })
   }
 }
