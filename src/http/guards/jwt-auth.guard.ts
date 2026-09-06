@@ -1,12 +1,14 @@
-import { ExecutionContext, Injectable, UnauthorizedException } from "@nestjs/common"
+import { ExecutionContext, Injectable } from "@nestjs/common"
 import { Reflector } from "@nestjs/core"
 import { JsonWebTokenError, TokenExpiredError } from "@nestjs/jwt"
 import { AuthGuard } from "@nestjs/passport"
 import { FastifyRequest } from "fastify"
+import { ExpiredJsonWebTokenError } from "src/application/errors/expired-json-web-token.error"
+import { InvalidJsonWebTokenError } from "src/application/errors/invalid-json-web-token.error"
+import { UnauthenticatedUserError } from "src/application/errors/unauthenticated-user.error"
 import { IS_PUBLIC_KEY } from "src/modules/auth/http/decorators/is-public.decorator"
 import type { AuthUser } from "src/modules/auth/types/auth-user.type"
-
-import { RequestContextService } from "../services/request-context.service"
+import { RequestContextService } from "src/shared/context/request-context.service"
 
 @Injectable()
 export class JwtAuthGuard extends AuthGuard("jwt") {
@@ -33,10 +35,7 @@ export class JwtAuthGuard extends AuthGuard("jwt") {
     const user = request.user
 
     if (!user) {
-      throw new UnauthorizedException({
-        message: "Usuário não autenticado.",
-        code: "UNAUTHENTICATED_USER",
-      })
+      throw new UnauthenticatedUserError()
     }
 
     this.requestContext.setUserId(user.id)
@@ -51,23 +50,14 @@ export class JwtAuthGuard extends AuthGuard("jwt") {
   ): TUser {
     if (err || !user) {
       if (info instanceof TokenExpiredError) {
-        throw new UnauthorizedException({
-          message: "Seu token expirou",
-          code: "EXPIRED_TOKEN",
-        })
+        throw new ExpiredJsonWebTokenError()
       }
 
       if (info instanceof JsonWebTokenError) {
-        throw new UnauthorizedException({
-          message: "Seu token é inválido",
-          code: "INVALID_TOKEN",
-        })
+        throw new InvalidJsonWebTokenError()
       }
 
-      throw new UnauthorizedException({
-        message: "Usuário não autenticado.",
-        code: "UNAUTHENTICATED_USER",
-      })
+      throw new UnauthenticatedUserError()
     }
 
     return user

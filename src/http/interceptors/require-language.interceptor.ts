@@ -1,8 +1,9 @@
-import { CallHandler, ExecutionContext, Injectable, NestInterceptor, UnauthorizedException } from "@nestjs/common"
+import { CallHandler, ExecutionContext, Injectable, NestInterceptor } from "@nestjs/common"
 import { Reflector } from "@nestjs/core"
-import { RequestContextService } from "src/common/services/request-context.service"
+import { IncompleteAccountError } from "src/application/errors/incomplete-account.error"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
-import { REQUIRE_LANGUAGE_KEY } from "../decorators/require-language.decorator"
+import { RequestContextService } from "src/shared/context/request-context.service"
+import { REQUIRE_LANGUAGE_KEY } from "../../http/decorators/require-language.decorator"
 
 @Injectable()
 export class RequireLanguageInterceptor implements NestInterceptor {
@@ -29,10 +30,7 @@ export class RequireLanguageInterceptor implements NestInterceptor {
     const profile = await this.profileRepository.findOne(user.id)
 
     if (!profile) {
-      throw new UnauthorizedException({
-        message: "Crie um perfil para prosseguir.",
-        code: "REQUIRE_PROFILE",
-      })
+      throw new IncompleteAccountError()
     }
 
     this.requestContext.setLanguage(profile.language)
