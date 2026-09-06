@@ -1,8 +1,9 @@
 import { Type } from "class-transformer"
 import { IsDate, IsInt, IsOptional, IsString, IsUUID } from "class-validator"
-import { TransformDate } from "src/common/decorators/transform-date.decorator"
+import { TransformDate } from "src/http/decorators/transform-date.decorator"
 
-import { AddNutritionEntryInput } from "../../application/types/add-nutrition-entry.type"
+import { AddNutritionEntryInput, AddNutritionEntryOutput } from "../../application/types/add-nutrition-entry.type"
+import { NutritionEntryDto } from "./nutrition-entry.dto"
 
 export class AddNutritionEntryRequestDto implements AddNutritionEntryInput {
   @IsDate()
@@ -26,4 +27,8 @@ export class AddNutritionEntryRequestDto implements AddNutritionEntryInput {
   @IsString()
   @IsUUID()
   dietId?: string
+}
+
+export class AddNutritionEntryResponseDto implements AddNutritionEntryOutput {
+  nutritionEntry: NutritionEntryDto
 }
