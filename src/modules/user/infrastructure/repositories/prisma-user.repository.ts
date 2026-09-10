@@ -1,20 +1,20 @@
-import { Injectable } from "@nestjs/common";
-import { User } from "generated/prisma/client";
-import { UserUpdateInput } from "generated/prisma/models";
-import { PrismaService } from "src/infra/database/prisma/prisma.service";
-import { BaseRepository } from "src/infra/database/repositories/base.repository";
-import { TransactionContextService } from "src/infra/database/services/transaction-context.service";
-import { UserRepository } from "src/modules/user/domain/repositories/user.repository";
-
-import { CreateUserInput } from "../../application/types/create-user.type";
+import { Injectable } from "@nestjs/common"
+import { User, WeightLog } from "generated/prisma/client"
+import { UserUpdateInput } from "generated/prisma/models"
+import { PrismaService } from "src/infra/database/prisma/prisma.service"
+import { BaseRepository } from "src/infra/database/repositories/base.repository"
+import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
+import { Profile } from "src/modules/profile/domain/entities/profile.entity"
+import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
+import { CreateUserInput } from "../../application/types/create-user.type"
 
 @Injectable()
 export class PrismaUserRepository extends BaseRepository implements UserRepository {
   constructor(
     readonly prisma: PrismaService,
-    readonly transactionContext: TransactionContextService
+    readonly transactionContext: TransactionContextService,
   ) {
-    super(prisma, transactionContext);
+    super(prisma, transactionContext)
   }
 
   async create(input: CreateUserInput): Promise<User> {
@@ -24,25 +24,50 @@ export class PrismaUserRepository extends BaseRepository implements UserReposito
         email: input.email,
         passwordHash: input.password,
       },
-    });
+    })
   }
 
   async findOneById(userId: string): Promise<User | null> {
     return await this.db.user.findUnique({
       where: { id: userId },
-    });
+    })
   }
 
   async findOneByEmail(email: string): Promise<User | null> {
     return await this.db.user.findUnique({
       where: { email },
-    });
+    })
   }
 
   async update(userId: string, input: UserUpdateInput): Promise<User> {
     return await this.db.user.update({
       where: { id: userId },
       data: input,
-    });
+    })
+  }
+
+  // TODO: Criar tipagem de retorno + Presenter
+  async findManyWithLastWeightLog(): Promise<(User & { weightLogs: WeightLog[] } & { profile: Profile | null })[]> {
+    return this.db.user.findMany({
+      where: {
+        weightLogs: {
+          some: {},
+        },
+      },
+      include: {
+        profile: true,
+        weightLogs: {
+          orderBy: { date: "desc" },
+          take: 1,
+        },
+      },
+    })
+  }
+
+  async markWeightReminderSent(userId: string, sentAt: Date): Promise<void> {
+    await this.db.user.update({
+      where: { id: userId },
+      data: { lastWeightReminderSentAt: sentAt },
+    })
   }
 }

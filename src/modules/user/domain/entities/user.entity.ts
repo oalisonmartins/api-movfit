@@ -4,6 +4,7 @@ export class User {
   email: string
   passwordHash: string
   hasCompletedOnboarding: boolean
+  lastWeightReminderSentAt: Date | null
   createdAt: Date
   updatedAt: Date
 }

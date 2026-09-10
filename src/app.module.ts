@@ -1,6 +1,7 @@
 import { Module } from "@nestjs/common"
 import { ConfigModule } from "@nestjs/config"
 import { APP_FILTER, APP_GUARD } from "@nestjs/core"
+import { ScheduleModule } from "@nestjs/schedule"
 import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler/dist"
 import { RedisModule } from "@nestjs-modules/ioredis"
 import { ClsModule } from "nestjs-cls"
@@ -11,8 +12,8 @@ import { FoodModule } from "src/modules/food/food.module"
 import { HydrationModule } from "src/modules/hydration/hydration.module"
 import { NutritionModule } from "src/modules/nutrition/nutrition.module"
 import { OnboardingModule } from "src/modules/onboarding/onboarding.module"
+import { WeightLogModule } from "src/modules/weight-log/weight-log.module"
 import { WorkoutModule } from "src/modules/workout/workout.module"
-
 import { AppController } from "./app.controller"
 import { AppService } from "./app.service"
 import { JwtAuthGuard } from "./http/guards/jwt-auth.guard"
@@ -20,6 +21,7 @@ import { OnboardingGuard } from "./http/guards/onboarding.guard"
 import { DietPreferenceModule } from "./modules/diet/diet-preference/diet-preference.module"
 import { HydrationEntryModule } from "./modules/hydration/hydration-entry/hydration-entry.module"
 import { HydrationLogModule } from "./modules/hydration/hydration-log/hydration-log.module"
+import { NotificationModule } from "./modules/notification/notification.module"
 import { NutritionEntryModule } from "./modules/nutrition/nutrition-entry/nutrition-entry.module"
 import { NutritionLogModule } from "./modules/nutrition/nutrition-log/nutrition-log.module"
 import { ProfileModule } from "./modules/profile/profile.module"
@@ -31,6 +33,7 @@ import { RequestContextService } from "./shared/context/request-context.service"
 @Module({
   controllers: [AppController],
   imports: [
+    ScheduleModule.forRoot(),
     ClsModule.forRoot({
       global: true,
       middleware: { mount: true },
@@ -83,6 +86,8 @@ import { RequestContextService } from "./shared/context/request-context.service"
     HydrationLogModule,
     HydrationEntryModule,
     OnboardingModule,
+    NotificationModule,
+    WeightLogModule,
   ],
   providers: [
     AppService,
