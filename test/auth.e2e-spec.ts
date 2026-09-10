@@ -1,13 +1,22 @@
 import { execSync } from "node:child_process"
 import { ValidationPipe } from "@nestjs/common"
 import { ConfigModule } from "@nestjs/config"
+import { APP_FILTER, APP_GUARD } from "@nestjs/core"
 import { FastifyAdapter, NestFastifyApplication } from "@nestjs/platform-fastify"
+import { ScheduleModule } from "@nestjs/schedule"
 import { Test, TestingModule } from "@nestjs/testing"
 import { RedisModule } from "@nestjs-modules/ioredis"
 import * as dotenv from "dotenv"
 import { ClsModule } from "nestjs-cls"
+import { AppService } from "src/app.service"
+import { JwtAuthGuard } from "src/http/guards/jwt-auth.guard"
+import { OnboardingGuard } from "src/http/guards/onboarding.guard"
 import { SignupInput } from "src/modules/auth/application/types/signup.type"
+import { NotificationModule } from "src/modules/notification/notification.module"
+import { WeightLogModule } from "src/modules/weight-log/weight-log.module"
+import { RequestContextService } from "src/shared/context/request-context.service"
 import request from "supertest"
+import { HttpExceptionFilter } from "../src/http/filters/http-exception.filter"
 import { PrismaService } from "../src/infra/database/prisma/prisma.service"
 import { AuthModule } from "../src/modules/auth/auth.module"
 import { DietModule } from "../src/modules/diet/diet.module"
@@ -34,13 +43,14 @@ describe("AuthModule (e2e)", () => {
 
   beforeAll(() => {
     execSync(
-      'cross-env DATABASE_URL="postgresql://neondb_owner:***REMOVED***@ep-crimson-voice-acd9rdp5-pooler.sa-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require" pnpm dlx prisma migrate deploy',
+      'cross-env DATABASE_URL="postgresql://neondb_owner:***REMOVED***@ep-crimson-voice-acd9rdp5-pooler.sa-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require" pnpm prisma migrate deploy',
     )
   })
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       imports: [
+        ScheduleModule.forRoot(),
         ClsModule.forRoot({
           global: true,
           middleware: { mount: true },
@@ -69,6 +79,24 @@ describe("AuthModule (e2e)", () => {
         HydrationLogModule,
         HydrationEntryModule,
         OnboardingModule,
+        NotificationModule,
+        WeightLogModule,
+      ],
+      providers: [
+        AppService,
+        RequestContextService,
+        {
+          provide: APP_GUARD,
+          useClass: JwtAuthGuard,
+        },
+        {
+          provide: APP_GUARD,
+          useClass: OnboardingGuard,
+        },
+        {
+          provide: APP_FILTER,
+          useClass: HttpExceptionFilter,
+        },
       ],
     }).compile()
 
@@ -81,7 +109,6 @@ describe("AuthModule (e2e)", () => {
         transform: true,
       }),
     )
-
     prismaService = app.get<PrismaService>(PrismaService)
 
     await app.init()
@@ -138,8 +165,8 @@ describe("AuthModule (e2e)", () => {
       await request(app.getHttpServer())
         .post("/auth/signup")
         .send(signupUserRequestDto)
-        .expect(409)
         .expect(res => {
+          expect(res.statusCode).toEqual(409)
           expect(res.body.message).toEqual("Este e-mail já está em uso.")
           expect(res.body.code).toEqual("EMAIL_ALREADY_IN_USE")
         })

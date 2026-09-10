@@ -1,5 +1,4 @@
 import { ArgumentsHost, Catch, ExceptionFilter, HttpException } from "@nestjs/common"
-import { FastifyReply } from "fastify"
 import { AppError } from "../../shared/errors/app.error"
 import { AuthorizationError } from "../errors/authorization.error"
 import { BadRequestError } from "../errors/bad-request.error"
@@ -28,11 +27,11 @@ interface ResolvedError {
 export class HttpExceptionFilter implements ExceptionFilter {
   catch(exception: unknown, host: ArgumentsHost) {
     const http = host.switchToHttp()
-    const reply = http.getResponse<FastifyReply>()
+    const response = http.getResponse()
 
     const error = this.resolve(exception)
 
-    return reply.status(error.status).send({
+    return response.status(error.status).send({
       error: this.getErrorType(error.status),
       status: error.status,
       message: error.message,

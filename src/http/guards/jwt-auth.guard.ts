@@ -2,7 +2,6 @@ import { ExecutionContext, Injectable } from "@nestjs/common"
 import { Reflector } from "@nestjs/core"
 import { JsonWebTokenError, TokenExpiredError } from "@nestjs/jwt"
 import { AuthGuard } from "@nestjs/passport"
-import { FastifyRequest } from "fastify"
 import { ExpiredJsonWebTokenError } from "src/application/errors/expired-json-web-token.error"
 import { InvalidJsonWebTokenError } from "src/application/errors/invalid-json-web-token.error"
 import { UnauthenticatedUserError } from "src/application/errors/unauthenticated-user.error"
@@ -31,7 +30,7 @@ export class JwtAuthGuard extends AuthGuard("jwt") {
 
     await super.canActivate(context)
 
-    const request = context.switchToHttp().getRequest<FastifyRequest>()
+    const request = context.switchToHttp().getRequest()
     const user = request.user
 
     if (!user) {
