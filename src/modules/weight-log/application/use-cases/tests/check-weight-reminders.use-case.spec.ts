@@ -31,11 +31,9 @@ describe("CheckWeightRemindersUseCase", () => {
     const user = {
       id: "user-1",
       lastWeightReminderSentAt: null,
-      weightLogs: [{ date: new Date("2026-01-01T09:00:00.000Z") }],
-      profile: {
-        timezone: "America/Sao_Paulo",
-        locale: "pt-BR",
-      },
+      weightLog: { date: new Date("2026-01-01T09:00:00.000Z") },
+      timezone: "America/Sao_Paulo",
+      locale: "pt-BR",
     }
 
     userRepository.findManyWithLastWeightLog.mockResolvedValue([user])
@@ -55,11 +53,9 @@ describe("CheckWeightRemindersUseCase", () => {
       {
         id: "user-1",
         lastWeightReminderSentAt: null,
-        weightLogs: [{ date: new Date("2026-01-02T09:00:00.000Z") }],
-        profile: {
-          timezone: "America/Sao_Paulo",
-          locale: "pt-BR",
-        },
+        weightLog: { date: new Date("2026-01-02T09:00:00.000Z") },
+        timezone: "America/Sao_Paulo",
+        locale: "pt-BR",
       },
     ])
 
@@ -74,11 +70,9 @@ describe("CheckWeightRemindersUseCase", () => {
       {
         id: "user-1",
         lastWeightReminderSentAt: new Date("2026-01-10T09:00:00.000Z"),
-        weightLogs: [{ date: new Date("2026-01-01T09:00:00.000Z") }],
-        profile: {
-          timezone: "America/Sao_Paulo",
-          locale: "pt-BR",
-        },
+        weightLog: { date: new Date("2026-01-01T09:00:00.000Z") },
+        timezone: "America/Sao_Paulo",
+        locale: "pt-BR",
       },
     ])
 
@@ -93,11 +87,9 @@ describe("CheckWeightRemindersUseCase", () => {
       {
         id: "user-1",
         lastWeightReminderSentAt: null,
-        weightLogs: [{ date: new Date("2026-01-01T09:00:00.000Z") }],
-        profile: {
-          timezone: "America/Sao_Paulo",
-          locale: "pt-BR",
-        },
+        weightLog: { date: new Date("2026-01-01T09:00:00.000Z") },
+        timezone: "America/Sao_Paulo",
+        locale: "pt-BR",
       },
     ])
     notificationService.notify.mockReturnValue(false)
@@ -113,20 +105,16 @@ describe("CheckWeightRemindersUseCase", () => {
       {
         id: "due-user",
         lastWeightReminderSentAt: null,
-        weightLogs: [{ date: new Date("2026-01-01T09:00:00.000Z") }],
-        profile: {
-          timezone: "America/Sao_Paulo",
-          locale: "pt-BR",
-        },
+        weightLog: { date: new Date("2026-01-01T09:00:00.000Z") },
+        timezone: "America/Sao_Paulo",
+        locale: "pt-BR",
       },
       {
         id: "recent-user",
         lastWeightReminderSentAt: null,
-        weightLogs: [{ date: new Date("2026-01-10T09:00:00.000Z") }],
-        profile: {
-          timezone: "America/Sao_Paulo",
-          locale: "pt-BR",
-        },
+        weightLog: { date: new Date("2026-01-10T09:00:00.000Z") },
+        timezone: "America/Sao_Paulo",
+        locale: "pt-BR",
       },
     ])
     notificationService.notify.mockReturnValue(true)
