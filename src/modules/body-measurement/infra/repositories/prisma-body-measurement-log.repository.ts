@@ -5,6 +5,7 @@ import { TransactionContextService } from "src/infra/database/services/transacti
 import { BodyMeasurementLog } from "../../domain/entities/body-measurement-log.entity"
 import { BodyMeasurementLogRepository } from "../../domain/repositories/body-measurement-log.repository"
 import { CreateBodyMeasurementLogInput } from "../../domain/repositories/types/create-body-measurement-log.type"
+import { FindManyBodyMeasurementLogsByUserIdInput } from "../../domain/repositories/types/find-many-body-measurement-logs.type"
 import {
   FindLatestBodyMeasurementLogInput,
   FindOneBodyMeasurementLogByDateInput,
@@ -54,6 +55,37 @@ export class PrismaBodyMeasurementLogRepository extends BaseRepository implement
     if (!raw) return null
 
     return BodyMeasurementLogMapper.toDomain(raw)
+  }
+
+  async findManyByUserId({
+    userId,
+    muscles,
+    range,
+  }: FindManyBodyMeasurementLogsByUserIdInput): Promise<BodyMeasurementLog[]> {
+    const muscleFilter = muscles ? { muscle: { in: muscles } } : {}
+
+    const raw = await this.db.bodyMeasurementLog.findMany({
+      where: {
+        userId,
+        date: {
+          gte: range?.from,
+          lte: range?.to,
+        },
+        bodyMeasurementEntries: {
+          some: muscleFilter,
+        },
+      },
+      orderBy: {
+        date: "asc",
+      },
+      include: {
+        bodyMeasurementEntries: {
+          where: muscleFilter,
+        },
+      },
+    })
+
+    return raw.map(BodyMeasurementLogMapper.toDomain)
   }
 
   async create({ userId, date, measurements }: CreateBodyMeasurementLogInput): Promise<BodyMeasurementLog> {

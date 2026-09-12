@@ -34,12 +34,11 @@ export class CheckWeightRemindersUseCase {
       const minute = Number(parts.find(part => part.type === "minute")?.value)
 
       if (hour !== 6 || minute !== 0) {
-        continue // Skip to next user
+        continue
       }
 
       const lastWeightLog = user.weightLog
 
-      // If user has never logged her weight:
       if (!lastWeightLog) {
         const wasNotificated = this.notificationService.notify(user.id, {
           type: "weight-log-notification",
@@ -49,7 +48,6 @@ export class CheckWeightRemindersUseCase {
         })
 
         if (wasNotificated) {
-          // Mark weight remider as sent:
           await this.userRepository.markWeightReminderSent(user.id, now)
           continue
         }
@@ -61,7 +59,6 @@ export class CheckWeightRemindersUseCase {
         ? (now.getTime() - user.lastWeightReminderSentAt.getTime()) / (1000 * 60 * 60 * 24)
         : Number.POSITIVE_INFINITY
 
-      // If has not passed 15 days since last weight log:
       if (daysPassedSinceLastWeightLog < 15 || daysSinceLastReminder < 15) {
         continue
       }
