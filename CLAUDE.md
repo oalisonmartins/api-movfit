@@ -66,3 +66,25 @@ Pontos importantes desse padrão:
 - Um `<nome>.module.ts` por módulo, importado em `src/app.module.ts`. Módulos que dependem de outro módulo os importam explicitamente (ex.: `WeightLogModule` importa `NotificationModule`, `UserModule`, `ProfileModule`).
 - Alguns domínios grandes (`diet`, `workout`, `nutrition`, `hydration`) são divididos em submódulos com module próprio (`diet-preference`, `workout-plan`, `workout-preference`, `nutrition-log`, `nutrition-entry`, `hydration-log`, `hydration-entry`), cada um seguindo a mesma estrutura em camadas.
 - Nomes de arquivo em kebab-case com sufixo do papel: `*.use-case.ts`, `*.repository.ts`, `*.entity.ts`, `*.dto.ts`, `*.presenter.ts`, `*.error.ts`, `*.controller.ts`, `*.module.ts`, `*.provider.ts`, `*.guard.ts`, `*.decorator.ts`.
+
+## Módulos principais
+
+### body-measurement
+Histórico de medidas corporais (cm) por músculo, análogo ao `weight-log`. Segue o padrão **Log + Entries**:
+- `BodyMeasurementLog`: um registro único por `userId + date` (`@db.Date`).
+- `BodyMeasurementEntry`: coleção de `(muscle, valueInCm)` dentro de um log.
+
+**Rotas:**
+- `GET /v1/me/body-measurements/suggested-muscles` — retorna `suggestedMuscles` (músculos-alvo da workout-preference como hint) e `availableMuscles` (enum `EmphasizedMuscle` completo). `@SkipOnboarding()`.
+- `POST /v1/body-measurement-logs` — cria log do dia com medidas opcionais; vazio registra apenas o log. `@SkipOnboarding()`.
+- `GET /v1/me/body-measurement-logs/latest` — último registro.
+
+**Integração com onboarding:**
+- 4ª etapa contada, mas dados opcionais (`isDataOptional: true`).
+- POST vazio conclui a etapa; onboarding só requer a existência do log, não de entries.
+- `GetOnboardingStatusUseCase` e `CompleteOnboardingUseCase` verificam `BodyMeasurementLogRepository`.
+
+**Erros:**
+- `BODY_MEASUREMENT_LOG_ALREADY_EXISTS`: conflito na mesma data.
+- `DUPLICATED_MEASURED_MUSCLE`: músculo medido 2+ vezes no mesmo POST.
+- `BODY_MEASUREMENT_LOG_NOT_FOUND`: GET latest sem registros.
