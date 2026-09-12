@@ -130,6 +130,9 @@ model User {
 
   macroTarget MacroTarget?
 
+  bodyMeasurementLogs    BodyMeasurementLog[]
+  bodyMeasurementEntries BodyMeasurementEntry[]
+
   @@unique([email])
   @@map("users")
 }
@@ -556,4 +559,42 @@ model HydrationEntry {
 
   @@index([hydrationLogId])
   @@map("hydration_entries")
+}
+
+model BodyMeasurementLog {
+  id String @id @default(uuid())
+
+  date DateTime @db.Date
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  bodyMeasurementEntries BodyMeasurementEntry[]
+
+  @@unique([userId, date])
+  @@index([userId, date])
+  @@map("body_measurement_logs")
+}
+
+model BodyMeasurementEntry {
+  id String @id @default(uuid())
+
+  muscle    EmphasizedMuscle
+  valueInCm Float            @map("value_in_cm")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  bodyMeasurementLogId String             @map("body_measurement_log_id")
+  bodyMeasurementLog   BodyMeasurementLog @relation(fields: [bodyMeasurementLogId], references: [id], onDelete: Cascade)
+
+  @@unique([bodyMeasurementLogId, muscle])
+  @@index([bodyMeasurementLogId])
+  @@map("body_measurement_entries")
 }
