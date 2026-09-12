@@ -7,6 +7,7 @@ import { RedisModule } from "@nestjs-modules/ioredis"
 import { ClsModule } from "nestjs-cls"
 import { HttpExceptionFilter } from "src/http/filters/http-exception.filter"
 import { AuthModule } from "src/modules/auth/auth.module"
+import { BodyMeasurementModule } from "src/modules/body-measurement/body-measurement.module"
 import { DietModule } from "src/modules/diet/diet.module"
 import { FoodModule } from "src/modules/food/food.module"
 import { HydrationModule } from "src/modules/hydration/hydration.module"
@@ -88,6 +89,7 @@ import { RequestContextService } from "./shared/context/request-context.service"
     OnboardingModule,
     NotificationModule,
     WeightLogModule,
+    BodyMeasurementModule,
   ],
   providers: [
     AppService,

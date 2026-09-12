@@ -6,12 +6,13 @@ import { ProfileModule } from "src/modules/profile/profile.module"
 import { UserModule } from "src/modules/user/user.module"
 import { RequestContextService } from "src/shared/context/request-context.service"
 
+import { BodyMeasurementModule } from "../body-measurement/body-measurement.module"
 import { DietModule } from "../diet/diet.module"
 import { WorkoutModule } from "../workout/workout.module"
 import { OnboardingService } from "./application/services/onboarding.service"
 
 @Module({
-  imports: [UserModule, ProfileModule, DietModule, WorkoutModule],
+  imports: [UserModule, ProfileModule, DietModule, WorkoutModule, BodyMeasurementModule],
   controllers: [OnboardingController],
   providers: [OnboardingService, GetOnboardingStatusUseCase, CompleteOnboardingUseCase, RequestContextService],
   exports: [OnboardingService],

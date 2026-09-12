@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common"
+import { BodyMeasurementLogRepository } from "src/modules/body-measurement/domain/repositories/body-measurement-log.repository"
 import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
@@ -6,7 +7,7 @@ import { WorkoutPreferenceRepository } from "src/modules/workout/workout-prefere
 import { RequestContextService } from "src/shared/context/request-context.service"
 
 import { OnboardingService } from "../services/onboarding.service"
-import { OnboardingStatusResponse } from "../types/onboarding-status.type"
+import { OnboardingStatusByStep, OnboardingStatusResponse } from "../types/onboarding-status.type"
 
 @Injectable()
 export class GetOnboardingStatusUseCase {
@@ -15,6 +16,7 @@ export class GetOnboardingStatusUseCase {
     private readonly profileRepository: ProfileRepository,
     private readonly dietPreferenceRepository: DietPreferenceRepository,
     private readonly workoutPreferenceRepository: WorkoutPreferenceRepository,
+    private readonly bodyMeasurementLogRepository: BodyMeasurementLogRepository,
     private readonly onboardingService: OnboardingService,
     private readonly requestContext: RequestContextService,
   ) {}
@@ -27,9 +29,25 @@ export class GetOnboardingStatusUseCase {
       this.profileRepository.findOne(userId),
       this.dietPreferenceRepository.findOne(userId),
       this.workoutPreferenceRepository.findOne(userId),
+      this.bodyMeasurementLogRepository.findLatestByUserId({ userId }),
     ])
 
     const totalSteps = steps.length
+    const statusByStep: OnboardingStatusByStep = {
+      profile: {
+        isCompleted: Boolean(steps[0]),
+      },
+      dietPreference: {
+        isCompleted: Boolean(steps[1]),
+      },
+      workoutPreference: {
+        isCompleted: Boolean(steps[2]),
+      },
+      bodyMeasurement: {
+        isCompleted: Boolean(steps[3]),
+        isDataOptional: true,
+      },
+    }
 
     if (isOnboardingCompleted) {
       return {
@@ -37,24 +55,14 @@ export class GetOnboardingStatusUseCase {
         totalCompletedSteps: totalSteps,
         totalRemainingSteps: 0,
         isOnboardingCompleted,
-        statusByStep: {
-          profile: {
-            isCompleted: Boolean(steps[0]),
-          },
-          dietPreference: {
-            isCompleted: Boolean(steps[1]),
-          },
-          workoutPreference: {
-            isCompleted: Boolean(steps[2]),
-          },
-        },
+        statusByStep,
       }
     }
 
     const totalCompletedSteps = steps.filter(step => step !== null).length
     const totalRemainingSteps = totalSteps - totalCompletedSteps
 
-    if (totalCompletedSteps === totalSteps && !isOnboardingCompleted) {
+    if (totalCompletedSteps === totalSteps) {
       await this.userRepository.update(userId, {
         hasCompletedOnboarding: true,
       })
@@ -64,17 +72,7 @@ export class GetOnboardingStatusUseCase {
         totalCompletedSteps,
         totalRemainingSteps,
         isOnboardingCompleted: true,
-        statusByStep: {
-          profile: {
-            isCompleted: Boolean(steps[0]),
-          },
-          dietPreference: {
-            isCompleted: Boolean(steps[1]),
-          },
-          workoutPreference: {
-            isCompleted: Boolean(steps[2]),
-          },
-        },
+        statusByStep,
       }
     }
 
@@ -83,17 +81,7 @@ export class GetOnboardingStatusUseCase {
       totalCompletedSteps,
       totalRemainingSteps,
       isOnboardingCompleted,
-      statusByStep: {
-        profile: {
-          isCompleted: Boolean(steps[0]),
-        },
-        dietPreference: {
-          isCompleted: Boolean(steps[1]),
-        },
-        workoutPreference: {
-          isCompleted: Boolean(steps[2]),
-        },
-      },
+      statusByStep,
     }
   }
 }
