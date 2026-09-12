@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common"
 import { IncompleteOnboardingError } from "src/application/errors/incomplete-onboarding.error"
 import { UserNotFoundError } from "src/application/errors/user-not-found.error"
+import { BodyMeasurementLogRepository } from "src/modules/body-measurement/domain/repositories/body-measurement-log.repository"
 import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
@@ -14,6 +15,7 @@ export class CompleteOnboardingUseCase {
     private readonly profileRepository: ProfileRepository,
     private readonly workoutPreferenceRepository: WorkoutPreferenceRepository,
     private readonly dietPreferenceRepository: DietPreferenceRepository,
+    private readonly bodyMeasurementLogRepository: BodyMeasurementLogRepository,
     private readonly requestContext: RequestContextService,
   ) {}
 
@@ -29,13 +31,14 @@ export class CompleteOnboardingUseCase {
       return
     }
 
-    const [profile, dietPreferences, workoutPreferences] = await Promise.all([
+    const [profile, dietPreferences, workoutPreferences, bodyMeasurementLog] = await Promise.all([
       this.profileRepository.findOne(userId),
       this.dietPreferenceRepository.findOne(userId),
       this.workoutPreferenceRepository.findOne(userId),
+      this.bodyMeasurementLogRepository.findLatestByUserId({ userId }),
     ])
 
-    const hasUserCompletedAllOnboardingSteps = profile && dietPreferences && workoutPreferences
+    const hasUserCompletedAllOnboardingSteps = profile && dietPreferences && workoutPreferences && bodyMeasurementLog
 
     if (!hasUserCompletedAllOnboardingSteps) {
       throw new IncompleteOnboardingError()
