@@ -1,0 +1,68 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Comandos
+
+- `pnpm start:dev` — inicia o servidor em modo watch (porta padrão 4949).
+- `pnpm build` — build via `nest build`.
+- `pnpm typecheck` — `tsc --noEmit`, sem compilar.
+- `pnpm lint` / `pnpm lint:fix` — Biome (linter + formatter combinados).
+- `pnpm format` — formata com Biome.
+- `pnpm test` — testes unitários (Jest, arquivos `*.spec.ts` dentro de `src`).
+- `pnpm test -- <caminho ou nome>` — roda um teste específico, ex: `pnpm test -- signup.use-case`.
+- `pnpm test:watch` / `pnpm test:cov` — watch mode / cobertura.
+- `pnpm test:e2e` — testes e2e (`test/*.e2e-spec.ts`), usando `test/jest-e2e.json`.
+- `npx prisma migrate dev` — cria/aplica migração (schema em `prisma/schema.prisma`).
+- `npx prisma generate` — gera o client (saída customizada em `generated/prisma`, importado como `generated/prisma/...`, nunca `@prisma/client` diretamente).
+- Seed: `src/infra/database/prisma/seed.ts` (configurado em `prisma.config.ts`).
+
+O projeto usa **pnpm** (workspace) e **lefthook** para hooks de git: pre-commit roda format + lint:fix + typecheck nos arquivos staged; pre-push roda typecheck + test:cov. Não pule esses hooks.
+
+## Stack
+
+NestJS sobre Fastify (não Express), Prisma 7 (client gerado em `generated/prisma`, não no local padrão), PostgreSQL, Redis (via `@nestjs-modules/ioredis`, usado para blacklist de tokens JWT), `nestjs-cls` para contexto de requisição. Formatação: Biome (aspas duplas, sem ponto e vírgula, sem `paths` com `@/`, imports absolutos via `src/...`).
+
+## Arquitetura
+
+O código em `src/modules/<nome>` segue uma arquitetura em camadas (Clean/Hexagonal) repetida em todo módulo:
+
+```
+modules/<nome>/
+  domain/
+    entities/           # entidades de domínio (quando o módulo tem lógica própria além do Prisma model)
+    repositories/        # classes abstratas (contratos) — a classe abstrata é o próprio token de DI
+      types/              # tipos de input/output dos métodos do repositório
+    contracts/           # contratos de infra (hasher, token generator, etc.), quando aplicável
+  application/
+    use-cases/            # um arquivo por caso de uso, com método `execute()`
+      tests/                # specs dos use-cases, mockando os contratos/repositórios
+    errors/               # erros de domínio/aplicação, estendendo os erros HTTP em src/http/errors
+    types/                # DTOs internos de input/output dos use-cases
+  infra/
+    repositories/         # implementação Prisma dos contratos de domain/repositories
+    providers/             # implementações de contratos (ex: bcrypt, jwt, redis)
+  http/
+    <nome>.controller.ts
+    dtos/                  # class-validator DTOs de entrada
+    presenters/            # formatação da resposta HTTP a partir da entidade/model
+  <nome>.module.ts
+```
+
+Pontos importantes desse padrão:
+
+- **DI de repositórios/contratos**: a classe abstrata (ex.: `WeightLogRepository`, `TransactionRunner`) é registrada como token: `{ provide: WeightLogRepository, useClass: PrismaWeightLogRepository }`. Use-cases dependem sempre da abstração, nunca da implementação Prisma diretamente.
+- **Erros**: toda classe de erro de aplicação/domínio estende uma das classes em `src/http/errors/` (`BadRequestError`, `ConflictError`, `NotFoundError`, `UnauthorizedError`, `AuthorizationError`), que por sua vez estendem `AppError` (`src/shared/errors/app.error.ts`). Cada erro define um `code` único (string constante). O `HttpExceptionFilter` global (`src/http/filters/http-exception.filter.ts`) mapeia essas classes para status HTTP e serializa `{ error, status, message, code }`. Nunca lance `HttpException` do Nest diretamente dentro de use-cases — crie/estenda um erro de domínio.
+- **Contexto de requisição**: `RequestContextService` (`src/shared/context/request-context.service.ts`, baseado em `nestjs-cls`) carrega `userId`, `timezone`, `locale`, `language` durante o ciclo de vida da requisição. `userId` é setado pelo `JwtAuthGuard` global após validar o JWT; use `requestContext.getUserId()` dentro de use-cases em vez de receber o userId como parâmetro do controller.
+- **Guards globais** (registrados em `AppModule`, ordem importa): `JwtAuthGuard` → `OnboardingGuard` → `ThrottlerGuard`. Use `@IsPublic()` (`src/modules/auth/http/decorators/is-public.decorator.ts`) para pular autenticação, e `@SkipOnboarding()` (`src/http/decorators/skip-onboarding.decorator.ts`) para pular a checagem de onboarding completo em uma rota.
+- **Transações**: `TransactionRunner` (`src/shared/contracts/transaction.contract.ts`, implementado por `TransactionService` em `src/infra/database`) expõe `run(callback)` recebendo um `TransactionClient` do Prisma — use para operações que precisam ser atômicas entre múltiplos repositórios.
+- **Versionamento de API**: habilitado via URI (`/v1/...`), configurado em `main.ts`.
+- **Swagger**: disponível em `/docs` quando o servidor está rodando.
+- **Testes de use-case**: seguem o padrão `application/use-cases/tests/<nome>.use-case.spec.ts`, mockando os contratos de domínio (repositórios, providers) em vez de bater no banco. Testes de infra (ex.: cron jobs) ficam em `infra/tests/`.
+- **Testes e2e**: em `test/*.e2e-spec.ts`, rodando a aplicação Nest completa.
+
+## Convenções de módulo
+
+- Um `<nome>.module.ts` por módulo, importado em `src/app.module.ts`. Módulos que dependem de outro módulo os importam explicitamente (ex.: `WeightLogModule` importa `NotificationModule`, `UserModule`, `ProfileModule`).
+- Alguns domínios grandes (`diet`, `workout`, `nutrition`, `hydration`) são divididos em submódulos com module próprio (`diet-preference`, `workout-plan`, `workout-preference`, `nutrition-log`, `nutrition-entry`, `hydration-log`, `hydration-entry`), cada um seguindo a mesma estrutura em camadas.
+- Nomes de arquivo em kebab-case com sufixo do papel: `*.use-case.ts`, `*.repository.ts`, `*.entity.ts`, `*.dto.ts`, `*.presenter.ts`, `*.error.ts`, `*.controller.ts`, `*.module.ts`, `*.provider.ts`, `*.guard.ts`, `*.decorator.ts`.
