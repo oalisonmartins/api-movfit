@@ -1,12 +1,15 @@
 import { Injectable } from "@nestjs/common"
-import { User, WeightLog } from "generated/prisma/client"
+import { User } from "generated/prisma/client"
 import { UserUpdateInput } from "generated/prisma/models"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
-import { Profile } from "src/modules/profile/domain/entities/profile.entity"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
 import { CreateUserInput } from "../../application/types/create-user.type"
+import {
+  UserWithLastWeightLogHttpOutput,
+  UserWithLastWeightLogPresenter,
+} from "../../http/presenters/user-with-last-weight-log.presenter"
 
 @Injectable()
 export class PrismaUserRepository extends BaseRepository implements UserRepository {
@@ -46,9 +49,8 @@ export class PrismaUserRepository extends BaseRepository implements UserReposito
     })
   }
 
-  // TODO: Criar tipagem de retorno + Presenter
-  async findManyWithLastWeightLog(): Promise<(User & { weightLogs: WeightLog[] } & { profile: Profile | null })[]> {
-    return this.db.user.findMany({
+  async findManyWithLastWeightLog(): Promise<UserWithLastWeightLogHttpOutput[]> {
+    const users = await this.db.user.findMany({
       where: {
         weightLogs: {
           some: {},
@@ -62,6 +64,14 @@ export class PrismaUserRepository extends BaseRepository implements UserReposito
         },
       },
     })
+
+    return users.map(user =>
+      UserWithLastWeightLogPresenter.toHttp({
+        user,
+        profile: user.profile!,
+        weightLog: user.weightLogs[0]!,
+      }),
+    )
   }
 
   async markWeightReminderSent(userId: string, sentAt: Date): Promise<void> {
