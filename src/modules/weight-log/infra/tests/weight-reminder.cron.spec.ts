@@ -2,6 +2,7 @@ import { WeightReminderCron } from "../weight-reminder.cron"
 
 jest.mock("@nestjs/schedule", () => ({
   Cron: () => () => undefined,
+  CronExpression: () => {},
 }))
 
 describe("WeightReminderCron", () => {
