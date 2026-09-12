@@ -16,8 +16,8 @@ export class CheckWeightRemindersUseCase {
     const now = new Date()
 
     for (const user of users) {
-      const timezone = user.profile?.timezone
-      const locale = user.profile?.locale
+      const timezone = user.timezone
+      const locale = user.locale
 
       if (!timezone || !locale) {
         throw new IncompleteAccountError()
@@ -37,7 +37,7 @@ export class CheckWeightRemindersUseCase {
         continue // Skip to next user
       }
 
-      const lastWeightLog = user.weightLogs[0]
+      const lastWeightLog = user.weightLog
 
       // If user has never logged her weight:
       if (!lastWeightLog) {
