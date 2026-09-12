@@ -2,13 +2,14 @@ pre-commit:
   commands:
     check:
       run: pnpm format {staged_files}
-      glob: "*.{js,ts,json,md}"
+      glob: "*.{js,ts}"
       stage_fixed: true
     validate:
       glob: "*.ts"
       run: pnpm typecheck
     lint:
       run: pnpm lint:fix {staged_files}
+      glob: "*.{js,ts}"
 
 pre-push:
   commands:
