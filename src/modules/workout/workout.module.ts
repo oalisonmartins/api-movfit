@@ -1,6 +1,6 @@
 import { Module } from "@nestjs/common"
 import { DatabaseModule } from "src/infra/database/database.module"
-import { PrismaWorkoutPlanRepository } from "src/modules/workout/workout-plan/infrastructure/repositories/prisma-workout-plan.repository"
+import { PrismaWorkoutPlanRepository } from "src/modules/workout/workout-plan/infra/repositories/prisma-workout-plan.repository"
 import { PrismaWorkoutPreferenceRepository } from "src/modules/workout/workout-preference/infra/repositories/prisma-workout-preference.repository"
 
 import { WorkoutPlanRepository } from "./workout-plan/domain/repositories/workout-plan.repository"

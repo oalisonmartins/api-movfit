@@ -1,19 +1,19 @@
-import { Injectable } from "@nestjs/common";
-import { PrismaService } from "src/infra/database/prisma/prisma.service";
-import { BaseRepository } from "src/infra/database/repositories/base.repository";
-import { TransactionContextService } from "src/infra/database/services/transaction-context.service";
+import { Injectable } from "@nestjs/common"
+import { PrismaService } from "src/infra/database/prisma/prisma.service"
+import { BaseRepository } from "src/infra/database/repositories/base.repository"
+import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
 
-import { CreateWorkoutPlanInput } from "../../application/types/create-workout-plan.type";
-import { WorkoutPlan } from "../../domain/entities/workout-plan.entity";
-import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository";
+import { CreateWorkoutPlanInput } from "../../application/types/create-workout-plan.type"
+import { WorkoutPlan } from "../../domain/entities/workout-plan.entity"
+import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository"
 
 @Injectable()
 export class PrismaWorkoutPlanRepository extends BaseRepository implements WorkoutPlanRepository {
   constructor(
     readonly prisma: PrismaService,
-    readonly transactionContext: TransactionContextService
+    readonly transactionContext: TransactionContextService,
   ) {
-    super(prisma, transactionContext);
+    super(prisma, transactionContext)
   }
 
   async create(userId: string, input: CreateWorkoutPlanInput): Promise<WorkoutPlan> {
@@ -28,7 +28,7 @@ export class PrismaWorkoutPlanRepository extends BaseRepository implements Worko
           },
         },
       },
-    });
+    })
   }
 
   async findOne(userId: string, isActive?: boolean): Promise<WorkoutPlan | null> {
@@ -37,6 +37,6 @@ export class PrismaWorkoutPlanRepository extends BaseRepository implements Worko
         userId,
         ...(isActive !== undefined && { isActive }),
       },
-    });
+    })
   }
 }
