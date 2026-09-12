@@ -1,7 +1,7 @@
 import { Module } from "@nestjs/common"
 import { DatabaseModule } from "src/infra/database/database.module"
 import { ProfileModule } from "src/modules/profile/profile.module"
-import { PrismaUserRepository } from "src/modules/user/infrastructure/repositories/prisma-user.repository"
+import { PrismaUserRepository } from "src/modules/user/infra/repositories/prisma-user.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
 
 import { DietModule } from "../diet/diet.module"
