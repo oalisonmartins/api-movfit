@@ -3,9 +3,12 @@ import { WeightLog } from "generated/prisma/client"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
+import { WeightLog as WeightLogEntity } from "../../domain/entities/weight-log.entity"
 import { CreateWeightLogInput } from "../../domain/repositories/types/create-weight-log.type"
 import { FindLatestWeightLogByUserIdInput } from "../../domain/repositories/types/find-latest-weight-log-by-user-id.type"
+import { FindManyWeightLogsByUserIdInput } from "../../domain/repositories/types/find-many-weight-logs-by-user-id.type"
 import { WeightLogRepository } from "../../domain/repositories/weight-log.repository"
+import { WeightLogMapper } from "../mappers/weight-log.mapper"
 
 @Injectable()
 export class PrismaWeightLogRepository extends BaseRepository implements WeightLogRepository {
@@ -25,6 +28,23 @@ export class PrismaWeightLogRepository extends BaseRepository implements WeightL
         date: "desc",
       },
     })
+  }
+
+  async findManyByUserId({ userId, range }: FindManyWeightLogsByUserIdInput): Promise<WeightLogEntity[]> {
+    const raw = await this.db.weightLog.findMany({
+      where: {
+        userId,
+        date: {
+          gte: range?.from,
+          lte: range?.to,
+        },
+      },
+      orderBy: {
+        date: "asc",
+      },
+    })
+
+    return raw.map(WeightLogMapper.toDomain)
   }
 
   async create({ userId, ...input }: CreateWeightLogInput): Promise<WeightLog> {
