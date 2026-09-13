@@ -91,7 +91,7 @@ export class CreateWorkoutPlanUseCase {
               estimatedDurationInSeconds: day.estimatedDurationInSeconds,
               coverImageUrl: day.coverImageUrl,
               isRest: day.isRest,
-              workoutExercises: {
+              exercises: {
                 create: day.exercises.map(exercise => ({
                   name: exercise.name,
                   order: exercise.order,
