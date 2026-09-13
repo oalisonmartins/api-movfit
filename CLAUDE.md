@@ -84,6 +84,16 @@ Histórico de medidas corporais (cm) por músculo, análogo ao `weight-log`. Seg
 - POST vazio conclui a etapa; onboarding só requer a existência do log, não de entries.
 - `GetOnboardingStatusUseCase` e `CompleteOnboardingUseCase` verificam `BodyMeasurementLogRepository`.
 
+### onboarding
+- `GET /v1/onboarding/status` — progresso por etapa (`profile`, `dietPreference`, `workoutPreference`, `bodyMeasurement`).
+- `POST /v1/onboarding` — **fluxo recomendado**: recebe `{ profile, dietPreference, workoutPreference, bodyMeasurement? }` (mesmos DTOs dos POSTs individuais) e persiste tudo em uma única transação via `TransactionRunner` (`CompleteOnboardingSetupUseCase`). Entidades já existentes são preservadas; usuário com onboarding concluído recebe 409 `ONBOARDING_ALREADY_COMPLETED`. Validações de domínio reutilizadas ficam em `application/validators/` dos módulos `body-measurement` e `workout-preference`.
+- `PATCH /v1/onboarding` — fluxo legado etapa-a-etapa: só marca `hasCompletedOnboarding` quando as 4 entidades já existem.
+
+### auth
+- Tokens (access `JWT_TOKEN_TTL`, refresh `JWT_REFRESH_TOKEN_TTL`) trafegam apenas no body/`Authorization: Bearer`; não há cookies.
+- `JwtTokenVerificator` traduz erros do `jsonwebtoken` para `EXPIRED_JSON_WEB_TOKEN`/`INVALID_JSON_WEB_TOKEN` (401) — refresh/signout com token inválido nunca devolvem 500.
+- `signin` valida apenas presença da senha (força é regra do signup). `signout` tem `@SkipOnboarding()`.
+
 **Erros:**
 - `BODY_MEASUREMENT_LOG_ALREADY_EXISTS`: conflito na mesma data.
 - `DUPLICATED_MEASURED_MUSCLE`: músculo medido 2+ vezes no mesmo POST.

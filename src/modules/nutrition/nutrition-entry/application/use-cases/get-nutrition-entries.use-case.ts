@@ -14,6 +14,7 @@ export class GetNutritionEntriesUseCase {
 
   async execute({ from, to }: GetNutritionEntriesInput): Promise<GetNutritionEntriesOutput> {
     const userId = this.requestContext.getUserId()
+    const language = this.requestContext.getLanguage() ?? "pt"
 
     const UTCFrom = new Date(from)
     const UTCTo = new Date(to)
@@ -36,7 +37,7 @@ export class GetNutritionEntriesUseCase {
     }
 
     return {
-      nutritionEntries: NutritionEntriesPresenter.toHttp({ nutritionEntries }),
+      nutritionEntries: NutritionEntriesPresenter.toHttp({ nutritionEntries, language }),
     }
   }
 }

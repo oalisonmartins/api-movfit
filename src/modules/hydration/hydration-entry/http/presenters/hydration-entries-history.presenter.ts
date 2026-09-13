@@ -18,7 +18,7 @@ export class HydrationEntriesHistoryPresenter {
         id: hydrationEntry.id,
         userId: hydrationEntry.userId,
         amountConsumedInMl: hydrationEntry.amountInMl,
-        dateOfConsumption: hydrationEntry.consumedAt,
+        consumedAt: hydrationEntry.consumedAt,
       }))
     })
   }

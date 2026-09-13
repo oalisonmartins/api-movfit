@@ -7,6 +7,8 @@ import { TransactionContextService } from "src/infra/database/services/transacti
 import { CreateDietRepositoryInput } from "src/modules/diet/application/types/create-diet.type"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
 
+import { DietWithMeals } from "../../domain/entities/diet.entity"
+
 @Injectable()
 export class PrismaDietRepository extends BaseRepository implements DietRepository {
   constructor(
@@ -61,5 +63,37 @@ export class PrismaDietRepository extends BaseRepository implements DietReposito
       where: { id: dietId },
       data: input,
     })
+  }
+
+  async findActiveWithMeals(userId: string): Promise<DietWithMeals | null> {
+    const diet = await this.db.diet.findFirst({
+      where: { userId, isActive: true },
+      include: {
+        meals: {
+          orderBy: { scheduledTimeInSeconds: "asc" },
+          include: { foods: { include: { food: { select: { name: true } } } } },
+        },
+      },
+    })
+
+    if (!diet) return null
+
+    return {
+      ...diet,
+      meals: diet.meals.map(meal => ({
+        id: meal.id,
+        name: meal.name,
+        scheduledTimeInSeconds: meal.scheduledTimeInSeconds,
+        foods: meal.foods.map(mealFood => ({
+          foodId: mealFood.foodId,
+          foodName: mealFood.food.name as Record<string, string | string[]>,
+          amountInGrams: mealFood.amountInGrams,
+          calories: mealFood.calories,
+          proteinsInGrams: mealFood.proteinsInGrams,
+          carbohydratesInGrams: mealFood.carbohydratesInGrams,
+          fatsInGrams: mealFood.fatsInGrams,
+        })),
+      })),
+    }
   }
 }

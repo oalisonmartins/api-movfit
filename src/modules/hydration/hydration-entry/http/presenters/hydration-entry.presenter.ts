@@ -13,7 +13,7 @@ export class HydrationEntryPresenter {
       userId: input.hydrationEntry.userId,
       hydrationLogId: input.hydrationEntry.hydrationLogId,
       amountConsumedInMl: input.hydrationEntry.amountInMl,
-      consumptionDate: input.hydrationEntry.consumedAt,
+      consumedAt: input.hydrationEntry.consumedAt,
     }
   }
 }

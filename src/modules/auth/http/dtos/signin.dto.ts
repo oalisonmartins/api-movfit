@@ -1,6 +1,5 @@
-import { IsEmail, IsStrongPassword } from "class-validator"
+import { IsEmail, IsNotEmpty, IsString } from "class-validator"
 import { SigninInput } from "src/modules/auth/application/types/signin.type"
-import { Match } from "src/modules/auth/http/decorators/match.decorator"
 
 export class SigninRequestDto implements SigninInput {
   @IsEmail({
@@ -9,15 +8,8 @@ export class SigninRequestDto implements SigninInput {
   })
   readonly email: string
 
-  @IsStrongPassword({
-    minLength: 6,
-    minLowercase: 1,
-    minNumbers: 1,
-    minSymbols: 1,
-    minUppercase: 1,
-  })
+  /** No signin apenas a presença importa; a força da senha é validada no signup. */
+  @IsString()
+  @IsNotEmpty()
   readonly password: string
-
-  @Match("password")
-  readonly passwordConfirmation: string
 }

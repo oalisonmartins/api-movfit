@@ -3,11 +3,11 @@ import { RequestContextService } from "src/shared/context/request-context.servic
 import { BodyMeasurementLogRepository } from "../../domain/repositories/body-measurement-log.repository"
 import { BodyMeasurementLogPresenter } from "../../http/presenters/body-measurement-log.presenter"
 import { BodyMeasurementLogAlreadyExistsError } from "../errors/body-measurement-log-already-exists.error"
-import { DuplicatedMeasuredMuscleError } from "../errors/duplicated-measured-muscle.error"
 import {
   CreateBodyMeasurementLogInput,
   CreateBodyMeasurementLogOutput,
 } from "../types/create-body-measurement-log.type"
+import { assertUniqueMeasuredMuscles, normalizeMeasurementDate } from "../validators/body-measurement.validators"
 
 @Injectable()
 export class CreateBodyMeasurementLogUseCase {
@@ -20,14 +20,9 @@ export class CreateBodyMeasurementLogUseCase {
     const userId = this.requestContext.getUserId()
     const measurements = input.measurements ?? []
 
-    const measuredMuscles = new Set(measurements.map(measurement => measurement.muscle))
+    assertUniqueMeasuredMuscles(measurements)
 
-    if (measuredMuscles.size !== measurements.length) {
-      throw new DuplicatedMeasuredMuscleError()
-    }
-
-    const dateUTC = input.date ? new Date(input.date) : new Date()
-    dateUTC.setUTCHours(0, 0, 0, 0)
+    const dateUTC = normalizeMeasurementDate(input.date)
 
     const existentBodyMeasurementLog = await this.bodyMeasurementLogRepository.findOneByDate({
       userId,
