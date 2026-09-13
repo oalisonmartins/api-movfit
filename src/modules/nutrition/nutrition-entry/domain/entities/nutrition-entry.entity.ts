@@ -14,3 +14,8 @@ export interface NutritionEntry {
   foodId: string
   mealId: string
 }
+
+export interface NutritionEntryWithFood extends NutritionEntry {
+  /** Nome multilíngue (JSONB) do alimento; resolvido no presenter. */
+  food: { name: Record<string, string | string[]> }
+}

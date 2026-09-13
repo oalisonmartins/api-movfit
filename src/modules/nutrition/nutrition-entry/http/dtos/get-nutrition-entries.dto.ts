@@ -1,7 +1,7 @@
 import { Type } from "class-transformer"
 import { IsDate } from "class-validator"
 import { GetNutritionEntriesInput, GetNutritionEntriesOutput } from "../../application/types/get-nutrition-entries.type"
-import { NutritionEntryDto } from "./nutrition-entry.dto"
+import { NutritionEntriesHttpOutput } from "../presenters/nutrition-entries.presenter"
 
 export class GetNutritionEntriesRequestDto implements GetNutritionEntriesInput {
   @IsDate()
@@ -13,6 +13,33 @@ export class GetNutritionEntriesRequestDto implements GetNutritionEntriesInput {
   to: Date
 }
 
+type NutritionEntryListItem = NutritionEntriesHttpOutput[number]
+
+class NutritionEntryMacrosDto {
+  calories: number
+  carbohydratesInGrams: number | null
+  fatsInGrams: number | null
+  proteinsInGrams: number | null
+  fibersInGrams: number | null
+  addedSugarsInGrams: number | null
+  totalSugarsInGrams: number | null
+}
+
+class NutritionEntryFoodDto {
+  id: string
+  name: string
+}
+
+class NutritionEntryListItemDto implements NutritionEntryListItem {
+  id: string
+  date: Date
+  dietId: string
+  mealId: string
+  amountConsumedInGrams: number
+  macros: NutritionEntryMacrosDto
+  food: NutritionEntryFoodDto
+}
+
 export class GetNutritionEntriesResponseDto implements GetNutritionEntriesOutput {
-  nutritionEntries: Omit<NutritionEntryDto, "food">[]
+  nutritionEntries: NutritionEntryListItemDto[]
 }
