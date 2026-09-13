@@ -5,5 +5,5 @@ export class HydrationEntryDto implements HydrationEntryHttpOutput {
   userId: string
   hydrationLogId: string
   amountConsumedInMl: number
-  consumptionDate: Date
+  consumedAt: Date
 }

@@ -26,7 +26,7 @@ export class GetHydrationLogsHistoryResponseDto implements GetHydrationLogsHisto
       userId: string
       hydrationLogId: string
       amountConsumedInMl: number
-      consumptionDate: Date
+      consumedAt: Date
     }[]
   }[]
 }
