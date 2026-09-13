@@ -4,7 +4,7 @@ import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
 
 import { CreateWorkoutPlanInput } from "../../application/types/create-workout-plan.type"
-import { WorkoutPlan } from "../../domain/entities/workout-plan.entity"
+import { WorkoutPlan, WorkoutPlanWithDays } from "../../domain/entities/workout-plan.entity"
 import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository"
 
 @Injectable()
@@ -36,6 +36,17 @@ export class PrismaWorkoutPlanRepository extends BaseRepository implements Worko
       where: {
         userId,
         ...(isActive !== undefined && { isActive }),
+      },
+    })
+  }
+
+  async findActiveWithDays(userId: string): Promise<WorkoutPlanWithDays | null> {
+    return await this.db.workoutPlan.findFirst({
+      where: { userId, isActive: true },
+      include: {
+        workoutDays: {
+          include: { exercises: { orderBy: { order: "asc" } } },
+        },
       },
     })
   }
