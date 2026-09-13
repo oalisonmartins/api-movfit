@@ -51,6 +51,7 @@ export class PrismaHydrationEntryRepository extends BaseRepository implements Hy
   async findOne(input: FindOneHydrationEntryInput): Promise<HydrationEntry | null> {
     return this.db.hydrationEntry.findFirst({
       where: {
+        id: input.id,
         userId: input.userId,
         hydrationLogId: input.hydrationLogId,
       },
