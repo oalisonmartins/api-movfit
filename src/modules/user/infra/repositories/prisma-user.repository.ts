@@ -51,11 +51,6 @@ export class PrismaUserRepository extends BaseRepository implements UserReposito
 
   async findManyWithLastWeightLog(): Promise<UserWithLastWeightLogHttpOutput[]> {
     const users = await this.db.user.findMany({
-      where: {
-        weightLogs: {
-          some: {},
-        },
-      },
       include: {
         profile: true,
         weightLogs: {
@@ -68,8 +63,8 @@ export class PrismaUserRepository extends BaseRepository implements UserReposito
     return users.map(user =>
       UserWithLastWeightLogPresenter.toHttp({
         user,
-        profile: user.profile!,
-        weightLog: user.weightLogs[0]!,
+        profile: user.profile,
+        weightLog: user.weightLogs[0] ?? null,
       }),
     )
   }
