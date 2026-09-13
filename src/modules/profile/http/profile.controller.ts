@@ -1,5 +1,5 @@
 import { Body, Controller, HttpCode, HttpStatus, Patch, Post } from "@nestjs/common"
-import { ApiCreatedResponse } from "@nestjs/swagger"
+import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler/dist"
 
 import { SkipOnboarding } from "src/http/decorators/skip-onboarding.decorator"
@@ -25,8 +25,7 @@ export class ProfileController {
   }
 
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
-  @HttpCode(HttpStatus.CREATED)
-  @ApiCreatedResponse({ type: UpdateProfileResponseDto })
+  @ApiOkResponse({ type: UpdateProfileResponseDto })
   @Patch("me/profile")
   updateProfile(@Body() updateProfileDto: UpdateProfileRequestDto) {
     return this.updateProfileUseCase.execute(updateProfileDto)

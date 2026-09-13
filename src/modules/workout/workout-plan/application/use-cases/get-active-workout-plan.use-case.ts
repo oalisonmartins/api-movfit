@@ -14,7 +14,7 @@ export class GetActiveWorkoutPlanUseCase {
   async execute(): Promise<GetActiveWorkoutPlanOutput> {
     const userId = this.requestContext.getUserId()
 
-    const activeWorkoutPlan = await this.workoutPlanRepository.findOne(userId, true)
+    const activeWorkoutPlan = await this.workoutPlanRepository.findActiveWithDays(userId)
 
     if (!activeWorkoutPlan) {
       return {
@@ -29,6 +29,26 @@ export class GetActiveWorkoutPlanUseCase {
         goal: activeWorkoutPlan.goal,
         createdAt: activeWorkoutPlan.createdAt,
         updatedAt: activeWorkoutPlan.updatedAt,
+        workoutDays: activeWorkoutPlan.workoutDays.map(workoutDay => ({
+          id: workoutDay.id,
+          name: workoutDay.name,
+          isRest: workoutDay.isRest,
+          estimatedDurationInSeconds: workoutDay.estimatedDurationInSeconds,
+          coverImageUrl: workoutDay.coverImageUrl,
+          weekDay: workoutDay.weekDay,
+          createdAt: workoutDay.createdAt,
+          updatedAt: workoutDay.updatedAt,
+          exercises: workoutDay.exercises.map(exercise => ({
+            id: exercise.id,
+            name: exercise.name,
+            order: exercise.order,
+            reps: exercise.reps,
+            sets: exercise.sets,
+            restTimeInSeconds: exercise.restTimeInSeconds,
+            createdAt: exercise.createdAt,
+            updatedAt: exercise.updatedAt,
+          })),
+        })),
       },
     }
   }

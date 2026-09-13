@@ -42,7 +42,6 @@ describe("AuthController", () => {
     const signinRequestDto: SigninInput = {
       email: "user@email.test",
       password: "12345678aA@",
-      passwordConfirmation: "12345678aA@",
     }
 
     signinUseCaseMock.execute.mockResolvedValue(authResponseDto)

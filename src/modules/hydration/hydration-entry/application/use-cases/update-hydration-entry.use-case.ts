@@ -23,6 +23,7 @@ export class UpdateHydrationEntryUseCase {
 
     const [hydrationEntry, hydrationLog] = await Promise.all([
       this.hydrationEntryRepository.findOne({
+        id: input.hydrationEntryId,
         hydrationLogId: input.hydrationLogId,
         userId,
       }),

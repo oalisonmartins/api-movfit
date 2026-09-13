@@ -1,5 +1,5 @@
-import type { Payload } from "src/modules/auth/types/payload.type";
+import type { Payload } from "src/modules/auth/types/payload.type"
 
 export abstract class TokenVerificator {
-  abstract verify(token: string): Promise<Payload>;
+  abstract verify(token: string): Promise<Payload>
 }

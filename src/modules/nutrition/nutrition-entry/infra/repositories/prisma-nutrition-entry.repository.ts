@@ -1,11 +1,12 @@
 import { Injectable } from "@nestjs/common"
-import { NutritionEntry, Food as PrismaFood } from "generated/prisma/client"
+import { Food as PrismaFood } from "generated/prisma/client"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
 import { Food } from "src/modules/food/domain/entities/food.entity"
 import { FoodPresenter } from "src/modules/food/http/presenters/food.presenter"
 import { NutritionEntryRepository } from "src/modules/nutrition/nutrition-entry/domain/repositories/nutrition-entry.repository"
+import { NutritionEntryWithFood } from "../../domain/entities/nutrition-entry.entity"
 import {
   CreateNutritionEntryInput,
   CreateNutritionEntryOutput,
@@ -107,12 +108,18 @@ export class PrismaNutritionEntryRepository extends BaseRepository implements Nu
     })
   }
 
-  async findMany(input: FindManyNutritionEntriesInput): Promise<NutritionEntry[]> {
-    return this.db.nutritionEntry.findMany({
+  async findMany(input: FindManyNutritionEntriesInput): Promise<NutritionEntryWithFood[]> {
+    const nutritionEntries = await this.db.nutritionEntry.findMany({
       where: input,
+      include: { food: { select: { name: true } } },
       orderBy: {
         consumedAt: "desc",
       },
     })
+
+    return nutritionEntries.map(nutritionEntry => ({
+      ...nutritionEntry,
+      food: { name: nutritionEntry.food.name as Record<string, string | string[]> },
+    }))
   }
 }

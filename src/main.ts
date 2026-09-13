@@ -12,8 +12,7 @@ async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(AppModule, new FastifyAdapter())
 
   app.enableCors({
-    origin: "*",
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    origin: process.env.FRONTEND_URL,
     credentials: true,
   })
 
@@ -41,6 +40,6 @@ async function bootstrap() {
   SwaggerModule.setup("docs", app, documentFactory)
 
   await app.register(helmet)
-  await app.listen(process.env.PORT ?? 4949)
+  await app.listen(Number(process.env.PORT))
 }
 bootstrap()

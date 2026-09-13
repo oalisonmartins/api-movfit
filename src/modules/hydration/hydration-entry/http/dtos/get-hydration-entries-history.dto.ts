@@ -23,6 +23,6 @@ export class GetHydrationEntriesHistoryResponseDto implements GetHydrationEntrie
     id: string
     userId: string
     amountConsumedInMl: number
-    dateOfConsumption: Date
+    consumedAt: Date
   }[]
 }

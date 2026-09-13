@@ -14,7 +14,10 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     private readonly tokenBlacklist: TokenBlacklist,
   ) {
     super({
-      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+      jwtFromRequest: ExtractJwt.fromExtractors([
+        ExtractJwt.fromAuthHeaderAsBearerToken(),
+        ExtractJwt.fromUrlQueryParameter("accessToken"),
+      ]),
       secretOrKey: process.env.JWT_SECRET as string,
       issuer: process.env.JWT_TOKEN_ISSUER as string,
       audience: process.env.JWT_TOKEN_AUDIENCE as string,

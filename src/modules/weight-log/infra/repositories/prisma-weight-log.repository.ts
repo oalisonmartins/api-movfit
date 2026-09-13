@@ -48,9 +48,19 @@ export class PrismaWeightLogRepository extends BaseRepository implements WeightL
   }
 
   async create({ userId, ...input }: CreateWeightLogInput): Promise<WeightLog> {
-    return this.db.weightLog.create({
-      data: {
+    return this.db.weightLog.upsert({
+      where: {
+        userId_date: {
+          userId,
+          date: input.date,
+        },
+      },
+      create: {
         userId,
+        date: input.date,
+        weightInKg: input.weightInKg,
+      },
+      update: {
         date: input.date,
         weightInKg: input.weightInKg,
       },

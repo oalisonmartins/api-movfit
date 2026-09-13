@@ -43,6 +43,7 @@ export class AuthController {
     return this.signinUseCase.execute(requestDto)
   }
 
+  @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
   @ApiNoContentResponse()
   @HttpCode(HttpStatus.NO_CONTENT)

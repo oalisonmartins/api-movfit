@@ -3,6 +3,7 @@ import { DatabaseModule } from "src/infra/database/database.module"
 import { CreateDietUseCase } from "src/modules/diet/application/use-cases/create-diet.use-case"
 import { DeactiveDietUseCase } from "src/modules/diet/application/use-cases/deactive-diet.use-case"
 import { DeleteDietUseCase } from "src/modules/diet/application/use-cases/delete-diet.use-case"
+import { GetActiveDietUseCase } from "src/modules/diet/application/use-cases/get-active-diet.use-case"
 import { GetDietsUseCase } from "src/modules/diet/application/use-cases/get-diets.use-case"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
 import { DietController } from "src/modules/diet/http/diet.controller"
@@ -22,6 +23,7 @@ import { PrismaDietPreferencesRepository } from "./diet-preference/infra/reposit
   providers: [
     RequestContextService,
     GetDietsUseCase,
+    GetActiveDietUseCase,
     CreateDietUseCase,
     DeleteDietUseCase,
     DeactiveDietUseCase,
