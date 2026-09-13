@@ -1,7 +1,9 @@
 import { Type } from "class-transformer"
 import { IsDate, IsNumber } from "class-validator"
+import { CreateWeightLogInput, CreateWeightLogOutput } from "../../application/types/create-weight-log.type"
+import { WeightLogHttpOutput } from "../presenters/weight-log.presenter"
 
-export class CreateWeightLogRequestDto {
+export class CreateWeightLogRequestDto implements CreateWeightLogInput {
   @IsNumber({ maxDecimalPlaces: 2 })
   @Type(() => Number)
   weightInKg: number
@@ -9,4 +11,14 @@ export class CreateWeightLogRequestDto {
   @IsDate()
   @Type(() => Date)
   date: Date
+}
+
+export class WeightLogDto implements WeightLogHttpOutput {
+  id: string
+  date: Date
+  weightInKg: number
+}
+
+export class CreateWeightLogResponseDto implements CreateWeightLogOutput {
+  weightLog: WeightLogDto
 }
