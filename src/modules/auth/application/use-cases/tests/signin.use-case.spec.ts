@@ -17,7 +17,6 @@ describe("SigninUseCase", () => {
   const mockInput: SigninInput = {
     email: "teste@teste.com",
     password: "12345678aA@",
-    passwordConfirmation: "12345678aA@",
   }
 
   const mockedUser: User = {
