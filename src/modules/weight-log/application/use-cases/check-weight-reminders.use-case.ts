@@ -24,7 +24,7 @@ export class CheckWeightRemindersUseCase {
       const { timezone, locale } = user
 
       if (!timezone || !locale) {
-        this.logger.warn(`Usuário ${user.id} sem timezone/locale, lembrete de peso ignorado.`)
+        this.logger.warn(`Inconsistência no usuário ${user.id}. Não completou o onboarding.`)
         continue
       }
 
@@ -36,8 +36,6 @@ export class CheckWeightRemindersUseCase {
 
       const hour = Number(parts.find(part => part.type === "hour")?.value)
 
-      // A partir do horário inicial o cron tenta a cada minuto até conseguir
-      // entregar (o usuário precisa estar conectado via SSE).
       if (hour < REMINDER_START_HOUR) {
         continue
       }

@@ -10,5 +10,5 @@ export abstract class BodyMeasurementLogRepository {
   abstract findOneByDate(input: FindOneBodyMeasurementLogByDateInput): Promise<BodyMeasurementLog | null>
   abstract findLatestByUserId(input: FindLatestBodyMeasurementLogInput): Promise<BodyMeasurementLog | null>
   abstract findManyByUserId(input: FindManyBodyMeasurementLogsByUserIdInput): Promise<BodyMeasurementLog[]>
-  abstract create(input: CreateBodyMeasurementLogInput): Promise<BodyMeasurementLog>
+  abstract upsert(input: CreateBodyMeasurementLogInput): Promise<BodyMeasurementLog>
 }

@@ -51,6 +51,14 @@ export class PrismaUserRepository extends BaseRepository implements UserReposito
 
   async findManyWithLastWeightLog(): Promise<UserWithLastWeightLogHttpOutput[]> {
     const users = await this.db.user.findMany({
+      where: {
+        hasCompletedOnboarding: true,
+        AND: {
+          profile: { isNot: null },
+          dietPreference: { isNot: null },
+          workoutPreference: { isNot: null },
+        },
+      },
       include: {
         profile: true,
         weightLogs: {

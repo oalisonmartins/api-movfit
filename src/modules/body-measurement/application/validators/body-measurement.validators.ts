@@ -9,9 +9,9 @@ export const assertUniqueMeasuredMuscles = (measurements: BodyMeasurementInput[]
   }
 }
 
-/** Logs são únicos por `userId + date` (`@db.Date`): normaliza para 00:00 UTC. */
 export const normalizeMeasurementDate = (date?: Date): Date => {
   const dateUTC = date ? new Date(date) : new Date()
   dateUTC.setUTCHours(0, 0, 0, 0)
+
   return dateUTC
 }

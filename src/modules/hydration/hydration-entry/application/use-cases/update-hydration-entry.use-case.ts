@@ -5,6 +5,7 @@ import { HydrationLogService } from "src/modules/hydration/hydration-log/applica
 import { HydrationLogRepository } from "src/modules/hydration/hydration-log/domain/repositories/hydration-log.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { TransactionRunner } from "src/shared/contracts/transaction.contract"
+import { toCalendarDayInTimezone } from "src/shared/utils/calendar-day.util"
 import { HydrationEntryRepository } from "../../domain/repositories/hydration-entry.repository"
 import { UpdateHydrationEntryInput } from "../types/update-hydration-entry.type"
 
@@ -42,8 +43,9 @@ export class UpdateHydrationEntryUseCase {
       throw new HydrationLogNotFoundError()
     }
 
-    const normalizedDateOfConsumption = new Date(input.consumedAt ?? hydrationEntry.consumedAt)
-    normalizedDateOfConsumption.setUTCHours(0, 0, 0, 0)
+    const timezone = this.requestContext.getTimezone()
+    const consumedAt = new Date(input.consumedAt ?? hydrationEntry.consumedAt)
+    const normalizedDateOfConsumption = toCalendarDayInTimezone({ date: consumedAt, timezone })
 
     const finalAmountInMl = input.amountInMl ?? hydrationEntry.amountInMl
     const dateHasChanged = input.consumedAt && normalizedDateOfConsumption.getTime() !== hydrationLog.date.getTime()
@@ -85,7 +87,7 @@ export class UpdateHydrationEntryUseCase {
               create: {
                 userId,
                 amountInMl: finalAmountInMl,
-                consumedAt: normalizedDateOfConsumption,
+                consumedAt,
               },
             },
             totalConsumedInMl: {
@@ -105,7 +107,7 @@ export class UpdateHydrationEntryUseCase {
         },
         data: {
           amountInMl: finalAmountInMl,
-          consumedAt: normalizedDateOfConsumption,
+          consumedAt,
         },
       })
     })

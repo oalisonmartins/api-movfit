@@ -2,6 +2,7 @@ import { Injectable } from "@nestjs/common"
 import { HydrationEntryRepository } from "src/modules/hydration/hydration-entry/domain/repositories/hydration-entry.repository"
 import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service"
 import { RequestContextService } from "src/shared/context/request-context.service"
+import { toCalendarDayInTimezone } from "src/shared/utils/calendar-day.util"
 import { HydrationEntryPresenter } from "../../http/presenters/hydration-entry.presenter"
 import { CreateHydrationEntryInput, CreateHydrationEntryOutput } from "../types/create-hydration-entry.type"
 
@@ -15,9 +16,10 @@ export class CreateHydrationEntryUseCase {
 
   async execute(input: CreateHydrationEntryInput): Promise<CreateHydrationEntryOutput> {
     const userId = this.requestContext.getUserId()
+    const timezone = this.requestContext.getTimezone()
 
-    const date = input.consumedAt ?? new Date()
-    date.setUTCHours(0, 0, 0, 0)
+    const consumedAt = input.consumedAt ?? new Date()
+    const date = toCalendarDayInTimezone({ date: consumedAt, timezone })
 
     const hydrationLog = await this.hydrationLogService.findOrCreate({
       userId,
@@ -28,7 +30,7 @@ export class CreateHydrationEntryUseCase {
       userId,
       hydrationLogId: hydrationLog.id,
       amountInMl: input.amountInMl,
-      consumedAt: date,
+      consumedAt,
     })
 
     return {

@@ -11,6 +11,8 @@ import { DietPreferencePresenter } from "src/modules/diet/diet-preference/http/p
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
 import { ProfilePresenter } from "src/modules/profile/http/presenters/profile.presenter"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
+import { WeightLogRepository } from "src/modules/weight-log/domain/repositories/weight-log.repository"
+import { WeightLogPresenter } from "src/modules/weight-log/http/presenters/weight-log.presenter"
 import { assertValidAvailableDaysPerWeek } from "src/modules/workout/workout-preference/application/validators/workout-preference.validators"
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
 import { WorkoutPreferencePresenter } from "src/modules/workout/workout-preference/http/presenters/workout-preference.presenter"
@@ -19,11 +21,6 @@ import { TransactionRunner } from "src/shared/contracts/transaction.contract"
 import { OnboardingAlreadyCompletedError } from "../errors/onboarding-already-completed.error"
 import { CompleteOnboardingSetupInput, CompleteOnboardingSetupOutput } from "../types/complete-onboarding-setup.type"
 
-/**
- * Conclui o onboarding em uma única transação: cria profile, preferências e o
- * log de medidas (tudo-ou-nada) e marca `hasCompletedOnboarding`. Entidades que
- * já existam (conta que começou pelo fluxo etapa-a-etapa) são preservadas.
- */
 @Injectable()
 export class CompleteOnboardingSetupUseCase {
   constructor(
@@ -33,6 +30,7 @@ export class CompleteOnboardingSetupUseCase {
     private readonly dietPreferenceRepository: DietPreferenceRepository,
     private readonly workoutPreferenceRepository: WorkoutPreferenceRepository,
     private readonly bodyMeasurementLogRepository: BodyMeasurementLogRepository,
+    private readonly weightLogRepository: WeightLogRepository,
     private readonly requestContext: RequestContextService,
   ) {}
 
@@ -52,6 +50,7 @@ export class CompleteOnboardingSetupUseCase {
 
     const measurements = input.bodyMeasurement?.measurements ?? []
     assertUniqueMeasuredMuscles(measurements)
+
     const measurementDate = normalizeMeasurementDate(input.bodyMeasurement?.date)
 
     return this.transaction.run(async () => {
@@ -68,7 +67,15 @@ export class CompleteOnboardingSetupUseCase {
 
       const bodyMeasurementLog =
         (await this.bodyMeasurementLogRepository.findOneByDate({ userId, date: measurementDate })) ??
-        (await this.bodyMeasurementLogRepository.create({ userId, date: measurementDate, measurements }))
+        (await this.bodyMeasurementLogRepository.upsert({ userId, date: measurementDate, measurements }))
+
+      const weightLog =
+        (await this.weightLogRepository.findLatestByUserId({ userId })) ??
+        (await this.weightLogRepository.create({
+          userId,
+          date: measurementDate,
+          weightInKg: input.profile.currentWeightInKg,
+        }))
 
       await this.userRepository.update(userId, { hasCompletedOnboarding: true })
 
@@ -77,6 +84,7 @@ export class CompleteOnboardingSetupUseCase {
         dietPreference: DietPreferencePresenter.toHttp(dietPreference),
         workoutPreference: WorkoutPreferencePresenter.toHttp(workoutPreference),
         bodyMeasurementLog: BodyMeasurementLogPresenter.toHttp({ bodyMeasurementLog }),
+        weightLog: WeightLogPresenter.toHttp({ weightLog }),
       }
     })
   }

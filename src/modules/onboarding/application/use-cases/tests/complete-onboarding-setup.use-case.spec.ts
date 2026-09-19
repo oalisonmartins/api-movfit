@@ -86,6 +86,13 @@ const makeWorkoutPreference = () => ({
   updatedAt: new Date(),
 })
 
+const makeWeightLog = () => ({
+  id: "weight-log-1",
+  userId: USER_ID,
+  date: new Date("2026-01-16T00:00:00.000Z"),
+  weightInKg: 78.4,
+})
+
 const makeBodyMeasurementLog = () => ({
   id: "body-measurement-log-1",
   userId: USER_ID,
@@ -122,7 +129,11 @@ const makeSut = ({ user = { id: USER_ID, hasCompletedOnboarding: false } }: { us
   }
   const bodyMeasurementLogRepository = {
     findOneByDate: jest.fn().mockResolvedValue(null),
-    create: jest.fn().mockResolvedValue(makeBodyMeasurementLog()),
+    upsert: jest.fn().mockResolvedValue(makeBodyMeasurementLog()),
+  }
+  const weightLogRepository = {
+    findLatestByUserId: jest.fn().mockResolvedValue(null),
+    create: jest.fn().mockResolvedValue(makeWeightLog()),
   }
   const requestContext = { getUserId: jest.fn().mockReturnValue(USER_ID) }
 
@@ -133,6 +144,7 @@ const makeSut = ({ user = { id: USER_ID, hasCompletedOnboarding: false } }: { us
     dietPreferenceRepository as any,
     workoutPreferenceRepository as any,
     bodyMeasurementLogRepository as any,
+    weightLogRepository as any,
     requestContext as any,
   )
 
@@ -144,28 +156,45 @@ const makeSut = ({ user = { id: USER_ID, hasCompletedOnboarding: false } }: { us
     dietPreferenceRepository,
     workoutPreferenceRepository,
     bodyMeasurementLogRepository,
+    weightLogRepository,
   }
 }
 
 describe("CompleteOnboardingSetupUseCase", () => {
   it("creates every onboarding entity inside a single transaction and marks the onboarding as completed", async () => {
-    const { sut, transaction, userRepository, profileRepository, bodyMeasurementLogRepository } = makeSut()
+    const { sut, transaction, userRepository, profileRepository, bodyMeasurementLogRepository, weightLogRepository } =
+      makeSut()
     const input = makeInput()
 
     const result = await sut.execute(input)
 
     expect(transaction.run).toHaveBeenCalledTimes(1)
     expect(profileRepository.create).toHaveBeenCalledWith(USER_ID, input.profile)
-    expect(bodyMeasurementLogRepository.create).toHaveBeenCalledWith({
+    expect(bodyMeasurementLogRepository.upsert).toHaveBeenCalledWith({
       userId: USER_ID,
       date: new Date("2026-01-16T00:00:00.000Z"),
       measurements: [{ muscle: "CHEST", valueInCm: 104.5 }],
+    })
+    expect(weightLogRepository.create).toHaveBeenCalledWith({
+      userId: USER_ID,
+      date: new Date("2026-01-16T00:00:00.000Z"),
+      weightInKg: 78.4,
     })
     expect(userRepository.update).toHaveBeenCalledWith(USER_ID, { hasCompletedOnboarding: true })
     expect(result.profile.id).toBe("profile-1")
     expect(result.dietPreference.id).toBe("diet-preference-1")
     expect(result.workoutPreference.id).toBe("workout-preference-1")
     expect(result.bodyMeasurementLog.totalMeasurements).toBe(1)
+    expect(result.weightLog.id).toBe("weight-log-1")
+  })
+
+  it("keeps the existing weight log instead of creating a new one", async () => {
+    const { sut, weightLogRepository } = makeSut()
+    weightLogRepository.findLatestByUserId.mockResolvedValue(makeWeightLog())
+
+    await sut.execute(makeInput())
+
+    expect(weightLogRepository.create).not.toHaveBeenCalled()
   })
 
   it("registers an empty body measurement log when the optional step is skipped", async () => {
@@ -173,7 +202,7 @@ describe("CompleteOnboardingSetupUseCase", () => {
 
     await sut.execute(makeInput({ bodyMeasurement: undefined }))
 
-    expect(bodyMeasurementLogRepository.create).toHaveBeenCalledWith(
+    expect(bodyMeasurementLogRepository.upsert).toHaveBeenCalledWith(
       expect.objectContaining({ userId: USER_ID, measurements: [] }),
     )
   })
