@@ -26,5 +26,6 @@ import { WeightReminderCron } from "./infra/weight-reminder.cron"
       useClass: PrismaWeightLogRepository,
     },
   ],
+  exports: [WeightLogRepository],
 })
 export class WeightLogModule {}

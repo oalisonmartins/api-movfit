@@ -22,7 +22,7 @@ export class GetHydrationLogsHistoryUseCase {
     const toDate = input.to ?? new Date(today)
 
     fromDate.setUTCHours(0, 0, 0, 0)
-    toDate.setUTCHours(0, 0, 0, 0)
+    toDate.setUTCHours(23, 59, 59, 999)
 
     !input.from && fromDate.setDate(today.getDate() - 7)
 

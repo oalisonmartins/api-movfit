@@ -1,5 +1,7 @@
-import { Body, Controller, Get, Param, Patch, Post, Query } from "@nestjs/common"
+import { Body, Controller, Get, Param, Patch, Post, Query, UseInterceptors } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
+import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
+import { RequireTimezoneInterceptor } from "src/http/interceptors/require-timezone.interceptor"
 import { CreateHydrationEntryUseCase } from "src/modules/hydration/hydration-entry/application/use-cases/create-hydration-entry.use-case"
 import {
   CreateHydrationEntryRequestDto,
@@ -22,6 +24,8 @@ export class HydrationEntryController {
   ) {}
 
   @ApiCreatedResponse({ type: CreateHydrationEntryResponseDto })
+  @RequireTimezone()
+  @UseInterceptors(RequireTimezoneInterceptor)
   @Post("me/hydration-entries")
   createHydrationEntry(@Body() createHydrationEntryRequestDto: CreateHydrationEntryRequestDto) {
     return this.createHydrationEntryUseCase.execute({
@@ -31,6 +35,8 @@ export class HydrationEntryController {
   }
 
   @ApiCreatedResponse({})
+  @RequireTimezone()
+  @UseInterceptors(RequireTimezoneInterceptor)
   @Patch("me/hydration-entries/:hydrationLogId/:hydrationEntryId")
   updateHydrationEntry(
     @Body() updateHydrationEntryRequestDto: UpdateHydrationEntryRequestDto,

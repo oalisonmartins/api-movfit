@@ -6,6 +6,7 @@ import { CreateDietPreferenceRequestDto } from "src/modules/diet/diet-preference
 import { DietPreferenceDto } from "src/modules/diet/diet-preference/http/dtos/diet-preference.dto"
 import { CreateProfileRequestDto } from "src/modules/profile/http/dtos/create-profile.dto"
 import { ProfileDto } from "src/modules/profile/http/dtos/profile.dto"
+import { WeightLogDto } from "src/modules/weight-log/http/dtos/create-weight-log.dto"
 import { CreateWorkoutPreferenceRequestDto } from "src/modules/workout/workout-preference/http/dtos/create-workout-preference.dto"
 import { WorkoutPreferenceDto } from "src/modules/workout/workout-preference/http/dtos/workout-preference.dto"
 import {
@@ -40,4 +41,5 @@ export class CompleteOnboardingSetupResponseDto implements CompleteOnboardingSet
   dietPreference: DietPreferenceDto
   workoutPreference: WorkoutPreferenceDto
   bodyMeasurementLog: BodyMeasurementLogDto
+  weightLog: WeightLogDto
 }

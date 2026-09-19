@@ -1,4 +1,3 @@
-import { BodyMeasurementLogAlreadyExistsError } from "../../errors/body-measurement-log-already-exists.error"
 import { DuplicatedMeasuredMuscleError } from "../../errors/duplicated-measured-muscle.error"
 import { CreateBodyMeasurementLogUseCase } from "../create-body-measurement-log.use-case"
 
@@ -19,8 +18,7 @@ describe("CreateBodyMeasurementLogUseCase", () => {
 
   it("creates a body measurement log with the reported muscle measurements", async () => {
     const bodyMeasurementLogRepository = {
-      findOneByDate: jest.fn().mockResolvedValue(null),
-      create: jest.fn().mockResolvedValue(
+      upsert: jest.fn().mockResolvedValue(
         makeBodyMeasurementLog({
           bodyMeasurementEntries: [
             {
@@ -44,7 +42,7 @@ describe("CreateBodyMeasurementLogUseCase", () => {
       measurements: [{ muscle: "CHEST", valueInCm: 104.5 }],
     })
 
-    expect(bodyMeasurementLogRepository.create).toHaveBeenCalledWith({
+    expect(bodyMeasurementLogRepository.upsert).toHaveBeenCalledWith({
       userId: "user-1",
       date: new Date("2026-01-16T00:00:00.000Z"),
       measurements: [{ muscle: "CHEST", valueInCm: 104.5 }],
@@ -60,15 +58,14 @@ describe("CreateBodyMeasurementLogUseCase", () => {
     jest.setSystemTime(new Date("2026-01-16T15:45:00.000Z"))
 
     const bodyMeasurementLogRepository = {
-      findOneByDate: jest.fn().mockResolvedValue(null),
-      create: jest.fn().mockResolvedValue(makeBodyMeasurementLog()),
+      upsert: jest.fn().mockResolvedValue(makeBodyMeasurementLog()),
     }
     const requestContext = { getUserId: jest.fn().mockReturnValue("user-1") }
     const useCase = new CreateBodyMeasurementLogUseCase(bodyMeasurementLogRepository as any, requestContext as any)
 
     const result = await useCase.execute({})
 
-    expect(bodyMeasurementLogRepository.create).toHaveBeenCalledWith({
+    expect(bodyMeasurementLogRepository.upsert).toHaveBeenCalledWith({
       userId: "user-1",
       date: new Date("2026-01-16T00:00:00.000Z"),
       measurements: [],
@@ -78,8 +75,7 @@ describe("CreateBodyMeasurementLogUseCase", () => {
 
   it("throws when the same muscle is measured more than once", async () => {
     const bodyMeasurementLogRepository = {
-      findOneByDate: jest.fn(),
-      create: jest.fn(),
+      upsert: jest.fn(),
     }
     const requestContext = { getUserId: jest.fn().mockReturnValue("user-1") }
     const useCase = new CreateBodyMeasurementLogUseCase(bodyMeasurementLogRepository as any, requestContext as any)
@@ -93,24 +89,40 @@ describe("CreateBodyMeasurementLogUseCase", () => {
       }),
     ).rejects.toBeInstanceOf(DuplicatedMeasuredMuscleError)
 
-    expect(bodyMeasurementLogRepository.create).not.toHaveBeenCalled()
+    expect(bodyMeasurementLogRepository.upsert).not.toHaveBeenCalled()
   })
 
-  it("throws when there is already a log for the same date", async () => {
+  it("updates the existing log for the same date instead of creating a duplicate", async () => {
     const bodyMeasurementLogRepository = {
-      findOneByDate: jest.fn().mockResolvedValue(makeBodyMeasurementLog()),
-      create: jest.fn(),
+      upsert: jest.fn().mockResolvedValue(
+        makeBodyMeasurementLog({
+          bodyMeasurementEntries: [
+            {
+              id: "body-measurement-entry-1",
+              muscle: "BICEPS",
+              valueInCm: 38,
+              userId: "user-1",
+              bodyMeasurementLogId: "body-measurement-log-1",
+              createdAt: new Date("2026-01-16T15:45:00.000Z"),
+              updatedAt: new Date("2026-01-16T15:45:00.000Z"),
+            },
+          ],
+        }),
+      ),
     }
     const requestContext = { getUserId: jest.fn().mockReturnValue("user-1") }
     const useCase = new CreateBodyMeasurementLogUseCase(bodyMeasurementLogRepository as any, requestContext as any)
 
-    await expect(
-      useCase.execute({
-        date: new Date("2026-01-16T15:45:00.000Z"),
-        measurements: [{ muscle: "BICEPS", valueInCm: 38 }],
-      }),
-    ).rejects.toBeInstanceOf(BodyMeasurementLogAlreadyExistsError)
+    const result = await useCase.execute({
+      date: new Date("2026-01-16T15:45:00.000Z"),
+      measurements: [{ muscle: "BICEPS", valueInCm: 38 }],
+    })
 
-    expect(bodyMeasurementLogRepository.create).not.toHaveBeenCalled()
+    expect(bodyMeasurementLogRepository.upsert).toHaveBeenCalledWith({
+      userId: "user-1",
+      date: new Date("2026-01-16T00:00:00.000Z"),
+      measurements: [{ muscle: "BICEPS", valueInCm: 38 }],
+    })
+    expect(result.bodyMeasurementLog.totalMeasurements).toBe(1)
   })
 })

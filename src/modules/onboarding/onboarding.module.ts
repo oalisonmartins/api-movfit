@@ -10,11 +10,20 @@ import { RequestContextService } from "src/shared/context/request-context.servic
 
 import { BodyMeasurementModule } from "../body-measurement/body-measurement.module"
 import { DietModule } from "../diet/diet.module"
+import { WeightLogModule } from "../weight-log/weight-log.module"
 import { WorkoutModule } from "../workout/workout.module"
 import { OnboardingService } from "./application/services/onboarding.service"
 
 @Module({
-  imports: [DatabaseModule, UserModule, ProfileModule, DietModule, WorkoutModule, BodyMeasurementModule],
+  imports: [
+    DatabaseModule,
+    UserModule,
+    ProfileModule,
+    DietModule,
+    WorkoutModule,
+    BodyMeasurementModule,
+    WeightLogModule,
+  ],
   controllers: [OnboardingController],
   providers: [
     OnboardingService,
