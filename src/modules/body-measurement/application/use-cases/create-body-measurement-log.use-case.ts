@@ -2,7 +2,6 @@ import { Injectable } from "@nestjs/common"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { BodyMeasurementLogRepository } from "../../domain/repositories/body-measurement-log.repository"
 import { BodyMeasurementLogPresenter } from "../../http/presenters/body-measurement-log.presenter"
-import { BodyMeasurementLogAlreadyExistsError } from "../errors/body-measurement-log-already-exists.error"
 import {
   CreateBodyMeasurementLogInput,
   CreateBodyMeasurementLogOutput,
@@ -24,23 +23,16 @@ export class CreateBodyMeasurementLogUseCase {
 
     const dateUTC = normalizeMeasurementDate(input.date)
 
-    const existentBodyMeasurementLog = await this.bodyMeasurementLogRepository.findOneByDate({
-      userId,
-      date: dateUTC,
-    })
-
-    if (existentBodyMeasurementLog) {
-      throw new BodyMeasurementLogAlreadyExistsError()
-    }
-
-    const createdBodyMeasurementLog = await this.bodyMeasurementLogRepository.create({
+    const upsertedMeasurementLog = await this.bodyMeasurementLogRepository.upsert({
       userId,
       date: dateUTC,
       measurements,
     })
 
     return {
-      bodyMeasurementLog: BodyMeasurementLogPresenter.toHttp({ bodyMeasurementLog: createdBodyMeasurementLog }),
+      bodyMeasurementLog: BodyMeasurementLogPresenter.toHttp({
+        bodyMeasurementLog: upsertedMeasurementLog,
+      }),
     }
   }
 }

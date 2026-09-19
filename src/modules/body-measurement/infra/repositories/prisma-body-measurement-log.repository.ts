@@ -88,11 +88,26 @@ export class PrismaBodyMeasurementLogRepository extends BaseRepository implement
     return raw.map(BodyMeasurementLogMapper.toDomain)
   }
 
-  async create({ userId, date, measurements }: CreateBodyMeasurementLogInput): Promise<BodyMeasurementLog> {
-    const raw = await this.db.bodyMeasurementLog.create({
-      data: {
+  async upsert({ userId, date, measurements }: CreateBodyMeasurementLogInput): Promise<BodyMeasurementLog> {
+    const raw = await this.db.bodyMeasurementLog.upsert({
+      where: {
+        userId_date: {
+          userId,
+          date,
+        },
+      },
+      create: {
         userId,
         date,
+        bodyMeasurementEntries: {
+          create: measurements.map(measurement => ({
+            userId,
+            muscle: measurement.muscle,
+            valueInCm: measurement.valueInCm,
+          })),
+        },
+      },
+      update: {
         bodyMeasurementEntries: {
           create: measurements.map(measurement => ({
             userId,
