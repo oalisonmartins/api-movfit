@@ -36,16 +36,19 @@ export class GetOnboardingStatusUseCase {
     const statusByStep: OnboardingStatusByStep = {
       profile: {
         isCompleted: Boolean(steps[0]),
+        isOptional: false,
       },
       dietPreference: {
         isCompleted: Boolean(steps[1]),
+        isOptional: false,
       },
       workoutPreference: {
         isCompleted: Boolean(steps[2]),
+        isOptional: false,
       },
       bodyMeasurement: {
         isCompleted: Boolean(steps[3]),
-        isDataOptional: true,
+        isOptional: true,
       },
     }
 

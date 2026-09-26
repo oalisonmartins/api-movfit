@@ -1,15 +1,13 @@
 interface OnboardingStepStatus {
   isCompleted: boolean
+  isOptional: boolean
 }
 
 export interface OnboardingStatusByStep {
   profile: OnboardingStepStatus
   dietPreference: OnboardingStepStatus
   workoutPreference: OnboardingStepStatus
-  bodyMeasurement: OnboardingStepStatus & {
-    /** A etapa é contada, mas o usuário pode concluí-la sem informar nenhuma medida. */
-    isDataOptional: true
-  }
+  bodyMeasurement: OnboardingStepStatus
 }
 
 export interface OnboardingStatusResponse {

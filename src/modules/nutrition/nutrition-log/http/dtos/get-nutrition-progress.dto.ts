@@ -1,5 +1,5 @@
+import { Type } from "class-transformer"
 import { IsDate } from "class-validator"
-import { TransformDate } from "src/http/decorators/transform-date.decorator"
 import {
   GetNutritionProgressInput,
   GetNutritionProgressOutput,
@@ -7,7 +7,7 @@ import {
 
 export class GetNutritionProgressRequestDto implements GetNutritionProgressInput {
   @IsDate()
-  @TransformDate()
+  @Type(() => Date)
   date: Date
 }
 
