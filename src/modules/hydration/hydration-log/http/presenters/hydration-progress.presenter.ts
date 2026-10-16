@@ -1,13 +1,13 @@
 import type { HydrationLog } from "../../domain/entities/hydration-log.entity"
 
-interface HydrationLogProgressHttpInput {
+interface HydrationProgressHttpInput {
   hydrationLog: HydrationLog
 }
 
-export type HydrationLogProgressHttpOutput = ReturnType<typeof HydrationLogProgressPresenter.toHttp>
+export type HydrationProgressHttpOutput = ReturnType<typeof HydrationProgressPresenter.toHttp>
 
-export class HydrationLogProgressPresenter {
-  static toHttp(input: HydrationLogProgressHttpInput) {
+export class HydrationProgressPresenter {
+  static toHttp(input: HydrationProgressHttpInput) {
     return {
       id: input.hydrationLog.id,
       date: input.hydrationLog.date,

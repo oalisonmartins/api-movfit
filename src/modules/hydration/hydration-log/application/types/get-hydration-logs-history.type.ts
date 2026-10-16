@@ -1,10 +1,10 @@
-import { HydrationLogsHistoryHttpOutput } from "../../http/presenters/hydration-logs-history.presenter"
+import { HydrationLogsHistoryHttpOutput } from "../../http/presenters/hydration-logs.presenter"
 
-export interface GetHydrationLogsHistoryInput {
+export interface GetHydrationLogsInput {
   from?: Date
   to?: Date
 }
 
-export interface GetHydrationLogsHistoryOutput {
+export interface GetHydrationLogsOutput {
   hydrationLogs: HydrationLogsHistoryHttpOutput
 }

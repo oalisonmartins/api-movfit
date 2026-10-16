@@ -5,20 +5,20 @@ import { HydrationGoalCalculator } from "src/modules/hydration/application/servi
 import { HydrationModule } from "src/modules/hydration/hydration.module"
 import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service"
 import { GetHydrationLogUseCase } from "src/modules/hydration/hydration-log/application/use-cases/get-hydration-log.use-case"
-import { GetHydrationLogsHistoryUseCase } from "src/modules/hydration/hydration-log/application/use-cases/get-hydration-logs-history.use-case"
+import { GetHydrationLogsUseCase } from "src/modules/hydration/hydration-log/application/use-cases/get-hydration-logs.use-case"
 import { HydrationLogController } from "src/modules/hydration/hydration-log/http/hydration-log.controller"
 import { ProfileModule } from "src/modules/profile/profile.module"
 import { WorkoutModule } from "src/modules/workout/workout.module"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import { GetHydrationLogProgressUseCase } from "./application/use-cases/get-hydration-log-progress.use-case"
+import { GetHydrationProgressUseCase } from "./application/use-cases/get-hydration-progress.use-case"
 
 @Module({
   imports: [DatabaseModule, ProfileModule, WorkoutModule, DietModule, HydrationModule],
   controllers: [HydrationLogController],
   providers: [
-    GetHydrationLogProgressUseCase,
+    GetHydrationProgressUseCase,
     GetHydrationLogUseCase,
-    GetHydrationLogsHistoryUseCase,
+    GetHydrationLogsUseCase,
     RequestContextService,
     HydrationLogService,
     HydrationGoalCalculator,

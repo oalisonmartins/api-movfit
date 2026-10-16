@@ -1,19 +1,19 @@
 import { Injectable } from "@nestjs/common"
 import { HydrationEntryRepository } from "src/modules/hydration/hydration-entry/domain/repositories/hydration-entry.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import { HydrationLogsHistoryPresenter } from "../../http/presenters/hydration-logs-history.presenter"
+import { HydrationLogsPresenter } from "../../http/presenters/hydration-logs.presenter"
 import { HydrationLogService } from "../services/hydration-log.service"
-import { GetHydrationLogsHistoryInput, GetHydrationLogsHistoryOutput } from "../types/get-hydration-logs-history.type"
+import { GetHydrationLogsInput, GetHydrationLogsOutput } from "../types/get-hydration-logs-history.type"
 
 @Injectable()
-export class GetHydrationLogsHistoryUseCase {
+export class GetHydrationLogsUseCase {
   constructor(
     private readonly hydrationEntryRepository: HydrationEntryRepository,
     private readonly requestContext: RequestContextService,
     private readonly hydrationLogService: HydrationLogService,
   ) {}
 
-  async execute(input: GetHydrationLogsHistoryInput): Promise<GetHydrationLogsHistoryOutput> {
+  async execute(input: GetHydrationLogsInput): Promise<GetHydrationLogsOutput> {
     const userId = this.requestContext.getUserId()
 
     const today = new Date()
@@ -48,7 +48,7 @@ export class GetHydrationLogsHistoryUseCase {
     )
 
     return {
-      hydrationLogs: HydrationLogsHistoryPresenter.toHttp({ hydrationLogs, hydrationEntries }),
+      hydrationLogs: HydrationLogsPresenter.toHttp({ hydrationLogs, hydrationEntries }),
     }
   }
 }
