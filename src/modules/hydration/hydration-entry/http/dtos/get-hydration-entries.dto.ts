@@ -1,11 +1,7 @@
 import { Type } from "class-transformer"
 import { IsDate, IsOptional } from "class-validator"
-import {
-  GetHydrationEntriesHistoryInput,
-  GetHydrationEntriesHistoryOutput,
-} from "../../application/types/get-hydration-entries-history.type"
 
-export class GetHydrationEntriesHistoryRequestDto implements GetHydrationEntriesHistoryInput {
+export class GetHydrationEntriesRequestDto {
   @IsOptional()
   @IsDate()
   @Type(() => Date)
@@ -17,7 +13,7 @@ export class GetHydrationEntriesHistoryRequestDto implements GetHydrationEntries
   to?: Date
 }
 
-export class GetHydrationEntriesHistoryResponseDto implements GetHydrationEntriesHistoryOutput {
+export class GetHydrationEntriesResponseDto {
   hydrationEntries: {
     hydrationLogId: string
     id: string

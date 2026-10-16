@@ -6,6 +6,7 @@ import { HydrationEntryRepository } from "src/modules/hydration/hydration-entry/
 
 import { HydrationEntry } from "../../domain/entities/hydration-entry.entity"
 import { CreateHydrationEntryInput } from "../../domain/repositories/types/create-hydration-entry.type"
+import { DeleteHydrationEntryInput } from "../../domain/repositories/types/delete-hydration-entry.type"
 import { FindManyHydrationEntryInput } from "../../domain/repositories/types/find-many-hydration-entry.type"
 import { FindOneHydrationEntryInput } from "../../domain/repositories/types/find-one-hydration-entry.type"
 
@@ -32,10 +33,7 @@ export class PrismaHydrationEntryRepository extends BaseRepository implements Hy
       await tx.hydrationLog.update({
         where: {
           id: input.hydrationLogId,
-          userId_date: {
-            userId: input.userId,
-            date: input.consumedAt,
-          },
+          userId: input.userId,
         },
         data: {
           totalConsumedInMl: {
@@ -45,6 +43,32 @@ export class PrismaHydrationEntryRepository extends BaseRepository implements Hy
       })
 
       return createdHydrationEntry
+    })
+  }
+
+  async delete(input: DeleteHydrationEntryInput): Promise<HydrationEntry> {
+    return this.db.$transaction(async tx => {
+      const deletedHydrationEntry = await tx.hydrationEntry.delete({
+        where: {
+          id: input.hydrationEntryId,
+          hydrationLogId: input.hydrationLogId,
+          userId: input.userId,
+        },
+      })
+
+      await tx.hydrationLog.update({
+        where: {
+          id: input.hydrationLogId,
+          userId: input.userId,
+        },
+        data: {
+          totalConsumedInMl: {
+            decrement: deletedHydrationEntry.amountInMl,
+          },
+        },
+      })
+
+      return deletedHydrationEntry
     })
   }
 

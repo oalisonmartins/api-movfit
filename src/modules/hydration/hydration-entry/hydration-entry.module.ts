@@ -6,7 +6,8 @@ import { HydrationEntryController } from "src/modules/hydration/hydration-entry/
 import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service"
 import { ProfileModule } from "src/modules/profile/profile.module"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import { GetHydrationEntriesHistoryUseCase } from "./application/use-cases/get-hydration-entries-history.use-case"
+import { DeleteHydrationEntryUseCase } from "./application/use-cases/delete-hydration-entry.use-case"
+import { GetHydrationEntriesUseCase } from "./application/use-cases/get-hydration-entries.use-case"
 import { UpdateHydrationEntryUseCase } from "./application/use-cases/update-hydration-entry.use-case"
 
 @Module({
@@ -14,8 +15,9 @@ import { UpdateHydrationEntryUseCase } from "./application/use-cases/update-hydr
   controllers: [HydrationEntryController],
   providers: [
     CreateHydrationEntryUseCase,
+    DeleteHydrationEntryUseCase,
     UpdateHydrationEntryUseCase,
-    GetHydrationEntriesHistoryUseCase,
+    GetHydrationEntriesUseCase,
     RequestContextService,
     HydrationLogService,
   ],

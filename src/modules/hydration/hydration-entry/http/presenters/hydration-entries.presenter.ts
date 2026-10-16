@@ -1,13 +1,13 @@
 import { HydrationEntry } from "../../domain/entities/hydration-entry.entity"
 
-interface HydrationEntriesHistoryHttpInput {
+interface HydrationEntriesHttpInput {
   hydrationEntries: Map<string, HydrationEntry[]>
 }
 
-export type HydrationEntriesHistoryHttpOutput = ReturnType<typeof HydrationEntriesHistoryPresenter.toHttp>
+export type HydrationEntriesHttpOutput = ReturnType<typeof HydrationEntriesPresenter.toHttp>
 
-export class HydrationEntriesHistoryPresenter {
-  static toHttp(input: HydrationEntriesHistoryHttpInput) {
+export class HydrationEntriesPresenter {
+  static toHttp(input: HydrationEntriesHttpInput) {
     const hydrationLogsIds = Array.from(input.hydrationEntries.keys())
 
     return hydrationLogsIds.flatMap(hydrationLogId => {

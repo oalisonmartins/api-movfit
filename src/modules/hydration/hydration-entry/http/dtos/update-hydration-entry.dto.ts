@@ -12,11 +12,7 @@ export class UpdateHydrationEntryRequestDto implements Pick<UpdateHydrationEntry
   @IsDate()
   @Type(() => Date)
   consumedAt?: Date
-}
 
-export class UpdateHydrationEntryParamsDto
-  implements Pick<UpdateHydrationEntryInput, "hydrationEntryId" & "hydrationLogId">
-{
   @IsString()
   @IsNotEmpty()
   hydrationEntryId: string
