@@ -1,9 +1,8 @@
 import { ActivityLevel } from "../../domain/enums/activity-level.enum"
 import { BiologicalSex } from "../../domain/enums/biological-sex.enum"
 import { UnitSystem } from "../../domain/enums/unit-system.enum"
-import { ProfileHttpOutput } from "../presenters/profile.presenter"
 
-export class ProfileDto implements ProfileHttpOutput {
+export class ProfileDto {
   id: string
   activityLevel: ActivityLevel
   biologicalSex: BiologicalSex
@@ -11,8 +10,8 @@ export class ProfileDto implements ProfileHttpOutput {
   currentWeightInKg: number
   heightInCm: number
   targetWeightInKg: number | null
-  timezone: string
   unitSystem: UnitSystem
+  timezone: string
   language: string
   locale: string
 }
