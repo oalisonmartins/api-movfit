@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common"
 import { JwtService, TokenExpiredError } from "@nestjs/jwt"
-import { ExpiredJsonWebTokenError } from "src/application/errors/expired-json-web-token.error"
-import { InvalidJsonWebTokenError } from "src/application/errors/invalid-json-web-token.error"
+import { ExpiredJwtError } from "src/application/errors/expired-jwt.error"
+import { InvalidJwtError } from "src/application/errors/invalid-jwt.error"
 import { TokenVerificator } from "src/modules/auth/domain/contracts/token-verificator.contract"
 
 import { Payload } from "../../types/payload.type"
@@ -18,10 +18,10 @@ export class JwtTokenVerificator extends TokenVerificator {
       return await this.jwtService.verifyAsync<Payload>(token)
     } catch (error) {
       if (error instanceof TokenExpiredError) {
-        throw new ExpiredJsonWebTokenError()
+        throw new ExpiredJwtError()
       }
 
-      throw new InvalidJsonWebTokenError()
+      throw new InvalidJwtError()
     }
   }
 }

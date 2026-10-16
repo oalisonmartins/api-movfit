@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common"
 import { PassportStrategy } from "@nestjs/passport"
 import { ExtractJwt, Strategy } from "passport-jwt"
-import { RevokedJsonWebTokenError } from "src/application/errors/revoked-json-web-token.error"
+import { RevokedJwtError } from "src/application/errors/revoked-jwt.error"
 import { UserNotFoundError } from "src/application/errors/user-not-found.error"
 import { TokenBlacklist } from "src/modules/auth/domain/contracts/token-blacklist.contract"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
@@ -14,10 +14,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     private readonly tokenBlacklist: TokenBlacklist,
   ) {
     super({
-      jwtFromRequest: ExtractJwt.fromExtractors([
-        ExtractJwt.fromAuthHeaderAsBearerToken(),
-        ExtractJwt.fromUrlQueryParameter("accessToken"),
-      ]),
+      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       secretOrKey: process.env.JWT_SECRET as string,
       issuer: process.env.JWT_TOKEN_ISSUER as string,
       audience: process.env.JWT_TOKEN_AUDIENCE as string,
@@ -29,7 +26,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     const isBlacklisted = await this.tokenBlacklist.has(payload.jti)
 
     if (isBlacklisted) {
-      throw new RevokedJsonWebTokenError()
+      throw new RevokedJwtError()
     }
 
     const user = await this.userRepository.findOneById(payload.sub)
