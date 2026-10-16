@@ -40,7 +40,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
   }
 
   private getErrorType(status: number) {
-    return ERROR_TYPES_BY_STATUS[status] ?? "Error"
+    return ERROR_TYPES_BY_STATUS[status] ?? "UNKNOWN_ERROR"
   }
 
   private resolveAppError(exception: AppError): ResolvedError {
