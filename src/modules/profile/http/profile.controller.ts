@@ -1,4 +1,4 @@
-import { Body, Controller, HttpCode, HttpStatus, Patch, Post } from "@nestjs/common"
+import { Body, Controller, Get, Patch, Post } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler/dist"
 
@@ -7,17 +7,26 @@ import { CreateProfileUseCase } from "src/modules/profile/application/use-cases/
 import { UpdateProfileUseCase } from "src/modules/profile/application/use-cases/update-profile.use-case"
 import { CreateProfileRequestDto, CreateProfileResponseDto } from "src/modules/profile/http/dtos/create-profile.dto"
 import { UpdateProfileRequestDto, UpdateProfileResponseDto } from "src/modules/profile/http/dtos/update-profile.dto"
+import { GetProfileUseCase } from "../application/use-cases/get-profile.use-case"
+import { GetProfileResponseDto } from "./dtos/get-profile.dto"
 
 @Controller()
 export class ProfileController {
   constructor(
+    private readonly getProfileUseCase: GetProfileUseCase,
     private readonly createProfileUseCase: CreateProfileUseCase,
     private readonly updateProfileUseCase: UpdateProfileUseCase,
   ) {}
 
+  @Throttle({ heavy: { ttl: 60000, limit: 5 } })
+  @ApiOkResponse({ type: GetProfileResponseDto })
+  @Get("profiles/me")
+  getProfile() {
+    return this.getProfileUseCase.execute()
+  }
+
   @SkipOnboarding()
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
-  @HttpCode(HttpStatus.CREATED)
   @ApiCreatedResponse({ type: CreateProfileResponseDto })
   @Post("profiles")
   createProfile(@Body() createProfileDto: CreateProfileRequestDto) {
@@ -26,7 +35,7 @@ export class ProfileController {
 
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
   @ApiOkResponse({ type: UpdateProfileResponseDto })
-  @Patch("me/profile")
+  @Patch("profiles/me")
   updateProfile(@Body() updateProfileDto: UpdateProfileRequestDto) {
     return this.updateProfileUseCase.execute(updateProfileDto)
   }
