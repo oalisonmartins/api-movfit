@@ -63,9 +63,8 @@ Swagger UI disponível em `/docs` quando o servidor está rodando (porta 4949).
 - **SEMPRE** use [Conventional Commits](https://www.conventionalcommits.org/) para mensagens de commit. Exemplo: `feat: add start workout session endpoint`, `fix: workout plan validation`, `docs: update architecture rules`.
 - **NUNCA** use body (descrição longa) em commits. Apenas a subject line (máximo 72 caracteres). Se necessário descrever mais, crie um PR com descrição detalhada.
 - **SEMPRE** faça commits atômicos — cada commit deve conter uma mudança lógica única e completa (ex: um módulo, um use case, testes, ou uma integração específica).
+  - Salvo casos muito específicos, no qual um commit depende de outro ou em refatorações muito grandes.
 - **NUNCA** faça commit sem a permissão explícita do usuário. Sempre aguarde o usuário pedir para commitar.
-- **SEMPRE** crie uma nova branch para desenvolver novas funcionalidaes que forem solicitadas. **SOMENTE** funcionalidades correlatas/dependentes entre si devem ser desenvolvidas na mesma branch.
-- Ao final de cada funcionalidade desenvolvida **AO SER TUDO APROVADO** escreva um pull request descrevendo de forma bem objetiva e resumida o que foi desenvolvido.
 
 ## Use Cases
 
