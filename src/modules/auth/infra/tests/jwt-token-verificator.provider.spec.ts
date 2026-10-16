@@ -1,6 +1,6 @@
 import { JsonWebTokenError, TokenExpiredError } from "@nestjs/jwt"
-import { ExpiredJsonWebTokenError } from "src/application/errors/expired-json-web-token.error"
-import { InvalidJsonWebTokenError } from "src/application/errors/invalid-json-web-token.error"
+import { ExpiredJwtError } from "src/application/errors/expired-jwt.error"
+import { InvalidJwtError } from "src/application/errors/invalid-jwt.error"
 import { JwtTokenVerificator } from "../providers/jwt-token-verificator.provider"
 
 const makeSut = (verifyAsync: jest.Mock) => new JwtTokenVerificator({ verifyAsync } as any)
@@ -13,15 +13,15 @@ describe("JwtTokenVerificator", () => {
     await expect(sut.verify("token")).resolves.toEqual(payload)
   })
 
-  it("maps an expired token to ExpiredJsonWebTokenError", async () => {
+  it("maps an expired token to ExpiredJwtError", async () => {
     const sut = makeSut(jest.fn().mockRejectedValue(new TokenExpiredError("jwt expired", new Date())))
 
-    await expect(sut.verify("token")).rejects.toBeInstanceOf(ExpiredJsonWebTokenError)
+    await expect(sut.verify("token")).rejects.toBeInstanceOf(ExpiredJwtError)
   })
 
-  it("maps any other verification failure to InvalidJsonWebTokenError", async () => {
+  it("maps any other verification failure to InvalidJwtError", async () => {
     const sut = makeSut(jest.fn().mockRejectedValue(new JsonWebTokenError("invalid signature")))
 
-    await expect(sut.verify("token")).rejects.toBeInstanceOf(InvalidJsonWebTokenError)
+    await expect(sut.verify("token")).rejects.toBeInstanceOf(InvalidJwtError)
   })
 })

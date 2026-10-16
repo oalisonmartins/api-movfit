@@ -2,8 +2,8 @@ import { ExecutionContext, Injectable } from "@nestjs/common"
 import { Reflector } from "@nestjs/core"
 import { JsonWebTokenError, TokenExpiredError } from "@nestjs/jwt"
 import { AuthGuard } from "@nestjs/passport"
-import { ExpiredJsonWebTokenError } from "src/application/errors/expired-json-web-token.error"
-import { InvalidJsonWebTokenError } from "src/application/errors/invalid-json-web-token.error"
+import { ExpiredJwtError } from "src/application/errors/expired-jwt.error"
+import { InvalidJwtError } from "src/application/errors/invalid-jwt.error"
 import { UnauthenticatedUserError } from "src/application/errors/unauthenticated-user.error"
 import { IS_PUBLIC_KEY } from "src/modules/auth/http/decorators/is-public.decorator"
 import type { AuthUser } from "src/modules/auth/types/auth-user.type"
@@ -49,11 +49,11 @@ export class JwtAuthGuard extends AuthGuard("jwt") {
   ): TUser {
     if (err || !user) {
       if (info instanceof TokenExpiredError) {
-        throw new ExpiredJsonWebTokenError()
+        throw new ExpiredJwtError()
       }
 
       if (info instanceof JsonWebTokenError) {
-        throw new InvalidJsonWebTokenError()
+        throw new InvalidJwtError()
       }
 
       throw new UnauthenticatedUserError()
