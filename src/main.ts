@@ -40,6 +40,6 @@ async function bootstrap() {
   SwaggerModule.setup("docs", app, documentFactory)
 
   await app.register(helmet)
-  await app.listen(Number(process.env.PORT))
+  await app.listen(Number(process.env.PORT), "0.0.0.0")
 }
 bootstrap()
