@@ -19,7 +19,7 @@ export class NutritionEntryController {
   @RequireLanguage()
   @UseInterceptors(RequireTimezoneInterceptor, RequireLanguageInterceptor)
   @HttpCode(HttpStatus.CREATED)
-  @Post("me/nutrition-entries")
+  @Post("nutrition-entries/me")
   addNutritionEntry(@Body() addNutritionEntryRequestDto: AddNutritionEntryRequestDto) {
     return this.addNutritionEntryUseCase.execute(addNutritionEntryRequestDto)
   }
@@ -27,7 +27,7 @@ export class NutritionEntryController {
   @RequireLanguage()
   @UseInterceptors(RequireLanguageInterceptor)
   @HttpCode(HttpStatus.OK)
-  @Get("me/nutrition-entries")
+  @Get("nutrition-entries/me")
   getNutritionEntries(@Query() getNutritionEntriesRequestDto: GetNutritionEntriesRequestDto) {
     return this.getNutritionEntriesUseCase.execute({
       from: getNutritionEntriesRequestDto.from,
