@@ -24,7 +24,7 @@ export class DietController {
   ) {}
 
   @ApiOkResponse({ type: GetDietsResponseDto })
-  @Get("me/diets")
+  @Get("diets/me")
   getDiets(@Query() getDietsRequestDto: GetDietsQueryDto) {
     return this.getDietsUseCase.execute({
       isActive: getDietsRequestDto.isActive,
@@ -34,7 +34,7 @@ export class DietController {
   @ApiOkResponse({ type: GetActiveDietResponseDto })
   @RequireLanguage()
   @UseInterceptors(RequireLanguageInterceptor)
-  @Get("me/diets/active")
+  @Get("diets/me/active")
   getActiveDiet() {
     return this.getActiveDietUseCase.execute()
   }
@@ -50,7 +50,7 @@ export class DietController {
   }
 
   @ApiOkResponse({ type: DeleteDietResponseDto })
-  @Delete("me/diets")
+  @Delete("diets/me")
   deleteDiet(@Query() deleteDietRequestDto: DeleteDietRequestDto) {
     return this.deleteDietUseCase.execute({
       dietId: deleteDietRequestDto.dietId,
@@ -58,7 +58,7 @@ export class DietController {
   }
 
   @ApiCreatedResponse({ type: DeactiveDietResponseDto })
-  @Patch("me/diets")
+  @Patch("diets/me")
   deactiveDiet() {
     return this.deactiveDietUseCase.execute()
   }

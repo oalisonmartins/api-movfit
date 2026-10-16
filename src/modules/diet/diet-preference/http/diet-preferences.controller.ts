@@ -36,14 +36,14 @@ export class DietPreferencesController {
   }
 
   @ApiOkResponse({ type: GetDietPreferenceResponseDto })
-  @Get("me/diet-preference")
+  @Get("diet-preferences/me")
   getDietPreference() {
     return this.getDietPreferenceUseCase.execute()
   }
 
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
   @ApiCreatedResponse({ type: UpdateDietPreferenceResponseDto })
-  @Patch("me/diet-preference")
+  @Patch("diet-preferences/me")
   updateDietsPreference(@Body() updateDietPreferenceDto: UpdateDietPreferenceRequestDto) {
     return this.updateDietPreferenceUseCase.execute({
       dietType: updateDietPreferenceDto.dietType,
