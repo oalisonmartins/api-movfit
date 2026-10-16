@@ -3,21 +3,18 @@ import { HydrationLogService } from "src/modules/hydration/hydration-log/applica
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { HydrationEntry } from "../../domain/entities/hydration-entry.entity"
 import { HydrationEntryRepository } from "../../domain/repositories/hydration-entry.repository"
-import { HydrationEntriesHistoryPresenter } from "../../http/presenters/hydration-entries-history.presenter"
-import {
-  GetHydrationEntriesHistoryInput,
-  GetHydrationEntriesHistoryOutput,
-} from "../types/get-hydration-entries-history.type"
+import { HydrationEntriesPresenter } from "../../http/presenters/hydration-entries.presenter"
+import { GetHydrationEntriesInput, GetHydrationEntriesOutput } from "../types/get-hydration-entries.type"
 
 @Injectable()
-export class GetHydrationEntriesHistoryUseCase {
+export class GetHydrationEntriesUseCase {
   constructor(
     private readonly hydrationEntryRepository: HydrationEntryRepository,
     private readonly hydrationLogService: HydrationLogService,
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(input: GetHydrationEntriesHistoryInput): Promise<GetHydrationEntriesHistoryOutput> {
+  async execute(input: GetHydrationEntriesInput): Promise<GetHydrationEntriesOutput> {
     const userId = this.requestContext.getUserId()
 
     const today = new Date()
@@ -51,7 +48,7 @@ export class GetHydrationEntriesHistoryUseCase {
     }
 
     return {
-      hydrationEntries: HydrationEntriesHistoryPresenter.toHttp({
+      hydrationEntries: HydrationEntriesPresenter.toHttp({
         hydrationEntries: hydrationEntriesMap,
       }),
     }

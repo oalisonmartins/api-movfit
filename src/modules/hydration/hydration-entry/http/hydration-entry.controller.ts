@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Patch, Post, Query, UseInterceptors } from "@nestjs/common"
+import { Body, Controller, Delete, Get, Patch, Post, Query, UseInterceptors } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
 import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
 import { RequireTimezoneInterceptor } from "src/http/interceptors/require-timezone.interceptor"
@@ -7,26 +7,26 @@ import {
   CreateHydrationEntryRequestDto,
   CreateHydrationEntryResponseDto,
 } from "src/modules/hydration/hydration-entry/http/dtos/create-hydration-entry.dto"
-import { GetHydrationEntriesHistoryUseCase } from "../application/use-cases/get-hydration-entries-history.use-case"
+import { DeleteHydrationEntryUseCase } from "../application/use-cases/delete-hydration-entry.use-case"
+import { GetHydrationEntriesUseCase } from "../application/use-cases/get-hydration-entries.use-case"
 import { UpdateHydrationEntryUseCase } from "../application/use-cases/update-hydration-entry.use-case"
-import {
-  GetHydrationEntriesHistoryRequestDto,
-  GetHydrationEntriesHistoryResponseDto,
-} from "./dtos/get-hydration-entries-history.dto"
-import { UpdateHydrationEntryParamsDto, UpdateHydrationEntryRequestDto } from "./dtos/update-hydration-entry.dto"
+import { DeleteHydrationEntryQueryDto } from "./dtos/delete-hydration-entry.dto"
+import { GetHydrationEntriesRequestDto, GetHydrationEntriesResponseDto } from "./dtos/get-hydration-entries.dto"
+import { UpdateHydrationEntryRequestDto } from "./dtos/update-hydration-entry.dto"
 
 @Controller()
 export class HydrationEntryController {
   constructor(
     private readonly createHydrationEntryUseCase: CreateHydrationEntryUseCase,
+    private readonly deleteHydrationEntryUseCase: DeleteHydrationEntryUseCase,
     private readonly updateHydrationEntryUseCase: UpdateHydrationEntryUseCase,
-    private readonly getHydrationEntriesHistoryUseCase: GetHydrationEntriesHistoryUseCase,
+    private readonly getHydrationEntriesUseCase: GetHydrationEntriesUseCase,
   ) {}
 
   @ApiCreatedResponse({ type: CreateHydrationEntryResponseDto })
   @RequireTimezone()
   @UseInterceptors(RequireTimezoneInterceptor)
-  @Post("me/hydration-entries")
+  @Post("hydration-entries/me")
   createHydrationEntry(@Body() createHydrationEntryRequestDto: CreateHydrationEntryRequestDto) {
     return this.createHydrationEntryUseCase.execute({
       amountInMl: createHydrationEntryRequestDto.amountInMl,
@@ -34,28 +34,23 @@ export class HydrationEntryController {
     })
   }
 
-  @ApiCreatedResponse({})
-  @RequireTimezone()
-  @UseInterceptors(RequireTimezoneInterceptor)
-  @Patch("me/hydration-entries/:hydrationLogId/:hydrationEntryId")
-  updateHydrationEntry(
-    @Body() updateHydrationEntryRequestDto: UpdateHydrationEntryRequestDto,
-    @Param() updateHydrationEntryParamsDto: UpdateHydrationEntryParamsDto,
-  ) {
-    return this.updateHydrationEntryUseCase.execute({
-      hydrationEntryId: updateHydrationEntryParamsDto.hydrationEntryId,
-      hydrationLogId: updateHydrationEntryParamsDto.hydrationLogId,
-      amountInMl: updateHydrationEntryRequestDto.amountInMl,
-      consumedAt: updateHydrationEntryRequestDto.consumedAt,
-    })
+  @ApiOkResponse({})
+  @Delete("hydration-entries/me")
+  deleteHydrationEntry(@Query() deleteHydrationEntryDto: DeleteHydrationEntryQueryDto) {
+    return this.deleteHydrationEntryUseCase.execute(deleteHydrationEntryDto)
   }
 
-  @ApiOkResponse({ type: GetHydrationEntriesHistoryResponseDto })
-  @Get("me/hydration-entries/recent")
-  getHydrationEntriesHistory(@Query() getHydrationEntriesHistoryRequestDto: GetHydrationEntriesHistoryRequestDto) {
-    return this.getHydrationEntriesHistoryUseCase.execute({
-      from: getHydrationEntriesHistoryRequestDto.from,
-      to: getHydrationEntriesHistoryRequestDto.to,
-    })
+  @RequireTimezone()
+  @UseInterceptors(RequireTimezoneInterceptor)
+  @ApiOkResponse({})
+  @Patch("hydration-entries/me")
+  updateHydrationEntry(@Body() updateHydrationEntryDto: UpdateHydrationEntryRequestDto) {
+    return this.updateHydrationEntryUseCase.execute(updateHydrationEntryDto)
+  }
+
+  @ApiOkResponse({ type: GetHydrationEntriesResponseDto })
+  @Get("hydration-entries/me")
+  getHydrationEntries(@Query() getHydrationEntriesDto: GetHydrationEntriesRequestDto) {
+    return this.getHydrationEntriesUseCase.execute(getHydrationEntriesDto)
   }
 }
