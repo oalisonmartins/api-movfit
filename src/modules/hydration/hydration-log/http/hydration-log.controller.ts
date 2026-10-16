@@ -1,51 +1,41 @@
-import { Controller, Get, Query } from "@nestjs/common"
+import { Controller, Get, Param, Query } from "@nestjs/common"
 import { ApiOkResponse } from "@nestjs/swagger"
 import { GetHydrationLogUseCase } from "src/modules/hydration/hydration-log/application/use-cases/get-hydration-log.use-case"
-import { GetHydrationLogsHistoryUseCase } from "src/modules/hydration/hydration-log/application/use-cases/get-hydration-logs-history.use-case"
+import { GetHydrationLogsUseCase } from "src/modules/hydration/hydration-log/application/use-cases/get-hydration-logs.use-case"
 import {
-  GetHydrationLogRequestDto,
+  GetHydrationLogParamDto,
   GetHydrationLogResponseDto,
 } from "src/modules/hydration/hydration-log/http/dtos/get-hydration-log.dto"
 import {
-  GetHydrationLogsHistoryRequestDto,
-  GetHydrationLogsHistoryResponseDto,
-} from "src/modules/hydration/hydration-log/http/dtos/get-hydration-logs-history.dto"
-import { GetHydrationLogProgressUseCase } from "../application/use-cases/get-hydration-log-progress.use-case"
-import {
-  GetHydrationLogProgressRequestDto,
-  GetHydrationLogProgressResponseDto,
-} from "./dtos/get-hydration-log-progress.dto"
+  GetHydrationLogsRequestDto,
+  GetHydrationLogsResponseDto,
+} from "src/modules/hydration/hydration-log/http/dtos/get-hydration-logs.dto"
+import { GetHydrationProgressUseCase } from "../application/use-cases/get-hydration-progress.use-case"
+import { GetHydrationProgressRequestDto, GetHydrationProgressResponseDto } from "./dtos/get-hydration-progress.dto"
 
 @Controller()
 export class HydrationLogController {
   constructor(
     private readonly getHydrationLogUseCase: GetHydrationLogUseCase,
-    private readonly getHydrationLogsHistoryUseCase: GetHydrationLogsHistoryUseCase,
-    private readonly getHydrationLogProgressUseCase: GetHydrationLogProgressUseCase,
+    private readonly getHydrationLogsUseCase: GetHydrationLogsUseCase,
+    private readonly getHydrationProgressUseCase: GetHydrationProgressUseCase,
   ) {}
 
   @ApiOkResponse({ type: GetHydrationLogResponseDto })
-  @Get("me/hydration-log")
-  getHydrationLog(@Query() getHydrationLogRequestDto: GetHydrationLogRequestDto) {
-    return this.getHydrationLogUseCase.execute({
-      date: getHydrationLogRequestDto.date,
-    })
+  @Get("hydration-logs/me/:date")
+  getHydrationLog(@Param() getHydrationLogDto: GetHydrationLogParamDto) {
+    return this.getHydrationLogUseCase.execute(getHydrationLogDto)
   }
 
-  @ApiOkResponse({ type: GetHydrationLogProgressResponseDto })
-  @Get("me/hydration-log/progress")
-  getHydrationLogProgress(@Query() getHydrationLogProgressRequestDto: GetHydrationLogProgressRequestDto) {
-    return this.getHydrationLogProgressUseCase.execute({
-      date: getHydrationLogProgressRequestDto.date,
-    })
+  @ApiOkResponse({ type: GetHydrationProgressResponseDto })
+  @Get("hydration-logs/me/progress")
+  getHydrationProgress(@Query() getHydrationProgressDto: GetHydrationProgressRequestDto) {
+    return this.getHydrationProgressUseCase.execute(getHydrationProgressDto)
   }
 
-  @ApiOkResponse({ type: GetHydrationLogsHistoryResponseDto })
-  @Get("me/hydration-logs/recent")
-  getHydrationLogsHistory(@Query() getHydrationLogsHistoryRequestDto: GetHydrationLogsHistoryRequestDto) {
-    return this.getHydrationLogsHistoryUseCase.execute({
-      from: getHydrationLogsHistoryRequestDto.from,
-      to: getHydrationLogsHistoryRequestDto.to,
-    })
+  @ApiOkResponse({ type: GetHydrationLogsResponseDto })
+  @Get("hydration-logs/me")
+  getHydrationLogs(@Query() getHydrationLogsDto: GetHydrationLogsRequestDto) {
+    return this.getHydrationLogsUseCase.execute(getHydrationLogsDto)
   }
 }

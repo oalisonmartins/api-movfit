@@ -1,15 +1,14 @@
 import { Type } from "class-transformer"
 import { IsDate, IsOptional } from "class-validator"
-import { HydrationLogProgressHttpOutput } from "../presenters/hydration-log-progress.presenter"
 
-export class GetHydrationLogProgressRequestDto {
+export class GetHydrationProgressRequestDto {
   @IsOptional()
   @IsDate()
   @Type(() => Date)
   date?: Date
 }
 
-export class GetHydrationLogProgressResponseDto implements HydrationLogProgressHttpOutput {
+export class GetHydrationProgressResponseDto {
   id: string
   date: Date
   targetConsumptionInMl: number

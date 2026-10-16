@@ -1,17 +1,20 @@
 import { Injectable } from "@nestjs/common"
 import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import { HydrationLogProgressPresenter } from "../../http/presenters/hydration-log-progress.presenter"
-import { GetHydrationLogProgressInput, GetHydrationLogProgressOutput } from "../types/get-hydration-log-progress.type"
+import {
+  HydrationProgressHttpOutput,
+  HydrationProgressPresenter,
+} from "../../http/presenters/hydration-progress.presenter"
+import { GetHydrationLogProgressInput } from "../types/get-hydration-log-progress.type"
 
 @Injectable()
-export class GetHydrationLogProgressUseCase {
+export class GetHydrationProgressUseCase {
   constructor(
     private readonly requestContext: RequestContextService,
     private readonly hydrationLog: HydrationLogService,
   ) {}
 
-  async execute(input: GetHydrationLogProgressInput): Promise<GetHydrationLogProgressOutput> {
+  async execute(input: GetHydrationLogProgressInput): Promise<HydrationProgressHttpOutput> {
     const userId = this.requestContext.getUserId()
 
     const queryDate = input.date ?? new Date()
@@ -22,10 +25,8 @@ export class GetHydrationLogProgressUseCase {
       date: queryDate,
     })
 
-    return {
-      hydrationLog: HydrationLogProgressPresenter.toHttp({
-        hydrationLog,
-      }),
-    }
+    return HydrationProgressPresenter.toHttp({
+      hydrationLog,
+    })
   }
 }
