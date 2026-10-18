@@ -1,7 +1,7 @@
 export interface NutritionEntry {
   id: string
   userId: string
-  dietId: string
+  dietId: string | null
   totalSugarsInGrams: number | null
   amountInGrams: number
   consumedAt: Date
@@ -12,7 +12,7 @@ export interface NutritionEntry {
   fibersInGrams: number | null
   addedSugarsInGrams: number | null
   foodId: string
-  mealId: string
+  mealId: string | null
 }
 
 export interface NutritionEntryWithFood extends NutritionEntry {
