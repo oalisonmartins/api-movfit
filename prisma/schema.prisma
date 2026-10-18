@@ -241,13 +241,13 @@ model NutritionEntry {
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   foodId String @map("food_id")
-  food   Food   @relation(fields: [foodId], references: [id], onDelete: Cascade)
+  food   Food   @relation(fields: [foodId], references: [id], onDelete: NoAction)
 
-  dietId String @map("diet_id")
-  diet   Diet   @relation(fields: [dietId], references: [id], onDelete: Cascade)
+  dietId String? @map("diet_id")
+  diet   Diet?   @relation(fields: [dietId], references: [id], onDelete: SetNull)
 
-  mealId String @map("meal_id")
-  meal   Meal   @relation(fields: [mealId], references: [id], onDelete: Cascade)
+  mealId String? @map("meal_id")
+  meal   Meal?   @relation(fields: [mealId], references: [id], onDelete: SetNull)
 
   @@index([userId, dietId])
   @@index([mealId, foodId])
@@ -297,7 +297,7 @@ model Diet {
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   macroTargetId String      @map("macro_target_id")
-  macroTarget   MacroTarget @relation(fields: [macroTargetId], references: [id], onDelete: Cascade)
+  macroTarget   MacroTarget @relation(fields: [macroTargetId], references: [id], onDelete: NoAction)
 
   @@index([userId, isActive])
   @@index([macroTargetId])
