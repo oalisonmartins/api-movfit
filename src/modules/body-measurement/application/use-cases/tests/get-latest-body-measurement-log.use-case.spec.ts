@@ -11,7 +11,7 @@ describe("GetLatestBodyMeasurementLogUseCase", () => {
         bodyMeasurementEntries: [
           {
             id: "body-measurement-entry-1",
-            muscle: "QUADRICEPS",
+            site: "QUADRICEPS",
             valueInCm: 60,
             userId: "user-1",
             bodyMeasurementLogId: "body-measurement-log-1",
@@ -30,7 +30,7 @@ describe("GetLatestBodyMeasurementLogUseCase", () => {
 
     expect(bodyMeasurementLogRepository.findLatestByUserId).toHaveBeenCalledWith({ userId: "user-1" })
     expect(result.bodyMeasurementLog.measurements).toEqual([
-      { id: "body-measurement-entry-1", muscle: "QUADRICEPS", valueInCm: 60 },
+      { id: "body-measurement-entry-1", site: "QUADRICEPS", valueInCm: 60 },
     ])
   })
 

@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common"
-import type { EmphasizedMuscle } from "src/modules/workout/workout-preference/domain/enums/emphasized-muscle.enum"
+import type { BodyMeasurementSite } from "src/modules/body-measurement/domain/enums/body-measurement-site.enum"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { calculateEvolution } from "src/shared/utils/evolution-calculator.util"
 import { BodyMeasurementLog } from "../../domain/entities/body-measurement-log.entity"
@@ -8,8 +8,8 @@ import { BodyMeasurementEvolutionPresenter } from "../../http/presenters/body-me
 import {
   GetBodyMeasurementEvolutionInput,
   GetBodyMeasurementEvolutionOutput,
-  MuscleEvolution,
-  MuscleMeasurementRecord,
+  SiteEvolution,
+  SiteMeasurementRecord,
 } from "../types/get-body-measurement-evolution.type"
 
 @Injectable()
@@ -24,18 +24,18 @@ export class GetBodyMeasurementEvolutionUseCase {
 
     const bodyMeasurementLogs = await this.bodyMeasurementLogRepository.findManyByUserId({
       userId,
-      muscles: input.muscles,
+      sites: input.sites,
       range: {
         from: input.from,
         to: input.to,
       },
     })
 
-    const historyByMuscle = this.groupHistoryByMuscle(bodyMeasurementLogs)
+    const historyBySite = this.groupHistoryBySite(bodyMeasurementLogs)
 
-    const muscleEvolutions = [...historyByMuscle.entries()].map(
-      ([muscle, history]): MuscleEvolution => ({
-        muscle,
+    const siteEvolutions = [...historyBySite.entries()].map(
+      ([site, history]): SiteEvolution => ({
+        site,
         history,
         summary: calculateEvolution({
           initialValue: history[0].valueInCm,
@@ -45,16 +45,16 @@ export class GetBodyMeasurementEvolutionUseCase {
     )
 
     return {
-      bodyMeasurementEvolution: BodyMeasurementEvolutionPresenter.toHttp({ muscleEvolutions }),
+      bodyMeasurementEvolution: BodyMeasurementEvolutionPresenter.toHttp({ siteEvolutions }),
     }
   }
 
-  private groupHistoryByMuscle(
+  private groupHistoryBySite(
     bodyMeasurementLogs: BodyMeasurementLog[],
-  ): Map<EmphasizedMuscle, MuscleMeasurementRecord[]> {
-    return bodyMeasurementLogs.reduce((historyByMuscle, bodyMeasurementLog) => {
+  ): Map<BodyMeasurementSite, SiteMeasurementRecord[]> {
+    return bodyMeasurementLogs.reduce((historyBySite, bodyMeasurementLog) => {
       for (const entry of bodyMeasurementLog.bodyMeasurementEntries) {
-        const history = historyByMuscle.get(entry.muscle) ?? []
+        const history = historyBySite.get(entry.site) ?? []
 
         history.push({
           id: entry.id,
@@ -62,10 +62,10 @@ export class GetBodyMeasurementEvolutionUseCase {
           valueInCm: entry.valueInCm,
         })
 
-        historyByMuscle.set(entry.muscle, history)
+        historyBySite.set(entry.site, history)
       }
 
-      return historyByMuscle
-    }, new Map<EmphasizedMuscle, MuscleMeasurementRecord[]>())
+      return historyBySite
+    }, new Map<BodyMeasurementSite, SiteMeasurementRecord[]>())
   }
 }

@@ -1,9 +1,9 @@
 import { Type } from "class-transformer"
 import { ArrayMaxSize, IsArray, IsDate, IsEnum, IsNumber, IsOptional, Max, Min, ValidateNested } from "class-validator"
 import {
-  EMPHASIZED_MUSCLES,
-  type EmphasizedMuscle,
-} from "src/modules/workout/workout-preference/domain/enums/emphasized-muscle.enum"
+  BODY_MEASUREMENT_SITES,
+  type BodyMeasurementSite,
+} from "src/modules/body-measurement/domain/enums/body-measurement-site.enum"
 import type {
   BodyMeasurementInput,
   CreateBodyMeasurementLogInput,
@@ -15,8 +15,8 @@ const MIN_MEASUREMENT_IN_CM = 1 as const
 const MAX_MEASUREMENT_IN_CM = 300 as const
 
 export class BodyMeasurementRequestDto implements BodyMeasurementInput {
-  @IsEnum(EMPHASIZED_MUSCLES)
-  muscle: EmphasizedMuscle
+  @IsEnum(BODY_MEASUREMENT_SITES)
+  site: BodyMeasurementSite
 
   @IsNumber({ maxDecimalPlaces: 2 })
   @Type(() => Number)
@@ -33,7 +33,7 @@ export class CreateBodyMeasurementLogRequestDto implements CreateBodyMeasurement
 
   @IsOptional()
   @IsArray()
-  @ArrayMaxSize(EMPHASIZED_MUSCLES.length)
+  @ArrayMaxSize(BODY_MEASUREMENT_SITES.length)
   @ValidateNested({ each: true })
   @Type(() => BodyMeasurementRequestDto)
   measurements?: BodyMeasurementRequestDto[]

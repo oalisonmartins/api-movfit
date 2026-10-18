@@ -1,10 +1,10 @@
-import type { EmphasizedMuscle } from "src/modules/workout/workout-preference/domain/enums/emphasized-muscle.enum"
+import type { BodyMeasurementSite } from "src/modules/body-measurement/domain/enums/body-measurement-site.enum"
 import { BodyMeasurementEntryHttpOutput } from "../presenters/body-measurement-entry.presenter"
 import { BodyMeasurementLogHttpOutput } from "../presenters/body-measurement-log.presenter"
 
 export class BodyMeasurementDto implements BodyMeasurementEntryHttpOutput {
   id: string
-  muscle: EmphasizedMuscle
+  site: BodyMeasurementSite
   valueInCm: number
 }
 

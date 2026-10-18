@@ -36,7 +36,7 @@ const makeInput = (overrides: Partial<CompleteOnboardingSetupInput> = {}): Compl
   },
   bodyMeasurement: {
     date: new Date("2026-01-16T15:45:00.000Z"),
-    measurements: [{ muscle: "CHEST", valueInCm: 104.5 }],
+    measurements: [{ site: "CHEST", valueInCm: 104.5 }],
   },
   ...overrides,
 })
@@ -96,7 +96,7 @@ const makeBodyMeasurementLog = () => ({
   bodyMeasurementEntries: [
     {
       id: "entry-1",
-      muscle: "CHEST",
+      site: "CHEST",
       valueInCm: 104.5,
       userId: USER_ID,
       bodyMeasurementLogId: "body-measurement-log-1",
@@ -169,7 +169,7 @@ describe("CompleteOnboardingSetupUseCase", () => {
     expect(bodyMeasurementLogRepository.upsert).toHaveBeenCalledWith({
       userId: USER_ID,
       date: new Date("2026-01-16T00:00:00.000Z"),
-      measurements: [{ muscle: "CHEST", valueInCm: 104.5 }],
+      measurements: [{ site: "CHEST", valueInCm: 104.5 }],
     })
     expect(weightLogRepository.create).toHaveBeenCalledWith({
       userId: USER_ID,
@@ -240,8 +240,8 @@ describe("CompleteOnboardingSetupUseCase", () => {
     const input = makeInput({
       bodyMeasurement: {
         measurements: [
-          { muscle: "CHEST", valueInCm: 104 },
-          { muscle: "CHEST", valueInCm: 105 },
+          { site: "CHEST", valueInCm: 104 },
+          { site: "CHEST", valueInCm: 105 },
         ],
       },
     })

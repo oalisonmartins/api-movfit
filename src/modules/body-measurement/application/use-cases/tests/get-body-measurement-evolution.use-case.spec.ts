@@ -1,8 +1,8 @@
 import { GetBodyMeasurementEvolutionUseCase } from "../get-body-measurement-evolution.use-case"
 
-const makeEntry = (id: string, muscle: string, valueInCm: number, bodyMeasurementLogId: string) => ({
+const makeEntry = (id: string, site: string, valueInCm: number, bodyMeasurementLogId: string) => ({
   id,
-  muscle,
+  site,
   valueInCm,
   userId: "user-1",
   bodyMeasurementLogId,
@@ -11,7 +11,7 @@ const makeEntry = (id: string, muscle: string, valueInCm: number, bodyMeasuremen
 })
 
 describe("GetBodyMeasurementEvolutionUseCase", () => {
-  it("groups the measurement history by muscle with the evolution summary of each one", async () => {
+  it("groups the measurement history by site with the evolution summary of each one", async () => {
     const bodyMeasurementLogRepository = {
       findManyByUserId: jest.fn().mockResolvedValue([
         {
@@ -41,17 +41,17 @@ describe("GetBodyMeasurementEvolutionUseCase", () => {
     const from = new Date("2026-01-01T00:00:00.000Z")
     const to = new Date("2026-02-01T00:00:00.000Z")
 
-    const result = await useCase.execute({ muscles: ["BICEPS", "QUADRICEPS"], from, to })
+    const result = await useCase.execute({ sites: ["BICEPS", "QUADRICEPS"], from, to })
 
     expect(bodyMeasurementLogRepository.findManyByUserId).toHaveBeenCalledWith({
       userId: "user-1",
-      muscles: ["BICEPS", "QUADRICEPS"],
+      sites: ["BICEPS", "QUADRICEPS"],
       range: { from, to },
     })
-    expect(result.bodyMeasurementEvolution.totalMuscles).toBe(2)
-    expect(result.bodyMeasurementEvolution.muscles).toEqual([
+    expect(result.bodyMeasurementEvolution.totalSites).toBe(2)
+    expect(result.bodyMeasurementEvolution.sites).toEqual([
       {
-        muscle: "BICEPS",
+        site: "BICEPS",
         totalMeasurements: 2,
         summary: {
           initialValueInCm: 35,
@@ -65,7 +65,7 @@ describe("GetBodyMeasurementEvolutionUseCase", () => {
         ],
       },
       {
-        muscle: "QUADRICEPS",
+        site: "QUADRICEPS",
         totalMeasurements: 1,
         summary: {
           initialValueInCm: 58.5,
@@ -87,9 +87,9 @@ describe("GetBodyMeasurementEvolutionUseCase", () => {
 
     expect(bodyMeasurementLogRepository.findManyByUserId).toHaveBeenCalledWith({
       userId: "user-1",
-      muscles: undefined,
+      sites: undefined,
       range: { from: undefined, to: undefined },
     })
-    expect(result.bodyMeasurementEvolution).toEqual({ totalMuscles: 0, muscles: [] })
+    expect(result.bodyMeasurementEvolution).toEqual({ totalSites: 0, sites: [] })
   })
 })
