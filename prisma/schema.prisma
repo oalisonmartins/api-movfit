@@ -1,7 +1,8 @@
 generator client {
-  provider     = "prisma-client"
-  output       = "../generated/prisma"
-  moduleFormat = "cjs"
+  provider        = "prisma-client"
+  output          = "../generated/prisma"
+  moduleFormat    = "cjs"
+  previewFeatures = ["partialIndexes"]
 }
 
 datasource db {
@@ -121,6 +122,8 @@ model User {
 
   bodyMeasurementLogs    BodyMeasurementLog[]
   bodyMeasurementEntries BodyMeasurementEntry[]
+
+  workoutSetTypes WorkoutSetType[]
 
   @@unique([email])
   @@map("users")
@@ -503,6 +506,8 @@ model WorkoutExercise {
   workoutDayId String     @map("workout_day_id")
   workoutDay   WorkoutDay @relation(fields: [workoutDayId], references: [id], onDelete: Cascade)
 
+  performedSets WorkoutSet[]
+
   @@index([workoutDayId, order])
   @@map("workout_exercises")
 }
@@ -510,8 +515,10 @@ model WorkoutExercise {
 model WorkoutSession {
   id String @id @default(uuid())
 
-  startedAt   DateTime  @map("started_at") @db.Timestamptz()
+  startedAt   DateTime  @default(now()) @map("started_at") @db.Timestamptz()
   completedAt DateTime? @map("completed_at") @db.Timestamptz()
+
+  totalRestedTimeInSeconds Int @default(0) @map("total_rested_time_in_seconds")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
@@ -522,7 +529,60 @@ model WorkoutSession {
   userId String @map("user_id")
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  sets WorkoutSet[]
+
+  // No máximo uma sessão aberta (sem `completedAt`) por usuário.
+  @@unique([userId], where: raw("completed_at IS NULL"), map: "workout_sessions_user_id_open_key")
+  @@index([userId, workoutDayId, completedAt])
   @@map("workout_sessions")
+}
+
+model WorkoutSet {
+  id String @id @default(uuid())
+
+  order         Int
+  reps          Int
+  weightInKg    Float   @map("weight_in_kg")
+  repsInReserve Int?    @map("reps_in_reserve")
+  notes         String?
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
+
+  workoutSessionId String         @map("workout_session_id")
+  workoutSession   WorkoutSession @relation(fields: [workoutSessionId], references: [id], onDelete: Cascade)
+
+  workoutExerciseId String          @map("workout_exercise_id")
+  workoutExercise   WorkoutExercise @relation(fields: [workoutExerciseId], references: [id], onDelete: Cascade)
+
+  typeId String         @map("type_id")
+  type   WorkoutSetType @relation(fields: [typeId], references: [id], onDelete: NoAction)
+
+  @@unique([workoutSessionId, workoutExerciseId, order])
+  @@index([workoutExerciseId])
+  @@index([typeId])
+  @@map("workout_sets")
+}
+
+model WorkoutSetType {
+  id String @id @default(uuid())
+
+  name         String
+  isWorkingSet Boolean @default(false) @map("is_working_set")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
+
+  // null = tipo do sistema (seed); preenchido = tipo personalizado do usuário
+  userId String? @map("user_id")
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  sets WorkoutSet[]
+
+  // O unique composto não cobre os tipos do sistema (NULL ≠ NULL no PostgreSQL).
+  @@unique([name], where: raw("user_id IS NULL"), map: "workout_set_types_system_name_key")
+  @@unique([userId, name])
+  @@map("workout_set_types")
 }
 
 model HydrationLog {
