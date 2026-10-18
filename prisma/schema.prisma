@@ -342,7 +342,7 @@ model Meal {
 
   nutritionEntries NutritionEntry[]
   foods            MealFood[]
-  recipes          Recipe[]
+  recipes          MealRecipe[]
 
   @@unique([dietId, name])
   @@index([userId, dietId])
@@ -416,13 +416,26 @@ model Recipe {
   userId String @map("user_id")
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  ingredientFoods RecipeFood[]
+  meals           MealRecipe[]
+
+  @@index([userId])
+  @@map("recipes")
+}
+
+model MealRecipe {
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
+
   mealId String @map("meal_id")
   meal   Meal   @relation(fields: [mealId], references: [id], onDelete: Cascade)
 
-  ingredientFoods RecipeFood[]
+  recipeId String @map("recipe_id")
+  recipe   Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
 
-  @@index([userId, mealId])
-  @@map("recipes")
+  @@id([mealId, recipeId])
+  @@index([recipeId])
+  @@map("meal_recipes")
 }
 
 model WeightLog {
