@@ -167,7 +167,6 @@ model MacroTarget {
 
   diets Diet[]
 
-  @@index([userId])
   @@map("macro_targets")
 }
 
@@ -219,7 +218,6 @@ model NutritionLog {
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
 
   @@unique([userId, date])
-  @@index([userId, date])
   @@map("nutrition_logs")
 }
 
@@ -283,9 +281,9 @@ model Diet {
   totalProteinsInGrams      Float @default(0) @map("total_proteins_in_grams")
   totalCarbohydratesInGrams Float @default(0) @map("total_carbohydrates_in_grams")
   totalFatsInGrams          Float @default(0) @map("total_fats_in_grams")
-  totalFibersInGrams        Float? @default(0) @map("total_fibers_in_grams")
-  totalSugarsInGrams        Float? @default(0) @map("total_sugars_in_grams")
-  totalAddedSugarsInGrams   Float? @default(0) @map("total_added_sugars_in_grams")
+  totalFibersInGrams        Float @default(0) @map("total_fibers_in_grams")
+  totalSugarsInGrams        Float @default(0) @map("total_sugars_in_grams")
+  totalAddedSugarsInGrams   Float @default(0) @map("total_added_sugars_in_grams")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
@@ -315,6 +313,9 @@ model MealFood {
   fibersInGrams Float? @default(0) @map("fibers_in_grams")
   addedSugarsInGrams Float? @default(0) @map("added_sugars_in_grams")
   totalSugarsInGrams Float? @default(0) @map("total_sugars_in_grams")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
 
   mealId String @map("meal_id")
   meal   Meal   @relation(fields: [mealId], references: [id], onDelete: Cascade)
@@ -445,13 +446,17 @@ model WeightLog {
   weightInKg Float    @map("weight_in_kg")
   date       DateTime @db.Date
 
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
+
   userId String @map("user_id")
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, date])
-  @@index([userId, date])
   @@map("weight_logs")
 }
+
+// Treinos
 
 model WorkoutPreference {
   id String @id @default(uuid())
@@ -619,6 +624,8 @@ model WorkoutSetType {
   @@map("workout_set_types")
 }
 
+// Hidratação diária
+
 model HydrationLog {
   id String @id @default(uuid())
 
@@ -654,6 +661,8 @@ model HydrationEntry {
   @@map("hydration_entries")
 }
 
+// Medidas Corporais
+
 model BodyMeasurementLog {
   id String @id @default(uuid())
 
@@ -668,7 +677,6 @@ model BodyMeasurementLog {
   bodyMeasurementEntries BodyMeasurementEntry[]
 
   @@unique([userId, date])
-  @@index([userId, date])
   @@map("body_measurement_logs")
 }
 
@@ -688,6 +696,5 @@ model BodyMeasurementEntry {
   bodyMeasurementLog   BodyMeasurementLog @relation(fields: [bodyMeasurementLogId], references: [id], onDelete: Cascade)
 
   @@unique([bodyMeasurementLogId, site])
-  @@index([bodyMeasurementLogId])
   @@map("body_measurement_entries")
 }
