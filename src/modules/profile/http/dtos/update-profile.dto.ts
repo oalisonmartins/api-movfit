@@ -4,6 +4,7 @@ import { IsDate, IsEnum, IsInt, IsNumber, IsOptional, IsString, IsTimeZone } fro
 import { UpdateProfileInput, UpdateProfileOutput } from "src/modules/profile/application/types/update-profile.type"
 import { ACTIVITY_LEVELS, type ActivityLevel } from "src/modules/profile/domain/enums/activity-level.enum"
 import { BIOLOGICAL_SEXES, type BiologicalSex } from "src/modules/profile/domain/enums/biological-sex.enum"
+import { GOALS, type Goal } from "src/modules/profile/domain/enums/goal.enum"
 import { UNIT_SYSTEMS, type UnitSystem } from "src/modules/profile/domain/enums/unit-system.enum"
 import { ProfileDto } from "./profile.dto"
 
@@ -22,6 +23,10 @@ export class UpdateProfileRequestDto implements UpdateProfileInput {
   @IsNumber({ maxDecimalPlaces: 2 })
   @Type(() => Number)
   targetWeightInKg?: number
+
+  @IsOptional()
+  @IsEnum(GOALS)
+  goal?: Goal
 
   @IsOptional()
   @IsEnum(ACTIVITY_LEVELS)

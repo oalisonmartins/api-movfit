@@ -1,10 +1,10 @@
-import type { WorkoutGoal } from "src/modules/workout/workout-preference/domain/enums/workout-goal.enum"
+import type { Goal } from "src/modules/profile/domain/enums/goal.enum"
 
 import type { WeekDay } from "../../domain/enums/week-day.enum"
 
 export interface CreateWorkoutPlanInput {
   name: string
-  goal: WorkoutGoal
+  goal: Goal
   workoutDays: {
     name: string
     isRest: boolean
@@ -25,7 +25,7 @@ export interface CreateWorkoutPlanOutput {
   workoutPlan: {
     id: string
     name: string
-    goal: WorkoutGoal
+    goal: Goal
     createdAt: Date
     updatedAt: Date
     workoutDays: {

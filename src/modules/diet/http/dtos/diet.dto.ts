@@ -1,4 +1,4 @@
-import { DietGoal } from "../../domain/enums/diet-goal.enum"
+import { Goal } from "src/modules/profile/domain/enums/goal.enum"
 import { DietHttpOutput } from "../presenters/diet.presenter"
 
 class DietMacros {
@@ -14,7 +14,7 @@ class DietMacros {
 export class DietDto implements DietHttpOutput {
   id: string
   name: string | null
-  goal: DietGoal
+  goal: Goal
   isActive: boolean
   macros: DietMacros
 }

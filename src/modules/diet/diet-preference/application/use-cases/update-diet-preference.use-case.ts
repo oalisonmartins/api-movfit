@@ -27,8 +27,6 @@ export class UpdateDietPreferenceUseCase {
     const updatedDietPreference = await this.dietPreferenceRepository.update(userId, {
       allergies: input.allergies,
       dietType: input.dietType,
-      generationType: input.generationType,
-      goal: input.goal,
       mealsPerDay: input.mealsPerDay,
       restrictions: input.restrictions,
     })

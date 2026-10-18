@@ -9,6 +9,7 @@ const USER_ID = "user-1"
 
 const makeInput = (overrides: Partial<CompleteOnboardingSetupInput> = {}): CompleteOnboardingSetupInput => ({
   profile: {
+    goal: "LOSE_FAT",
     activityLevel: "MODERATELY_ACTIVE",
     biologicalSex: "MALE",
     birthDate: new Date("1995-05-10T00:00:00.000Z"),
@@ -21,15 +22,12 @@ const makeInput = (overrides: Partial<CompleteOnboardingSetupInput> = {}): Compl
     unitSystem: "METRIC",
   },
   dietPreference: {
-    goal: "CUTTING",
     dietType: "STANDARD",
-    generationType: "MANUAL",
     mealsPerDay: 4,
     allergies: [],
     restrictions: [],
   },
   workoutPreference: {
-    goal: "HYPERTROPHY",
     experienceLevel: "INTERMEDIATE",
     sessionsDuration: "MEDIUM",
     availableDaysPerWeek: 4,
@@ -46,6 +44,7 @@ const makeInput = (overrides: Partial<CompleteOnboardingSetupInput> = {}): Compl
 const makeProfile = () => ({
   id: "profile-1",
   userId: USER_ID,
+  goal: "LOSE_FAT",
   activityLevel: "MODERATELY_ACTIVE",
   biologicalSex: "MALE",
   unitSystem: "METRIC",
@@ -63,9 +62,7 @@ const makeProfile = () => ({
 const makeDietPreference = () => ({
   id: "diet-preference-1",
   userId: USER_ID,
-  goal: "CUTTING",
   dietType: "STANDARD",
-  generationType: "MANUAL",
   mealsPerDay: 4,
   allergies: [],
   restrictions: [],
@@ -76,7 +73,6 @@ const makeDietPreference = () => ({
 const makeWorkoutPreference = () => ({
   id: "workout-preference-1",
   userId: USER_ID,
-  goal: "HYPERTROPHY",
   experienceLevel: "INTERMEDIATE",
   sessionsDuration: "MEDIUM",
   availableDaysPerWeek: 4,

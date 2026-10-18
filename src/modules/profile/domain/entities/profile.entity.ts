@@ -1,11 +1,13 @@
 import { ActivityLevel } from "../enums/activity-level.enum"
 import { BiologicalSex } from "../enums/biological-sex.enum"
+import { Goal } from "../enums/goal.enum"
 import { UnitSystem } from "../enums/unit-system.enum"
 
 export class Profile {
   id: string
   userId: string
   birthDate: Date
+  goal: Goal
   activityLevel: ActivityLevel
   unitSystem: UnitSystem
   currentWeightInKg: number

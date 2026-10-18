@@ -4,10 +4,14 @@ import { IsDate, IsEnum, IsInt, IsNumber, IsOptional, IsString, IsTimeZone } fro
 import { CreateProfileInput, CreateProfileOutput } from "src/modules/profile/application/types/create-profile.type"
 import { ACTIVITY_LEVELS, type ActivityLevel } from "src/modules/profile/domain/enums/activity-level.enum"
 import { BIOLOGICAL_SEXES, type BiologicalSex } from "src/modules/profile/domain/enums/biological-sex.enum"
+import { GOALS, type Goal } from "src/modules/profile/domain/enums/goal.enum"
 import { UNIT_SYSTEMS, type UnitSystem } from "src/modules/profile/domain/enums/unit-system.enum"
 import { ProfileDto } from "./profile.dto"
 
 export class CreateProfileRequestDto implements CreateProfileInput {
+  @IsEnum(GOALS)
+  goal: Goal
+
   @IsEnum(ACTIVITY_LEVELS)
   activityLevel: ActivityLevel
 

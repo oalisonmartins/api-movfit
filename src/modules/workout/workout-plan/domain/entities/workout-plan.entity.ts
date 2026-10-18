@@ -1,4 +1,4 @@
-import type { WorkoutGoal } from "src/modules/workout/workout-preference/domain/enums/workout-goal.enum"
+import type { Goal } from "src/modules/profile/domain/enums/goal.enum"
 
 import type { WeekDay } from "../enums/week-day.enum"
 
@@ -6,7 +6,7 @@ export class WorkoutPlan {
   id: string
   userId: string
   name: string
-  goal: WorkoutGoal
+  goal: Goal
   isActive: boolean
   createdAt: Date
   updatedAt: Date

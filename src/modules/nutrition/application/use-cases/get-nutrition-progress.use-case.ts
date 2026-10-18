@@ -38,7 +38,6 @@ export class GetNutritionProgressUseCase {
     const { macroTarget } = await this.macroTargetService.getOrCalculate({
       userId,
       profile,
-      dietPreference,
       workoutPreference,
     })
 

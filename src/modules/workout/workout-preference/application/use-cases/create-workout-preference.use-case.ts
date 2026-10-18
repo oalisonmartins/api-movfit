@@ -28,7 +28,6 @@ export class CreateWorkoutPreferenceUseCase {
       availableDaysPerWeek: input.availableDaysPerWeek,
       availableTimePerDayInSeconds: input.availableTimePerDayInSeconds,
       experienceLevel: input.experienceLevel,
-      goal: input.goal,
       sessionsDuration: input.sessionsDuration,
       emphasizedMuscles: input.emphasizedMuscles,
     })

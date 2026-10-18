@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common"
-import type { DietGoal } from "src/modules/diet/domain/enums/diet-goal.enum"
+import type { Goal } from "src/modules/profile/domain/enums/goal.enum"
 import { ageCalculator } from "src/shared/utils/age-calculator.util"
 import { MacroTargetRepository } from "../../domain/repositories/macro-target.repository"
 import {
@@ -19,7 +19,6 @@ export class MacroTargetService {
   async getOrCalculate({
     userId,
     profile,
-    dietPreference,
     workoutPreference,
   }: GetOrCalculateMacroTargetInput): Promise<GetOrCalculateMacroTargetOutput> {
     const existentMacroTarget = await this.macroTargetRepository.findOne({ userId })
@@ -51,12 +50,12 @@ export class MacroTargetService {
     const adjustedTdee = this.calculateTdee({
       availableDaysPerWeek: workoutPreference.availableDaysPerWeek,
       tmb,
-      dietGoal: dietPreference.goal,
+      dietGoal: profile.goal,
     })
 
     const macros = this.calculateMacros({
       adjustedTdee,
-      dietGoal: dietPreference.goal,
+      dietGoal: profile.goal,
       biologicalSex: profile.biologicalSex,
     })
 
@@ -103,10 +102,10 @@ export class MacroTargetService {
       7: 1.9,
     }
 
-    const goalKcalAdjustment: Record<DietGoal, number> = {
-      BULKING: 300,
-      CUTTING: -300,
-      WEIGHT_LOSS: -500,
+    const goalKcalAdjustment: Record<Goal, number> = {
+      GAIN_MUSCLE: 300,
+      LOSE_FAT: -500,
+      RECOMPOSITION: -200,
       MAINTENANCE: 0,
     }
 
@@ -119,21 +118,21 @@ export class MacroTargetService {
   private calculateMacros({ adjustedTdee, dietGoal, biologicalSex }: CalculateMacrosInput): CalculateMacrosOutput {
     const SUGAR_PERCENTAGE_OF_CALORIES = 0.15
 
-    const macrosDistribuition: Record<DietGoal, MacrosDistribuition> = {
-      BULKING: {
+    const macrosDistribuition: Record<Goal, MacrosDistribuition> = {
+      GAIN_MUSCLE: {
         proteins: 0.3,
         carbohydrates: 0.5,
         fats: 0.2,
       },
-      CUTTING: {
+      LOSE_FAT: {
         proteins: 0.4,
         carbohydrates: 0.3,
         fats: 0.3,
       },
-      WEIGHT_LOSS: {
-        proteins: 0.35,
+      RECOMPOSITION: {
+        proteins: 0.4,
         carbohydrates: 0.35,
-        fats: 0.3,
+        fats: 0.25,
       },
       MAINTENANCE: {
         proteins: 0.3,

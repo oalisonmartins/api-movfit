@@ -1,6 +1,4 @@
 import { IsArray, IsEnum, IsInt, IsOptional, IsString, Min } from "class-validator"
-import { DIET_GOALS, type DietGoal } from "src/modules/diet/domain/enums/diet-goal.enum"
-import { GENERATION_TYPES, type GenerationType } from "src/modules/diet/domain/enums/generation-type.enum"
 import {
   UpdateDietPreferenceInput,
   UpdateDietPreferenceOutput,
@@ -9,14 +7,6 @@ import { DIET_TYPES, type DietType } from "../../domain/enums/diet-type.enum"
 import { DietPreferenceDto } from "./diet-preference.dto"
 
 export class UpdateDietPreferenceRequestDto implements UpdateDietPreferenceInput {
-  @IsOptional()
-  @IsEnum(DIET_GOALS)
-  goal?: DietGoal
-
-  @IsOptional()
-  @IsEnum(GENERATION_TYPES)
-  generationType?: GenerationType
-
   @IsOptional()
   @IsArray()
   @IsString({ each: true })

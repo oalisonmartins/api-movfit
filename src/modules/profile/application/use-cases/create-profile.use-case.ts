@@ -22,6 +22,7 @@ export class CreateProfileUseCase {
     }
 
     const createdProfile = await this.profileRepository.create(userId, {
+      goal: input.goal,
       activityLevel: input.activityLevel,
       biologicalSex: input.biologicalSex,
       birthDate: input.birthDate,

@@ -6,6 +6,7 @@ export class ProfilePresenter {
   static toHttp(profile: Profile) {
     return {
       id: profile.id,
+      goal: profile.goal,
       activityLevel: profile.activityLevel,
       unitSystem: profile.unitSystem,
       biologicalSex: profile.biologicalSex,

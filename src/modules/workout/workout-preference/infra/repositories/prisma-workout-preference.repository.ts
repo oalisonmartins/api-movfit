@@ -30,7 +30,6 @@ export class PrismaWorkoutPreferenceRepository extends BaseRepository implements
     const raw = await this.db.workoutPreference.create({
       data: {
         userId,
-        goal: input.goal,
         experienceLevel: input.experienceLevel,
         sessionsDuration: input.sessionsDuration,
         availableDaysPerWeek: input.availableDaysPerWeek,

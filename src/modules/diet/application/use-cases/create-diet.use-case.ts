@@ -12,7 +12,6 @@ import { DietPreferenceRepository } from "../../diet-preference/domain/repositor
 import { DietPresenter } from "../../http/presenters/diet.presenter"
 import { MealRepository } from "../../meal/domain/repositories/meal.repository"
 import { DuplicatedFoodIntoMealError } from "../errors/duplicated-food-into-meal.error"
-import { InconsistentGenerationTypeError } from "../errors/inconsistent-generation-type.error"
 import { MealTimeConflictError } from "../errors/meal-time-conflict.error"
 
 @Injectable()
@@ -41,10 +40,6 @@ export class CreateDietUseCase {
 
     if (isIncompleteAccount) {
       throw new IncompleteAccountError()
-    }
-
-    if (dietPreference.generationType !== "MANUAL") {
-      throw new InconsistentGenerationTypeError()
     }
 
     const mealsScheduleTime = input.meals.map(dietMeal => dietMeal.scheduledTimeInSeconds)
@@ -165,7 +160,6 @@ export class CreateDietUseCase {
       const { macroTarget } = await this.macroTarget.getOrCalculate({
         userId,
         profile,
-        dietPreference,
         workoutPreference,
       })
 
