@@ -13,8 +13,8 @@ const SYSTEM_WORKOUT_SET_TYPES = [
 ]
 
 const main = async () => {
-  await prisma.food.createMany({ data: foods as Prisma.FoodCreateManyInput[] })
-  console.log(`${foods.length} alimentos importados.`)
+  const { count } = await prisma.food.createMany({ data: foods as Prisma.FoodCreateManyInput[], skipDuplicates: true })
+  console.log(`${count} alimentos importados.`)
 
   // Tipos do sistema têm userId nulo, então o upsert pelo unique composto não se aplica.
   for (const setType of SYSTEM_WORKOUT_SET_TYPES) {
