@@ -460,7 +460,7 @@ model WorkoutDay {
 
   name                       String
   isRest                     Boolean @default(false) @map("is_rest")
-  estimatedDurationInSeconds Int     @default(0) @map("estimated_duration_in_seconds")
+  estimatedDurationInSeconds Int     @map("estimated_duration_in_seconds")
   coverImageUrl              String? @map("cover_image_url")
 
   weekDay WeekDay @map("week_day")
@@ -481,11 +481,21 @@ model WorkoutDay {
 model WorkoutExercise {
   id String @id @default(uuid())
 
-  name              String
-  order             Int
-  reps              Int
-  sets              Int
-  restTimeInSeconds Int    @default(0) @map("rest_time_in_seconds")
+  name          String
+  order         Int
+  primaryMuscle EmphasizedMuscle? @map("primary_muscle")
+
+  // Com `isBodyweight`, o `weightInKg` das séries representa apenas a carga adicional (lastro).
+  isBodyweight Boolean @default(false) @map("is_bodyweight")
+
+  // Prescrição em dupla progressão: `targetSets` conta apenas séries válidas e a carga
+  // sobe (em `weightIncrementInKg`) quando todas elas atingem `maxReps`.
+  targetSets          Int   @map("target_sets")
+  minReps             Int   @map("min_reps")
+  maxReps             Int   @map("max_reps")
+  targetRepsInReserve Int?  @map("target_reps_in_reserve")
+  restTimeInSeconds   Int   @default(0) @map("rest_time_in_seconds")
+  weightIncrementInKg Float @default(2.5) @map("weight_increment_in_kg")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
@@ -493,6 +503,7 @@ model WorkoutExercise {
   workoutDayId String     @map("workout_day_id")
   workoutDay   WorkoutDay @relation(fields: [workoutDayId], references: [id], onDelete: Cascade)
 
+  @@index([workoutDayId, order])
   @@map("workout_exercises")
 }
 
