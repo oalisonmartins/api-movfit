@@ -109,7 +109,7 @@ enum SessionsDuration {
 model User {
   id           String @id @default(uuid())
   name         String
-  email        String
+  email        String @db.Citext
   passwordHash String @map("password_hash")
 
   hasCompletedOnboarding Boolean @default(false) @map("has_completed_onboarding")
@@ -299,6 +299,7 @@ model Diet {
   macroTargetId String      @map("macro_target_id")
   macroTarget   MacroTarget @relation(fields: [macroTargetId], references: [id], onDelete: NoAction)
 
+  @@unique([userId], where: { isActive: true }, map: "diets_user_id_active_key")
   @@index([userId, isActive])
   @@index([macroTargetId])
   @@map("diets")
@@ -374,7 +375,7 @@ model Food {
   recipeFoods      RecipeFood[]
   nutritionEntries NutritionEntry[]
 
-  @@index([source, barcode])
+  @@unique([source, barcode])
   @@map("foods")
 }
 
@@ -486,6 +487,7 @@ model WorkoutPlan {
 
   workoutDays WorkoutDay[]
 
+  @@unique([userId], where: { isActive: true }, map: "workout_plans_user_id_active_key")
   @@index([userId, isActive])
   @@map("workout_plans")
 }
