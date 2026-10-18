@@ -19,17 +19,11 @@ enum BiologicalSex {
   FEMALE
 }
 
-enum DietGoal {
-  BULKING
-  CUTTING
-  WEIGHT_LOSS
+enum Goal {
+  LOSE_FAT
+  GAIN_MUSCLE
+  RECOMPOSITION
   MAINTENANCE
-}
-
-enum WorkoutGoal {
-  HYPERTROPHY
-  CUTTING
-  FAT_LOSS
 }
 
 enum EmphasizedMuscle {
@@ -61,11 +55,6 @@ enum ExperienceLevel {
   BEGINNER
   INTERMEDIATE
   ADVANCED
-}
-
-enum DietGenerationType {
-  MANUAL
-  AUTO
 }
 
 enum DietType {
@@ -163,6 +152,7 @@ model MacroTarget {
 model Profile {
   id String @id @default(uuid())
 
+  goal          Goal
   activityLevel ActivityLevel @map("activity_level")
   biologicalSex BiologicalSex @map("biological_sex")
   unitSystem    UnitSystem    @default(METRIC) @map("unit_system")
@@ -245,8 +235,6 @@ model NutritionEntry {
 model DietPreference {
   id String @id @default(uuid())
 
-  goal           DietGoal
-  generationType DietGenerationType @map("generation_type")
   dietType       DietType           @default(STANDARD) @map("diet_type")
   allergies      String[]
   restrictions   String[]
@@ -266,8 +254,8 @@ model Diet {
   id String @id @default(uuid())
 
   name String?
-  goal     DietGoal
   isActive Boolean  @default(true) @map("is_active")
+  goal Goal
 
   totalCalories             Float @default(0) @map("total_calories")
   totalProteinsInGrams      Float @default(0) @map("total_proteins_in_grams")
@@ -434,7 +422,6 @@ model WorkoutPreference {
 
   experienceLevel              ExperienceLevel    @map("experience_level")
   sessionsDuration             SessionsDuration   @map("sessions_duration")
-  goal                         WorkoutGoal
   availableDaysPerWeek         Int                @map("available_days_per_week")
   availableTimePerDayInSeconds Int                @map("available_time_per_day_in_seconds")
   emphasizedMuscles            EmphasizedMuscle[] @map("emphasized_muscles")
@@ -453,8 +440,8 @@ model WorkoutPlan {
   id String @id @default(uuid())
 
   name     String
-  goal     WorkoutGoal
-  isActive Boolean     @default(true) @map("is_active")
+  goal     Goal
+  isActive Boolean @default(true) @map("is_active")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()

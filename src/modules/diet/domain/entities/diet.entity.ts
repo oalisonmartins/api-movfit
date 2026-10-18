@@ -1,4 +1,4 @@
-import { DietGoal } from "../enums/diet-goal.enum"
+import { Goal } from "src/modules/profile/domain/enums/goal.enum"
 
 export class Diet {
   userId: string
@@ -6,7 +6,7 @@ export class Diet {
   id: string
   name: string | null
   isActive: boolean
-  goal: DietGoal
+  goal: Goal
   totalCalories: number
   totalProteinsInGrams: number
   totalCarbohydratesInGrams: number

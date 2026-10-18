@@ -23,8 +23,6 @@ export class CreateDietPreferenceUseCase {
 
     const dietPreference = await this.dietPreferenceRepository.create(userId, {
       dietType: input.dietType,
-      generationType: input.generationType,
-      goal: input.goal,
       mealsPerDay: input.mealsPerDay,
       allergies: input.allergies,
       restrictions: input.restrictions,

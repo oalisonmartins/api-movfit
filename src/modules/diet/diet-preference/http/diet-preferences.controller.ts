@@ -28,8 +28,6 @@ export class DietPreferencesController {
     return this.createDietPreferenceUseCase.execute({
       dietType: createDietPreferenceDto.dietType,
       allergies: createDietPreferenceDto.allergies,
-      generationType: createDietPreferenceDto.generationType,
-      goal: createDietPreferenceDto.goal,
       mealsPerDay: createDietPreferenceDto.mealsPerDay,
       restrictions: createDietPreferenceDto.restrictions,
     })
@@ -48,8 +46,6 @@ export class DietPreferencesController {
     return this.updateDietPreferenceUseCase.execute({
       dietType: updateDietPreferenceDto.dietType,
       allergies: updateDietPreferenceDto.allergies,
-      generationType: updateDietPreferenceDto.generationType,
-      goal: updateDietPreferenceDto.goal,
       mealsPerDay: updateDietPreferenceDto.mealsPerDay,
       restrictions: updateDietPreferenceDto.restrictions,
     })

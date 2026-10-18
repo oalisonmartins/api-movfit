@@ -1,7 +1,5 @@
 import { Type } from "class-transformer"
 import { IsArray, IsEnum, IsInt, IsOptional, IsString } from "class-validator"
-import { DIET_GOALS, type DietGoal } from "src/modules/diet/domain/enums/diet-goal.enum"
-import { GENERATION_TYPES, type GenerationType } from "src/modules/diet/domain/enums/generation-type.enum"
 import {
   CreateDietPreferenceInput,
   CreateDietPreferenceOutput,
@@ -12,12 +10,6 @@ import { DietPreferenceDto } from "./diet-preference.dto"
 export class CreateDietPreferenceRequestDto implements CreateDietPreferenceInput {
   @IsEnum(DIET_TYPES)
   dietType: DietType
-
-  @IsEnum(GENERATION_TYPES)
-  generationType: GenerationType
-
-  @IsEnum(DIET_GOALS)
-  goal: DietGoal
 
   @IsInt()
   @Type(() => Number)

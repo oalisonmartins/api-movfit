@@ -1,4 +1,4 @@
-import type { WorkoutGoal } from "src/modules/workout/workout-preference/domain/enums/workout-goal.enum"
+import type { Goal } from "src/modules/profile/domain/enums/goal.enum"
 
 import type { GetActiveWorkoutPlanOutput } from "../../application/types/get-active-workout-plan.types"
 import type { WeekDay } from "../../domain/enums/week-day.enum"
@@ -29,7 +29,7 @@ class ActiveWorkoutDayDto {
 class ActiveWorkoutPlanDto {
   readonly id: string
   readonly name: string
-  readonly goal: WorkoutGoal
+  readonly goal: Goal
   readonly createdAt: Date
   readonly updatedAt: Date
   readonly workoutDays: ActiveWorkoutDayDto[]

@@ -13,7 +13,7 @@ import {
   MinLength,
   ValidateNested,
 } from "class-validator"
-import { DietGoal } from "generated/prisma/enums"
+import { GOALS, type Goal } from "src/modules/profile/domain/enums/goal.enum"
 import { CreateDietInput, CreateDietOutput } from "../../application/types/create-diet.type"
 import { DietDto } from "./diet.dto"
 
@@ -55,8 +55,8 @@ export class CreateDietRequestDto implements CreateDietInput {
   @IsString()
   name?: string
 
-  @IsEnum(DietGoal)
-  goal: DietGoal
+  @IsEnum(GOALS)
+  goal: Goal
 
   @IsArray()
   @ArrayMinSize(1)

@@ -11,7 +11,6 @@ export class WorkoutPreferencePresenter {
       emphasizedMuscles: workoutPreference.emphasizedMuscles,
       availableDaysPerWeek: workoutPreference.availableDaysPerWeek,
       availableTimePerDayInSeconds: workoutPreference.availableTimePerDayInSeconds,
-      goal: workoutPreference.goal,
     }
   }
 }

@@ -1,10 +1,10 @@
-import type { DietGoal } from "generated/prisma/enums"
+import type { Goal } from "src/modules/profile/domain/enums/goal.enum"
 import { DietHttpOutput } from "../../http/presenters/diet.presenter"
 
 export interface CreateDietRepositoryInput {
   userId: string
   macroTargetId: string
-  goal: DietGoal
+  goal: Goal
   totalCalories: number
   totalProteinsInGrams: number
   totalCarbsInGrams: number
@@ -16,7 +16,7 @@ export interface CreateDietRepositoryInput {
 
 export interface CreateDietInput {
   name?: string
-  goal: DietGoal
+  goal: Goal
   meals: {
     name: string
     scheduledTimeInSeconds: number

@@ -12,7 +12,7 @@ describe("GetActiveDietUseCase", () => {
       findActiveWithMeals: jest.fn().mockResolvedValue({
         id: "diet-1",
         name: null,
-        goal: "CUTTING",
+        goal: "LOSE_FAT",
         isActive: true,
         totalCalories: 2000,
         totalProteinsInGrams: 150,

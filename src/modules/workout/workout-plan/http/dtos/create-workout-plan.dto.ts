@@ -10,7 +10,7 @@ import {
   Min,
   ValidateNested,
 } from "class-validator"
-import { WORKOUT_GOALS, type WorkoutGoal } from "src/modules/workout/workout-preference/domain/enums/workout-goal.enum"
+import { GOALS, type Goal } from "src/modules/profile/domain/enums/goal.enum"
 
 import { CreateWorkoutPlanInput, CreateWorkoutPlanOutput } from "../../application/types/create-workout-plan.type"
 import { WEEK_DAYS, type WeekDay } from "../../domain/enums/week-day.enum"
@@ -67,8 +67,8 @@ export class CreateWorkoutPlanRequestDto implements CreateWorkoutPlanInput {
   @IsNotEmpty()
   readonly name: string
 
-  @IsEnum(WORKOUT_GOALS)
-  readonly goal: WorkoutGoal
+  @IsEnum(GOALS)
+  readonly goal: Goal
 
   @IsArray()
   @ValidateNested({ each: true })
@@ -80,7 +80,7 @@ export class CreateWorkoutPlanResponseDto implements CreateWorkoutPlanOutput {
   readonly workoutPlan: {
     readonly id: string
     readonly name: string
-    readonly goal: WorkoutGoal
+    readonly goal: Goal
     readonly createdAt: Date
     readonly updatedAt: Date
     readonly workoutDays: {

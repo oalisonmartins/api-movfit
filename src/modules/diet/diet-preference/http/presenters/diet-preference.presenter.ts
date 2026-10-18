@@ -6,12 +6,10 @@ export class DietPreferencePresenter {
   static toHttp(dietPreference: DietPreference) {
     return {
       id: dietPreference.id,
-      goal: dietPreference.goal,
       allergies: dietPreference.allergies,
       dietType: dietPreference.dietType,
       mealsPerDay: dietPreference.mealsPerDay,
       restrictions: dietPreference.restrictions,
-      generationType: dietPreference.generationType,
     }
   }
 }

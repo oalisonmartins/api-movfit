@@ -55,12 +55,10 @@ export class CreateWorkoutPlanUseCase {
         })
       }
 
-      if (input.goal !== workoutPreferences.goal) {
-        await tx.workoutPreference.update({
-          where: { userId },
-          data: { goal: input.goal },
-        })
-      }
+      await tx.profile.updateMany({
+        where: { userId, goal: { not: input.goal } },
+        data: { goal: input.goal },
+      })
 
       for (const workoutDay of input.workoutDays) {
         const isTrainingDurationTooLong =

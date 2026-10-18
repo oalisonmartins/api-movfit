@@ -18,6 +18,7 @@ export class UpdateProfileUseCase {
       heightInCm: input.heightInCm,
       targetWeightInKg: input.targetWeightInKg,
       currentWeightInKg: input.currentWeightInKg,
+      goal: input.goal,
       activityLevel: input.activityLevel,
       biologicalSex: input.biologicalSex,
       birthDate: input.birthDate,
