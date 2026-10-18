@@ -286,10 +286,11 @@ model Diet {
   userId String @map("user_id")
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  macroTargetId String      @unique @map("macro_target_id")
+  macroTargetId String      @map("macro_target_id")
   macroTarget   MacroTarget @relation(fields: [macroTargetId], references: [id], onDelete: Cascade)
 
   @@index([userId, isActive])
+  @@index([macroTargetId])
   @@map("diets")
 }
 
