@@ -1,8 +1,8 @@
-import type { EmphasizedMuscle } from "src/modules/workout/workout-preference/domain/enums/emphasized-muscle.enum"
+import type { BodyMeasurementSite } from "src/modules/body-measurement/domain/enums/body-measurement-site.enum"
 
 export interface FindManyBodyMeasurementLogsByUserIdInput {
   userId: string
-  muscles?: EmphasizedMuscle[]
+  sites?: BodyMeasurementSite[]
   range?: {
     from?: Date
     to?: Date

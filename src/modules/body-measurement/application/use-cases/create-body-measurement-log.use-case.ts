@@ -6,7 +6,7 @@ import {
   CreateBodyMeasurementLogInput,
   CreateBodyMeasurementLogOutput,
 } from "../types/create-body-measurement-log.type"
-import { assertUniqueMeasuredMuscles, normalizeMeasurementDate } from "../validators/body-measurement.validators"
+import { assertUniqueMeasurementSites, normalizeMeasurementDate } from "../validators/body-measurement.validators"
 
 @Injectable()
 export class CreateBodyMeasurementLogUseCase {
@@ -19,7 +19,7 @@ export class CreateBodyMeasurementLogUseCase {
     const userId = this.requestContext.getUserId()
     const measurements = input.measurements ?? []
 
-    assertUniqueMeasuredMuscles(measurements)
+    assertUniqueMeasurementSites(measurements)
 
     const dateUTC = normalizeMeasurementDate(input.date)
 

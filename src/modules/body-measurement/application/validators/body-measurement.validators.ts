@@ -1,10 +1,10 @@
 import { DuplicatedMeasuredMuscleError } from "../errors/duplicated-measured-muscle.error"
 import type { BodyMeasurementInput } from "../types/create-body-measurement-log.type"
 
-export const assertUniqueMeasuredMuscles = (measurements: BodyMeasurementInput[]): void => {
-  const measuredMuscles = new Set(measurements.map(measurement => measurement.muscle))
+export const assertUniqueMeasurementSites = (measurements: BodyMeasurementInput[]): void => {
+  const measuredSites = new Set(measurements.map(measurement => measurement.site))
 
-  if (measuredMuscles.size !== measurements.length) {
+  if (measuredSites.size !== measurements.length) {
     throw new DuplicatedMeasuredMuscleError()
   }
 }

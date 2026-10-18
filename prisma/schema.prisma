@@ -42,6 +42,25 @@ enum EmphasizedMuscle {
   LOWER_BACK
 }
 
+enum BodyMeasurementSite {
+  NECK
+  CHEST
+  BACK
+  SHOULDERS
+  BICEPS
+  TRICEPS
+  FOREARMS
+  ABDOMEN
+  WAIST
+  HIPS
+  CORE
+  GLUTES
+  QUADRICEPS
+  HAMSTRINGS
+  CALVES
+  LOWER_BACK
+}
+
 enum WeekDay {
   MONDAY
   TUESDAY
@@ -641,8 +660,8 @@ model BodyMeasurementLog {
 model BodyMeasurementEntry {
   id String @id @default(uuid())
 
-  muscle    EmphasizedMuscle
-  valueInCm Float            @map("value_in_cm")
+  site      BodyMeasurementSite
+  valueInCm Float               @map("value_in_cm")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
@@ -653,7 +672,7 @@ model BodyMeasurementEntry {
   bodyMeasurementLogId String             @map("body_measurement_log_id")
   bodyMeasurementLog   BodyMeasurementLog @relation(fields: [bodyMeasurementLogId], references: [id], onDelete: Cascade)
 
-  @@unique([bodyMeasurementLogId, muscle])
+  @@unique([bodyMeasurementLogId, site])
   @@index([bodyMeasurementLogId])
   @@map("body_measurement_entries")
 }

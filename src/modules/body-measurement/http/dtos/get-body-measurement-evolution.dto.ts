@@ -1,9 +1,9 @@
 import { Transform, Type } from "class-transformer"
 import { ArrayMaxSize, ArrayUnique, IsArray, IsDate, IsEnum, IsOptional } from "class-validator"
 import {
-  EMPHASIZED_MUSCLES,
-  type EmphasizedMuscle,
-} from "src/modules/workout/workout-preference/domain/enums/emphasized-muscle.enum"
+  BODY_MEASUREMENT_SITES,
+  type BodyMeasurementSite,
+} from "src/modules/body-measurement/domain/enums/body-measurement-site.enum"
 import type {
   GetBodyMeasurementEvolutionInput,
   GetBodyMeasurementEvolutionOutput,
@@ -15,9 +15,9 @@ export class GetBodyMeasurementEvolutionRequestDto implements GetBodyMeasurement
   @Transform(({ value }) => (Array.isArray(value) ? value : [value]))
   @IsArray()
   @ArrayUnique()
-  @ArrayMaxSize(EMPHASIZED_MUSCLES.length)
-  @IsEnum(EMPHASIZED_MUSCLES, { each: true })
-  muscles?: EmphasizedMuscle[]
+  @ArrayMaxSize(BODY_MEASUREMENT_SITES.length)
+  @IsEnum(BODY_MEASUREMENT_SITES, { each: true })
+  sites?: BodyMeasurementSite[]
 
   @IsOptional()
   @IsDate()
@@ -30,29 +30,29 @@ export class GetBodyMeasurementEvolutionRequestDto implements GetBodyMeasurement
   to?: Date
 }
 
-export class MuscleMeasurementRecordDto {
+export class SiteMeasurementRecordDto {
   id: string
   date: Date
   valueInCm: number
 }
 
-export class MuscleEvolutionSummaryDto {
+export class SiteEvolutionSummaryDto {
   initialValueInCm: number
   currentValueInCm: number
   differenceInCm: number
   differenceInPercentage: number
 }
 
-export class MuscleEvolutionDto {
-  muscle: EmphasizedMuscle
+export class SiteEvolutionDto {
+  site: BodyMeasurementSite
   totalMeasurements: number
-  summary: MuscleEvolutionSummaryDto
-  history: MuscleMeasurementRecordDto[]
+  summary: SiteEvolutionSummaryDto
+  history: SiteMeasurementRecordDto[]
 }
 
 export class BodyMeasurementEvolutionDto implements BodyMeasurementEvolutionHttpOutput {
-  totalMuscles: number
-  muscles: MuscleEvolutionDto[]
+  totalSites: number
+  sites: SiteEvolutionDto[]
 }
 
 export class GetBodyMeasurementEvolutionResponseDto implements GetBodyMeasurementEvolutionOutput {

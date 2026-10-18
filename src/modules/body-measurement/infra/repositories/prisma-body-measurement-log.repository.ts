@@ -59,10 +59,10 @@ export class PrismaBodyMeasurementLogRepository extends BaseRepository implement
 
   async findManyByUserId({
     userId,
-    muscles,
+    sites,
     range,
   }: FindManyBodyMeasurementLogsByUserIdInput): Promise<BodyMeasurementLog[]> {
-    const muscleFilter = muscles ? { muscle: { in: muscles } } : {}
+    const siteFilter = sites ? { site: { in: sites } } : {}
 
     const raw = await this.db.bodyMeasurementLog.findMany({
       where: {
@@ -72,7 +72,7 @@ export class PrismaBodyMeasurementLogRepository extends BaseRepository implement
           lte: range?.to,
         },
         bodyMeasurementEntries: {
-          some: muscleFilter,
+          some: siteFilter,
         },
       },
       orderBy: {
@@ -80,7 +80,7 @@ export class PrismaBodyMeasurementLogRepository extends BaseRepository implement
       },
       include: {
         bodyMeasurementEntries: {
-          where: muscleFilter,
+          where: siteFilter,
         },
       },
     })
@@ -102,7 +102,7 @@ export class PrismaBodyMeasurementLogRepository extends BaseRepository implement
         bodyMeasurementEntries: {
           create: measurements.map(measurement => ({
             userId,
-            muscle: measurement.muscle,
+            site: measurement.site,
             valueInCm: measurement.valueInCm,
           })),
         },
@@ -111,7 +111,7 @@ export class PrismaBodyMeasurementLogRepository extends BaseRepository implement
         bodyMeasurementEntries: {
           create: measurements.map(measurement => ({
             userId,
-            muscle: measurement.muscle,
+            site: measurement.site,
             valueInCm: measurement.valueInCm,
           })),
         },

@@ -10,7 +10,7 @@ export class BodyMeasurementEntryPresenter {
   static toHttp(input: BodyMeasurementEntryHttpInput) {
     return {
       id: input.bodyMeasurementEntry.id,
-      muscle: input.bodyMeasurementEntry.muscle,
+      site: input.bodyMeasurementEntry.site,
       valueInCm: input.bodyMeasurementEntry.valueInCm,
     }
   }

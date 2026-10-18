@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common"
 import { UserNotFoundError } from "src/application/errors/user-not-found.error"
 import {
-  assertUniqueMeasuredMuscles,
+  assertUniqueMeasurementSites,
   normalizeMeasurementDate,
 } from "src/modules/body-measurement/application/validators/body-measurement.validators"
 import { BodyMeasurementLogRepository } from "src/modules/body-measurement/domain/repositories/body-measurement-log.repository"
@@ -49,7 +49,7 @@ export class CompleteOnboardingSetupUseCase {
     assertValidAvailableDaysPerWeek(input.workoutPreference.availableDaysPerWeek)
 
     const measurements = input.bodyMeasurement?.measurements ?? []
-    assertUniqueMeasuredMuscles(measurements)
+    assertUniqueMeasurementSites(measurements)
 
     const measurementDate = normalizeMeasurementDate(input.bodyMeasurement?.date)
 

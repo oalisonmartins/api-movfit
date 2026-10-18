@@ -16,14 +16,14 @@ describe("CreateBodyMeasurementLogUseCase", () => {
     jest.useRealTimers()
   })
 
-  it("creates a body measurement log with the reported muscle measurements", async () => {
+  it("creates a body measurement log with the reported site measurements", async () => {
     const bodyMeasurementLogRepository = {
       upsert: jest.fn().mockResolvedValue(
         makeBodyMeasurementLog({
           bodyMeasurementEntries: [
             {
               id: "body-measurement-entry-1",
-              muscle: "CHEST",
+              site: "CHEST",
               valueInCm: 104.5,
               userId: "user-1",
               bodyMeasurementLogId: "body-measurement-log-1",
@@ -39,17 +39,17 @@ describe("CreateBodyMeasurementLogUseCase", () => {
 
     const result = await useCase.execute({
       date: new Date("2026-01-16T15:45:00.000Z"),
-      measurements: [{ muscle: "CHEST", valueInCm: 104.5 }],
+      measurements: [{ site: "CHEST", valueInCm: 104.5 }],
     })
 
     expect(bodyMeasurementLogRepository.upsert).toHaveBeenCalledWith({
       userId: "user-1",
       date: new Date("2026-01-16T00:00:00.000Z"),
-      measurements: [{ muscle: "CHEST", valueInCm: 104.5 }],
+      measurements: [{ site: "CHEST", valueInCm: 104.5 }],
     })
     expect(result.bodyMeasurementLog.totalMeasurements).toBe(1)
     expect(result.bodyMeasurementLog.measurements).toEqual([
-      { id: "body-measurement-entry-1", muscle: "CHEST", valueInCm: 104.5 },
+      { id: "body-measurement-entry-1", site: "CHEST", valueInCm: 104.5 },
     ])
   })
 
@@ -73,7 +73,7 @@ describe("CreateBodyMeasurementLogUseCase", () => {
     expect(result.bodyMeasurementLog.totalMeasurements).toBe(0)
   })
 
-  it("throws when the same muscle is measured more than once", async () => {
+  it("throws when the same site is measured more than once", async () => {
     const bodyMeasurementLogRepository = {
       upsert: jest.fn(),
     }
@@ -83,8 +83,8 @@ describe("CreateBodyMeasurementLogUseCase", () => {
     await expect(
       useCase.execute({
         measurements: [
-          { muscle: "CHEST", valueInCm: 104.5 },
-          { muscle: "CHEST", valueInCm: 105 },
+          { site: "CHEST", valueInCm: 104.5 },
+          { site: "CHEST", valueInCm: 105 },
         ],
       }),
     ).rejects.toBeInstanceOf(DuplicatedMeasuredMuscleError)
@@ -99,7 +99,7 @@ describe("CreateBodyMeasurementLogUseCase", () => {
           bodyMeasurementEntries: [
             {
               id: "body-measurement-entry-1",
-              muscle: "BICEPS",
+              site: "BICEPS",
               valueInCm: 38,
               userId: "user-1",
               bodyMeasurementLogId: "body-measurement-log-1",
@@ -115,13 +115,13 @@ describe("CreateBodyMeasurementLogUseCase", () => {
 
     const result = await useCase.execute({
       date: new Date("2026-01-16T15:45:00.000Z"),
-      measurements: [{ muscle: "BICEPS", valueInCm: 38 }],
+      measurements: [{ site: "BICEPS", valueInCm: 38 }],
     })
 
     expect(bodyMeasurementLogRepository.upsert).toHaveBeenCalledWith({
       userId: "user-1",
       date: new Date("2026-01-16T00:00:00.000Z"),
-      measurements: [{ muscle: "BICEPS", valueInCm: 38 }],
+      measurements: [{ site: "BICEPS", valueInCm: 38 }],
     })
     expect(result.bodyMeasurementLog.totalMeasurements).toBe(1)
   })

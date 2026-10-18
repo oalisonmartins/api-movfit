@@ -1,7 +1,7 @@
-import type { MuscleEvolution } from "../../application/types/get-body-measurement-evolution.type"
+import type { SiteEvolution } from "../../application/types/get-body-measurement-evolution.type"
 
 interface BodyMeasurementEvolutionHttpInput {
-  muscleEvolutions: MuscleEvolution[]
+  siteEvolutions: SiteEvolution[]
 }
 
 export type BodyMeasurementEvolutionHttpOutput = ReturnType<typeof BodyMeasurementEvolutionPresenter.toHttp>
@@ -9,17 +9,17 @@ export type BodyMeasurementEvolutionHttpOutput = ReturnType<typeof BodyMeasureme
 export class BodyMeasurementEvolutionPresenter {
   static toHttp(input: BodyMeasurementEvolutionHttpInput) {
     return {
-      totalMuscles: input.muscleEvolutions.length,
-      muscles: input.muscleEvolutions.map(muscleEvolution => ({
-        muscle: muscleEvolution.muscle,
-        totalMeasurements: muscleEvolution.history.length,
+      totalSites: input.siteEvolutions.length,
+      sites: input.siteEvolutions.map(siteEvolution => ({
+        site: siteEvolution.site,
+        totalMeasurements: siteEvolution.history.length,
         summary: {
-          initialValueInCm: muscleEvolution.summary.initialValue,
-          currentValueInCm: muscleEvolution.summary.currentValue,
-          differenceInCm: muscleEvolution.summary.difference,
-          differenceInPercentage: muscleEvolution.summary.differenceInPercentage,
+          initialValueInCm: siteEvolution.summary.initialValue,
+          currentValueInCm: siteEvolution.summary.currentValue,
+          differenceInCm: siteEvolution.summary.difference,
+          differenceInPercentage: siteEvolution.summary.differenceInPercentage,
         },
-        history: muscleEvolution.history.map(record => ({
+        history: siteEvolution.history.map(record => ({
           id: record.id,
           date: record.date,
           valueInCm: record.valueInCm,

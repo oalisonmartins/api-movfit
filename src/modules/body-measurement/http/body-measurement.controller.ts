@@ -49,7 +49,7 @@ export class BodyMeasurementController {
   @Get("me/body-measurements/evolution")
   getBodyMeasurementEvolution(@Query() getBodyMeasurementEvolutionDto: GetBodyMeasurementEvolutionRequestDto) {
     return this.getBodyMeasurementEvolutionUseCase.execute({
-      muscles: getBodyMeasurementEvolutionDto.muscles,
+      sites: getBodyMeasurementEvolutionDto.sites,
       from: getBodyMeasurementEvolutionDto.from,
       to: getBodyMeasurementEvolutionDto.to,
     })
