@@ -11,9 +11,9 @@ export class Diet {
   totalProteinsInGrams: number
   totalCarbohydratesInGrams: number
   totalFatsInGrams: number
-  totalFibersInGrams: number | null
-  totalSugarsInGrams: number | null
-  totalAddedSugarsInGrams: number | null
+  totalFibersInGrams: number
+  totalSugarsInGrams: number
+  totalAddedSugarsInGrams: number
   createdAt: Date
   updatedAt: Date
 }
