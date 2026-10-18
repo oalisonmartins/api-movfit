@@ -167,6 +167,7 @@ export class CreateDietUseCase {
         data: {
           userId,
           macroTargetId: macroTarget.id,
+          name: input.name,
           goal: input.goal,
           isActive: true,
           ...dietTotalMacros,
