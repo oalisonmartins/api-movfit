@@ -1,4 +1,4 @@
-import { ArgumentsHost, Catch, ExceptionFilter, HttpException } from "@nestjs/common"
+import { ArgumentsHost, Catch, ExceptionFilter, HttpException, Logger } from "@nestjs/common"
 import { AppError } from "../../shared/errors/app.error"
 import { AuthorizationError } from "../errors/authorization.error"
 import { BadRequestError } from "../errors/bad-request.error"
@@ -25,6 +25,8 @@ interface ResolvedError {
 
 @Catch()
 export class HttpExceptionFilter implements ExceptionFilter {
+  private readonly logger = new Logger(HttpExceptionFilter.name)
+
   catch(exception: unknown, host: ArgumentsHost) {
     const http = host.switchToHttp()
     const response = http.getResponse()
@@ -131,6 +133,8 @@ export class HttpExceptionFilter implements ExceptionFilter {
     if (exception instanceof HttpException) {
       return this.resolveHttpException(exception)
     }
+
+    this.logger.error(exception instanceof Error ? exception.stack : exception)
 
     return {
       status: 500,
