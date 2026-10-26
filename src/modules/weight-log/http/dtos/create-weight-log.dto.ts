@@ -1,5 +1,5 @@
 import { Type } from "class-transformer"
-import { IsDate, IsNumber } from "class-validator"
+import { IsDate, IsNumber, IsOptional } from "class-validator"
 import { CreateWeightLogInput, CreateWeightLogOutput } from "../../application/types/create-weight-log.type"
 import { WeightLogHttpOutput } from "../presenters/weight-log.presenter"
 
@@ -8,9 +8,10 @@ export class CreateWeightLogRequestDto implements CreateWeightLogInput {
   @Type(() => Number)
   weightInKg: number
 
+  @IsOptional()
   @IsDate()
   @Type(() => Date)
-  date: Date
+  date?: Date
 }
 
 export class WeightLogDto implements WeightLogHttpOutput {

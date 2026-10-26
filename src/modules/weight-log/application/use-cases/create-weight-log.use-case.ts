@@ -1,5 +1,9 @@
 import { Injectable } from "@nestjs/common"
+import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
+import { TransactionRunner } from "src/shared/contracts/transaction.contract"
+import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
+import { toCalendarDay } from "src/shared/utils/to-calendar-day.util"
 import { WeightLogRepository } from "../../domain/repositories/weight-log.repository"
 import { WeightLogPresenter } from "../../http/presenters/weight-log.presenter"
 import { CreateWeightLogInput, CreateWeightLogOutput } from "../types/create-weight-log.type"
@@ -8,21 +12,37 @@ import { CreateWeightLogInput, CreateWeightLogOutput } from "../types/create-wei
 export class CreateWeightLogUseCase {
   constructor(
     private readonly weightLogRepository: WeightLogRepository,
+    private readonly profileRepository: ProfileRepository,
     private readonly requestContext: RequestContextService,
+    private readonly transaction: TransactionRunner,
   ) {}
 
   async execute(input: CreateWeightLogInput): Promise<CreateWeightLogOutput> {
     const userId = this.requestContext.getUserId()
 
-    const dateUTC = new Date(input.date)
-    dateUTC.setUTCHours(0, 0, 0, 0)
+    const date = input.date ? toCalendarDay(input.date) : getTodayInTimezone(this.requestContext.getTimezone())
 
-    const weightLog = await this.weightLogRepository.create({
-      userId,
-      weightInKg: input.weightInKg,
-      date: dateUTC,
+    // O WeightLog é a fonte da verdade; `Profile.currentWeightInKg` espelha o registro mais recente.
+    const weightLog = await this.transaction.run(async () => {
+      const upsertedWeightLog = await this.weightLogRepository.create({
+        userId,
+        weightInKg: input.weightInKg,
+        date,
+      })
+
+      const latestWeightLog = await this.weightLogRepository.findLatestByUserId({ userId })
+
+      if (latestWeightLog?.id === upsertedWeightLog.id) {
+        await this.profileRepository.update(userId, {
+          currentWeightInKg: upsertedWeightLog.weightInKg,
+        })
+      }
+
+      return upsertedWeightLog
     })
 
-    return { weightLog: WeightLogPresenter.toHttp({ weightLog }) }
+    return {
+      weightLog: WeightLogPresenter.toHttp({ weightLog }),
+    }
   }
 }

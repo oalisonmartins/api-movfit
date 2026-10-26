@@ -1,4 +1,4 @@
-import { Module } from "@nestjs/common"
+import { forwardRef, Module } from "@nestjs/common"
 import { DatabaseModule } from "src/infra/database/database.module"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { NotificationModule } from "../notification/notification.module"
@@ -13,7 +13,7 @@ import { PrismaWeightLogRepository } from "./infra/repositories/prisma-weight-lo
 import { WeightReminderCron } from "./infra/weight-reminder.cron"
 
 @Module({
-  imports: [DatabaseModule, NotificationModule, UserModule, ProfileModule],
+  imports: [DatabaseModule, NotificationModule, forwardRef(() => UserModule), forwardRef(() => ProfileModule)],
   controllers: [WeightLogController],
   providers: [
     RequestContextService,
