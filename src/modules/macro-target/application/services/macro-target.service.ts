@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common"
+import type { MacroTarget } from "generated/prisma/client"
 import type { Goal } from "src/modules/profile/domain/enums/goal.enum"
 import { ageCalculator } from "src/shared/utils/age-calculator.util"
 import { MacroTargetRepository } from "../../domain/repositories/macro-target.repository"
@@ -21,23 +22,6 @@ export class MacroTargetService {
     profile,
     workoutPreference,
   }: GetOrCalculateMacroTargetInput): Promise<GetOrCalculateMacroTargetOutput> {
-    const existentMacroTarget = await this.macroTargetRepository.findOne({ userId })
-
-    if (existentMacroTarget) {
-      return {
-        macroTarget: {
-          id: existentMacroTarget.id,
-          calories: existentMacroTarget.calories,
-          proteinsInGrams: existentMacroTarget.proteinsInGrams,
-          carbohydratesInGrams: existentMacroTarget.carbohydratesInGrams,
-          fatsInGrams: existentMacroTarget.fatsInGrams,
-          fibersInGrams: existentMacroTarget.fibersInGrams,
-          addedSugarsInGrams: existentMacroTarget.addedSugarsInGrams,
-          totalSugarsInGrams: existentMacroTarget.totalSugarsInGrams,
-        },
-      }
-    }
-
     const age = ageCalculator({ birthDate: profile.birthDate })
 
     const tmb = this.calculateTmb({
@@ -59,28 +43,41 @@ export class MacroTargetService {
       biologicalSex: profile.biologicalSex,
     })
 
-    const createdMacroTarget = await this.macroTargetRepository.create({
-      userId,
-      calories: macros.calories,
-      proteinsInGrams: macros.proteinsInGrams,
-      carbohydratesInGrams: macros.carbohydratesInGrams,
-      fatsInGrams: macros.fatsInGrams,
-      addedSugarsInGrams: macros.addedSugarsInGrams,
-      fibersInGrams: macros.fibersInGrams,
-      totalSugarsInGrams: macros.totalSugarsInGrams,
-    })
+    // A meta é sempre recalculada com os dados atuais (peso, objetivo, idade, dias de treino...)
+    // e só é gravada quando muda.
+    const existentMacroTarget = await this.macroTargetRepository.findOne({ userId })
 
+    if (existentMacroTarget && this.hasSameMacros(existentMacroTarget, macros)) {
+      return { macroTarget: this.toOutput(existentMacroTarget) }
+    }
+
+    const savedMacroTarget = await this.macroTargetRepository.upsert({ userId, ...macros })
+
+    return { macroTarget: this.toOutput(savedMacroTarget) }
+  }
+
+  private hasSameMacros(macroTarget: MacroTarget, macros: CalculateMacrosOutput): boolean {
+    return (
+      macroTarget.calories === macros.calories &&
+      macroTarget.proteinsInGrams === macros.proteinsInGrams &&
+      macroTarget.carbohydratesInGrams === macros.carbohydratesInGrams &&
+      macroTarget.fatsInGrams === macros.fatsInGrams &&
+      macroTarget.fibersInGrams === macros.fibersInGrams &&
+      macroTarget.addedSugarsInGrams === macros.addedSugarsInGrams &&
+      macroTarget.totalSugarsInGrams === macros.totalSugarsInGrams
+    )
+  }
+
+  private toOutput(macroTarget: MacroTarget): GetOrCalculateMacroTargetOutput["macroTarget"] {
     return {
-      macroTarget: {
-        id: createdMacroTarget.id,
-        calories: createdMacroTarget.calories,
-        proteinsInGrams: createdMacroTarget.proteinsInGrams,
-        carbohydratesInGrams: createdMacroTarget.carbohydratesInGrams,
-        fatsInGrams: createdMacroTarget.fatsInGrams,
-        fibersInGrams: createdMacroTarget.fibersInGrams,
-        addedSugarsInGrams: createdMacroTarget.addedSugarsInGrams,
-        totalSugarsInGrams: createdMacroTarget.totalSugarsInGrams,
-      },
+      id: macroTarget.id,
+      calories: macroTarget.calories,
+      proteinsInGrams: macroTarget.proteinsInGrams,
+      carbohydratesInGrams: macroTarget.carbohydratesInGrams,
+      fatsInGrams: macroTarget.fatsInGrams,
+      fibersInGrams: macroTarget.fibersInGrams,
+      addedSugarsInGrams: macroTarget.addedSugarsInGrams,
+      totalSugarsInGrams: macroTarget.totalSugarsInGrams,
     }
   }
 
