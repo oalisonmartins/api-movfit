@@ -2,7 +2,7 @@ import { Injectable } from "@nestjs/common"
 import { HydrationEntryRepository } from "src/modules/hydration/hydration-entry/domain/repositories/hydration-entry.repository"
 import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import { toCalendarDayInTimezone } from "src/shared/utils/calendar-day.util"
+import { toCalendarDayInTimezone } from "src/shared/utils/to-calendar-day-in-timezone.util"
 import { HydrationEntryPresenter } from "../../http/presenters/hydration-entry.presenter"
 import { CreateHydrationEntryInput, CreateHydrationEntryOutput } from "../types/create-hydration-entry.type"
 

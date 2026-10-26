@@ -1,7 +1,14 @@
 import { Injectable } from "@nestjs/common"
 import { HydrationGoalCalculator } from "src/modules/hydration/application/services/hydration-goal-calculator.service"
 import { HydrationLogRepository } from "src/modules/hydration/hydration-log/domain/repositories/hydration-log.repository"
-import { FindOrCreateHydrationLogInput, FindOrCreateManyHydrationLogsInput } from "./types/hydration-log-service.type"
+import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
+import { listCalendarDays } from "src/shared/utils/list-calendar-days.util"
+import { toCalendarDay } from "src/shared/utils/to-calendar-day.util"
+import {
+  FindOrCreateHydrationLogInput,
+  FindOrCreateManyHydrationLogsInput,
+  FindOrCreateTodayHydrationLogInput,
+} from "./types/hydration-log-service.type"
 
 @Injectable()
 export class HydrationLogService {
@@ -11,8 +18,7 @@ export class HydrationLogService {
   ) {}
 
   async findOrCreate({ userId, date }: FindOrCreateHydrationLogInput) {
-    const normalizedDate = new Date(date)
-    normalizedDate.setUTCHours(0, 0, 0, 0)
+    const normalizedDate = toCalendarDay(date)
 
     const existentHydrationLog = await this.hydrationLogRepository.findOneByDate({
       userId,
@@ -34,28 +40,15 @@ export class HydrationLogService {
     })
   }
 
-  async findOrCreateToday({ userId }: Omit<FindOrCreateHydrationLogInput, "date">) {
-    const today = new Date()
-    today.setUTCHours(0, 0, 0, 0)
-
-    return this.findOrCreate({ userId, date: today })
+  async findOrCreateToday({ userId, timezone }: FindOrCreateTodayHydrationLogInput) {
+    return this.findOrCreate({ userId, date: getTodayInTimezone(timezone) })
   }
 
   async findOrCreateMany({ userId, range: { from, to } }: FindOrCreateManyHydrationLogsInput) {
-    const normalizedFrom = new Date(from)
-    const normalizedTo = new Date(to)
+    const normalizedFrom = toCalendarDay(from)
+    const normalizedTo = toCalendarDay(to)
 
-    normalizedFrom.setUTCHours(0, 0, 0, 0)
-    normalizedTo.setUTCHours(0, 0, 0, 0)
-
-    const MS_PER_DAY = 1000 * 60 * 60 * 24
-    const daysCount = Math.round((normalizedTo.getTime() - normalizedFrom.getTime()) / MS_PER_DAY) + 1
-
-    const inRangeDates = Array.from({ length: daysCount }, (_, index) => {
-      const date = new Date(normalizedFrom)
-      date.setUTCDate(normalizedFrom.getUTCDate() + index)
-      return date
-    })
+    const inRangeDates = listCalendarDays({ from: normalizedFrom, to: normalizedTo })
 
     const existentHydrationLogs =
       (await this.hydrationLogRepository.findMany({
