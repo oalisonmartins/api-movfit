@@ -48,6 +48,8 @@ export class HydrationEntryController {
     return this.updateHydrationEntryUseCase.execute(updateHydrationEntryDto)
   }
 
+  @RequireTimezone()
+  @UseInterceptors(RequireTimezoneInterceptor)
   @ApiOkResponse({ type: GetHydrationEntriesResponseDto })
   @Get("hydration-entries/me")
   getHydrationEntries(@Query() getHydrationEntriesDto: GetHydrationEntriesRequestDto) {

@@ -5,7 +5,7 @@ import { HydrationLogService } from "src/modules/hydration/hydration-log/applica
 import { HydrationLogRepository } from "src/modules/hydration/hydration-log/domain/repositories/hydration-log.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { TransactionRunner } from "src/shared/contracts/transaction.contract"
-import { toCalendarDayInTimezone } from "src/shared/utils/calendar-day.util"
+import { toCalendarDayInTimezone } from "src/shared/utils/to-calendar-day-in-timezone.util"
 import { HydrationEntryRepository } from "../../domain/repositories/hydration-entry.repository"
 import { UpdateHydrationEntryInput } from "../types/update-hydration-entry.type"
 

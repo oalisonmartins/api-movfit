@@ -1,10 +1,14 @@
 import { Injectable } from "@nestjs/common"
 import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service"
 import { RequestContextService } from "src/shared/context/request-context.service"
+import { addCalendarDays } from "src/shared/utils/add-calendar-days.util"
+import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
 import { HydrationEntry } from "../../domain/entities/hydration-entry.entity"
 import { HydrationEntryRepository } from "../../domain/repositories/hydration-entry.repository"
 import { HydrationEntriesPresenter } from "../../http/presenters/hydration-entries.presenter"
 import { GetHydrationEntriesInput, GetHydrationEntriesOutput } from "../types/get-hydration-entries.type"
+
+const DEFAULT_RANGE_IN_DAYS = 7
 
 @Injectable()
 export class GetHydrationEntriesUseCase {
@@ -17,15 +21,10 @@ export class GetHydrationEntriesUseCase {
   async execute(input: GetHydrationEntriesInput): Promise<GetHydrationEntriesOutput> {
     const userId = this.requestContext.getUserId()
 
-    const today = new Date()
+    const today = getTodayInTimezone(this.requestContext.getTimezone())
 
-    const fromDate = input.from ?? new Date(today)
-    const toDate = input.to ?? new Date(today)
-
-    fromDate.setUTCHours(0, 0, 0, 0)
-    toDate.setUTCHours(0, 0, 0, 0)
-
-    !input.from && fromDate.setDate(today.getDate() - 7)
+    const fromDate = input.from ?? addCalendarDays({ day: today, amount: -DEFAULT_RANGE_IN_DAYS })
+    const toDate = input.to ?? today
 
     const hydrationLogs = await this.hydrationLogService.findOrCreateMany({
       userId,
