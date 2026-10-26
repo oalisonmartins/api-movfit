@@ -47,7 +47,7 @@ describe("GetActiveDietUseCase", () => {
 
     expect(dietRepository.findActiveWithMeals).toHaveBeenCalledWith("user-1")
     expect(result.diet.id).toBe("diet-1")
-    expect(result.diet.macros.totalCalories).toBe(2000)
+    expect(result.diet.totalCalories).toBe(2000)
     expect(result.diet.meals).toEqual([
       {
         id: "meal-1",

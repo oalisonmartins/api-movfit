@@ -4,8 +4,8 @@ import { DietUpdateInput, DietWhereInput } from "generated/prisma/models"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
-import { CreateDietRepositoryInput } from "src/modules/diet/application/types/create-diet.type"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
+import { CreateDietRepositoryInput } from "src/modules/diet/domain/repositories/types/create-diet.type"
 
 import { DietWithMeals } from "../../domain/entities/diet.entity"
 
@@ -23,9 +23,10 @@ export class PrismaDietRepository extends BaseRepository implements DietReposito
       data: {
         macroTargetId: input.macroTargetId,
         userId: input.userId,
+        name: input.name,
         totalCalories: input.totalCalories,
         totalProteinsInGrams: input.totalProteinsInGrams,
-        totalCarbohydratesInGrams: input.totalCarbsInGrams,
+        totalCarbohydratesInGrams: input.totalCarbohydratesInGrams,
         totalFatsInGrams: input.totalFatsInGrams,
         totalFibersInGrams: input.totalFibersInGrams,
         totalAddedSugarsInGrams: input.totalAddedSugarsInGrams,
@@ -62,6 +63,13 @@ export class PrismaDietRepository extends BaseRepository implements DietReposito
     return this.db.diet.update({
       where: { id: dietId },
       data: input,
+    })
+  }
+
+  async deactivateActive(userId: string): Promise<void> {
+    await this.db.diet.updateMany({
+      where: { userId, isActive: true },
+      data: { isActive: false },
     })
   }
 
