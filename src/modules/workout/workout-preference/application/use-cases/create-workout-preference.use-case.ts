@@ -4,7 +4,7 @@ import { WorkoutPreferenceRepository } from "src/modules/workout/workout-prefere
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { WorkoutPreferencePresenter } from "../../http/presenters/workout-preference.presenter"
 import { CreateWorkoutPreferenceInput, CreateWorkoutPreferenceOutput } from "../types/create-workout-preference.type"
-import { assertValidAvailableDaysPerWeek } from "../validators/workout-preference.validators"
+import { assertValidAvailableDaysPerWeek } from "../validators/assert-valid-available-days-per-week.validator"
 
 @Injectable()
 export class CreateWorkoutPreferenceUseCase {
