@@ -1,18 +1,22 @@
 import { Injectable } from "@nestjs/common"
 import { RequestContextService } from "src/shared/context/request-context.service"
+import { TransactionRunner } from "src/shared/contracts/transaction.contract"
+import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
+import { toCalendarDay } from "src/shared/utils/to-calendar-day.util"
 import { BodyMeasurementLogRepository } from "../../domain/repositories/body-measurement-log.repository"
 import { BodyMeasurementLogPresenter } from "../../http/presenters/body-measurement-log.presenter"
 import {
   CreateBodyMeasurementLogInput,
   CreateBodyMeasurementLogOutput,
 } from "../types/create-body-measurement-log.type"
-import { assertUniqueMeasurementSites, normalizeMeasurementDate } from "../validators/body-measurement.validators"
+import { assertUniqueMeasurementSites } from "../validators/assert-unique-measurement-sites.validator"
 
 @Injectable()
 export class CreateBodyMeasurementLogUseCase {
   constructor(
     private readonly bodyMeasurementLogRepository: BodyMeasurementLogRepository,
     private readonly requestContext: RequestContextService,
+    private readonly transaction: TransactionRunner,
   ) {}
 
   async execute(input: CreateBodyMeasurementLogInput): Promise<CreateBodyMeasurementLogOutput> {
@@ -21,13 +25,16 @@ export class CreateBodyMeasurementLogUseCase {
 
     assertUniqueMeasurementSites(measurements)
 
-    const dateUTC = normalizeMeasurementDate(input.date)
+    const date = input.date ? toCalendarDay(input.date) : getTodayInTimezone(this.requestContext.getTimezone())
 
-    const upsertedMeasurementLog = await this.bodyMeasurementLogRepository.upsert({
-      userId,
-      date: dateUTC,
-      measurements,
-    })
+    // Medir de novo o mesmo ponto no mesmo dia atualiza o valor registrado.
+    const upsertedMeasurementLog = await this.transaction.run(() =>
+      this.bodyMeasurementLogRepository.upsert({
+        userId,
+        date,
+        measurements,
+      }),
+    )
 
     return {
       bodyMeasurementLog: BodyMeasurementLogPresenter.toHttp({

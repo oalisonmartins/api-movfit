@@ -8,10 +8,3 @@ export const assertUniqueMeasurementSites = (measurements: BodyMeasurementInput[
     throw new DuplicatedMeasuredMuscleError()
   }
 }
-
-export const normalizeMeasurementDate = (date?: Date): Date => {
-  const dateUTC = date ? new Date(date) : new Date()
-  dateUTC.setUTCHours(0, 0, 0, 0)
-
-  return dateUTC
-}

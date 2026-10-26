@@ -13,7 +13,7 @@ import {
 } from "../types/get-body-measurement-evolution.type"
 
 @Injectable()
-export class GetBodyMeasurementEvolutionUseCase {
+export class GetBodyMeasurementsEvolutionUseCase {
   constructor(
     private readonly bodyMeasurementLogRepository: BodyMeasurementLogRepository,
     private readonly requestContext: RequestContextService,

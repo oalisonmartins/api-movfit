@@ -1,8 +1,10 @@
-import { Body, Controller, Get, Post, Query } from "@nestjs/common"
+import { Body, Controller, Get, Post, Query, UseInterceptors } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
+import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
 import { SkipOnboarding } from "src/http/decorators/skip-onboarding.decorator"
+import { RequireTimezoneInterceptor } from "src/http/interceptors/require-timezone.interceptor"
 import { CreateBodyMeasurementLogUseCase } from "../application/use-cases/create-body-measurement-log.use-case"
-import { GetBodyMeasurementEvolutionUseCase } from "../application/use-cases/get-body-measurement-evolution.use-case"
+import { GetBodyMeasurementsEvolutionUseCase } from "../application/use-cases/get-body-measurements-evolution.use-case"
 import { GetLatestBodyMeasurementLogUseCase } from "../application/use-cases/get-latest-body-measurement-log.use-case"
 import { GetSuggestedMeasurementMusclesUseCase } from "../application/use-cases/get-suggested-measurement-muscles.use-case"
 import {
@@ -10,9 +12,9 @@ import {
   CreateBodyMeasurementLogResponseDto,
 } from "./dtos/create-body-measurement-log.dto"
 import {
-  GetBodyMeasurementEvolutionRequestDto,
   GetBodyMeasurementEvolutionResponseDto,
-} from "./dtos/get-body-measurement-evolution.dto"
+  GetBodyMeasurementsEvolutionRequestQueryDto,
+} from "./dtos/get-body-measurements-evolution.dto"
 import { GetLatestBodyMeasurementLogResponseDto } from "./dtos/get-latest-body-measurement-log.dto"
 import { GetSuggestedMeasurementMusclesResponseDto } from "./dtos/get-suggested-measurement-muscles.dto"
 
@@ -22,36 +24,34 @@ export class BodyMeasurementController {
     private readonly createBodyMeasurementLogUseCase: CreateBodyMeasurementLogUseCase,
     private readonly getLatestBodyMeasurementLogUseCase: GetLatestBodyMeasurementLogUseCase,
     private readonly getSuggestedMeasurementMusclesUseCase: GetSuggestedMeasurementMusclesUseCase,
-    private readonly getBodyMeasurementEvolutionUseCase: GetBodyMeasurementEvolutionUseCase,
+    private readonly getBodyMeasurementsEvolutionUseCase: GetBodyMeasurementsEvolutionUseCase,
   ) {}
 
   @SkipOnboarding()
+  @RequireTimezone()
+  @UseInterceptors(RequireTimezoneInterceptor)
   @ApiCreatedResponse({ type: CreateBodyMeasurementLogResponseDto })
-  @Post("body-measurement-logs")
+  @Post("body-measurements/logs")
   createBodyMeasurementLog(@Body() createBodyMeasurementLogDto: CreateBodyMeasurementLogRequestDto) {
     return this.createBodyMeasurementLogUseCase.execute(createBodyMeasurementLogDto)
   }
 
   @SkipOnboarding()
   @ApiOkResponse({ type: GetSuggestedMeasurementMusclesResponseDto })
-  @Get("me/body-measurements/suggested-muscles")
+  @Get("body-measurements/me/suggested-muscles")
   getSuggestedMeasurementMuscles() {
     return this.getSuggestedMeasurementMusclesUseCase.execute()
   }
 
   @ApiOkResponse({ type: GetLatestBodyMeasurementLogResponseDto })
-  @Get("me/body-measurement-logs/latest")
+  @Get("body-measurements/logs/me/latest")
   getLatestBodyMeasurementLog() {
     return this.getLatestBodyMeasurementLogUseCase.execute()
   }
 
   @ApiOkResponse({ type: GetBodyMeasurementEvolutionResponseDto })
-  @Get("me/body-measurements/evolution")
-  getBodyMeasurementEvolution(@Query() getBodyMeasurementEvolutionDto: GetBodyMeasurementEvolutionRequestDto) {
-    return this.getBodyMeasurementEvolutionUseCase.execute({
-      sites: getBodyMeasurementEvolutionDto.sites,
-      from: getBodyMeasurementEvolutionDto.from,
-      to: getBodyMeasurementEvolutionDto.to,
-    })
+  @Get("body-measurements/me/evolution")
+  getBodyMeasurementsEvolution(@Query() getBodyMeasurementsEvolutionsDto: GetBodyMeasurementsEvolutionRequestQueryDto) {
+    return this.getBodyMeasurementsEvolutionUseCase.execute(getBodyMeasurementsEvolutionsDto)
   }
 }
