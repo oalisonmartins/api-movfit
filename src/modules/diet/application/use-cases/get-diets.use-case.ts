@@ -17,9 +17,7 @@ export class GetDietsUseCase {
     const diets = await this.dietRepository.findMany(userId, isActive)
 
     if (diets.length === 0) {
-      return {
-        diets: [],
-      }
+      return { diets: [] }
     }
 
     return {

@@ -1,62 +1,12 @@
 import { Type } from "class-transformer"
-import {
-  ArrayMinSize,
-  IsArray,
-  IsEnum,
-  IsInt,
-  IsNotEmpty,
-  IsOptional,
-  IsString,
-  IsUUID,
-  Max,
-  Min,
-  MinLength,
-  ValidateNested,
-} from "class-validator"
-import { GOALS, type Goal } from "src/modules/profile/domain/enums/goal.enum"
-import { CreateDietInput, CreateDietOutput } from "../../application/types/create-diet.type"
-import { DietDto } from "./diet.dto"
+import { ArrayMinSize, IsArray, IsOptional, IsString, ValidateNested } from "class-validator"
+import { DietMeal } from "../../domain/entities/diet.entity"
+import { DietHttpDto } from "./diet-http.dto"
 
-const ONE_DAY_IN_SECONDS = 86_399 as const
-
-class MealFood {
-  @IsString()
-  @IsNotEmpty()
-  @IsUUID()
-  foodId: string
-
-  @IsInt()
-  @Type(() => Number)
-  @Min(1)
-  amountInGrams: number
-}
-
-class DietMeal {
-  @IsString()
-  @IsNotEmpty()
-  @MinLength(3)
-  name: string
-
-  @IsInt()
-  @Type(() => Number)
-  @Min(0)
-  @Max(ONE_DAY_IN_SECONDS)
-  scheduledTimeInSeconds: number
-
-  @IsArray()
-  @ArrayMinSize(1)
-  @ValidateNested({ each: true })
-  @Type(() => MealFood)
-  foods: MealFood[]
-}
-
-export class CreateDietRequestDto implements CreateDietInput {
+export class CreateDietRequestDto {
   @IsOptional()
   @IsString()
   name?: string
-
-  @IsEnum(GOALS)
-  goal: Goal
 
   @IsArray()
   @ArrayMinSize(1)
@@ -65,6 +15,6 @@ export class CreateDietRequestDto implements CreateDietInput {
   meals: DietMeal[]
 }
 
-export class CreateDietResponseDto implements CreateDietOutput {
-  diet: DietDto
+export class CreateDietResponseDto {
+  diet: DietHttpDto
 }

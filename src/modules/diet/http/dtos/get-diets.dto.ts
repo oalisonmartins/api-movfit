@@ -1,15 +1,14 @@
 import { IsBoolean, IsOptional } from "class-validator"
 import { TransformBooleanQuery } from "src/http/decorators/transform-boolean-query.decorator"
-import { GetDietsOutput } from "../../application/types/get-diets.type"
-import { DietDto } from "./diet.dto"
+import { DietHttpDto } from "./diet-http.dto"
 
-export class GetDietsQueryDto {
+export class GetDietsRequestQueryDto {
   @IsOptional()
   @IsBoolean()
   @TransformBooleanQuery()
   isActive?: boolean
 }
 
-export class GetDietsResponseDto implements GetDietsOutput {
-  diets: DietDto[]
+export class GetDietsResponseDto {
+  diets: DietHttpDto[]
 }

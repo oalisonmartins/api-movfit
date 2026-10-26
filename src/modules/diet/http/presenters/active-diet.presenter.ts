@@ -1,17 +1,27 @@
 import { DietWithMeals } from "../../domain/entities/diet.entity"
-import { DietPresenter } from "./diet.presenter"
 
-interface ActiveDietPresenterToHttpInput {
+type Input = {
   diet: DietWithMeals
   language: string
 }
 
-export type ActiveDietHttpOutput = ReturnType<typeof ActiveDietPresenter.toHttp>
+export type HttpOutput = ReturnType<typeof ActiveDietPresenter.toHttp>
 
 export class ActiveDietPresenter {
-  static toHttp({ diet, language }: ActiveDietPresenterToHttpInput) {
+  static toHttp({ diet, language }: Input) {
     return {
-      ...DietPresenter.toHttp({ diet }),
+      id: diet.id,
+      name: diet.name,
+      goal: diet.goal,
+      isActive: diet.isActive,
+      macroTargetId: diet.macroTargetId,
+      totalCalories: diet.totalCalories,
+      totalProteinsInGrams: diet.totalProteinsInGrams,
+      totalCarbohydratesInGrams: diet.totalCarbohydratesInGrams,
+      totalFatsInGrams: diet.totalFatsInGrams,
+      totalFibersInGrams: diet.totalFibersInGrams,
+      totalAddedSugarsInGrams: diet.totalAddedSugarsInGrams,
+      totalSugarsInGrams: diet.totalSugarsInGrams,
       meals: diet.meals.map(meal => ({
         id: meal.id,
         name: meal.name,

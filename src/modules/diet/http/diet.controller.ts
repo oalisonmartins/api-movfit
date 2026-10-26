@@ -8,8 +8,8 @@ import { DeleteDietUseCase } from "src/modules/diet/application/use-cases/delete
 import { GetActiveDietUseCase } from "src/modules/diet/application/use-cases/get-active-diet.use-case"
 import { GetDietsUseCase } from "src/modules/diet/application/use-cases/get-diets.use-case"
 import { CreateDietRequestDto, CreateDietResponseDto } from "src/modules/diet/http/dtos/create-diet.dto"
-import { DeleteDietRequestDto, DeleteDietResponseDto } from "src/modules/diet/http/dtos/delete-diet.dto"
-import { GetDietsQueryDto, GetDietsResponseDto } from "src/modules/diet/http/dtos/get-diets.dto"
+import { DeleteDietRequestQueryDto, DeleteDietResponseDto } from "src/modules/diet/http/dtos/delete-diet.dto"
+import { GetDietsRequestQueryDto, GetDietsResponseDto } from "src/modules/diet/http/dtos/get-diets.dto"
 import { DeactiveDietResponseDto } from "./dtos/deactive-diet.dto"
 import { GetActiveDietResponseDto } from "./dtos/get-active-diet.dto"
 
@@ -25,10 +25,8 @@ export class DietController {
 
   @ApiOkResponse({ type: GetDietsResponseDto })
   @Get("diets/me")
-  getDiets(@Query() getDietsRequestDto: GetDietsQueryDto) {
-    return this.getDietsUseCase.execute({
-      isActive: getDietsRequestDto.isActive,
-    })
+  getDiets(@Query() getDietsRequestDto: GetDietsRequestQueryDto) {
+    return this.getDietsUseCase.execute(getDietsRequestDto)
   }
 
   @ApiOkResponse({ type: GetActiveDietResponseDto })
@@ -41,20 +39,14 @@ export class DietController {
 
   @ApiCreatedResponse({ type: CreateDietResponseDto })
   @Post("diets")
-  createDiet(@Body() createDietRequestDto: CreateDietRequestDto) {
-    return this.createDietUseCase.execute({
-      name: createDietRequestDto.name,
-      goal: createDietRequestDto.goal,
-      meals: createDietRequestDto.meals,
-    })
+  createDiet(@Body() createDietDto: CreateDietRequestDto) {
+    return this.createDietUseCase.execute(createDietDto)
   }
 
   @ApiOkResponse({ type: DeleteDietResponseDto })
   @Delete("diets/me")
-  deleteDiet(@Query() deleteDietRequestDto: DeleteDietRequestDto) {
-    return this.deleteDietUseCase.execute({
-      dietId: deleteDietRequestDto.dietId,
-    })
+  deleteDiet(@Query() deleteDietDto: DeleteDietRequestQueryDto) {
+    return this.deleteDietUseCase.execute(deleteDietDto)
   }
 
   @ApiCreatedResponse({ type: DeactiveDietResponseDto })

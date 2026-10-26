@@ -14,7 +14,7 @@ export class GetActiveDietUseCase {
 
   async execute(): Promise<GetActiveDietOutput> {
     const userId = this.requestContext.getUserId()
-    const language = this.requestContext.getLanguage() ?? "pt"
+    const language = this.requestContext.getLanguage()
 
     const diet = await this.dietRepository.findActiveWithMeals(userId)
 

@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common"
 import { IncompleteAccountError } from "src/application/errors/incomplete-account.error"
 import { CreateDietInput, CreateDietOutput } from "src/modules/diet/application/types/create-diet.type"
+import { sortMealsByScheduleTime } from "src/modules/diet/application/utils/sort-meals-by-schedule-time.util"
 import { FoodNotFoundError } from "src/modules/food/application/errors/food-not-found.error"
 import { FoodRepository } from "src/modules/food/domain/repositories/food.repository"
 import { MacroTargetService } from "src/modules/macro-target/application/services/macro-target.service"
@@ -9,14 +10,18 @@ import { WorkoutPreferenceRepository } from "src/modules/workout/workout-prefere
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { TransactionRunner } from "src/shared/contracts/transaction.contract"
 import { DietPreferenceRepository } from "../../diet-preference/domain/repositories/diet-preference.repository"
+import { DietRepository } from "../../domain/repositories/diet.repository"
 import { DietPresenter } from "../../http/presenters/diet.presenter"
 import { MealRepository } from "../../meal/domain/repositories/meal.repository"
 import { DuplicatedFoodIntoMealError } from "../errors/duplicated-food-into-meal.error"
 import { MealTimeConflictError } from "../errors/meal-time-conflict.error"
+import { calculateDietTotalMacros } from "../utils/calculate-diet-total-macros.util"
+import { calculateMealTotalMacros } from "../utils/calculate-meal-total-macros.util"
 
 @Injectable()
 export class CreateDietUseCase {
   constructor(
+    private readonly dietRepository: DietRepository,
     private readonly foodRepository: FoodRepository,
     private readonly requestContext: RequestContextService,
     private readonly transaction: TransactionRunner,
@@ -49,12 +54,10 @@ export class CreateDietUseCase {
       throw new MealTimeConflictError()
     }
 
-    const mealsSortedByScheduleTime = [...input.meals].sort(
-      (a, b) => a.scheduledTimeInSeconds - b.scheduledTimeInSeconds,
-    )
+    const mealsSortedByScheduleTime = sortMealsByScheduleTime(input.meals)
 
-    for (const dietMeal of mealsSortedByScheduleTime) {
-      const foodIds = dietMeal.foods.map(food => food.foodId)
+    for (const { foods } of mealsSortedByScheduleTime) {
+      const foodIds = foods.map(food => food.foodId)
       const foodIdsSet = new Set(foodIds)
 
       if (foodIdsSet.size !== foodIds.length) {
@@ -87,33 +90,7 @@ export class CreateDietUseCase {
           }),
         )
 
-        const mealTotalMacros = mealFoods.reduce(
-          (total, food) => ({
-            totalCalories: total.totalCalories + (food.caloriesPer100g * food.amountInGrams) / 100,
-            totalProteinsInGrams: total.totalProteinsInGrams + (food.proteinsPer100g * food.amountInGrams) / 100,
-            totalCarbohydratesInGrams:
-              total.totalCarbohydratesInGrams + (food.carbohydratesPer100g * food.amountInGrams) / 100,
-            totalFatsInGrams: total.totalFatsInGrams + (food.fatsPer100g * food.amountInGrams) / 100,
-            totalFibersInGrams: food.fibersPer100g
-              ? total.totalFibersInGrams + (food.fibersPer100g * food.amountInGrams) / 100
-              : total.totalFibersInGrams,
-            totalAddedSugarsInGrams: food.addedSugarsPer100g
-              ? total.totalAddedSugarsInGrams + (food.addedSugarsPer100g * food.amountInGrams) / 100
-              : total.totalAddedSugarsInGrams,
-            totalSugarsInGrams: food.totalSugarsPer100g
-              ? total.totalSugarsInGrams + (food.totalSugarsPer100g * food.amountInGrams) / 100
-              : total.totalSugarsInGrams,
-          }),
-          {
-            totalCalories: 0,
-            totalProteinsInGrams: 0,
-            totalCarbohydratesInGrams: 0,
-            totalFatsInGrams: 0,
-            totalFibersInGrams: 0,
-            totalAddedSugarsInGrams: 0,
-            totalSugarsInGrams: 0,
-          },
-        )
+        const mealTotalMacros = calculateMealTotalMacros(mealFoods)
 
         return {
           name: dietMeal.name,
@@ -124,38 +101,10 @@ export class CreateDietUseCase {
       }),
     )
 
-    const dietTotalMacros = computedMeals.reduce(
-      (total, meal) => ({
-        totalCalories: total.totalCalories + meal.macros.totalCalories,
-        totalCarbohydratesInGrams: total.totalCarbohydratesInGrams + meal.macros.totalCarbohydratesInGrams,
-        totalProteinsInGrams: total.totalProteinsInGrams + meal.macros.totalProteinsInGrams,
-        totalFatsInGrams: total.totalFatsInGrams + meal.macros.totalFatsInGrams,
-        totalFibersInGrams: total.totalFibersInGrams + meal.macros.totalFibersInGrams,
-        totalAddedSugarsInGrams: total.totalAddedSugarsInGrams + meal.macros.totalAddedSugarsInGrams,
-        totalSugarsInGrams: total.totalSugarsInGrams + meal.macros.totalSugarsInGrams,
-      }),
-      {
-        totalCalories: 0,
-        totalProteinsInGrams: 0,
-        totalCarbohydratesInGrams: 0,
-        totalFatsInGrams: 0,
-        totalFibersInGrams: 0,
-        totalAddedSugarsInGrams: 0,
-        totalSugarsInGrams: 0,
-      },
-    )
+    const dietTotalMacros = calculateDietTotalMacros(computedMeals)
 
-    return await this.transaction.run(async tx => {
-      const activeDiet = await tx.diet.findFirst({
-        where: { userId, isActive: true },
-      })
-
-      if (activeDiet) {
-        await tx.diet.update({
-          where: { id: activeDiet.id, userId },
-          data: { isActive: false },
-        })
-      }
+    const createdDiet = await this.transaction.run(async () => {
+      await this.dietRepository.deactivateActive(userId)
 
       const { macroTarget } = await this.macroTarget.getOrCalculate({
         userId,
@@ -163,21 +112,18 @@ export class CreateDietUseCase {
         workoutPreference,
       })
 
-      const createdDiet = await tx.diet.create({
-        data: {
-          userId,
-          macroTargetId: macroTarget.id,
-          name: input.name,
-          goal: input.goal,
-          isActive: true,
-          ...dietTotalMacros,
-        },
+      const diet = await this.dietRepository.create({
+        userId,
+        name: input.name,
+        macroTargetId: macroTarget.id,
+        goal: profile.goal,
+        ...dietTotalMacros,
       })
 
       for (const meal of computedMeals) {
         await this.mealRepository.create({
           userId,
-          dietId: createdDiet.id,
+          dietId: diet.id,
           name: meal.name,
           foods: meal.foods.map(food => ({
             foodId: food.foodId,
@@ -191,13 +137,16 @@ export class CreateDietUseCase {
             totalSugarsInGrams: food.totalSugarsPer100g ? (food.totalSugarsPer100g * food.amountInGrams) / 100 : null,
           })),
           scheduledTimeInSeconds: meal.scheduledTimeInSeconds,
-          ...meal.macros,
         })
       }
 
-      return {
-        diet: DietPresenter.toHttp({ diet: createdDiet }),
-      }
+      return diet
     })
+
+    return {
+      diet: DietPresenter.toHttp({
+        diet: createdDiet,
+      }),
+    }
   }
 }
