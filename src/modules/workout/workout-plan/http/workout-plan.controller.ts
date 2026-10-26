@@ -10,7 +10,7 @@ import {
 
 import { GetActiveWorkoutPlanResponseDto } from "./dtos/get-active-workout-plan.dto"
 
-@Controller("workout-plans")
+@Controller()
 export class WorkoutPlanController {
   constructor(
     private readonly createWorkoutPlanUseCase: CreateWorkoutPlanUseCase,
@@ -19,13 +19,13 @@ export class WorkoutPlanController {
 
   @ApiCreatedResponse({ type: CreateWorkoutPlanResponseDto })
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
-  @Post()
+  @Post("workouts/plans")
   createWorkoutPlan(@Body() createWorkoutPlanDto: CreateWorkoutPlanRequestDto) {
     return this.createWorkoutPlanUseCase.execute(createWorkoutPlanDto)
   }
 
   @ApiOkResponse({ type: GetActiveWorkoutPlanResponseDto })
-  @Get("active")
+  @Get("workouts/plans/me/active")
   getActiveWorkoutPlan() {
     return this.getActiveWorkoutPlanUseCase.execute()
   }

@@ -1,5 +1,5 @@
-import type { CreateWorkoutPlanOutput } from "./create-workout-plan.type"
+import { HttpOutput } from "../../http/presenters/workout-plan.presenter"
 
 export interface GetActiveWorkoutPlanOutput {
-  workoutPlan: CreateWorkoutPlanOutput["workoutPlan"] | null
+  workoutPlan: HttpOutput | null
 }

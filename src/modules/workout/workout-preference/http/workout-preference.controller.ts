@@ -20,14 +20,14 @@ export class WorkoutPreferenceController {
   @SkipOnboarding()
   @Throttle({ heavy: { ttl: 60000, limit: 10 } })
   @ApiCreatedResponse({ type: CreateWorkoutPreferenceResponseDto })
-  @Post("workout-preferences")
+  @Post("workouts/preferences")
   createWorkoutPreference(@Body() createWorkoutPreferenceDto: CreateWorkoutPreferenceRequestDto) {
     return this.createWorkoutPreferenceUseCase.execute(createWorkoutPreferenceDto)
   }
 
   @Throttle({ heavy: { ttl: 60000, limit: 10 } })
   @ApiOkResponse({ type: GetWorkoutPreferenceResponseDto })
-  @Get("me/workout-preference")
+  @Get("workouts/preferences/me")
   getWorkoutPreference() {
     return this.getWorkoutPreferenceUseCase.execute()
   }
