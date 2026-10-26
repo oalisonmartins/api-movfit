@@ -1,5 +1,7 @@
-import { Body, Controller, Get, Post, Query } from "@nestjs/common"
+import { Body, Controller, Get, Post, Query, UseInterceptors } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
+import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
+import { RequireTimezoneInterceptor } from "src/http/interceptors/require-timezone.interceptor"
 import { CreateWeightLogUseCase } from "../application/use-cases/create-weight-log.use-case"
 import { GetWeightEvolutionUseCase } from "../application/use-cases/get-weight-evolution.use-case"
 import { CreateWeightLogRequestDto, CreateWeightLogResponseDto } from "./dtos/create-weight-log.dto"
@@ -12,6 +14,8 @@ export class WeightLogController {
     private readonly getWeightEvolutionUseCase: GetWeightEvolutionUseCase,
   ) {}
 
+  @RequireTimezone()
+  @UseInterceptors(RequireTimezoneInterceptor)
   @ApiCreatedResponse({ type: CreateWeightLogResponseDto })
   @Post("weight-log")
   async create(@Body() createWeightLogRequestDto: CreateWeightLogRequestDto) {
@@ -22,7 +26,7 @@ export class WeightLogController {
   }
 
   @ApiOkResponse({ type: GetWeightEvolutionResponseDto })
-  @Get("me/weight-logs/evolution")
+  @Get("weight-logs/me/evolution")
   getWeightEvolution(@Query() getWeightEvolutionRequestDto: GetWeightEvolutionRequestDto) {
     return this.getWeightEvolutionUseCase.execute({
       from: getWeightEvolutionRequestDto.from,

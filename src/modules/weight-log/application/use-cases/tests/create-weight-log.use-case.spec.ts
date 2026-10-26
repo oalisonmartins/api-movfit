@@ -1,38 +1,87 @@
+import { Test } from "@nestjs/testing"
+import type { WeightLog } from "generated/prisma/client"
+import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
+import { RequestContextService } from "src/shared/context/request-context.service"
+import { TransactionRunner } from "src/shared/contracts/transaction.contract"
+import { WeightLogRepository } from "../../../domain/repositories/weight-log.repository"
 import { CreateWeightLogUseCase } from "../create-weight-log.use-case"
+
+const USER_ID = "user-1"
+const TIMEZONE = "America/Sao_Paulo"
+
+const makeWeightLog = (overrides: Partial<WeightLog> = {}): WeightLog => ({
+  id: "weight-log-1",
+  userId: USER_ID,
+  weightInKg: 82.4,
+  date: new Date("2026-01-16T00:00:00.000Z"),
+  createdAt: new Date("2026-01-16T15:45:00.000Z"),
+  updatedAt: new Date("2026-01-16T15:45:00.000Z"),
+  ...overrides,
+})
+
+const makeSut = async () => {
+  const weightLogRepository = {
+    create: jest.fn().mockResolvedValue(makeWeightLog()),
+    findLatestByUserId: jest.fn().mockResolvedValue(makeWeightLog()),
+  }
+  const profileRepository = { update: jest.fn() }
+  const transaction = { run: jest.fn(callback => callback()) }
+
+  const module = await Test.createTestingModule({
+    providers: [
+      CreateWeightLogUseCase,
+      { provide: WeightLogRepository, useValue: weightLogRepository },
+      { provide: ProfileRepository, useValue: profileRepository },
+      { provide: TransactionRunner, useValue: transaction },
+      {
+        provide: RequestContextService,
+        useValue: { getUserId: () => USER_ID, getTimezone: () => TIMEZONE },
+      },
+    ],
+  }).compile()
+
+  return { sut: module.get(CreateWeightLogUseCase), weightLogRepository, profileRepository, transaction }
+}
 
 describe("CreateWeightLogUseCase", () => {
   afterEach(() => {
     jest.useRealTimers()
   })
 
-  it("creates a weight log for the authenticated user using the current UTC day", async () => {
-    const now = new Date("2026-01-16T15:45:00.000Z")
-    jest.useFakeTimers()
-    jest.setSystemTime(now)
+  it("records the informed calendar day and syncs the profile when it is the latest log", async () => {
+    const { sut, weightLogRepository, profileRepository, transaction } = await makeSut()
 
-    const weightLogRepository = {
-      create: jest.fn().mockResolvedValue({
-        id: "weight-log-1",
-        userId: "user-1",
-        weightInKg: 82.4,
-        date: new Date("2026-01-16T00:00:00.000Z"),
-      }),
-    }
-    const requestContext = {
-      getUserId: jest.fn().mockReturnValue("user-1"),
-    }
-    const useCase = new CreateWeightLogUseCase(weightLogRepository as any, requestContext as any)
+    await sut.execute({ weightInKg: 82.4, date: new Date("2026-01-16T00:00:00.000Z") })
 
-    await useCase.execute({
-      weightInKg: 82.4,
-      date: new Date("2026-01-01T00:00:00.000Z"),
-    })
-
-    expect(requestContext.getUserId).toHaveBeenCalledTimes(1)
+    expect(transaction.run).toHaveBeenCalledTimes(1)
     expect(weightLogRepository.create).toHaveBeenCalledWith({
-      userId: "user-1",
+      userId: USER_ID,
       weightInKg: 82.4,
-      date: new Date("2026-01-01T00:00:00.000Z"),
+      date: new Date("2026-01-16T00:00:00.000Z"),
+    })
+    expect(profileRepository.update).toHaveBeenCalledWith(USER_ID, { currentWeightInKg: 82.4 })
+  })
+
+  it("does not sync the profile when a more recent log exists", async () => {
+    const { sut, weightLogRepository, profileRepository } = await makeSut()
+    weightLogRepository.create.mockResolvedValue(makeWeightLog({ date: new Date("2026-01-01T00:00:00.000Z") }))
+    weightLogRepository.findLatestByUserId.mockResolvedValue(makeWeightLog({ id: "weight-log-2" }))
+
+    await sut.execute({ weightInKg: 83, date: new Date("2026-01-01T00:00:00.000Z") })
+
+    expect(profileRepository.update).not.toHaveBeenCalled()
+  })
+
+  it("uses today in the user's timezone when no date is informed", async () => {
+    jest.useFakeTimers({ now: new Date("2026-01-17T01:30:00.000Z") }) // 16/01 22:30 em São Paulo
+    const { sut, weightLogRepository } = await makeSut()
+
+    await sut.execute({ weightInKg: 82.4 })
+
+    expect(weightLogRepository.create).toHaveBeenCalledWith({
+      userId: USER_ID,
+      weightInKg: 82.4,
+      date: new Date("2026-01-16T00:00:00.000Z"),
     })
   })
 })
