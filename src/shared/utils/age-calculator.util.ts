@@ -1,18 +1,10 @@
+import { tz } from "@date-fns/tz"
+import { differenceInYears } from "date-fns"
+
 interface AgeCalculatorInput {
   birthDate: Date
 }
 
-export function ageCalculator({ birthDate }: AgeCalculatorInput): number {
-  const today = new Date()
-  let age = today.getUTCFullYear() - birthDate.getUTCFullYear()
-
-  const hasHadBirthdayThisYear =
-    today.getUTCMonth() > birthDate.getUTCMonth() ||
-    (today.getUTCMonth() === birthDate.getUTCMonth() && today.getUTCDate() >= birthDate.getUTCDate())
-
-  if (!hasHadBirthdayThisYear) {
-    age--
-  }
-
-  return age
-}
+// `birthDate` é um dia de calendário (`@db.Date`), então a comparação é feita em UTC.
+export const ageCalculator = ({ birthDate }: AgeCalculatorInput): number =>
+  differenceInYears(new Date(), birthDate, { in: tz("UTC") })
