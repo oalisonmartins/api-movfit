@@ -1,4 +1,4 @@
-export interface CreateMacroTargetInput {
+export interface UpsertMacroTargetInput {
   userId: string
   calories: number
   proteinsInGrams: number
