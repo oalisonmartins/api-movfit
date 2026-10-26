@@ -1,5 +1,8 @@
 import { Injectable } from "@nestjs/common"
 import { RequestContextService } from "src/shared/context/request-context.service"
+import { addCalendarDays } from "src/shared/utils/add-calendar-days.util"
+import { getDayStartInTimezone } from "src/shared/utils/get-day-start-in-timezone.util"
+import { toCalendarDay } from "src/shared/utils/to-calendar-day.util"
 
 import { NutritionEntryRepository } from "../../domain/repositories/nutrition-entry.repository"
 import { NutritionEntriesPresenter } from "../../http/presenters/nutrition-entries.presenter"
@@ -16,17 +19,13 @@ export class GetNutritionEntriesUseCase {
     const userId = this.requestContext.getUserId()
     const language = this.requestContext.getLanguage() ?? "pt"
 
-    const UTCFrom = new Date(from)
-    const UTCTo = new Date(to)
-
-    UTCFrom.setUTCHours(0, 0, 0, 0)
-    UTCTo.setUTCHours(0, 0, 0, 0)
+    const timezone = this.requestContext.getTimezone()
 
     const nutritionEntries = await this.nutritionEntryRepository.findMany({
       userId,
       consumedAt: {
-        gte: UTCFrom,
-        lte: UTCTo,
+        gte: getDayStartInTimezone({ day: toCalendarDay(from), timezone }),
+        lt: getDayStartInTimezone({ day: addCalendarDays({ day: toCalendarDay(to), amount: 1 }), timezone }),
       },
     })
 

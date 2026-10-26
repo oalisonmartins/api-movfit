@@ -24,8 +24,9 @@ export class NutritionEntryController {
     return this.addNutritionEntryUseCase.execute(addNutritionEntryRequestDto)
   }
 
+  @RequireTimezone()
   @RequireLanguage()
-  @UseInterceptors(RequireLanguageInterceptor)
+  @UseInterceptors(RequireTimezoneInterceptor, RequireLanguageInterceptor)
   @HttpCode(HttpStatus.OK)
   @Get("nutrition-entries/me")
   getNutritionEntries(@Query() getNutritionEntriesRequestDto: GetNutritionEntriesRequestDto) {

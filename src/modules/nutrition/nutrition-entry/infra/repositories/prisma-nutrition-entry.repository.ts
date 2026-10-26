@@ -58,12 +58,12 @@ export class PrismaNutritionEntryRepository extends BaseRepository implements Nu
         where: {
           userId_date: {
             userId,
-            date: input.consumedAt,
+            date: input.logDate,
           },
         },
         create: {
           userId,
-          date: input.consumedAt,
+          date: input.logDate,
           totalCalories: input.calories,
           totalProteinsInGrams: newEntry.proteinsInGrams ?? 0,
           totalCarbohydratesInGrams: newEntry.carbohydratesInGrams ?? 0,
@@ -73,8 +73,6 @@ export class PrismaNutritionEntryRepository extends BaseRepository implements Nu
           totalSugarsInGrams: newEntry.totalSugarsInGrams ?? 0,
         },
         update: {
-          userId,
-          date: newEntry.consumedAt,
           totalCalories: {
             increment: newEntry.calories,
           },
