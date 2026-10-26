@@ -1,4 +1,6 @@
 import { Injectable } from "@nestjs/common"
+import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
+import { toCalendarDay } from "src/shared/utils/to-calendar-day.util"
 
 import { NutritionLogRepository } from "../../domain/repositories/nutrition-log.repository"
 
@@ -6,9 +8,8 @@ import { NutritionLogRepository } from "../../domain/repositories/nutrition-log.
 export class NutritionLogService {
   constructor(private readonly nutritionLogRepository: NutritionLogRepository) {}
 
-  async findOrCreateToday(userId: string) {
-    const today = new Date()
-    today.setUTCHours(0, 0, 0, 0)
+  async findOrCreateToday(userId: string, timezone: string) {
+    const today = getTodayInTimezone(timezone)
 
     const existentNutritionLog = await this.nutritionLogRepository.findOne(userId, today)
 
@@ -22,13 +23,15 @@ export class NutritionLogService {
   }
 
   async findOrCreate(userId: string, date: Date) {
-    const existentNutritionLog = await this.nutritionLogRepository.findOne(userId, date)
+    const day = toCalendarDay(date)
+
+    const existentNutritionLog = await this.nutritionLogRepository.findOne(userId, day)
 
     if (existentNutritionLog) {
       return existentNutritionLog
     }
 
-    const nutritionLog = await this.nutritionLogRepository.create(userId, date)
+    const nutritionLog = await this.nutritionLogRepository.create(userId, day)
 
     return nutritionLog
   }

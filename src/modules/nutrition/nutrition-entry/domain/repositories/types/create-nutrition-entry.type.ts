@@ -5,6 +5,7 @@ export interface CreateNutritionEntryInput {
   userId: string
   language: string
   consumedAt: Date
+  logDate: Date
   amountConsumedInGrams: number
   foodId: string
   dietId: string

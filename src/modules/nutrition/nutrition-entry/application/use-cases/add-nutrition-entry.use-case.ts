@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common"
+import { Meal } from "generated/prisma/client"
 import { DietNotFoundError } from "src/modules/diet/application/errors/diet-not-found.error"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
 import { MealRepository } from "src/modules/diet/meal/domain/repositories/meal.repository"
@@ -10,8 +11,16 @@ import {
 } from "src/modules/nutrition/nutrition-entry/application/types/add-nutrition-entry.type"
 import { NutritionEntryRepository } from "src/modules/nutrition/nutrition-entry/domain/repositories/nutrition-entry.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
+import { getSecondsSinceStartOfDayInTimezone } from "src/shared/utils/get-seconds-since-start-of-day-in-timezone.util"
+import { toCalendarDayInTimezone } from "src/shared/utils/to-calendar-day-in-timezone.util"
 import { NutritionEntryPresenter } from "../../http/presenters/nutrition-entry.presenter"
 import { DietMealNotFoundError } from "../errors/diet-meal-not-found.error"
+
+interface ResolveMealInput {
+  input: AddNutritionEntryInput
+  userId: string
+  timezone: string
+}
 
 @Injectable()
 export class AddNutritionEntryUseCase {
@@ -28,48 +37,7 @@ export class AddNutritionEntryUseCase {
     const language = this.requestContext.getLanguage()
     const userId = this.requestContext.getUserId()
 
-    let mealId: string
-    let dietId: string
-
-    if (!input.mealId) {
-      const now = new Date()
-      const nowInSeconds = now
-        .toLocaleTimeString("pt-BR", { timeZone: timezone, hour12: false })
-        .split(":")
-        .reduce((acc, val, i) => acc + Number(val) * [3600, 60, 1][i], 0)
-
-      const currentMeal = await this.mealRepository.findOne({
-        userId,
-        scheduledTimeInSeconds: nowInSeconds,
-      })
-
-      if (!currentMeal) {
-        throw new DietMealNotFoundError()
-      }
-
-      mealId = currentMeal.id
-    } else {
-      mealId = input.mealId
-    }
-
-    if (!input.dietId) {
-      const mealDiet = await this.dietRepository.findOne({
-        userId,
-        meals: {
-          some: {
-            id: mealId,
-          },
-        },
-      })
-
-      if (!mealDiet) {
-        throw new DietNotFoundError()
-      }
-
-      dietId = mealDiet.id
-    } else {
-      dietId = input.dietId
-    }
+    const meal = await this.resolveMeal({ input, userId, timezone })
 
     const nutritionEntryFood = await this.foodRepository.findOne(language, input.foodId)
 
@@ -81,10 +49,11 @@ export class AddNutritionEntryUseCase {
       userId,
       language,
       consumedAt: input.consumedAt,
+      logDate: toCalendarDayInTimezone({ date: input.consumedAt, timezone }),
       amountConsumedInGrams: input.amountConsumedInGrams,
       foodId: input.foodId,
-      dietId,
-      mealId,
+      dietId: meal.dietId,
+      mealId: meal.id,
       calories: (nutritionEntryFood.caloriesPer100g * input.amountConsumedInGrams) / 100,
       carbohydratesInGrams: nutritionEntryFood.carbohydratesPer100g
         ? (nutritionEntryFood.carbohydratesPer100g * input.amountConsumedInGrams) / 100
@@ -112,5 +81,45 @@ export class AddNutritionEntryUseCase {
         nutritionEntryFood: nutritionEntry.food,
       }),
     }
+  }
+
+  /**
+   * Resolve a refeição do usuário: pelo `mealId` informado ou, na falta dele, pelo horário de consumo
+   * (na dieta informada ou na dieta ativa). Garante que refeição e dieta pertencem ao usuário.
+   */
+  private async resolveMeal({ input, userId, timezone }: ResolveMealInput): Promise<Meal> {
+    if (input.mealId) {
+      const meal = await this.mealRepository.findById({ userId, mealId: input.mealId })
+
+      if (!meal) {
+        throw new DietMealNotFoundError()
+      }
+
+      if (input.dietId && input.dietId !== meal.dietId) {
+        throw new DietNotFoundError()
+      }
+
+      return meal
+    }
+
+    if (input.dietId) {
+      const diet = await this.dietRepository.findOne({ id: input.dietId, userId })
+
+      if (!diet) {
+        throw new DietNotFoundError()
+      }
+    }
+
+    const meal = await this.mealRepository.findOne({
+      userId,
+      dietId: input.dietId,
+      scheduledTimeInSeconds: getSecondsSinceStartOfDayInTimezone({ date: input.consumedAt, timezone }),
+    })
+
+    if (!meal) {
+      throw new DietMealNotFoundError()
+    }
+
+    return meal
   }
 }
