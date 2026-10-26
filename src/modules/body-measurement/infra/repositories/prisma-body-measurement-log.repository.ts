@@ -88,8 +88,9 @@ export class PrismaBodyMeasurementLogRepository extends BaseRepository implement
     return raw.map(BodyMeasurementLogMapper.toDomain)
   }
 
+  /** Garante o log do dia e grava cada medida; um ponto já medido no dia tem o valor atualizado. */
   async upsert({ userId, date, measurements }: CreateBodyMeasurementLogInput): Promise<BodyMeasurementLog> {
-    const raw = await this.db.bodyMeasurementLog.upsert({
+    const bodyMeasurementLog = await this.db.bodyMeasurementLog.upsert({
       where: {
         userId_date: {
           userId,
@@ -99,22 +100,33 @@ export class PrismaBodyMeasurementLogRepository extends BaseRepository implement
       create: {
         userId,
         date,
-        bodyMeasurementEntries: {
-          create: measurements.map(measurement => ({
-            userId,
-            site: measurement.site,
-            valueInCm: measurement.valueInCm,
-          })),
-        },
       },
-      update: {
-        bodyMeasurementEntries: {
-          create: measurements.map(measurement => ({
-            userId,
+      update: {},
+    })
+
+    for (const measurement of measurements) {
+      await this.db.bodyMeasurementEntry.upsert({
+        where: {
+          bodyMeasurementLogId_site: {
+            bodyMeasurementLogId: bodyMeasurementLog.id,
             site: measurement.site,
-            valueInCm: measurement.valueInCm,
-          })),
+          },
         },
+        create: {
+          userId,
+          bodyMeasurementLogId: bodyMeasurementLog.id,
+          site: measurement.site,
+          valueInCm: measurement.valueInCm,
+        },
+        update: {
+          valueInCm: measurement.valueInCm,
+        },
+      })
+    }
+
+    const raw = await this.db.bodyMeasurementLog.findUniqueOrThrow({
+      where: {
+        id: bodyMeasurementLog.id,
       },
       include: {
         bodyMeasurementEntries: true,

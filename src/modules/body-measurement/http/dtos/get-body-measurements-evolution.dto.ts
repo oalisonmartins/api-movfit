@@ -10,7 +10,7 @@ import type {
 } from "../../application/types/get-body-measurement-evolution.type"
 import type { BodyMeasurementEvolutionHttpOutput } from "../presenters/body-measurement-evolution.presenter"
 
-export class GetBodyMeasurementEvolutionRequestDto implements GetBodyMeasurementEvolutionInput {
+export class GetBodyMeasurementsEvolutionRequestQueryDto implements GetBodyMeasurementEvolutionInput {
   @IsOptional()
   @Transform(({ value }) => (Array.isArray(value) ? value : [value]))
   @IsArray()

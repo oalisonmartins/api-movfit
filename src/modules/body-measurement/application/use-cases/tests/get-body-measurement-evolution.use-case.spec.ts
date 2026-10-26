@@ -1,4 +1,4 @@
-import { GetBodyMeasurementEvolutionUseCase } from "../get-body-measurement-evolution.use-case"
+import { GetBodyMeasurementsEvolutionUseCase } from "../get-body-measurements-evolution.use-case"
 
 const makeEntry = (id: string, site: string, valueInCm: number, bodyMeasurementLogId: string) => ({
   id,
@@ -10,7 +10,7 @@ const makeEntry = (id: string, site: string, valueInCm: number, bodyMeasurementL
   updatedAt: new Date("2026-01-16T15:45:00.000Z"),
 })
 
-describe("GetBodyMeasurementEvolutionUseCase", () => {
+describe("GetBodyMeasurementsEvolutionUseCase", () => {
   it("groups the measurement history by site with the evolution summary of each one", async () => {
     const bodyMeasurementLogRepository = {
       findManyByUserId: jest.fn().mockResolvedValue([
@@ -36,7 +36,7 @@ describe("GetBodyMeasurementEvolutionUseCase", () => {
       ]),
     }
     const requestContext = { getUserId: jest.fn().mockReturnValue("user-1") }
-    const useCase = new GetBodyMeasurementEvolutionUseCase(bodyMeasurementLogRepository as any, requestContext as any)
+    const useCase = new GetBodyMeasurementsEvolutionUseCase(bodyMeasurementLogRepository as any, requestContext as any)
 
     const from = new Date("2026-01-01T00:00:00.000Z")
     const to = new Date("2026-02-01T00:00:00.000Z")
@@ -81,7 +81,7 @@ describe("GetBodyMeasurementEvolutionUseCase", () => {
   it("returns an empty evolution when the user has no measurements", async () => {
     const bodyMeasurementLogRepository = { findManyByUserId: jest.fn().mockResolvedValue([]) }
     const requestContext = { getUserId: jest.fn().mockReturnValue("user-1") }
-    const useCase = new GetBodyMeasurementEvolutionUseCase(bodyMeasurementLogRepository as any, requestContext as any)
+    const useCase = new GetBodyMeasurementsEvolutionUseCase(bodyMeasurementLogRepository as any, requestContext as any)
 
     const result = await useCase.execute({})
 
