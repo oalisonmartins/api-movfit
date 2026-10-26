@@ -70,13 +70,14 @@ Pontos importantes desse padrão:
 ## Módulos principais
 
 ### body-measurement
-Histórico de medidas corporais (cm) por músculo, análogo ao `weight-log`. Segue o padrão **Log + Entries**:
+Histórico de medidas corporais (cm) por ponto de medida (`BodyMeasurementSite`), análogo ao `weight-log`. Segue o padrão **Log + Entries**:
 - `BodyMeasurementLog`: um registro único por `userId + date` (`@db.Date`).
-- `BodyMeasurementEntry`: coleção de `(muscle, valueInCm)` dentro de um log.
+- `BodyMeasurementEntry`: coleção de `(site, valueInCm)` dentro de um log, única por `bodyMeasurementLogId + site`.
+- Medir de novo o mesmo ponto no mesmo dia **atualiza** o `valueInCm` (upsert por entry, em transação).
 
 **Rotas:**
-- `GET /v1/me/body-measurements/suggested-muscles` — retorna `suggestedMuscles` (músculos-alvo da workout-preference como hint) e `availableMuscles` (enum `EmphasizedMuscle` completo). `@SkipOnboarding()`.
-- `POST /v1/body-measurement-logs` — cria log do dia com medidas opcionais; vazio registra apenas o log. `@SkipOnboarding()`.
+- `GET /v1/me/body-measurements/suggested-muscles` — retorna `suggestedMuscles` (músculos-alvo da workout-preference como hint) e `availableSites` (enum `BodyMeasurementSite` completo). `@SkipOnboarding()`.
+- `POST /v1/body-measurement-logs` — cria/atualiza o log do dia (sem `date`, usa hoje no fuso do usuário) com medidas opcionais; vazio registra apenas o log. `@SkipOnboarding()` + `@RequireTimezone()`.
 - `GET /v1/me/body-measurement-logs/latest` — último registro.
 
 **Integração com onboarding:**
@@ -84,9 +85,13 @@ Histórico de medidas corporais (cm) por músculo, análogo ao `weight-log`. Seg
 - POST vazio conclui a etapa; onboarding só requer a existência do log, não de entries.
 - `GetOnboardingStatusUseCase` e `CompleteOnboardingUseCase` verificam `BodyMeasurementLogRepository`.
 
+**Erros:**
+- `DUPLICATED_MEASURED_MUSCLE`: ponto medido 2+ vezes no mesmo POST.
+- `BODY_MEASUREMENT_LOG_NOT_FOUND`: GET latest sem registros.
+
 ### onboarding
 - `GET /v1/onboarding/status` — progresso por etapa (`profile`, `dietPreference`, `workoutPreference`, `bodyMeasurement`).
-- `POST /v1/onboarding` — **fluxo recomendado**: recebe `{ profile, dietPreference, workoutPreference, bodyMeasurement? }` (mesmos DTOs dos POSTs individuais) e persiste tudo em uma única transação via `TransactionRunner` (`CompleteOnboardingSetupUseCase`). Entidades já existentes são preservadas; usuário com onboarding concluído recebe 409 `ONBOARDING_ALREADY_COMPLETED`. Validações de domínio reutilizadas ficam em `application/validators/` dos módulos `body-measurement` e `workout-preference`.
+- `POST /v1/onboarding` — **fluxo recomendado**: recebe `{ profile, dietPreference, workoutPreference, bodyMeasurement? }` (o objetivo único `goal` fica em `profile`) (mesmos DTOs dos POSTs individuais) e persiste tudo em uma única transação via `TransactionRunner` (`CompleteOnboardingSetupUseCase`). Entidades já existentes são preservadas; usuário com onboarding concluído recebe 409 `ONBOARDING_ALREADY_COMPLETED`. Validações de domínio reutilizadas ficam em `application/validators/` (uma função `assert*` por arquivo `*.validator.ts`).
 - `PATCH /v1/onboarding` — fluxo legado etapa-a-etapa: só marca `hasCompletedOnboarding` quando as 4 entidades já existem.
 
 ### auth
@@ -94,7 +99,15 @@ Histórico de medidas corporais (cm) por músculo, análogo ao `weight-log`. Seg
 - `JwtTokenVerificator` traduz erros do `jsonwebtoken` para `EXPIRED_JSON_WEB_TOKEN`/`INVALID_JSON_WEB_TOKEN` (401) — refresh/signout com token inválido nunca devolvem 500.
 - `signin` valida apenas presença da senha (força é regra do signup). `signout` tem `@SkipOnboarding()`.
 
-**Erros:**
-- `BODY_MEASUREMENT_LOG_ALREADY_EXISTS`: conflito na mesma data.
-- `DUPLICATED_MEASURED_MUSCLE`: músculo medido 2+ vezes no mesmo POST.
-- `BODY_MEASUREMENT_LOG_NOT_FOUND`: GET latest sem registros.
+### weight-log
+- O `WeightLog` é a **fonte da verdade** do peso; `Profile.currentWeightInKg` é um espelho do log mais recente.
+- `POST /v1/weight-log` faz upsert do dia (sem `date`, hoje no fuso do usuário) e, se o log for o mais recente, sincroniza o profile na mesma transação.
+- `PATCH /v1/profiles/me` com `currentWeightInKg` grava o WeightLog de hoje (fuso do profile) na mesma transação. `ProfileModule` e `WeightLogModule` se importam via `forwardRef`.
+
+### macro-target
+- `MacroTargetService.getOrCalculate` sempre recalcula com os dados atuais (peso, objetivo, idade, dias de treino) e só grava (upsert por `userId`) quando o resultado muda.
+
+### Datas
+- Utilitários em `src/shared/utils/` (date-fns + `@date-fns/tz`, um por arquivo). Dias de calendário (`@db.Date`) são meia-noite UTC.
+- Instantes (`consumedAt`, "agora") → `toCalendarDayInTimezone` / `getTodayInTimezone` com o fuso do `RequestContextService` (rota com `@RequireTimezone()` + `RequireTimezoneInterceptor`).
+- Datas que já são dias de calendário vindas do cliente (`date`, `from`, `to`) → `toCalendarDay`. Ranges de instantes usam `getDayStartInTimezone` com limite superior exclusivo (`lt`).
