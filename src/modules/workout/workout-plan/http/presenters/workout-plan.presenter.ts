@@ -1,13 +1,9 @@
 import { WorkoutPlan } from "../../domain/entities/workout-plan.entity"
 
-type Input = {
-  workoutPlan: WorkoutPlan
-}
-
 export type HttpOutput = ReturnType<typeof WorkoutPlanPresenter.toHttp>
 
 export class WorkoutPlanPresenter {
-  static toHttp({ workoutPlan }: Input) {
+  static toHttp(workoutPlan: WorkoutPlan) {
     return {
       id: workoutPlan.id,
       name: workoutPlan.name,

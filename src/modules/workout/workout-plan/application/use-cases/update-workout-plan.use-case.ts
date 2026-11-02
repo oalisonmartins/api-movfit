@@ -8,15 +8,11 @@ import { RequestContextService } from "src/shared/context/request-context.servic
 import { TransactionRunner } from "src/shared/contracts/transaction.contract"
 import type { WorkoutPlan } from "../../domain/entities/workout-plan.entity"
 import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository"
-import { WorkoutPlanPresenter } from "../../http/presenters/workout-plan.presenter"
+import { FailOnUpdateWorkoutPlanError } from "../errors/fail-on-update-workout-plan.error"
 import { WorkoutDayNotFoundError } from "../errors/workout-day-not-found.error"
 import { WorkoutExerciseNotFoundError } from "../errors/workout-exercise-not-found.error"
 import { WorkoutPlanNotFoundError } from "../errors/workout-plan-not-found.error"
-import type {
-  UpdateWorkoutDayInput,
-  UpdateWorkoutPlanInput,
-  UpdateWorkoutPlanOutput,
-} from "../types/update-workout-plan.type"
+import type { UpdateWorkoutDayInput, UpdateWorkoutPlanInput } from "../types/update-workout-plan.type"
 import { buildWorkoutExerciseRepositoryInput } from "../utils/build-workout-exercise-repository-input.util"
 import { collectWorkoutSetTypeIds } from "../utils/collect-workout-set-type-ids.util"
 import { assertNoExercisesOnRestDay } from "../validators/assert-no-exercises-on-rest-day.validator"
@@ -40,7 +36,7 @@ export class UpdateWorkoutPlanUseCase {
     private readonly transactionService: TransactionRunner,
   ) {}
 
-  async execute(input: UpdateWorkoutPlanInput): Promise<UpdateWorkoutPlanOutput> {
+  async execute(input: UpdateWorkoutPlanInput): Promise<WorkoutPlan> {
     const userId = this.requestContext.getUserId()
 
     const [workoutPlan, workoutPreferences, workoutSetTypes, defaultWorkoutSetType] = await Promise.all([
@@ -82,34 +78,34 @@ export class UpdateWorkoutPlanUseCase {
     const archivedExerciseIds = await this.workoutPlanRepository.findExerciseIdsWithPerformedSets(removedExerciseIds)
     const deletedExerciseIds = removedExerciseIds.filter(exerciseId => !archivedExerciseIds.includes(exerciseId))
 
-    const updatedWorkoutPlan = await this.transactionService.run(() =>
-      this.workoutPlanRepository.update({
-        workoutPlanId: workoutPlan.id,
-        userId,
-        name: input.name,
-        archivedExerciseIds,
-        deletedExerciseIds,
-        workoutDays: input.workoutDays.map(workoutDay => ({
-          id: workoutDay.id,
-          name: workoutDay.name,
-          isRest: workoutDay.isRest,
-          estimatedDurationInSeconds: workoutDay.estimatedDurationInSeconds,
-          coverImageUrl: workoutDay.coverImageUrl,
-          exercises: workoutDay.exercises.map(exercise => ({
-            id: exercise.id,
-            ...buildWorkoutExerciseRepositoryInput({
-              exercise,
-              workoutSetTypes,
-              defaultWorkoutSetTypeId: defaultWorkoutSetType.id,
-            }),
-          })),
+    const updatedWorkoutPlan = await this.workoutPlanRepository.update({
+      userId,
+      archivedExerciseIds,
+      deletedExerciseIds,
+      workoutPlanId: workoutPlan.id,
+      name: input.name,
+      workoutDays: input.workoutDays.map(workoutDay => ({
+        id: workoutDay.id,
+        name: workoutDay.name,
+        isRest: workoutDay.isRest,
+        estimatedDurationInSeconds: workoutDay.estimatedDurationInSeconds,
+        coverImageUrl: workoutDay.coverImageUrl,
+        exercises: workoutDay.exercises.map(exercise => ({
+          id: exercise.id,
+          ...buildWorkoutExerciseRepositoryInput({
+            exercise,
+            workoutSetTypes,
+            defaultWorkoutSetTypeId: defaultWorkoutSetType.id,
+          }),
         })),
-      }),
-    )
+      })),
+    })
 
-    return {
-      workoutPlan: WorkoutPlanPresenter.toHttp({ workoutPlan: updatedWorkoutPlan }),
+    if (updatedWorkoutPlan === null) {
+      throw new FailOnUpdateWorkoutPlanError()
     }
+
+    return updatedWorkoutPlan
   }
 
   private assertPlanStructure({ workoutPlan, workoutDays }: WorkoutPlanChangesInput): void {
