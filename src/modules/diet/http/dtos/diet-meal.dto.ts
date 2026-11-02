@@ -14,7 +14,7 @@ import { MealFood } from "./meal-food.dto"
 
 const ONE_DAY_IN_SECONDS = 86_399 as const
 
-class DietMeal {
+export class DietMeal {
   @IsString()
   @IsNotEmpty()
   @MinLength(3)

@@ -1,9 +1,10 @@
 import { Type } from "class-transformer"
 import { ArrayMinSize, IsArray, IsOptional, IsString, ValidateNested } from "class-validator"
-import { DietMeal } from "../../domain/entities/diet.entity"
+import { CreateDietInput } from "../../application/types/create-diet.type"
 import { DietHttpDto } from "./diet-http.dto"
+import { DietMeal } from "./diet-meal.dto"
 
-export class CreateDietRequestDto {
+export class CreateDietRequestDto implements CreateDietInput {
   @IsOptional()
   @IsString()
   name?: string
