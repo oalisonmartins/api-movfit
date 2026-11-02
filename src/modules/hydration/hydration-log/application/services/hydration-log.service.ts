@@ -1,6 +1,8 @@
 import { Injectable } from "@nestjs/common"
 import { HydrationGoalCalculator } from "src/modules/hydration/application/services/hydration-goal-calculator.service"
+import type { HydrationLog } from "src/modules/hydration/hydration-log/domain/entities/hydration-log.entity"
 import { HydrationLogRepository } from "src/modules/hydration/hydration-log/domain/repositories/hydration-log.repository"
+import { RequestContextService } from "src/shared/context/request-context.service"
 import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
 import { listCalendarDays } from "src/shared/utils/list-calendar-days.util"
 import { toCalendarDay } from "src/shared/utils/to-calendar-day.util"
@@ -15,7 +17,26 @@ export class HydrationLogService {
   constructor(
     private readonly hydrationLogRepository: HydrationLogRepository,
     private readonly hydrationGoalCalculator: HydrationGoalCalculator,
+    private readonly requestContext: RequestContextService,
   ) {}
+
+  private isCurrentOrUpcoming(hydrationLog: HydrationLog) {
+    const today = getTodayInTimezone(this.requestContext.getTimezone())
+
+    return hydrationLog.date.getTime() >= today.getTime()
+  }
+
+  private async syncDailyGoal(hydrationLog: HydrationLog, dailyGoalInMl: number) {
+    if (hydrationLog.dailyGoalInMl === dailyGoalInMl) {
+      return hydrationLog
+    }
+
+    return this.hydrationLogRepository.updateDailyGoal({
+      id: hydrationLog.id,
+      userId: hydrationLog.userId,
+      dailyGoalInMl,
+    })
+  }
 
   async findOrCreate({ userId, date }: FindOrCreateHydrationLogInput) {
     const normalizedDate = toCalendarDay(date)
@@ -25,11 +46,15 @@ export class HydrationLogService {
       date: normalizedDate,
     })
 
-    if (existentHydrationLog) {
+    if (existentHydrationLog && !this.isCurrentOrUpcoming(existentHydrationLog)) {
       return existentHydrationLog
     }
 
     const hydrationDailyGoalInMl = await this.hydrationGoalCalculator.calculate()
+
+    if (existentHydrationLog) {
+      return this.syncDailyGoal(existentHydrationLog, hydrationDailyGoalInMl)
+    }
 
     return this.hydrationLogRepository.create({
       userId,
@@ -63,11 +88,21 @@ export class HydrationLogService {
 
     const missingDates = inRangeDates.filter(date => !existentDatesSet.has(date.toISOString()))
 
-    if (missingDates.length === 0) {
+    const hasCurrentOrUpcomingLog = existentHydrationLogs.some(hydrationLog => this.isCurrentOrUpcoming(hydrationLog))
+
+    if (missingDates.length === 0 && !hasCurrentOrUpcomingLog) {
       return existentHydrationLogs
     }
 
     const hydrationDailyGoalInMl = await this.hydrationGoalCalculator.calculate()
+
+    const syncedHydrationLogs = await Promise.all(
+      existentHydrationLogs.map(hydrationLog =>
+        this.isCurrentOrUpcoming(hydrationLog)
+          ? this.syncDailyGoal(hydrationLog, hydrationDailyGoalInMl)
+          : hydrationLog,
+      ),
+    )
 
     const createdHydrationLogs = await Promise.all(
       missingDates.map(date =>
@@ -81,7 +116,7 @@ export class HydrationLogService {
       ),
     )
 
-    const hydrationLogs = [...existentHydrationLogs, ...createdHydrationLogs]
+    const hydrationLogs = [...syncedHydrationLogs, ...createdHydrationLogs]
     hydrationLogs.sort((a, b) => b.date.getTime() - a.date.getTime())
 
     return hydrationLogs
