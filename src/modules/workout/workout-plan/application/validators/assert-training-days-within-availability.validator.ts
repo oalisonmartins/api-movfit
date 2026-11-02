@@ -1,8 +1,8 @@
 import { InvalidWorkoutDaysQuantityError } from "src/modules/workout/application/errors/invalid-workout-days-quantity.error"
-import type { CreateWorkoutDayInput } from "../../domain/repositories/types/create-workout-plan.type"
+import type { WorkoutDayInput } from "../types/workout-day-input.type"
 
 interface AssertTrainingDaysWithinAvailabilityInput {
-  workoutDays: CreateWorkoutDayInput[]
+  workoutDays: WorkoutDayInput[]
   availableDaysPerWeek: number
 }
 

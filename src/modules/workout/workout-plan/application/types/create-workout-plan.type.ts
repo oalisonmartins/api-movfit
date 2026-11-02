@@ -1,9 +1,9 @@
-import type { CreateWorkoutDayInput } from "../../domain/repositories/types/create-workout-plan.type"
 import { HttpOutput } from "../../http/presenters/workout-plan.presenter"
+import type { WorkoutDayInput } from "./workout-day-input.type"
 
 export interface CreateWorkoutPlanInput {
   name: string
-  workoutDays: CreateWorkoutDayInput[]
+  workoutDays: WorkoutDayInput[]
 }
 
 export interface CreateWorkoutPlanOutput {

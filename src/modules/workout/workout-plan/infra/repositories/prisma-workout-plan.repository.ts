@@ -4,14 +4,41 @@ import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
 
 import { WorkoutPlan } from "../../domain/entities/workout-plan.entity"
-import { CreateWorkoutPlanRepositoryInput } from "../../domain/repositories/types/create-workout-plan.type"
+import {
+  CreateWorkoutExerciseInput,
+  CreateWorkoutPlanRepositoryInput,
+} from "../../domain/repositories/types/create-workout-plan.type"
 import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository"
 
 const WORKOUT_DAYS_INCLUDE = {
   workoutDays: {
-    include: { exercises: { orderBy: { order: "asc" } } },
+    include: {
+      exercises: {
+        where: { archivedAt: null },
+        orderBy: { order: "asc" },
+        include: {
+          plannedSets: {
+            orderBy: { order: "asc" },
+            select: { id: true, order: true, typeId: true },
+          },
+        },
+      },
+    },
   },
 } as const
+
+const toExerciseData = (exercise: CreateWorkoutExerciseInput) => ({
+  name: exercise.name,
+  order: exercise.order,
+  primaryMuscle: exercise.primaryMuscle,
+  isBodyweight: exercise.isBodyweight,
+  targetSets: exercise.targetSets,
+  minReps: exercise.minReps,
+  maxReps: exercise.maxReps,
+  targetRepsInReserve: exercise.targetRepsInReserve,
+  restTimeInSeconds: exercise.restTimeInSeconds,
+  weightIncrementInKg: exercise.weightIncrementInKg,
+})
 
 @Injectable()
 export class PrismaWorkoutPlanRepository extends BaseRepository implements WorkoutPlanRepository {
@@ -38,16 +65,8 @@ export class PrismaWorkoutPlanRepository extends BaseRepository implements Worko
             isRest: workoutDay.isRest,
             exercises: {
               create: workoutDay.exercises.map(exercise => ({
-                name: exercise.name,
-                order: exercise.order,
-                primaryMuscle: exercise.primaryMuscle,
-                isBodyweight: exercise.isBodyweight,
-                targetSets: exercise.targetSets,
-                minReps: exercise.minReps,
-                maxReps: exercise.maxReps,
-                targetRepsInReserve: exercise.targetRepsInReserve,
-                restTimeInSeconds: exercise.restTimeInSeconds,
-                weightIncrementInKg: exercise.weightIncrementInKg,
+                ...toExerciseData(exercise),
+                plannedSets: { create: exercise.plannedSets },
               })),
             },
           })),

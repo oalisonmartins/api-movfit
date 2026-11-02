@@ -1,8 +1,8 @@
 import { TooLongWorkoutDayDurationError } from "src/modules/workout/application/errors/too-long-workout-day-duration.error"
-import type { CreateWorkoutDayInput } from "../../domain/repositories/types/create-workout-plan.type"
+import type { WorkoutDayInput } from "../types/workout-day-input.type"
 
 interface AssertWorkoutDaysDurationWithinAvailabilityInput {
-  workoutDays: CreateWorkoutDayInput[]
+  workoutDays: WorkoutDayInput[]
   availableTimePerDayInSeconds: number
 }
 

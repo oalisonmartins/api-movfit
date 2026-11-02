@@ -1,4 +1,5 @@
 import { EmphasizedMuscle } from "generated/prisma/enums"
+import { WorkoutPlannedSet } from "./workout-planned-set.entity"
 
 export class WorkoutExercise {
   id: string
@@ -14,4 +15,5 @@ export class WorkoutExercise {
   weightIncrementInKg: number
   createdAt: Date
   updatedAt: Date
+  plannedSets: WorkoutPlannedSet[]
 }

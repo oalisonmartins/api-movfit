@@ -31,6 +31,7 @@ export class WorkoutPlanPresenter {
           targetRepsInReserve: exercise.targetRepsInReserve,
           restTimeInSeconds: exercise.restTimeInSeconds,
           weightIncrementInKg: exercise.weightIncrementInKg,
+          sets: exercise.plannedSets.map(plannedSet => ({ order: plannedSet.order, typeId: plannedSet.typeId })),
         })),
       })),
     }
