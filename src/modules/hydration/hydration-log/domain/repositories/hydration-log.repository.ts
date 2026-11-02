@@ -7,6 +7,7 @@ import {
   FindOneByIdInput,
   FindOneHydrationLogInput,
 } from "./types/find-one-hydration-log.type"
+import { UpdateHydrationLogGoalInput } from "./types/update-hydration-log-goal.type"
 
 export abstract class HydrationLogRepository {
   abstract create(input: CreateHydrationLogInput): Promise<HydrationLog>
@@ -15,4 +16,5 @@ export abstract class HydrationLogRepository {
   abstract findOneByEntry(input: FindOneByEntryInput): Promise<HydrationLog | null>
   abstract findOneById(input: FindOneByIdInput): Promise<HydrationLog | null>
   abstract findMany(input: FindManyHydrationLogsInput): Promise<HydrationLog[] | null>
+  abstract updateDailyGoal(input: UpdateHydrationLogGoalInput): Promise<HydrationLog>
 }

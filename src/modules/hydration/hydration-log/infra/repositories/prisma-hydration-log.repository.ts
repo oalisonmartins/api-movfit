@@ -12,6 +12,7 @@ import {
   FindOneByIdInput,
   FindOneHydrationLogInput,
 } from "../../domain/repositories/types/find-one-hydration-log.type"
+import { UpdateHydrationLogGoalInput } from "../../domain/repositories/types/update-hydration-log-goal.type"
 
 @Injectable()
 export class PrismaHydrationLogRepository extends BaseRepository implements HydrationLogRepository {
@@ -90,6 +91,18 @@ export class PrismaHydrationLogRepository extends BaseRepository implements Hydr
             consumedAt: "desc",
           },
         },
+      },
+    })
+  }
+
+  async updateDailyGoal(input: UpdateHydrationLogGoalInput): Promise<HydrationLog> {
+    return this.db.hydrationLog.update({
+      where: {
+        id: input.id,
+        userId: input.userId,
+      },
+      data: {
+        dailyGoalInMl: input.dailyGoalInMl,
       },
     })
   }
