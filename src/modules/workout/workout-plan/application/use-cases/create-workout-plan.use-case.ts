@@ -7,9 +7,10 @@ import { DEFAULT_WORKOUT_SET_TYPE_KEY } from "src/modules/workout/workout-set-ty
 import { WorkoutSetTypeRepository } from "src/modules/workout/workout-set-type/domain/repositories/workout-set-type.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { TransactionRunner } from "src/shared/contracts/transaction.contract"
+import { WorkoutPlan } from "../../domain/entities/workout-plan.entity"
 import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository"
-import { WorkoutPlanPresenter } from "../../http/presenters/workout-plan.presenter"
-import { CreateWorkoutPlanInput, CreateWorkoutPlanOutput } from "../types/create-workout-plan.type"
+import { FailOnCreateWorkoutPlanError } from "../errors/fail-on-create-workout-plan.error"
+import { CreateWorkoutPlanInput } from "../types/create-workout-plan.type"
 import { buildWorkoutExerciseRepositoryInput } from "../utils/build-workout-exercise-repository-input.util"
 import { collectWorkoutSetTypeIds } from "../utils/collect-workout-set-type-ids.util"
 import { assertNoExercisesOnRestDay } from "../validators/assert-no-exercises-on-rest-day.validator"
@@ -29,7 +30,7 @@ export class CreateWorkoutPlanUseCase {
     private readonly transactionService: TransactionRunner,
   ) {}
 
-  async execute(input: CreateWorkoutPlanInput): Promise<CreateWorkoutPlanOutput> {
+  async execute(input: CreateWorkoutPlanInput): Promise<WorkoutPlan> {
     const userId = this.requestContext.getUserId()
 
     const [workoutPreferences, profile, workoutSetTypes, defaultWorkoutSetType] = await Promise.all([
@@ -84,8 +85,10 @@ export class CreateWorkoutPlanUseCase {
       })
     })
 
-    return {
-      workoutPlan: WorkoutPlanPresenter.toHttp({ workoutPlan: createdWorkoutPlan }),
+    if (createdWorkoutPlan === null) {
+      throw new FailOnCreateWorkoutPlanError()
     }
+
+    return createdWorkoutPlan
   }
 }
