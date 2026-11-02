@@ -35,8 +35,7 @@ modules/<nome>/
       types/              # tipos de input/output dos métodos do repositório
     contracts/           # contratos de infra (hasher, token generator, etc.), quando aplicável
   application/
-    use-cases/            # um arquivo por caso de uso, com método `execute()`
-      tests/                # specs dos use-cases, mockando os contratos/repositórios
+    use-cases/            # um arquivo por caso de uso, com método `execute()` e seu `*.use-case.spec.ts` ao lado
     errors/               # erros de domínio/aplicação, estendendo os erros HTTP em src/http/errors
     types/                # DTOs internos de input/output dos use-cases
   infra/
@@ -58,12 +57,12 @@ Pontos importantes desse padrão:
 - **Transações**: `TransactionRunner` (`src/shared/contracts/transaction.contract.ts`, implementado por `TransactionService` em `src/infra/database`) expõe `run(callback)` recebendo um `TransactionClient` do Prisma — use para operações que precisam ser atômicas entre múltiplos repositórios.
 - **Versionamento de API**: habilitado via URI (`/v1/...`), configurado em `main.ts`.
 - **Swagger**: disponível em `/docs` quando o servidor está rodando.
-- **Testes de use-case**: seguem o padrão `application/use-cases/tests/<nome>.use-case.spec.ts`, mockando os contratos de domínio (repositórios, providers) em vez de bater no banco. Testes de infra (ex.: cron jobs) ficam em `infra/tests/`.
+- **Testes unitários**: ficam ao lado do arquivo testado, com o mesmo nome e sufixo `.spec.ts` (ex.: `application/use-cases/<nome>.use-case.spec.ts`, `infra/providers/<nome>.provider.spec.ts`, `http/<nome>.controller.spec.ts`, `src/shared/utils/<nome>.util.spec.ts`). Não use pastas `tests/`. Specs de use-case mockam os contratos de domínio (repositórios, providers) em vez de bater no banco.
 - **Testes e2e**: em `test/*.e2e-spec.ts`, rodando a aplicação Nest completa.
 
 ## Convenções de módulo
 
-- Um `<nome>.module.ts` por módulo, importado em `src/app.module.ts`. Módulos que dependem de outro módulo os importam explicitamente (ex.: `WeightLogModule` importa `NotificationModule`, `UserModule`, `ProfileModule`).
+- Um `<nome>.module.ts` por módulo, importado em `src/app.module.ts`. Módulos que dependem de outro módulo os importam explicitamente (ex.: `WeightLogModule` importa `UserModule` e `ProfileModule`).
 - Alguns domínios grandes (`diet`, `workout`, `nutrition`, `hydration`) são divididos em submódulos com module próprio (`diet-preference`, `workout-plan`, `workout-preference`, `nutrition-log`, `nutrition-entry`, `hydration-log`, `hydration-entry`), cada um seguindo a mesma estrutura em camadas.
 - Nomes de arquivo em kebab-case com sufixo do papel: `*.use-case.ts`, `*.repository.ts`, `*.entity.ts`, `*.dto.ts`, `*.presenter.ts`, `*.error.ts`, `*.controller.ts`, `*.module.ts`, `*.provider.ts`, `*.guard.ts`, `*.decorator.ts`.
 
