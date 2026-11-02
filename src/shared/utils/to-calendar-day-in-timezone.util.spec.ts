@@ -1,4 +1,4 @@
-import { toCalendarDayInTimezone } from "../to-calendar-day-in-timezone.util"
+import { toCalendarDayInTimezone } from "./to-calendar-day-in-timezone.util"
 
 describe("toCalendarDayInTimezone", () => {
   it("keeps the local day of São Paulo late at night, when UTC already turned the day", () => {

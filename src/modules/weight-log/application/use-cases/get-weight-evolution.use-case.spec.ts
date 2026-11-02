@@ -1,4 +1,4 @@
-import { GetWeightEvolutionUseCase } from "../get-weight-evolution.use-case"
+import { GetWeightEvolutionUseCase } from "./get-weight-evolution.use-case"
 
 describe("GetWeightEvolutionUseCase", () => {
   it("returns the weight history with the evolution summary of the authenticated user", async () => {

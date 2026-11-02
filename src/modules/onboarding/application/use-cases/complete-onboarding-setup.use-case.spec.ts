@@ -1,9 +1,9 @@
 import { UserNotFoundError } from "src/application/errors/user-not-found.error"
 import { DuplicatedMeasuredMuscleError } from "src/modules/body-measurement/application/errors/duplicated-measured-muscle.error"
 import { InconsistentAvailableDaysPerWeekError } from "src/modules/workout/application/errors/inconsistent-available-days-per-week.error"
-import { OnboardingAlreadyCompletedError } from "../../errors/onboarding-already-completed.error"
-import type { CompleteOnboardingSetupInput } from "../../types/complete-onboarding-setup.type"
-import { CompleteOnboardingSetupUseCase } from "../complete-onboarding-setup.use-case"
+import { OnboardingAlreadyCompletedError } from "../errors/onboarding-already-completed.error"
+import type { CompleteOnboardingSetupInput } from "../types/complete-onboarding-setup.type"
+import { CompleteOnboardingSetupUseCase } from "./complete-onboarding-setup.use-case"
 
 const USER_ID = "user-1"
 

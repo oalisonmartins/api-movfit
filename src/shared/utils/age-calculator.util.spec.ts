@@ -1,4 +1,4 @@
-import { ageCalculator } from "../age-calculator.util"
+import { ageCalculator } from "./age-calculator.util"
 
 describe("ageCalculator", () => {
   afterEach(() => {

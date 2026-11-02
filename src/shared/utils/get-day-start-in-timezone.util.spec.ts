@@ -1,4 +1,4 @@
-import { getDayStartInTimezone } from "../get-day-start-in-timezone.util"
+import { getDayStartInTimezone } from "./get-day-start-in-timezone.util"
 
 describe("getDayStartInTimezone", () => {
   const day = new Date("2026-01-16T00:00:00.000Z")

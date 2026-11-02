@@ -1,5 +1,5 @@
 import { BODY_MEASUREMENT_SITES } from "src/modules/body-measurement/domain/enums/body-measurement-site.enum"
-import { GetSuggestedMeasurementMusclesUseCase } from "../get-suggested-measurement-muscles.use-case"
+import { GetSuggestedMeasurementMusclesUseCase } from "./get-suggested-measurement-muscles.use-case"
 
 describe("GetSuggestedMeasurementMusclesUseCase", () => {
   it("suggests the muscles emphasized on the workout preference step", async () => {

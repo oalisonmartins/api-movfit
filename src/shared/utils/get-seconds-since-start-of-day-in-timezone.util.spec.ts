@@ -1,4 +1,4 @@
-import { getSecondsSinceStartOfDayInTimezone } from "../get-seconds-since-start-of-day-in-timezone.util"
+import { getSecondsSinceStartOfDayInTimezone } from "./get-seconds-since-start-of-day-in-timezone.util"
 
 describe("getSecondsSinceStartOfDayInTimezone", () => {
   it("returns the local wall-clock time in seconds", () => {

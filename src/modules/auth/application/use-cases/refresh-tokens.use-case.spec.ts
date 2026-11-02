@@ -6,8 +6,8 @@ import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generato
 import { TokenVerificator } from "src/modules/auth/domain/contracts/token-verificator.contract"
 import type { User } from "src/modules/user/domain/entities/user.entity"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
-import type { Payload } from "../../../types/payload.type"
-import type { RefreshTokensInput } from "../../types/refresh-tokens.type"
+import type { Payload } from "../../types/payload.type"
+import type { RefreshTokensInput } from "../types/refresh-tokens.type"
 
 describe("RefreshTokensUseCase", () => {
   let refreshTokenUseCase: RefreshTokensUseCase

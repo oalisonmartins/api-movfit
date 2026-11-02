@@ -1,8 +1,8 @@
 import { Test } from "@nestjs/testing"
 import type { Profile } from "src/modules/profile/domain/entities/profile.entity"
 import type { WorkoutPreference } from "src/modules/workout/workout-preference/domain/entities/workout-preference.entity"
-import { MacroTargetRepository } from "../../../domain/repositories/macro-target.repository"
-import { MacroTargetService } from "../macro-target.service"
+import { MacroTargetRepository } from "../../domain/repositories/macro-target.repository"
+import { MacroTargetService } from "./macro-target.service"
 
 const USER_ID = "user-1"
 

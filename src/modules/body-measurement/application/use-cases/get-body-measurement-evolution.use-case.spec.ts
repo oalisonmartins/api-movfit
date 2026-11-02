@@ -1,4 +1,4 @@
-import { GetBodyMeasurementsEvolutionUseCase } from "../get-body-measurements-evolution.use-case"
+import { GetBodyMeasurementsEvolutionUseCase } from "./get-body-measurements-evolution.use-case"
 
 const makeEntry = (id: string, site: string, valueInCm: number, bodyMeasurementLogId: string) => ({
   id,

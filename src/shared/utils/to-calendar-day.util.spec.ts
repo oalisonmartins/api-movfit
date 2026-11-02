@@ -1,4 +1,4 @@
-import { toCalendarDay } from "../to-calendar-day.util"
+import { toCalendarDay } from "./to-calendar-day.util"
 
 describe("toCalendarDay", () => {
   it("keeps the calendar day of a date-only value", () => {

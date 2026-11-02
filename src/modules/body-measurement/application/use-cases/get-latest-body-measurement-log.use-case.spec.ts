@@ -1,5 +1,5 @@
-import { BodyMeasurementLogNotFoundError } from "../../errors/body-measurement-log-not-found.error"
-import { GetLatestBodyMeasurementLogUseCase } from "../get-latest-body-measurement-log.use-case"
+import { BodyMeasurementLogNotFoundError } from "../errors/body-measurement-log-not-found.error"
+import { GetLatestBodyMeasurementLogUseCase } from "./get-latest-body-measurement-log.use-case"
 
 describe("GetLatestBodyMeasurementLogUseCase", () => {
   it("returns the latest body measurement log of the authenticated user", async () => {
