@@ -7,7 +7,6 @@ import { TooLongWorkoutDayDurationError } from "src/modules/workout/application/
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
 import { WorkoutSetTypeRepository } from "src/modules/workout/workout-set-type/domain/repositories/workout-set-type.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import { TransactionRunner } from "src/shared/contracts/transaction.contract"
 import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository"
 import { DuplicatedWorkoutWeekDayError } from "../errors/duplicated-workout-week-day.error"
 import { InvalidExerciseRepsRangeError } from "../errors/invalid-exercise-reps-range.error"
@@ -41,7 +40,6 @@ const makeRestDay = (overrides: Partial<WorkoutDayInput> = {}): WorkoutDayInput 
 
 const makeSut = async () => {
   const workoutPlanRepository = {
-    deactivateActive: jest.fn(),
     create: jest.fn().mockResolvedValue({
       id: "workout-plan-1",
       userId: USER_ID,
@@ -61,7 +59,6 @@ const makeSut = async () => {
     findAvailableByIds: jest.fn().mockResolvedValue([NORMAL_SET_TYPE, WARM_UP_SET_TYPE]),
     findSystemByKey: jest.fn().mockResolvedValue(NORMAL_SET_TYPE),
   }
-  const transaction = { run: jest.fn(callback => callback()) }
 
   const module = await Test.createTestingModule({
     providers: [
@@ -70,7 +67,6 @@ const makeSut = async () => {
       { provide: WorkoutPreferenceRepository, useValue: workoutPreferenceRepository },
       { provide: ProfileRepository, useValue: profileRepository },
       { provide: WorkoutSetTypeRepository, useValue: workoutSetTypeRepository },
-      { provide: TransactionRunner, useValue: transaction },
       { provide: RequestContextService, useValue: { getUserId: () => USER_ID } },
     ],
   }).compile()
@@ -80,13 +76,12 @@ const makeSut = async () => {
     workoutPlanRepository,
     profileRepository,
     workoutSetTypeRepository,
-    transaction,
   }
 }
 
 describe("CreateWorkoutPlanUseCase", () => {
-  it("deactivates the active plan and creates the new one with the profile goal", async () => {
-    const { sut, workoutPlanRepository, transaction } = await makeSut()
+  it("creates the new plan with the profile goal", async () => {
+    const { sut, workoutPlanRepository } = await makeSut()
     const workoutDays = [
       makeWorkoutDay(),
       makeRestDay({ weekDay: "TUESDAY" }),
@@ -97,8 +92,6 @@ describe("CreateWorkoutPlanUseCase", () => {
 
     await sut.execute({ name: "ABC", workoutDays })
 
-    expect(transaction.run).toHaveBeenCalledTimes(1)
-    expect(workoutPlanRepository.deactivateActive).toHaveBeenCalledWith(USER_ID)
     expect(workoutPlanRepository.create).toHaveBeenCalledWith({
       userId: USER_ID,
       name: "ABC",
@@ -152,7 +145,7 @@ describe("CreateWorkoutPlanUseCase", () => {
     ["a set type is not available to the user", [{ typeId: "unknown" }], InvalidWorkoutSetTypeError],
     ["there is no working set", [{ typeId: WARM_UP_SET_TYPE.id }], MissingWorkingSetError],
   ])("throws when %s", async (_, sets, expectedError) => {
-    const { sut, transaction } = await makeSut()
+    const { sut, workoutPlanRepository } = await makeSut()
 
     await expect(
       sut.execute({
@@ -165,7 +158,7 @@ describe("CreateWorkoutPlanUseCase", () => {
       }),
     ).rejects.toBeInstanceOf(expectedError)
 
-    expect(transaction.run).not.toHaveBeenCalled()
+    expect(workoutPlanRepository.create).not.toHaveBeenCalled()
   })
 
   it("throws when the account is incomplete", async () => {
@@ -211,11 +204,10 @@ describe("CreateWorkoutPlanUseCase", () => {
       InvalidExerciseRepsRangeError,
     ],
   ])("throws before touching the database when %s", async (_, workoutDays, expectedError) => {
-    const { sut, workoutPlanRepository, transaction } = await makeSut()
+    const { sut, workoutPlanRepository } = await makeSut()
 
     await expect(sut.execute({ name: "ABC", workoutDays })).rejects.toBeInstanceOf(expectedError)
 
-    expect(transaction.run).not.toHaveBeenCalled()
-    expect(workoutPlanRepository.deactivateActive).not.toHaveBeenCalled()
+    expect(workoutPlanRepository.create).not.toHaveBeenCalled()
   })
 })
