@@ -21,6 +21,16 @@ export class PrismaWorkoutPlanRepository extends BaseRepository implements Worko
 
   async create(input: CreateWorkoutPlanRepositoryInput): Promise<WorkoutPlan | null> {
     return this.db.$transaction(async tx => {
+      await tx.workoutPlan.updateMany({
+        where: {
+          userId: input.userId,
+          isActive: true,
+        },
+        data: {
+          isActive: false,
+        },
+      })
+
       const createdWorkoutPlan = await tx.workoutPlan.create({
         data: {
           userId: input.userId,
@@ -170,13 +180,6 @@ export class PrismaWorkoutPlanRepository extends BaseRepository implements Worko
       })
 
       return workoutPlan ? WorkoutPlanMapper.toDomain(workoutPlan) : null
-    })
-  }
-
-  async deactivateActive(userId: string): Promise<void> {
-    await this.db.workoutPlan.updateMany({
-      where: { userId, isActive: true },
-      data: { isActive: false },
     })
   }
 

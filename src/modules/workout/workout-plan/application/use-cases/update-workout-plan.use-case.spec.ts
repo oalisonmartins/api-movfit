@@ -2,7 +2,6 @@ import { Test } from "@nestjs/testing"
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
 import { WorkoutSetTypeRepository } from "src/modules/workout/workout-set-type/domain/repositories/workout-set-type.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import { TransactionRunner } from "src/shared/contracts/transaction.contract"
 import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository"
 import { WorkoutDayNotFoundError } from "../errors/workout-day-not-found.error"
 import { WorkoutExerciseNotFoundError } from "../errors/workout-exercise-not-found.error"
@@ -76,7 +75,6 @@ const makeSut = async () => {
     findAvailableByIds: jest.fn().mockResolvedValue([NORMAL_SET_TYPE]),
     findSystemByKey: jest.fn().mockResolvedValue(NORMAL_SET_TYPE),
   }
-  const transaction = { run: jest.fn(callback => callback()) }
 
   const module = await Test.createTestingModule({
     providers: [
@@ -84,17 +82,16 @@ const makeSut = async () => {
       { provide: WorkoutPlanRepository, useValue: workoutPlanRepository },
       { provide: WorkoutPreferenceRepository, useValue: workoutPreferenceRepository },
       { provide: WorkoutSetTypeRepository, useValue: workoutSetTypeRepository },
-      { provide: TransactionRunner, useValue: transaction },
       { provide: RequestContextService, useValue: { getUserId: () => USER_ID } },
     ],
   }).compile()
 
-  return { sut: module.get(UpdateWorkoutPlanUseCase), workoutPlanRepository, transaction }
+  return { sut: module.get(UpdateWorkoutPlanUseCase), workoutPlanRepository }
 }
 
 describe("UpdateWorkoutPlanUseCase", () => {
   it("updates kept exercises, creates new ones and deletes removed ones without history", async () => {
-    const { sut, workoutPlanRepository, transaction } = await makeSut()
+    const { sut, workoutPlanRepository } = await makeSut()
 
     await sut.execute({
       workoutPlanId: WORKOUT_PLAN_ID,
@@ -105,7 +102,6 @@ describe("UpdateWorkoutPlanUseCase", () => {
       ],
     })
 
-    expect(transaction.run).toHaveBeenCalledTimes(1)
     expect(workoutPlanRepository.findExerciseIdsWithPerformedSets).toHaveBeenCalledWith(["exercise-fly"])
     const [updateInput] = workoutPlanRepository.update.mock.calls[0]
     expect(updateInput).toMatchObject({
@@ -167,13 +163,12 @@ describe("UpdateWorkoutPlanUseCase", () => {
       WorkoutExerciseNotFoundError,
     ],
   ])("throws before touching the database when %s", async (_, workoutDays, expectedError) => {
-    const { sut, workoutPlanRepository, transaction } = await makeSut()
+    const { sut, workoutPlanRepository } = await makeSut()
 
     await expect(sut.execute({ workoutPlanId: WORKOUT_PLAN_ID, name: "ABC", workoutDays })).rejects.toBeInstanceOf(
       expectedError,
     )
 
-    expect(transaction.run).not.toHaveBeenCalled()
     expect(workoutPlanRepository.update).not.toHaveBeenCalled()
   })
 })

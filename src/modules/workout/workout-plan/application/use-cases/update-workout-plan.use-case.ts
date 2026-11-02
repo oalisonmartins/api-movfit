@@ -5,7 +5,6 @@ import { SystemWorkoutSetTypeNotFoundError } from "src/modules/workout/workout-s
 import { DEFAULT_WORKOUT_SET_TYPE_KEY } from "src/modules/workout/workout-set-type/domain/enums/workout-set-type-key.enum"
 import { WorkoutSetTypeRepository } from "src/modules/workout/workout-set-type/domain/repositories/workout-set-type.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import { TransactionRunner } from "src/shared/contracts/transaction.contract"
 import type { WorkoutPlan } from "../../domain/entities/workout-plan.entity"
 import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository"
 import { FailOnUpdateWorkoutPlanError } from "../errors/fail-on-update-workout-plan.error"
@@ -33,7 +32,6 @@ export class UpdateWorkoutPlanUseCase {
     private readonly workoutPreferenceRepository: WorkoutPreferenceRepository,
     private readonly workoutSetTypeRepository: WorkoutSetTypeRepository,
     private readonly requestContext: RequestContextService,
-    private readonly transactionService: TransactionRunner,
   ) {}
 
   async execute(input: UpdateWorkoutPlanInput): Promise<WorkoutPlan> {

@@ -6,7 +6,6 @@ import { SystemWorkoutSetTypeNotFoundError } from "src/modules/workout/workout-s
 import { DEFAULT_WORKOUT_SET_TYPE_KEY } from "src/modules/workout/workout-set-type/domain/enums/workout-set-type-key.enum"
 import { WorkoutSetTypeRepository } from "src/modules/workout/workout-set-type/domain/repositories/workout-set-type.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import { TransactionRunner } from "src/shared/contracts/transaction.contract"
 import { WorkoutPlan } from "../../domain/entities/workout-plan.entity"
 import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository"
 import { FailOnCreateWorkoutPlanError } from "../errors/fail-on-create-workout-plan.error"
@@ -27,7 +26,6 @@ export class CreateWorkoutPlanUseCase {
     private readonly profileRepository: ProfileRepository,
     private readonly workoutSetTypeRepository: WorkoutSetTypeRepository,
     private readonly requestContext: RequestContextService,
-    private readonly transactionService: TransactionRunner,
   ) {}
 
   async execute(input: CreateWorkoutPlanInput): Promise<WorkoutPlan> {
@@ -74,15 +72,11 @@ export class CreateWorkoutPlanUseCase {
       ),
     }))
 
-    const createdWorkoutPlan = await this.transactionService.run(async () => {
-      await this.workoutPlanRepository.deactivateActive(userId)
-
-      return this.workoutPlanRepository.create({
-        userId,
-        name: input.name,
-        goal: profile.goal,
-        workoutDays,
-      })
+    const createdWorkoutPlan = await this.workoutPlanRepository.create({
+      userId,
+      name: input.name,
+      goal: profile.goal,
+      workoutDays,
     })
 
     if (createdWorkoutPlan === null) {
