@@ -5,6 +5,8 @@ import { PrismaWorkoutPreferenceRepository } from "src/modules/workout/workout-p
 
 import { WorkoutPlanRepository } from "./workout-plan/domain/repositories/workout-plan.repository"
 import { WorkoutPreferenceRepository } from "./workout-preference/domain/repositories/workout-preference.repository"
+import { WorkoutSetTypeRepository } from "./workout-set-type/domain/repositories/workout-set-type.repository"
+import { PrismaWorkoutSetTypeRepository } from "./workout-set-type/infra/repositories/prisma-workout-set-type.repository"
 
 @Module({
   imports: [DatabaseModule],
@@ -17,7 +19,11 @@ import { WorkoutPreferenceRepository } from "./workout-preference/domain/reposit
       provide: WorkoutPlanRepository,
       useClass: PrismaWorkoutPlanRepository,
     },
+    {
+      provide: WorkoutSetTypeRepository,
+      useClass: PrismaWorkoutSetTypeRepository,
+    },
   ],
-  exports: [WorkoutPreferenceRepository, WorkoutPlanRepository],
+  exports: [WorkoutPreferenceRepository, WorkoutPlanRepository, WorkoutSetTypeRepository],
 })
 export class WorkoutModule {}

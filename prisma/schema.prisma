@@ -71,6 +71,14 @@ enum WeekDay {
   SUNDAY
 }
 
+enum WorkoutSetTypeKey {
+  WARM_UP
+  FEEDER
+  NORMAL
+  DROP_SET
+  FAILURE
+}
+
 enum ExperienceLevel {
   BEGINNER
   INTERMEDIATE
@@ -112,7 +120,7 @@ model User {
   email        String @db.Citext
   passwordHash String @map("password_hash")
 
-  hasCompletedOnboarding Boolean @default(false) @map("has_completed_onboarding")
+  hasCompletedOnboarding   Boolean   @default(false) @map("has_completed_onboarding")
   lastWeightReminderSentAt DateTime? @map("last_weight_reminder_sent_at") @db.Timestamptz()
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
@@ -255,10 +263,10 @@ model NutritionEntry {
 model DietPreference {
   id String @id @default(uuid())
 
-  dietType       DietType           @default(STANDARD) @map("diet_type")
-  allergies      String[]
-  restrictions   String[]
-  mealsPerDay    Int                @default(3) @map("meals_per_day")
+  dietType     DietType @default(STANDARD) @map("diet_type")
+  allergies    String[]
+  restrictions String[]
+  mealsPerDay  Int      @default(3) @map("meals_per_day")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
@@ -273,9 +281,9 @@ model DietPreference {
 model Diet {
   id String @id @default(uuid())
 
-  name String?
-  isActive Boolean  @default(true) @map("is_active")
-  goal Goal
+  name     String?
+  isActive Boolean @default(true) @map("is_active")
+  goal     Goal
 
   totalCalories             Float @default(0) @map("total_calories")
   totalProteinsInGrams      Float @default(0) @map("total_proteins_in_grams")
@@ -306,13 +314,13 @@ model Diet {
 model MealFood {
   amountInGrams Float @map("amount_in_grams")
 
-  calories Float
-  proteinsInGrams Float @map("proteins_in_grams")
-  carbohydratesInGrams Float @map("carbohydrates_in_grams")
-  fatsInGrams Float @map("fats_in_grams")
-  fibersInGrams Float? @default(0) @map("fibers_in_grams")
-  addedSugarsInGrams Float? @default(0) @map("added_sugars_in_grams")
-  totalSugarsInGrams Float? @default(0) @map("total_sugars_in_grams")
+  calories             Float
+  proteinsInGrams      Float  @map("proteins_in_grams")
+  carbohydratesInGrams Float  @map("carbohydrates_in_grams")
+  fatsInGrams          Float  @map("fats_in_grams")
+  fibersInGrams        Float? @default(0) @map("fibers_in_grams")
+  addedSugarsInGrams   Float? @default(0) @map("added_sugars_in_grams")
+  totalSugarsInGrams   Float? @default(0) @map("total_sugars_in_grams")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
@@ -362,9 +370,9 @@ model Food {
   source        FoodSource
 
   caloriesPer100g      Float  @map("calories_per_100g")
-  proteinsPer100g      Float @map("proteins_per_100g")
-  carbohydratesPer100g Float @map("carbohydrates_per_100g")
-  fatsPer100g          Float @map("fats_per_100g")
+  proteinsPer100g      Float  @map("proteins_per_100g")
+  carbohydratesPer100g Float  @map("carbohydrates_per_100g")
+  fatsPer100g          Float  @map("fats_per_100g")
   fibersPer100g        Float? @map("fibers_per_100g")
   totalSugarsPer100g   Float? @map("total_sugars_per_100g")
   addedSugarsPer100g   Float? @map("added_sugars_per_100g")
@@ -384,9 +392,9 @@ model RecipeFood {
   amountInGrams Float @map("amount_in_grams")
 
   calories             Float
-  proteinsInGrams      Float @map("proteins_in_grams")
-  carbohydratesInGrams Float @map("carbohydrates_in_grams")
-  fatsInGrams          Float @map("fats_in_grams")
+  proteinsInGrams      Float  @map("proteins_in_grams")
+  carbohydratesInGrams Float  @map("carbohydrates_in_grams")
+  fatsInGrams          Float  @map("fats_in_grams")
   fibersInGrams        Float? @map("fibers_in_grams")
   totalSugarsInGrams   Float? @map("total_sugars_in_grams")
   addedSugarsInGrams   Float? @map("added_sugars_in_grams")
@@ -539,16 +547,38 @@ model WorkoutExercise {
   restTimeInSeconds   Int   @default(0) @map("rest_time_in_seconds")
   weightIncrementInKg Float @default(2.5) @map("weight_increment_in_kg")
 
+  archivedAt DateTime? @map("archived_at") @db.Timestamptz()
+
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
 
   workoutDayId String     @map("workout_day_id")
   workoutDay   WorkoutDay @relation(fields: [workoutDayId], references: [id], onDelete: Cascade)
 
+  plannedSets   WorkoutPlannedSet[]
   performedSets WorkoutSet[]
 
   @@index([workoutDayId, order])
   @@map("workout_exercises")
+}
+
+model WorkoutPlannedSet {
+  id String @id @default(uuid())
+
+  order Int
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
+
+  workoutExerciseId String          @map("workout_exercise_id")
+  workoutExercise   WorkoutExercise @relation(fields: [workoutExerciseId], references: [id], onDelete: Cascade)
+
+  typeId String         @map("type_id")
+  type   WorkoutSetType @relation(fields: [typeId], references: [id], onDelete: NoAction)
+
+  @@unique([workoutExerciseId, order])
+  @@index([typeId])
+  @@map("workout_planned_sets")
 }
 
 model WorkoutSession {
@@ -607,7 +637,10 @@ model WorkoutSetType {
   id String @id @default(uuid())
 
   name         String
-  isWorkingSet Boolean @default(false) @map("is_working_set")
+  isWorkingSet Boolean            @default(false) @map("is_working_set")
+  key          WorkoutSetTypeKey? @unique
+
+  archivedAt DateTime? @map("archived_at") @db.Timestamptz()
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
@@ -616,7 +649,8 @@ model WorkoutSetType {
   userId String? @map("user_id")
   user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  sets WorkoutSet[]
+  sets        WorkoutSet[]
+  plannedSets WorkoutPlannedSet[]
 
   // O unique composto não cobre os tipos do sistema (NULL ≠ NULL no PostgreSQL).
   @@unique([name], where: raw("user_id IS NULL"), map: "workout_set_types_system_name_key")
