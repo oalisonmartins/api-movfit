@@ -2,6 +2,11 @@ import type { Goal } from "src/modules/profile/domain/enums/goal.enum"
 import type { EmphasizedMuscle } from "src/modules/workout/workout-preference/domain/enums/emphasized-muscle.enum"
 import type { WeekDay } from "../../enums/week-day.enum"
 
+export interface CreateWorkoutPlannedSetInput {
+  order: number
+  typeId: string
+}
+
 export interface CreateWorkoutExerciseInput {
   name: string
   order: number
@@ -13,6 +18,7 @@ export interface CreateWorkoutExerciseInput {
   targetRepsInReserve?: number
   restTimeInSeconds: number
   weightIncrementInKg?: number
+  plannedSets: CreateWorkoutPlannedSetInput[]
 }
 
 export interface CreateWorkoutDayInput {

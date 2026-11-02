@@ -3,7 +3,7 @@ import { EmphasizedMuscle } from "src/modules/workout/workout-preference/domain/
 import { WeekDay } from "../../domain/enums/week-day.enum"
 import { HttpOutput } from "../presenters/workout-plan.presenter"
 
-export interface WorkoutPlanHttpDto extends HttpOutput {
+export class WorkoutPlanHttpDto implements HttpOutput {
   id: string
   name: string
   goal: Goal
@@ -23,9 +23,13 @@ export interface WorkoutPlanHttpDto extends HttpOutput {
       targetSets: number
       minReps: number
       maxReps: number
-      targetRepsInReserve: number
+      targetRepsInReserve: number | null
       restTimeInSeconds: number
       weightIncrementInKg: number
+      sets: {
+        order: number
+        typeId: string
+      }[]
     }[]
   }[]
 }
