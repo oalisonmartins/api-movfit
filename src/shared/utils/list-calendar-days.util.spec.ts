@@ -1,4 +1,4 @@
-import { listCalendarDays } from "../list-calendar-days.util"
+import { listCalendarDays } from "./list-calendar-days.util"
 
 describe("listCalendarDays", () => {
   it("lists every calendar day of the range, inclusive", () => {

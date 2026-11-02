@@ -1,4 +1,4 @@
-import { getTodayInTimezone } from "../get-today-in-timezone.util"
+import { getTodayInTimezone } from "./get-today-in-timezone.util"
 
 describe("getTodayInTimezone", () => {
   afterEach(() => {

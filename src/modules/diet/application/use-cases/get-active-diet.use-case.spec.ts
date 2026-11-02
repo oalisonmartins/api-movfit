@@ -1,5 +1,5 @@
-import { ActiveDietNotFoundError } from "../../errors/active-diet-not-found.error"
-import { GetActiveDietUseCase } from "../get-active-diet.use-case"
+import { ActiveDietNotFoundError } from "../errors/active-diet-not-found.error"
+import { GetActiveDietUseCase } from "./get-active-diet.use-case"
 
 describe("GetActiveDietUseCase", () => {
   const requestContext = {

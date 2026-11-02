@@ -5,8 +5,8 @@ import { PasswordHasher } from "src/modules/auth/domain/contracts/password-hashe
 import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generator.contract"
 import type { User } from "src/modules/user/domain/entities/user.entity"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
-import { EmailAlreadyInUseError } from "../../errors/email-already-in-use.error"
-import type { SignupInput } from "../../types/signup.type"
+import { EmailAlreadyInUseError } from "../errors/email-already-in-use.error"
+import type { SignupInput } from "../types/signup.type"
 
 describe("SignupUseCase", () => {
   let signupUseCase: SignupUseCase

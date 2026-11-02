@@ -7,11 +7,11 @@ import { TooLongWorkoutDayDurationError } from "src/modules/workout/application/
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { TransactionRunner } from "src/shared/contracts/transaction.contract"
-import type { CreateWorkoutDayInput } from "../../../domain/repositories/types/create-workout-plan.type"
-import { WorkoutPlanRepository } from "../../../domain/repositories/workout-plan.repository"
-import { DuplicatedWorkoutWeekDayError } from "../../errors/duplicated-workout-week-day.error"
-import { InvalidExerciseRepsRangeError } from "../../errors/invalid-exercise-reps-range.error"
-import { CreateWorkoutPlanUseCase } from "../create-workout-plan.use-case"
+import type { CreateWorkoutDayInput } from "../../domain/repositories/types/create-workout-plan.type"
+import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository"
+import { DuplicatedWorkoutWeekDayError } from "../errors/duplicated-workout-week-day.error"
+import { InvalidExerciseRepsRangeError } from "../errors/invalid-exercise-reps-range.error"
+import { CreateWorkoutPlanUseCase } from "./create-workout-plan.use-case"
 
 const USER_ID = "user-1"
 

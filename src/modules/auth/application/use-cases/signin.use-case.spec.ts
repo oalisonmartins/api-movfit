@@ -6,7 +6,7 @@ import { PasswordHasher } from "src/modules/auth/domain/contracts/password-hashe
 import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generator.contract"
 import type { User } from "src/modules/user/domain/entities/user.entity"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
-import type { SigninInput } from "../../types/signin.type"
+import type { SigninInput } from "../types/signin.type"
 
 describe("SigninUseCase", () => {
   let signinUseCase: SigninUseCase

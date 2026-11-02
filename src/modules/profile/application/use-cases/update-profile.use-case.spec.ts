@@ -3,7 +3,7 @@ import { ProfileRepository } from "src/modules/profile/domain/repositories/profi
 import { WeightLogRepository } from "src/modules/weight-log/domain/repositories/weight-log.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { TransactionRunner } from "src/shared/contracts/transaction.contract"
-import { UpdateProfileUseCase } from "../update-profile.use-case"
+import { UpdateProfileUseCase } from "./update-profile.use-case"
 
 const USER_ID = "user-1"
 
