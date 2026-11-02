@@ -22,7 +22,6 @@ import { OnboardingGuard } from "./http/guards/onboarding.guard"
 import { DietPreferenceModule } from "./modules/diet/diet-preference/diet-preference.module"
 import { HydrationEntryModule } from "./modules/hydration/hydration-entry/hydration-entry.module"
 import { HydrationLogModule } from "./modules/hydration/hydration-log/hydration-log.module"
-import { NotificationModule } from "./modules/notification/notification.module"
 import { NutritionEntryModule } from "./modules/nutrition/nutrition-entry/nutrition-entry.module"
 import { NutritionLogModule } from "./modules/nutrition/nutrition-log/nutrition-log.module"
 import { ProfileModule } from "./modules/profile/profile.module"
@@ -87,7 +86,6 @@ import { RequestContextService } from "./shared/context/request-context.service"
     HydrationLogModule,
     HydrationEntryModule,
     OnboardingModule,
-    NotificationModule,
     WeightLogModule,
     BodyMeasurementModule,
   ],

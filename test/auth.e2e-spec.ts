@@ -12,7 +12,6 @@ import { AppService } from "src/app.service"
 import { JwtAuthGuard } from "src/http/guards/jwt-auth.guard"
 import { OnboardingGuard } from "src/http/guards/onboarding.guard"
 import { SignupInput } from "src/modules/auth/application/types/signup.type"
-import { NotificationModule } from "src/modules/notification/notification.module"
 import { WeightLogModule } from "src/modules/weight-log/weight-log.module"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import request from "supertest"
@@ -79,7 +78,6 @@ describe("AuthModule (e2e)", () => {
         HydrationLogModule,
         HydrationEntryModule,
         OnboardingModule,
-        NotificationModule,
         WeightLogModule,
       ],
       providers: [
