@@ -1,0 +1,179 @@
+import { Test } from "@nestjs/testing"
+import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
+import { WorkoutSetTypeRepository } from "src/modules/workout/workout-set-type/domain/repositories/workout-set-type.repository"
+import { RequestContextService } from "src/shared/context/request-context.service"
+import { TransactionRunner } from "src/shared/contracts/transaction.contract"
+import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository"
+import { WorkoutDayNotFoundError } from "../errors/workout-day-not-found.error"
+import { WorkoutExerciseNotFoundError } from "../errors/workout-exercise-not-found.error"
+import { WorkoutPlanNotFoundError } from "../errors/workout-plan-not-found.error"
+import type { UpdateWorkoutDayInput, UpdateWorkoutExerciseInput } from "../types/update-workout-plan.type"
+import { UpdateWorkoutPlanUseCase } from "./update-workout-plan.use-case"
+
+const USER_ID = "user-1"
+const WORKOUT_PLAN_ID = "workout-plan-1"
+
+const NORMAL_SET_TYPE = { id: "set-type-normal", key: "NORMAL", name: "Válida", isWorkingSet: true, userId: null }
+
+const makeStoredExercise = (id: string) => ({ id, name: id, order: 0, plannedSets: [] })
+
+const makeStoredPlan = () => ({
+  id: WORKOUT_PLAN_ID,
+  userId: USER_ID,
+  name: "ABC",
+  goal: "GAIN_MUSCLE",
+  isActive: true,
+  createdAt: new Date(),
+  updatedAt: new Date(),
+  workoutDays: [
+    {
+      id: "day-monday",
+      weekDay: "MONDAY",
+      exercises: [makeStoredExercise("exercise-bench"), makeStoredExercise("exercise-fly")],
+    },
+    { id: "day-tuesday", weekDay: "TUESDAY", exercises: [makeStoredExercise("exercise-squat")] },
+  ],
+})
+
+const makeExercise = (overrides: Partial<UpdateWorkoutExerciseInput> = {}): UpdateWorkoutExerciseInput => ({
+  name: "Supino reto",
+  order: 0,
+  targetSets: 3,
+  minReps: 8,
+  maxReps: 12,
+  restTimeInSeconds: 120,
+  ...overrides,
+})
+
+const makeWorkoutDay = (overrides: Partial<UpdateWorkoutDayInput> = {}): UpdateWorkoutDayInput => ({
+  id: "day-monday",
+  name: "Push",
+  isRest: false,
+  estimatedDurationInSeconds: 3600,
+  weekDay: "MONDAY",
+  exercises: [makeExercise({ id: "exercise-bench" }), makeExercise({ id: "exercise-fly", order: 1 })],
+  ...overrides,
+})
+
+const makeTuesday = (overrides: Partial<UpdateWorkoutDayInput> = {}): UpdateWorkoutDayInput =>
+  makeWorkoutDay({
+    id: "day-tuesday",
+    weekDay: "TUESDAY",
+    exercises: [makeExercise({ id: "exercise-squat", name: "Agachamento" })],
+    ...overrides,
+  })
+
+const makeSut = async () => {
+  const workoutPlanRepository = {
+    findOneById: jest.fn().mockResolvedValue(makeStoredPlan()),
+    findExerciseIdsWithPerformedSets: jest.fn().mockResolvedValue([]),
+    update: jest.fn().mockResolvedValue({ ...makeStoredPlan(), workoutDays: [] }),
+  }
+  const workoutPreferenceRepository = {
+    findOne: jest.fn().mockResolvedValue({ availableDaysPerWeek: 3, availableTimePerDayInSeconds: 4200 }),
+  }
+  const workoutSetTypeRepository = {
+    findAvailableByIds: jest.fn().mockResolvedValue([NORMAL_SET_TYPE]),
+    findSystemByKey: jest.fn().mockResolvedValue(NORMAL_SET_TYPE),
+  }
+  const transaction = { run: jest.fn(callback => callback()) }
+
+  const module = await Test.createTestingModule({
+    providers: [
+      UpdateWorkoutPlanUseCase,
+      { provide: WorkoutPlanRepository, useValue: workoutPlanRepository },
+      { provide: WorkoutPreferenceRepository, useValue: workoutPreferenceRepository },
+      { provide: WorkoutSetTypeRepository, useValue: workoutSetTypeRepository },
+      { provide: TransactionRunner, useValue: transaction },
+      { provide: RequestContextService, useValue: { getUserId: () => USER_ID } },
+    ],
+  }).compile()
+
+  return { sut: module.get(UpdateWorkoutPlanUseCase), workoutPlanRepository, transaction }
+}
+
+describe("UpdateWorkoutPlanUseCase", () => {
+  it("updates kept exercises, creates new ones and deletes removed ones without history", async () => {
+    const { sut, workoutPlanRepository, transaction } = await makeSut()
+
+    await sut.execute({
+      workoutPlanId: WORKOUT_PLAN_ID,
+      name: "ABC 2",
+      workoutDays: [
+        makeWorkoutDay({ exercises: [makeExercise({ id: "exercise-bench" }), makeExercise({ order: 1 })] }),
+        makeTuesday(),
+      ],
+    })
+
+    expect(transaction.run).toHaveBeenCalledTimes(1)
+    expect(workoutPlanRepository.findExerciseIdsWithPerformedSets).toHaveBeenCalledWith(["exercise-fly"])
+    const [updateInput] = workoutPlanRepository.update.mock.calls[0]
+    expect(updateInput).toMatchObject({
+      workoutPlanId: WORKOUT_PLAN_ID,
+      userId: USER_ID,
+      name: "ABC 2",
+      archivedExerciseIds: [],
+      deletedExerciseIds: ["exercise-fly"],
+    })
+    expect(updateInput.workoutDays[0].exercises).toEqual([
+      expect.objectContaining({ id: "exercise-bench", targetSets: 3 }),
+      expect.objectContaining({ id: undefined, order: 1, plannedSets: expect.any(Array) }),
+    ])
+  })
+
+  it("archives removed exercises that already have performed sets", async () => {
+    const { sut, workoutPlanRepository } = await makeSut()
+    workoutPlanRepository.findExerciseIdsWithPerformedSets.mockResolvedValue(["exercise-squat"])
+
+    await sut.execute({
+      workoutPlanId: WORKOUT_PLAN_ID,
+      name: "ABC",
+      workoutDays: [makeWorkoutDay(), makeTuesday({ isRest: true, estimatedDurationInSeconds: 0, exercises: [] })],
+    })
+
+    expect(workoutPlanRepository.update).toHaveBeenCalledWith(
+      expect.objectContaining({ archivedExerciseIds: ["exercise-squat"], deletedExerciseIds: [] }),
+    )
+  })
+
+  it("does not remove exercises of days missing from the payload", async () => {
+    const { sut, workoutPlanRepository } = await makeSut()
+
+    await sut.execute({ workoutPlanId: WORKOUT_PLAN_ID, name: "ABC", workoutDays: [makeWorkoutDay()] })
+
+    expect(workoutPlanRepository.findExerciseIdsWithPerformedSets).toHaveBeenCalledWith([])
+  })
+
+  it("throws when the plan does not belong to the user", async () => {
+    const { sut, workoutPlanRepository } = await makeSut()
+    workoutPlanRepository.findOneById.mockResolvedValue(null)
+
+    await expect(
+      sut.execute({ workoutPlanId: WORKOUT_PLAN_ID, name: "ABC", workoutDays: [makeWorkoutDay()] }),
+    ).rejects.toBeInstanceOf(WorkoutPlanNotFoundError)
+  })
+
+  it.each([
+    ["a day is not part of the plan", [makeWorkoutDay({ id: "day-unknown" })], WorkoutDayNotFoundError],
+    ["a day changes its week day", [makeWorkoutDay({ weekDay: "FRIDAY" })], WorkoutDayNotFoundError],
+    [
+      "an exercise belongs to another day",
+      [makeWorkoutDay({ exercises: [makeExercise({ id: "exercise-squat" })] })],
+      WorkoutExerciseNotFoundError,
+    ],
+    [
+      "the same exercise is sent twice",
+      [makeWorkoutDay({ exercises: [makeExercise({ id: "exercise-bench" }), makeExercise({ id: "exercise-bench" })] })],
+      WorkoutExerciseNotFoundError,
+    ],
+  ])("throws before touching the database when %s", async (_, workoutDays, expectedError) => {
+    const { sut, workoutPlanRepository, transaction } = await makeSut()
+
+    await expect(sut.execute({ workoutPlanId: WORKOUT_PLAN_ID, name: "ABC", workoutDays })).rejects.toBeInstanceOf(
+      expectedError,
+    )
+
+    expect(transaction.run).not.toHaveBeenCalled()
+    expect(workoutPlanRepository.update).not.toHaveBeenCalled()
+  })
+})

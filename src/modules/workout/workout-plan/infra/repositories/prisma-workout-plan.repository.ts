@@ -8,6 +8,7 @@ import {
   CreateWorkoutExerciseInput,
   CreateWorkoutPlanRepositoryInput,
 } from "../../domain/repositories/types/create-workout-plan.type"
+import { UpdateWorkoutPlanRepositoryInput } from "../../domain/repositories/types/update-workout-plan.type"
 import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository"
 
 const WORKOUT_DAYS_INCLUDE = {
@@ -76,6 +77,66 @@ export class PrismaWorkoutPlanRepository extends BaseRepository implements Worko
     })
   }
 
+  async update({
+    workoutPlanId,
+    userId,
+    name,
+    workoutDays,
+    archivedExerciseIds,
+    deletedExerciseIds,
+  }: UpdateWorkoutPlanRepositoryInput): Promise<WorkoutPlan> {
+    await this.db.workoutPlan.update({ where: { id: workoutPlanId, userId }, data: { name } })
+
+    for (const workoutDay of workoutDays) {
+      await this.db.workoutDay.update({
+        where: { id: workoutDay.id, workoutPlanId },
+        data: {
+          name: workoutDay.name,
+          isRest: workoutDay.isRest,
+          estimatedDurationInSeconds: workoutDay.estimatedDurationInSeconds,
+          coverImageUrl: workoutDay.coverImageUrl,
+        },
+      })
+
+      for (const exercise of workoutDay.exercises) {
+        if (!exercise.id) {
+          await this.db.workoutExercise.create({
+            data: {
+              ...toExerciseData(exercise),
+              workoutDayId: workoutDay.id,
+              plannedSets: { create: exercise.plannedSets },
+            },
+          })
+          continue
+        }
+
+        await this.db.workoutExercise.update({
+          where: { id: exercise.id, workoutDayId: workoutDay.id },
+          data: {
+            ...toExerciseData(exercise),
+            plannedSets: { deleteMany: {}, create: exercise.plannedSets },
+          },
+        })
+      }
+    }
+
+    if (archivedExerciseIds.length) {
+      await this.db.workoutExercise.updateMany({
+        where: { id: { in: archivedExerciseIds } },
+        data: { archivedAt: new Date() },
+      })
+    }
+
+    if (deletedExerciseIds.length) {
+      await this.db.workoutExercise.deleteMany({ where: { id: { in: deletedExerciseIds } } })
+    }
+
+    return this.db.workoutPlan.findUniqueOrThrow({
+      where: { id: workoutPlanId },
+      include: WORKOUT_DAYS_INCLUDE,
+    })
+  }
+
   async deactivateActive(userId: string): Promise<void> {
     await this.db.workoutPlan.updateMany({
       where: { userId, isActive: true },
@@ -88,5 +149,24 @@ export class PrismaWorkoutPlanRepository extends BaseRepository implements Worko
       where: { userId, isActive: true },
       include: WORKOUT_DAYS_INCLUDE,
     })
+  }
+
+  async findOneById(workoutPlanId: string, userId: string): Promise<WorkoutPlan | null> {
+    return this.db.workoutPlan.findFirst({
+      where: { id: workoutPlanId, userId },
+      include: WORKOUT_DAYS_INCLUDE,
+    })
+  }
+
+  async findExerciseIdsWithPerformedSets(workoutExerciseIds: string[]): Promise<string[]> {
+    if (!workoutExerciseIds.length) return []
+
+    const performedSets = await this.db.workoutSet.findMany({
+      where: { workoutExerciseId: { in: workoutExerciseIds } },
+      distinct: ["workoutExerciseId"],
+      select: { workoutExerciseId: true },
+    })
+
+    return performedSets.map(performedSet => performedSet.workoutExerciseId)
   }
 }

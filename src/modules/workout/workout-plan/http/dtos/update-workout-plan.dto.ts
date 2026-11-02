@@ -1,0 +1,39 @@
+import { OmitType } from "@nestjs/swagger"
+import { Type } from "class-transformer"
+import { IsArray, IsNotEmpty, IsOptional, IsString, ValidateNested } from "class-validator"
+import { WorkoutDayDto } from "src/modules/workout/http/dtos/workout-day.dto"
+import { WorkoutExerciseDto } from "src/modules/workout/http/dtos/workout-exercise.dto"
+import { WorkoutPlanHttpDto } from "./workout-plan-http.dto"
+
+class UpdateWorkoutExerciseDto extends WorkoutExerciseDto {
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  id?: string
+}
+
+class UpdateWorkoutDayDto extends OmitType(WorkoutDayDto, ["exercises"] as const) {
+  @IsString()
+  @IsNotEmpty()
+  id: string
+
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => UpdateWorkoutExerciseDto)
+  exercises: UpdateWorkoutExerciseDto[]
+}
+
+export class UpdateWorkoutPlanRequestDto {
+  @IsString()
+  @IsNotEmpty()
+  name: string
+
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => UpdateWorkoutDayDto)
+  workoutDays: UpdateWorkoutDayDto[]
+}
+
+export class UpdateWorkoutPlanResponseDto {
+  workoutPlan: WorkoutPlanHttpDto
+}
