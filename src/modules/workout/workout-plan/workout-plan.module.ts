@@ -4,6 +4,7 @@ import { ProfileModule } from "src/modules/profile/profile.module"
 import { WorkoutPreferenceModule } from "src/modules/workout/workout-preference/workout-preference.module"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { WorkoutModule } from "../workout.module"
+import { ActivateWorkoutPlanUseCase } from "./application/use-cases/activate-workout-plan.use-case"
 import { CreateWorkoutPlanUseCase } from "./application/use-cases/create-workout-plan.use-case"
 import { GetActiveWorkoutPlansUseCase } from "./application/use-cases/get-active-workout-plans.use-case"
 import { GetWorkoutPlanUseCase } from "./application/use-cases/get-workout-plan.use-case"
@@ -22,6 +23,7 @@ import { WorkoutPlanController } from "./http/workout-plan.controller"
     GetWorkoutPlansUseCase,
     GetWorkoutPlanDaysUseCase,
     GetWorkoutPlanUseCase,
+    ActivateWorkoutPlanUseCase,
     RequestContextService,
   ],
 })

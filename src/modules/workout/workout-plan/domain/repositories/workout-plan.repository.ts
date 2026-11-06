@@ -5,6 +5,7 @@ import type { UpdateWorkoutPlanRepositoryInput } from "./types/update-workout-pl
 export abstract class WorkoutPlanRepository {
   abstract create(input: CreateWorkoutPlanRepositoryInput): Promise<WorkoutPlan>
   abstract update(input: UpdateWorkoutPlanRepositoryInput): Promise<WorkoutPlan>
+  abstract activate(userId: string, workoutPlanId: string): Promise<void>
 
   abstract findExerciseIdsWithPerformedSets(workoutExerciseIds: string[]): Promise<string[]>
 

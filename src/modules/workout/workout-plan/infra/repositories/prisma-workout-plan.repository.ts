@@ -180,6 +180,30 @@ export class PrismaWorkoutPlanRepository extends BaseRepository implements Worko
     })
   }
 
+  async activate(userId: string, workoutPlanId: string): Promise<void> {
+    await this.db.$transaction(async tx => {
+      await tx.workoutPlan.updateMany({
+        where: {
+          userId,
+          isActive: true,
+        },
+        data: {
+          isActive: false,
+        },
+      })
+
+      await tx.workoutPlan.update({
+        where: {
+          userId,
+          id: workoutPlanId,
+        },
+        data: {
+          isActive: true,
+        },
+      })
+    })
+  }
+
   async findMany(userId: string, isActive?: boolean): Promise<WorkoutPlan[]> {
     const workoutPlans = await this.db.workoutPlan.findMany({
       where: {
