@@ -5,7 +5,7 @@ import { ActivateDietUseCase } from "src/modules/diet/application/use-cases/acti
 import { CreateDietUseCase } from "src/modules/diet/application/use-cases/create-diet.use-case"
 import { DeactivateDietsUseCase } from "src/modules/diet/application/use-cases/deactivate-diets.use-case"
 import { DeleteDietUseCase } from "src/modules/diet/application/use-cases/delete-diet.use-case"
-import { GetActiveDietsUseCase } from "src/modules/diet/application/use-cases/get-active-diet.use-case"
+import { GetActiveDietsUseCase } from "src/modules/diet/application/use-cases/get-active-diets.use-case"
 import { GetDietUseCase } from "src/modules/diet/application/use-cases/get-diet.use-case"
 import { GetDietMealsUseCase } from "src/modules/diet/application/use-cases/get-diet-meals.use-case"
 import { GetDietsUseCase } from "src/modules/diet/application/use-cases/get-diets.use-case"

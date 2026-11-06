@@ -1,7 +1,7 @@
 import { Test } from "@nestjs/testing"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { DietRepository } from "../../domain/repositories/diet.repository"
-import { GetActiveDietsUseCase } from "./get-active-diet.use-case"
+import { GetActiveDietsUseCase } from "./get-active-diets.use-case"
 
 const USER_ID = "user-1"
 
