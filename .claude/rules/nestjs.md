@@ -50,9 +50,9 @@ export interface ExampleEntity {
 
 ## 3. Presenters
 
-- ALWAYS use presenters to transform use-case outputs into the appropriate HTTP response representation.
+- ALWAYS use presenters to transform use-case results into the appropriate HTTP response representation, and apply them in the controller (see `general.md`, section 5.3).
 - Place HTTP presenters under the module's `http/presenters/` directory, following the established module structure.
-- Presenters MUST receive application-level output types rather than raw Prisma models.
+- Presenters MUST receive domain entities or application-level types, never raw Prisma models.
 - Presenters are responsible for HTTP-facing representation, serialization, and presentation-specific transformations.
 - NEVER place business rules, database access, or application orchestration inside presenters.
 - Keep HTTP response formats independent of domain entities and persistence models.
