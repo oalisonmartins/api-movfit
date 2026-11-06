@@ -1,8 +1,10 @@
 import { Module } from "@nestjs/common"
 import { DatabaseModule } from "src/infra/database/database.module"
+import { PrismaWorkoutDayRepository } from "src/modules/workout/workout-plan/infra/repositories/prisma-workout-day.repository"
 import { PrismaWorkoutPlanRepository } from "src/modules/workout/workout-plan/infra/repositories/prisma-workout-plan.repository"
 import { PrismaWorkoutPreferenceRepository } from "src/modules/workout/workout-preference/infra/repositories/prisma-workout-preference.repository"
 
+import { WorkoutDayRepository } from "./workout-plan/domain/repositories/workout-day.repository"
 import { WorkoutPlanRepository } from "./workout-plan/domain/repositories/workout-plan.repository"
 import { WorkoutPreferenceRepository } from "./workout-preference/domain/repositories/workout-preference.repository"
 import { WorkoutSetTypeRepository } from "./workout-set-type/domain/repositories/workout-set-type.repository"
@@ -20,10 +22,14 @@ import { PrismaWorkoutSetTypeRepository } from "./workout-set-type/infra/reposit
       useClass: PrismaWorkoutPlanRepository,
     },
     {
+      provide: WorkoutDayRepository,
+      useClass: PrismaWorkoutDayRepository,
+    },
+    {
       provide: WorkoutSetTypeRepository,
       useClass: PrismaWorkoutSetTypeRepository,
     },
   ],
-  exports: [WorkoutPreferenceRepository, WorkoutPlanRepository, WorkoutSetTypeRepository],
+  exports: [WorkoutPreferenceRepository, WorkoutPlanRepository, WorkoutDayRepository, WorkoutSetTypeRepository],
 })
 export class WorkoutModule {}

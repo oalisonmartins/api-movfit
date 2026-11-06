@@ -6,12 +6,13 @@ import { DEFAULT_WORKOUT_SET_TYPE_KEY } from "src/modules/workout/workout-set-ty
 import { WorkoutSetTypeRepository } from "src/modules/workout/workout-set-type/domain/repositories/workout-set-type.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import type { WorkoutPlan } from "../../domain/entities/workout-plan.entity"
+import { WorkoutDayRepository } from "../../domain/repositories/workout-day.repository"
 import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository"
-import { FailOnUpdateWorkoutPlanError } from "../errors/fail-on-update-workout-plan.error"
 import { WorkoutDayNotFoundError } from "../errors/workout-day-not-found.error"
 import { WorkoutExerciseNotFoundError } from "../errors/workout-exercise-not-found.error"
 import { WorkoutPlanNotFoundError } from "../errors/workout-plan-not-found.error"
-import type { UpdateWorkoutDayInput, UpdateWorkoutPlanInput } from "../types/update-workout-plan.type"
+import type { UpdateWorkoutPlanInput } from "../types/update-workout-plan.type"
+import { WorkoutPlanChangesInput } from "../types/workout-plan-changes.type"
 import { buildWorkoutExerciseRepositoryInput } from "../utils/build-workout-exercise-repository-input.util"
 import { collectWorkoutSetTypeIds } from "../utils/collect-workout-set-type-ids.util"
 import { assertNoExercisesOnRestDay } from "../validators/assert-no-exercises-on-rest-day.validator"
@@ -20,15 +21,11 @@ import { assertUniqueWeekDays } from "../validators/assert-unique-week-days.vali
 import { assertValidRepsRange } from "../validators/assert-valid-reps-range.validator"
 import { assertWorkoutDaysDurationWithinAvailability } from "../validators/assert-workout-days-duration-within-availability.validator"
 
-interface WorkoutPlanChangesInput {
-  workoutPlan: WorkoutPlan
-  workoutDays: UpdateWorkoutDayInput[]
-}
-
 @Injectable()
 export class UpdateWorkoutPlanUseCase {
   constructor(
     private readonly workoutPlanRepository: WorkoutPlanRepository,
+    private readonly workoutDayRepository: WorkoutDayRepository,
     private readonly workoutPreferenceRepository: WorkoutPreferenceRepository,
     private readonly workoutSetTypeRepository: WorkoutSetTypeRepository,
     private readonly requestContext: RequestContextService,
@@ -38,7 +35,7 @@ export class UpdateWorkoutPlanUseCase {
     const userId = this.requestContext.getUserId()
 
     const [workoutPlan, workoutPreferences, workoutSetTypes, defaultWorkoutSetType] = await Promise.all([
-      this.workoutPlanRepository.findOneById(input.workoutPlanId, userId),
+      this.workoutPlanRepository.findOneById(userId, input.workoutPlanId),
       this.workoutPreferenceRepository.findOne(userId),
       this.workoutSetTypeRepository.findAvailableByIds({
         workoutSetTypeIds: collectWorkoutSetTypeIds(input.workoutDays),
@@ -70,9 +67,14 @@ export class UpdateWorkoutPlanUseCase {
     })
     assertNoExercisesOnRestDay(input.workoutDays)
     assertValidRepsRange(input.workoutDays)
-    this.assertPlanStructure({ workoutPlan, workoutDays: input.workoutDays })
+    const storedWorkoutDays = await this.workoutDayRepository.findManyByWorkoutPlanId({
+      userId,
+      workoutPlanId: workoutPlan.id,
+    })
 
-    const removedExerciseIds = this.findRemovedExerciseIds({ workoutPlan, workoutDays: input.workoutDays })
+    this.assertPlanStructure({ storedWorkoutDays, workoutDays: input.workoutDays })
+
+    const removedExerciseIds = this.findRemovedExerciseIds({ storedWorkoutDays, workoutDays: input.workoutDays })
     const archivedExerciseIds = await this.workoutPlanRepository.findExerciseIdsWithPerformedSets(removedExerciseIds)
     const deletedExerciseIds = removedExerciseIds.filter(exerciseId => !archivedExerciseIds.includes(exerciseId))
 
@@ -99,18 +101,14 @@ export class UpdateWorkoutPlanUseCase {
       })),
     })
 
-    if (updatedWorkoutPlan === null) {
-      throw new FailOnUpdateWorkoutPlanError()
-    }
-
     return updatedWorkoutPlan
   }
 
-  private assertPlanStructure({ workoutPlan, workoutDays }: WorkoutPlanChangesInput): void {
+  private assertPlanStructure({ storedWorkoutDays, workoutDays }: WorkoutPlanChangesInput): void {
     const receivedExerciseIds = new Set<string>()
 
     for (const workoutDay of workoutDays) {
-      const storedWorkoutDay = workoutPlan.workoutDays.find(
+      const storedWorkoutDay = storedWorkoutDays.find(
         currentDay => currentDay.id === workoutDay.id && currentDay.weekDay === workoutDay.weekDay,
       )
 
@@ -132,13 +130,13 @@ export class UpdateWorkoutPlanUseCase {
     }
   }
 
-  private findRemovedExerciseIds({ workoutPlan, workoutDays }: WorkoutPlanChangesInput): string[] {
+  private findRemovedExerciseIds({ storedWorkoutDays, workoutDays }: WorkoutPlanChangesInput): string[] {
     const receivedWorkoutDayIds = new Set(workoutDays.map(workoutDay => workoutDay.id))
     const receivedExerciseIds = new Set(
       workoutDays.flatMap(workoutDay => workoutDay.exercises.flatMap(exercise => (exercise.id ? [exercise.id] : []))),
     )
 
-    return workoutPlan.workoutDays
+    return storedWorkoutDays
       .filter(storedWorkoutDay => receivedWorkoutDayIds.has(storedWorkoutDay.id))
       .flatMap(storedWorkoutDay => storedWorkoutDay.exercises)
       .filter(storedExercise => !receivedExerciseIds.has(storedExercise.id))

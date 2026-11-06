@@ -5,13 +5,24 @@ import { WorkoutPreferenceModule } from "src/modules/workout/workout-preference/
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { WorkoutModule } from "../workout.module"
 import { CreateWorkoutPlanUseCase } from "./application/use-cases/create-workout-plan.use-case"
-import { GetActiveWorkoutPlanUseCase } from "./application/use-cases/get-active-workout-plan.use-case"
+import { GetActiveWorkoutPlansUseCase } from "./application/use-cases/get-active-workout-plans.use-case"
+import { GetWorkoutPlanUseCase } from "./application/use-cases/get-workout-plan.use-case"
+import { GetWorkoutPlanDaysUseCase } from "./application/use-cases/get-workout-plan-days.use-case"
+import { GetWorkoutPlansUseCase } from "./application/use-cases/get-workout-plans.use-case"
 import { UpdateWorkoutPlanUseCase } from "./application/use-cases/update-workout-plan.use-case"
 import { WorkoutPlanController } from "./http/workout-plan.controller"
 
 @Module({
   imports: [WorkoutModule, WorkoutPreferenceModule, DatabaseModule, ProfileModule],
   controllers: [WorkoutPlanController],
-  providers: [CreateWorkoutPlanUseCase, UpdateWorkoutPlanUseCase, GetActiveWorkoutPlanUseCase, RequestContextService],
+  providers: [
+    CreateWorkoutPlanUseCase,
+    UpdateWorkoutPlanUseCase,
+    GetActiveWorkoutPlansUseCase,
+    GetWorkoutPlansUseCase,
+    GetWorkoutPlanDaysUseCase,
+    GetWorkoutPlanUseCase,
+    RequestContextService,
+  ],
 })
 export class WorkoutPlanModule {}

@@ -2,6 +2,7 @@ import { Test } from "@nestjs/testing"
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
 import { WorkoutSetTypeRepository } from "src/modules/workout/workout-set-type/domain/repositories/workout-set-type.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
+import { WorkoutDayRepository } from "../../domain/repositories/workout-day.repository"
 import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository"
 import { WorkoutDayNotFoundError } from "../errors/workout-day-not-found.error"
 import { WorkoutExerciseNotFoundError } from "../errors/workout-exercise-not-found.error"
@@ -24,15 +25,16 @@ const makeStoredPlan = () => ({
   isActive: true,
   createdAt: new Date(),
   updatedAt: new Date(),
-  workoutDays: [
-    {
-      id: "day-monday",
-      weekDay: "MONDAY",
-      exercises: [makeStoredExercise("exercise-bench"), makeStoredExercise("exercise-fly")],
-    },
-    { id: "day-tuesday", weekDay: "TUESDAY", exercises: [makeStoredExercise("exercise-squat")] },
-  ],
 })
+
+const makeStoredWorkoutDays = () => [
+  {
+    id: "day-monday",
+    weekDay: "MONDAY",
+    exercises: [makeStoredExercise("exercise-bench"), makeStoredExercise("exercise-fly")],
+  },
+  { id: "day-tuesday", weekDay: "TUESDAY", exercises: [makeStoredExercise("exercise-squat")] },
+]
 
 const makeExercise = (overrides: Partial<UpdateWorkoutExerciseInput> = {}): UpdateWorkoutExerciseInput => ({
   name: "Supino reto",
@@ -66,7 +68,10 @@ const makeSut = async () => {
   const workoutPlanRepository = {
     findOneById: jest.fn().mockResolvedValue(makeStoredPlan()),
     findExerciseIdsWithPerformedSets: jest.fn().mockResolvedValue([]),
-    update: jest.fn().mockResolvedValue({ ...makeStoredPlan(), workoutDays: [] }),
+    update: jest.fn().mockResolvedValue(makeStoredPlan()),
+  }
+  const workoutDayRepository = {
+    findManyByWorkoutPlanId: jest.fn().mockResolvedValue(makeStoredWorkoutDays()),
   }
   const workoutPreferenceRepository = {
     findOne: jest.fn().mockResolvedValue({ availableDaysPerWeek: 3, availableTimePerDayInSeconds: 4200 }),
@@ -80,18 +85,19 @@ const makeSut = async () => {
     providers: [
       UpdateWorkoutPlanUseCase,
       { provide: WorkoutPlanRepository, useValue: workoutPlanRepository },
+      { provide: WorkoutDayRepository, useValue: workoutDayRepository },
       { provide: WorkoutPreferenceRepository, useValue: workoutPreferenceRepository },
       { provide: WorkoutSetTypeRepository, useValue: workoutSetTypeRepository },
       { provide: RequestContextService, useValue: { getUserId: () => USER_ID } },
     ],
   }).compile()
 
-  return { sut: module.get(UpdateWorkoutPlanUseCase), workoutPlanRepository }
+  return { sut: module.get(UpdateWorkoutPlanUseCase), workoutPlanRepository, workoutDayRepository }
 }
 
 describe("UpdateWorkoutPlanUseCase", () => {
   it("updates kept exercises, creates new ones and deletes removed ones without history", async () => {
-    const { sut, workoutPlanRepository } = await makeSut()
+    const { sut, workoutPlanRepository, workoutDayRepository } = await makeSut()
 
     await sut.execute({
       workoutPlanId: WORKOUT_PLAN_ID,
@@ -102,6 +108,11 @@ describe("UpdateWorkoutPlanUseCase", () => {
       ],
     })
 
+    expect(workoutPlanRepository.findOneById).toHaveBeenCalledWith(USER_ID, WORKOUT_PLAN_ID)
+    expect(workoutDayRepository.findManyByWorkoutPlanId).toHaveBeenCalledWith({
+      userId: USER_ID,
+      workoutPlanId: WORKOUT_PLAN_ID,
+    })
     expect(workoutPlanRepository.findExerciseIdsWithPerformedSets).toHaveBeenCalledWith(["exercise-fly"])
     const [updateInput] = workoutPlanRepository.update.mock.calls[0]
     expect(updateInput).toMatchObject({

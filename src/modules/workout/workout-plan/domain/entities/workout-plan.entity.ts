@@ -1,5 +1,4 @@
 import type { Goal } from "src/modules/profile/domain/enums/goal.enum"
-import { WorkoutDay } from "src/modules/workout/domain/entities/workout-day.entity"
 
 export class WorkoutPlan {
   id: string
@@ -9,5 +8,4 @@ export class WorkoutPlan {
   isActive: boolean
   createdAt: Date
   updatedAt: Date
-  workoutDays: WorkoutDay[]
 }

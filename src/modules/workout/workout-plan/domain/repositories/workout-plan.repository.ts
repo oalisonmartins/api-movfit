@@ -3,10 +3,11 @@ import type { CreateWorkoutPlanRepositoryInput } from "./types/create-workout-pl
 import type { UpdateWorkoutPlanRepositoryInput } from "./types/update-workout-plan.type"
 
 export abstract class WorkoutPlanRepository {
-  abstract create(input: CreateWorkoutPlanRepositoryInput): Promise<WorkoutPlan | null>
-  abstract update(input: UpdateWorkoutPlanRepositoryInput): Promise<WorkoutPlan | null>
+  abstract create(input: CreateWorkoutPlanRepositoryInput): Promise<WorkoutPlan>
+  abstract update(input: UpdateWorkoutPlanRepositoryInput): Promise<WorkoutPlan>
 
-  abstract findActiveWithDays(userId: string): Promise<WorkoutPlan | null>
-  abstract findOneById(workoutPlanId: string, userId: string): Promise<WorkoutPlan | null>
   abstract findExerciseIdsWithPerformedSets(workoutExerciseIds: string[]): Promise<string[]>
+
+  abstract findOneById(userId: string, workoutPlanId: string): Promise<WorkoutPlan | null>
+  abstract findMany(userId: string, isActive?: boolean): Promise<WorkoutPlan[]>
 }

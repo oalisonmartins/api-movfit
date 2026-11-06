@@ -1,19 +1,15 @@
-export const WORKOUT_DAYS_INCLUDE = {
-  workoutDays: {
+export const WORKOUT_DAY_INCLUDE = {
+  exercises: {
+    where: {
+      archivedAt: null,
+    },
+    orderBy: {
+      order: "asc",
+    },
     include: {
-      exercises: {
-        where: {
-          archivedAt: null,
-        },
+      plannedSets: {
         orderBy: {
           order: "asc",
-        },
-        include: {
-          plannedSets: {
-            orderBy: {
-              order: "asc",
-            },
-          },
         },
       },
     },

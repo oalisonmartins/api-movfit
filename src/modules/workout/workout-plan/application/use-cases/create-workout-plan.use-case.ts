@@ -8,7 +8,6 @@ import { WorkoutSetTypeRepository } from "src/modules/workout/workout-set-type/d
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { WorkoutPlan } from "../../domain/entities/workout-plan.entity"
 import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository"
-import { FailOnCreateWorkoutPlanError } from "../errors/fail-on-create-workout-plan.error"
 import { CreateWorkoutPlanInput } from "../types/create-workout-plan.type"
 import { buildWorkoutExerciseRepositoryInput } from "../utils/build-workout-exercise-repository-input.util"
 import { collectWorkoutSetTypeIds } from "../utils/collect-workout-set-type-ids.util"
@@ -78,10 +77,6 @@ export class CreateWorkoutPlanUseCase {
       goal: profile.goal,
       workoutDays,
     })
-
-    if (createdWorkoutPlan === null) {
-      throw new FailOnCreateWorkoutPlanError()
-    }
 
     return createdWorkoutPlan
   }

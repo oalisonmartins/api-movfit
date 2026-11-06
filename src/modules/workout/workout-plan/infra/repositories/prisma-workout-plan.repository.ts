@@ -7,7 +7,6 @@ import { WorkoutPlan } from "../../domain/entities/workout-plan.entity"
 import { CreateWorkoutPlanRepositoryInput } from "../../domain/repositories/types/create-workout-plan.type"
 import { UpdateWorkoutPlanRepositoryInput } from "../../domain/repositories/types/update-workout-plan.type"
 import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository"
-import { WORKOUT_DAYS_INCLUDE } from "../mappers/constants"
 import { WorkoutPlanMapper } from "../mappers/workout-plan.mapper"
 
 @Injectable()
@@ -19,7 +18,7 @@ export class PrismaWorkoutPlanRepository extends BaseRepository implements Worko
     super(prisma, transactionContext)
   }
 
-  async create(input: CreateWorkoutPlanRepositoryInput): Promise<WorkoutPlan | null> {
+  async create(input: CreateWorkoutPlanRepositoryInput): Promise<WorkoutPlan> {
     return this.db.$transaction(async tx => {
       await tx.workoutPlan.updateMany({
         where: {
@@ -74,19 +73,18 @@ export class PrismaWorkoutPlanRepository extends BaseRepository implements Worko
         }
       }
 
-      const workoutPlan = await tx.workoutPlan.findUnique({
+      const workoutPlan = await tx.workoutPlan.findUniqueOrThrow({
         where: {
           id: createdWorkoutPlan.id,
           userId: input.userId,
         },
-        include: WORKOUT_DAYS_INCLUDE,
       })
 
-      return workoutPlan ? WorkoutPlanMapper.toDomain(workoutPlan) : null
+      return WorkoutPlanMapper.toDomain(workoutPlan)
     })
   }
 
-  async update(input: UpdateWorkoutPlanRepositoryInput): Promise<WorkoutPlan | null> {
+  async update(input: UpdateWorkoutPlanRepositoryInput): Promise<WorkoutPlan> {
     return this.db.$transaction(async tx => {
       const updatedWorkoutPlan = await tx.workoutPlan.update({
         where: {
@@ -171,35 +169,40 @@ export class PrismaWorkoutPlanRepository extends BaseRepository implements Worko
         })
       }
 
-      const workoutPlan = await tx.workoutPlan.findUnique({
+      const workoutPlan = await tx.workoutPlan.findUniqueOrThrow({
         where: {
           id: updatedWorkoutPlan.id,
           userId: input.userId,
         },
-        include: WORKOUT_DAYS_INCLUDE,
       })
 
-      return workoutPlan ? WorkoutPlanMapper.toDomain(workoutPlan) : null
+      return WorkoutPlanMapper.toDomain(workoutPlan)
     })
   }
 
-  async findActiveWithDays(userId: string): Promise<WorkoutPlan | null> {
-    const activeWorkoutPlan = await this.db.workoutPlan.findFirst({
+  async findMany(userId: string, isActive?: boolean): Promise<WorkoutPlan[]> {
+    const workoutPlans = await this.db.workoutPlan.findMany({
       where: {
         userId,
-        isActive: true,
+        ...(isActive !== undefined && { isActive }),
       },
-      include: WORKOUT_DAYS_INCLUDE,
+      orderBy: {
+        createdAt: "desc",
+      },
     })
 
-    return activeWorkoutPlan ? WorkoutPlanMapper.toDomain(activeWorkoutPlan) : null
+    return workoutPlans.map(WorkoutPlanMapper.toDomain)
   }
 
-  async findOneById(workoutPlanId: string, userId: string): Promise<WorkoutPlan | null> {
-    return this.db.workoutPlan.findFirst({
-      where: { id: workoutPlanId, userId },
-      include: WORKOUT_DAYS_INCLUDE,
+  async findOneById(userId: string, workoutPlanId: string): Promise<WorkoutPlan | null> {
+    const workoutPlan = await this.db.workoutPlan.findUnique({
+      where: {
+        userId,
+        id: workoutPlanId,
+      },
     })
+
+    return workoutPlan ? WorkoutPlanMapper.toDomain(workoutPlan) : null
   }
 
   async findExerciseIdsWithPerformedSets(workoutExerciseIds: string[]): Promise<string[]> {

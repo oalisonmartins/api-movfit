@@ -2,14 +2,25 @@ import { Body, Controller, Get, HttpCode, HttpStatus, Param, Post, Put } from "@
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler"
 import { CreateWorkoutPlanUseCase } from "src/modules/workout/workout-plan/application/use-cases/create-workout-plan.use-case"
-import { GetActiveWorkoutPlanUseCase } from "src/modules/workout/workout-plan/application/use-cases/get-active-workout-plan.use-case"
 import {
   CreateWorkoutPlanRequestDto,
   CreateWorkoutPlanResponseDto,
 } from "src/modules/workout/workout-plan/http/dtos/create-workout-plan.dto"
+import { GetActiveWorkoutPlansUseCase } from "../application/use-cases/get-active-workout-plans.use-case"
+import { GetWorkoutPlanUseCase } from "../application/use-cases/get-workout-plan.use-case"
+import { GetWorkoutPlanDaysUseCase } from "../application/use-cases/get-workout-plan-days.use-case"
+import { GetWorkoutPlansUseCase } from "../application/use-cases/get-workout-plans.use-case"
 import { UpdateWorkoutPlanUseCase } from "../application/use-cases/update-workout-plan.use-case"
-import { GetActiveWorkoutPlanResponseDto } from "./dtos/get-active-workout-plan.dto"
-import { UpdateWorkoutPlanRequestDto, UpdateWorkoutPlanResponseDto } from "./dtos/update-workout-plan.dto"
+import { GetActiveWorkoutPlansResponseDto } from "./dtos/get-active-workout-plan.dto"
+import { GetWorkoutPlanRequestParamDto, GetWorkoutPlanResponseDto } from "./dtos/get-workout-plan.dto"
+import { GetWorkoutPlanDaysRequestParamDto, GetWorkoutPlanDaysResponseDto } from "./dtos/get-workout-plan-days.dto"
+import { GetWorkoutPlansResponseDto } from "./dtos/get-workout-plans.dto"
+import {
+  UpdateWorkoutPlanRequestDto,
+  UpdateWorkoutPlanRequestParamDto,
+  UpdateWorkoutPlanResponseDto,
+} from "./dtos/update-workout-plan.dto"
+import { WorkoutDayPresenter } from "./presenters/workout-day.presenter"
 import { WorkoutPlanPresenter } from "./presenters/workout-plan.presenter"
 
 @Controller()
@@ -17,7 +28,10 @@ export class WorkoutPlanController {
   constructor(
     private readonly createWorkoutPlanUseCase: CreateWorkoutPlanUseCase,
     private readonly updateWorkoutPlanUseCase: UpdateWorkoutPlanUseCase,
-    private readonly getActiveWorkoutPlanUseCase: GetActiveWorkoutPlanUseCase,
+    private readonly getActiveWorkoutPlansUseCase: GetActiveWorkoutPlansUseCase,
+    private readonly getWorkoutPlansUseCase: GetWorkoutPlansUseCase,
+    private readonly getWorkoutPlanDaysUseCase: GetWorkoutPlanDaysUseCase,
+    private readonly getWorkoutPlanUseCase: GetWorkoutPlanUseCase,
   ) {}
 
   @ApiCreatedResponse({ type: CreateWorkoutPlanResponseDto })
@@ -29,34 +43,54 @@ export class WorkoutPlanController {
       name: createWorkoutPlanDto.name,
       workoutDays: createWorkoutPlanDto.workoutDays,
     })
-
     return { workoutPlan: WorkoutPlanPresenter.toHttp(createdWorkoutPlan) }
   }
 
   @ApiOkResponse({ type: UpdateWorkoutPlanResponseDto })
   @HttpCode(HttpStatus.OK)
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
-  @Put("workouts/plans/:id")
-  async update(@Body() updateWorkoutPlanDto: UpdateWorkoutPlanRequestDto, @Param("id") workoutPlanId: string) {
+  @Put("workouts/plans/me/:workoutPlanId")
+  async update(
+    @Param() updateWorkoutPlanParamDto: UpdateWorkoutPlanRequestParamDto,
+    @Body() updateWorkoutPlanDto: UpdateWorkoutPlanRequestDto,
+  ) {
     const updatedWorkoutPlan = await this.updateWorkoutPlanUseCase.execute({
-      workoutPlanId,
+      workoutPlanId: updateWorkoutPlanParamDto.workoutPlanId,
       name: updateWorkoutPlanDto.name,
       workoutDays: updateWorkoutPlanDto.workoutDays,
     })
-
     return { workoutPlan: WorkoutPlanPresenter.toHttp(updatedWorkoutPlan) }
   }
 
-  @ApiOkResponse({ type: GetActiveWorkoutPlanResponseDto })
+  @ApiOkResponse({ type: GetActiveWorkoutPlansResponseDto })
   @HttpCode(HttpStatus.OK)
   @Get("workouts/plans/me/active")
   async getActive() {
-    const activeWorkoutPlan = await this.getActiveWorkoutPlanUseCase.execute()
+    const activeWorkoutPlans = await this.getActiveWorkoutPlansUseCase.execute()
+    return { workoutPlans: activeWorkoutPlans.map(WorkoutPlanPresenter.toHttp) }
+  }
 
-    if (activeWorkoutPlan === null) {
-      return { workoutPlan: null }
-    }
+  @ApiOkResponse({ type: GetWorkoutPlansResponseDto })
+  @HttpCode(HttpStatus.OK)
+  @Get("workouts/plans/me")
+  async getAll() {
+    const workoutPlans = await this.getWorkoutPlansUseCase.execute()
+    return { workoutPlans: workoutPlans.map(WorkoutPlanPresenter.toHttp) }
+  }
 
-    return { workoutPlan: WorkoutPlanPresenter.toHttp(activeWorkoutPlan) }
+  @ApiOkResponse({ type: GetWorkoutPlanResponseDto })
+  @HttpCode(HttpStatus.OK)
+  @Get("workouts/plans/me/:workoutPlanId")
+  async getOne(@Param() getWorkoutPlanDto: GetWorkoutPlanRequestParamDto) {
+    const workoutPlan = await this.getWorkoutPlanUseCase.execute(getWorkoutPlanDto)
+    return { workoutPlan: WorkoutPlanPresenter.toHttp(workoutPlan) }
+  }
+
+  @ApiOkResponse({ type: GetWorkoutPlanDaysResponseDto })
+  @HttpCode(HttpStatus.OK)
+  @Get("workouts/plans/me/:workoutPlanId/days")
+  async getDays(@Param() getWorkoutPlanDaysDto: GetWorkoutPlanDaysRequestParamDto) {
+    const workoutDays = await this.getWorkoutPlanDaysUseCase.execute(getWorkoutPlanDaysDto)
+    return { workoutDays: workoutDays.map(WorkoutDayPresenter.toHttp) }
   }
 }
