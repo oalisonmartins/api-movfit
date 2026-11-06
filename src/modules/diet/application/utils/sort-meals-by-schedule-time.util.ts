@@ -1,13 +1,4 @@
-type Meal = {
-  name: string
-  scheduledTimeInSeconds: number
-  foods: {
-    foodId: string
-    amountInGrams: number
-  }[]
-}
-
-export const sortMealsByScheduleTime = (meals: Meal[]): Meal[] => {
+export const sortMealsByScheduleTime = <TMeal extends { scheduledTimeInSeconds: number }>(meals: TMeal[]): TMeal[] => {
   if (meals.length < 2) {
     return meals
   } else {

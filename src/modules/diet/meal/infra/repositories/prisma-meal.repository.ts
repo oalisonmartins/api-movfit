@@ -1,13 +1,17 @@
 import { Injectable } from "@nestjs/common"
-import { Meal } from "generated/prisma/client"
+import { Meal as PrismaMeal } from "generated/prisma/client"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
 
+import { Meal } from "../../domain/entities/meal.entity"
 import { MealRepository } from "../../domain/repositories/meal.repository"
 import { CreateMealInput } from "../../domain/repositories/types/create-meal.type"
 import { FindMealByIdInput } from "../../domain/repositories/types/find-meal-by-id.type"
+import { FindMealsByDietIdInput } from "../../domain/repositories/types/find-meals-by-diet-id.type"
 import { FindOneMealInput } from "../../domain/repositories/types/find-one-meal.type"
+import { MEAL_INCLUDE } from "../mappers/constants"
+import { MealMapper } from "../mappers/meal.mapper"
 
 @Injectable()
 export class PrismaMealRepository extends BaseRepository implements MealRepository {
@@ -18,7 +22,7 @@ export class PrismaMealRepository extends BaseRepository implements MealReposito
     super(prisma, transactionContext)
   }
 
-  async findOne({ userId, dietId, ...input }: FindOneMealInput): Promise<Meal | null> {
+  async findOne({ userId, dietId, ...input }: FindOneMealInput): Promise<PrismaMeal | null> {
     return this.db.meal.findFirst({
       where: {
         userId,
@@ -33,7 +37,7 @@ export class PrismaMealRepository extends BaseRepository implements MealReposito
     })
   }
 
-  async findById({ userId, mealId }: FindMealByIdInput): Promise<Meal | null> {
+  async findById({ userId, mealId }: FindMealByIdInput): Promise<PrismaMeal | null> {
     return this.db.meal.findFirst({
       where: {
         id: mealId,
@@ -42,7 +46,7 @@ export class PrismaMealRepository extends BaseRepository implements MealReposito
     })
   }
 
-  async create(input: CreateMealInput): Promise<Meal> {
+  async create(input: CreateMealInput): Promise<PrismaMeal> {
     return this.db.meal.create({
       data: {
         userId: input.userId,
@@ -66,5 +70,20 @@ export class PrismaMealRepository extends BaseRepository implements MealReposito
         },
       },
     })
+  }
+
+  async findManyByDietId({ language, userId, dietId }: FindMealsByDietIdInput): Promise<Meal[]> {
+    const meals = await this.db.meal.findMany({
+      where: {
+        userId,
+        dietId,
+      },
+      orderBy: {
+        scheduledTimeInSeconds: "asc",
+      },
+      include: MEAL_INCLUDE,
+    })
+
+    return meals.map(meal => MealMapper.toDomain(meal, language))
   }
 }

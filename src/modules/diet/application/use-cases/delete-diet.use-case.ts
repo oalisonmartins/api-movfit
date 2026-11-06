@@ -2,7 +2,7 @@ import { Injectable } from "@nestjs/common"
 import { DeleteDietInput, DeleteDietOutput } from "src/modules/diet/application/types/delete-diet.type"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import { ActiveDietNotFoundError } from "../errors/active-diet-not-found.error"
+import { DietNotFoundError } from "../errors/diet-not-found.error"
 
 @Injectable()
 export class DeleteDietUseCase {
@@ -11,20 +11,18 @@ export class DeleteDietUseCase {
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute({ dietId }: DeleteDietInput): Promise<DeleteDietOutput> {
+  async execute(input: DeleteDietInput): Promise<DeleteDietOutput> {
     const userId = this.requestContext.getUserId()
 
-    const diet = await this.dietRepository.findOne({
-      userId,
-      id: dietId,
-      isActive: true,
+    const diet = await this.dietRepository.findOne(userId, {
+      id: input.dietId,
     })
 
-    if (!diet) {
-      throw new ActiveDietNotFoundError()
+    if (diet === null) {
+      throw new DietNotFoundError()
     }
 
-    const deletedDiet = await this.dietRepository.delete(diet.id, userId)
+    const deletedDiet = await this.dietRepository.delete(userId, diet.id)
 
     return {
       dietId: deletedDiet.id,

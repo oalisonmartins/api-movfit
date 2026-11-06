@@ -1,13 +1,9 @@
 import { Diet } from "../../domain/entities/diet.entity"
 
-type Input = {
-  diet: Diet
-}
-
-export type HttpOutput = ReturnType<typeof DietPresenter.toHttp>
+export type DietHttpOutput = ReturnType<typeof DietPresenter.toHttp>
 
 export class DietPresenter {
-  static toHttp({ diet }: Input) {
+  static toHttp(diet: Diet) {
     return {
       id: diet.id,
       name: diet.name,
@@ -21,6 +17,7 @@ export class DietPresenter {
       totalFibersInGrams: diet.totalFibersInGrams,
       totalAddedSugarsInGrams: diet.totalAddedSugarsInGrams,
       totalSugarsInGrams: diet.totalSugarsInGrams,
+      createdAt: diet.createdAt,
     }
   }
 }

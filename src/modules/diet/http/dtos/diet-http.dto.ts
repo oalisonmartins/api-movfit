@@ -1,7 +1,7 @@
 import { Goal } from "src/modules/profile/domain/enums/goal.enum"
-import { HttpOutput } from "../presenters/diet.presenter"
+import { DietHttpOutput } from "../presenters/diet.presenter"
 
-export class DietHttpDto implements HttpOutput {
+export class DietHttpDto implements DietHttpOutput {
   id: string
   name: string
   goal: Goal
@@ -14,4 +14,5 @@ export class DietHttpDto implements HttpOutput {
   totalFibersInGrams: number
   totalAddedSugarsInGrams: number
   totalSugarsInGrams: number
+  createdAt: Date
 }

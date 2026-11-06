@@ -133,7 +133,7 @@ describe("AddNutritionEntryUseCase", () => {
 
     await expect(sut.execute(makeInput({ dietId: "diet-of-another-user" }))).rejects.toBeInstanceOf(DietNotFoundError)
 
-    expect(dietRepository.findOne).toHaveBeenCalledWith({ id: "diet-of-another-user", userId: USER_ID })
+    expect(dietRepository.findOne).toHaveBeenCalledWith(USER_ID, { id: "diet-of-another-user" })
     expect(mealRepository.findOne).not.toHaveBeenCalled()
   })
 

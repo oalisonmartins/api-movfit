@@ -103,7 +103,7 @@ export class AddNutritionEntryUseCase {
     }
 
     if (input.dietId) {
-      const diet = await this.dietRepository.findOne({ id: input.dietId, userId })
+      const diet = await this.dietRepository.findOne(userId, { id: input.dietId })
 
       if (!diet) {
         throw new DietNotFoundError()

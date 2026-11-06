@@ -1,7 +1,6 @@
 export class MealFood {
-  id: string
-  mealId: string
   foodId: string
+  name: string
   amountInGrams: number
   calories: number
   proteinsInGrams: number
@@ -10,4 +9,6 @@ export class MealFood {
   fibersInGrams: number | null
   totalSugarsInGrams: number | null
   addedSugarsInGrams: number | null
+  createdAt: Date
+  updatedAt: Date
 }

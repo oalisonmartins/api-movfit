@@ -1,14 +1,20 @@
 import { Module } from "@nestjs/common"
 import { DatabaseModule } from "src/infra/database/database.module"
+import { DietMealsService } from "src/modules/diet/application/services/diet-meals.service"
+import { ActivateDietUseCase } from "src/modules/diet/application/use-cases/activate-diet.use-case"
 import { CreateDietUseCase } from "src/modules/diet/application/use-cases/create-diet.use-case"
-import { DeactiveDietUseCase } from "src/modules/diet/application/use-cases/deactive-diet.use-case"
+import { DeactivateDietsUseCase } from "src/modules/diet/application/use-cases/deactivate-diets.use-case"
 import { DeleteDietUseCase } from "src/modules/diet/application/use-cases/delete-diet.use-case"
-import { GetActiveDietUseCase } from "src/modules/diet/application/use-cases/get-active-diet.use-case"
+import { GetActiveDietsUseCase } from "src/modules/diet/application/use-cases/get-active-diet.use-case"
+import { GetDietUseCase } from "src/modules/diet/application/use-cases/get-diet.use-case"
+import { GetDietMealsUseCase } from "src/modules/diet/application/use-cases/get-diet-meals.use-case"
 import { GetDietsUseCase } from "src/modules/diet/application/use-cases/get-diets.use-case"
+import { UpdateDietUseCase } from "src/modules/diet/application/use-cases/update-diet.use-case"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
 import { DietController } from "src/modules/diet/http/diet.controller"
 import { PrismaDietRepository } from "src/modules/diet/infra/repositories/prisma-diet.repository"
 import { MealModule } from "src/modules/diet/meal/meal.module"
+import { RecipeModule } from "src/modules/diet/recipe/recipe.module"
 import { FoodModule } from "src/modules/food/food.module"
 import { ProfileModule } from "src/modules/profile/profile.module"
 import { RequestContextService } from "src/shared/context/request-context.service"
@@ -18,15 +24,20 @@ import { DietPreferenceRepository } from "./diet-preference/domain/repositories/
 import { PrismaDietPreferencesRepository } from "./diet-preference/infra/repositories/prisma-diet-preference.repository"
 
 @Module({
-  imports: [DatabaseModule, MacroTargetModule, ProfileModule, WorkoutModule, MealModule, FoodModule],
+  imports: [DatabaseModule, MacroTargetModule, ProfileModule, WorkoutModule, MealModule, RecipeModule, FoodModule],
   controllers: [DietController],
   providers: [
     RequestContextService,
+    DietMealsService,
     GetDietsUseCase,
-    GetActiveDietUseCase,
+    GetDietUseCase,
+    GetDietMealsUseCase,
+    GetActiveDietsUseCase,
     CreateDietUseCase,
     DeleteDietUseCase,
-    DeactiveDietUseCase,
+    DeactivateDietsUseCase,
+    UpdateDietUseCase,
+    ActivateDietUseCase,
     {
       provide: DietRepository,
       useClass: PrismaDietRepository,

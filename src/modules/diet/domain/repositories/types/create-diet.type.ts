@@ -1,15 +1,11 @@
-import type { Goal } from "src/modules/profile/domain/enums/goal.enum"
+import { Goal } from "src/modules/profile/domain/enums/goal.enum"
+import { DietMealInput } from "./diet-meal.type"
+import { DietTotalMacrosInput } from "./diet-total-macros.type"
 
-export interface CreateDietRepositoryInput {
+export interface CreateDietInput extends DietTotalMacrosInput {
   userId: string
   name?: string
-  goal: Goal
   macroTargetId: string
-  totalCalories: number
-  totalProteinsInGrams: number
-  totalCarbohydratesInGrams: number
-  totalFatsInGrams: number
-  totalFibersInGrams: number
-  totalAddedSugarsInGrams: number
-  totalSugarsInGrams: number
+  goal: Goal
+  meals: DietMealInput[]
 }

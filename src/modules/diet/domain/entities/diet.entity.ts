@@ -14,28 +14,6 @@ export class Diet {
   totalFibersInGrams: number
   totalSugarsInGrams: number
   totalAddedSugarsInGrams: number
-  createdAt: Date
   updatedAt: Date
-}
-
-export class DietMealFood {
-  foodId: string
-  /** Nome multilíngue (JSONB) vindo do Prisma; resolvido no presenter. */
-  foodName: Record<string, string | string[]>
-  amountInGrams: number
-  calories: number
-  proteinsInGrams: number
-  carbohydratesInGrams: number
-  fatsInGrams: number
-}
-
-export class DietMeal {
-  id: string
-  name: string
-  scheduledTimeInSeconds: number
-  foods: DietMealFood[]
-}
-
-export class DietWithMeals extends Diet {
-  meals: DietMeal[]
+  createdAt: Date
 }

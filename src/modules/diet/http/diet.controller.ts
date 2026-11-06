@@ -1,57 +1,130 @@
-import { Body, Controller, Delete, Get, Patch, Post, Query, UseInterceptors } from "@nestjs/common"
-import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  Patch,
+  Post,
+  Put,
+  Query,
+  UseInterceptors,
+} from "@nestjs/common"
+import { ApiCreatedResponse, ApiNoContentResponse, ApiOkResponse } from "@nestjs/swagger"
 import { RequireLanguage } from "src/http/decorators/require-language.decorator"
 import { RequireLanguageInterceptor } from "src/http/interceptors/require-language.interceptor"
+import { ActivateDietUseCase } from "src/modules/diet/application/use-cases/activate-diet.use-case"
 import { CreateDietUseCase } from "src/modules/diet/application/use-cases/create-diet.use-case"
-import { DeactiveDietUseCase } from "src/modules/diet/application/use-cases/deactive-diet.use-case"
+import { DeactivateDietsUseCase } from "src/modules/diet/application/use-cases/deactivate-diets.use-case"
 import { DeleteDietUseCase } from "src/modules/diet/application/use-cases/delete-diet.use-case"
-import { GetActiveDietUseCase } from "src/modules/diet/application/use-cases/get-active-diet.use-case"
+import { GetActiveDietsUseCase } from "src/modules/diet/application/use-cases/get-active-diet.use-case"
+import { GetDietUseCase } from "src/modules/diet/application/use-cases/get-diet.use-case"
+import { GetDietMealsUseCase } from "src/modules/diet/application/use-cases/get-diet-meals.use-case"
 import { GetDietsUseCase } from "src/modules/diet/application/use-cases/get-diets.use-case"
+import { UpdateDietUseCase } from "src/modules/diet/application/use-cases/update-diet.use-case"
+import { ActivateDietRequestParamDto } from "src/modules/diet/http/dtos/activate-diet.dto"
 import { CreateDietRequestDto, CreateDietResponseDto } from "src/modules/diet/http/dtos/create-diet.dto"
-import { DeleteDietRequestQueryDto, DeleteDietResponseDto } from "src/modules/diet/http/dtos/delete-diet.dto"
-import { GetDietsRequestQueryDto, GetDietsResponseDto } from "src/modules/diet/http/dtos/get-diets.dto"
-import { DeactiveDietResponseDto } from "./dtos/deactive-diet.dto"
-import { GetActiveDietResponseDto } from "./dtos/get-active-diet.dto"
+import { DeleteDietRequestQueryDto } from "src/modules/diet/http/dtos/delete-diet.dto"
+import { GetDietRequestParamDto, GetDietResponseDto } from "src/modules/diet/http/dtos/get-diet.dto"
+import { GetDietMealsRequestParamDto, GetDietMealsResponseDto } from "src/modules/diet/http/dtos/get-diet-meals.dto"
+import { GetDietsResponseDto } from "src/modules/diet/http/dtos/get-diets.dto"
+import {
+  UpdateDietRequestDto,
+  UpdateDietRequestParamDto,
+  UpdateDietResponseDto,
+} from "src/modules/diet/http/dtos/update-diet.dto"
+import { MealPresenter } from "../meal/http/presenters/meal.presenter"
+import { GetActiveDietsResponseDto } from "./dtos/get-active-diet.dto"
+import { DietPresenter } from "./presenters/diet.presenter"
 
 @Controller()
 export class DietController {
   constructor(
     private readonly getDietsUseCase: GetDietsUseCase,
-    private readonly getActiveDietUseCase: GetActiveDietUseCase,
+    private readonly getActiveDietsUseCase: GetActiveDietsUseCase,
     private readonly createDietUseCase: CreateDietUseCase,
     private readonly deleteDietUseCase: DeleteDietUseCase,
-    private readonly deactiveDietUseCase: DeactiveDietUseCase,
+    private readonly deactivateDietsUseCase: DeactivateDietsUseCase,
+    private readonly getDietUseCase: GetDietUseCase,
+    private readonly getDietMealsUseCase: GetDietMealsUseCase,
+    private readonly updateDietUseCase: UpdateDietUseCase,
+    private readonly activateDietUseCase: ActivateDietUseCase,
   ) {}
 
-  @ApiOkResponse({ type: GetDietsResponseDto })
-  @Get("diets/me")
-  getDiets(@Query() getDietsRequestDto: GetDietsRequestQueryDto) {
-    return this.getDietsUseCase.execute(getDietsRequestDto)
+  @ApiCreatedResponse({ type: CreateDietResponseDto })
+  @HttpCode(HttpStatus.CREATED)
+  @Post("diets")
+  async create(@Body() createDietDto: CreateDietRequestDto) {
+    const createdDiet = await this.createDietUseCase.execute(createDietDto)
+    return { diet: DietPresenter.toHttp(createdDiet) }
   }
 
-  @ApiOkResponse({ type: GetActiveDietResponseDto })
+  @ApiOkResponse({ type: GetDietsResponseDto })
+  @HttpCode(HttpStatus.OK)
+  @Get("diets/me")
+  async getAll() {
+    const diets = await this.getDietsUseCase.execute()
+    return { diets: diets.map(DietPresenter.toHttp) }
+  }
+
+  @ApiOkResponse({ type: GetActiveDietsResponseDto })
+  @HttpCode(HttpStatus.OK)
+  @Get("diets/me/active")
+  async getActive() {
+    const activeDiets = await this.getActiveDietsUseCase.execute()
+    return { diets: activeDiets.map(DietPresenter.toHttp) }
+  }
+
+  @ApiOkResponse({ type: GetDietResponseDto })
+  @HttpCode(HttpStatus.OK)
+  @Get("diets/me/:dietId")
+  async getOne(@Param() getDietDto: GetDietRequestParamDto) {
+    const diet = await this.getDietUseCase.execute(getDietDto)
+    return { diet: DietPresenter.toHttp(diet) }
+  }
+
+  @ApiOkResponse({ type: GetDietMealsResponseDto })
+  @HttpCode(HttpStatus.OK)
   @RequireLanguage()
   @UseInterceptors(RequireLanguageInterceptor)
-  @Get("diets/me/active")
-  getActiveDiet() {
-    return this.getActiveDietUseCase.execute()
+  @Get("diets/me/:dietId/meals")
+  async getMeals(@Param() getDietMealsDto: GetDietMealsRequestParamDto) {
+    const meals = await this.getDietMealsUseCase.execute(getDietMealsDto)
+    return { meals: meals.map(MealPresenter.toHttp) }
   }
 
-  @ApiCreatedResponse({ type: CreateDietResponseDto })
-  @Post("diets")
-  createDiet(@Body() createDietDto: CreateDietRequestDto) {
-    return this.createDietUseCase.execute(createDietDto)
+  @ApiOkResponse({ type: UpdateDietResponseDto })
+  @HttpCode(HttpStatus.OK)
+  @Put("diets/me/:dietId")
+  async update(@Param() updateDietParamDto: UpdateDietRequestParamDto, @Body() updateDietDto: UpdateDietRequestDto) {
+    const updatedDiet = await this.updateDietUseCase.execute({
+      dietId: updateDietParamDto.dietId,
+      name: updateDietDto.name,
+      meals: updateDietDto.meals,
+    })
+    return { diet: DietPresenter.toHttp(updatedDiet) }
   }
 
-  @ApiOkResponse({ type: DeleteDietResponseDto })
+  @ApiNoContentResponse({})
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Patch("diets/me/:dietId/activate")
+  async activate(@Param() activateDietDto: ActivateDietRequestParamDto) {
+    await this.activateDietUseCase.execute(activateDietDto)
+  }
+
+  @ApiNoContentResponse({})
+  @HttpCode(HttpStatus.NO_CONTENT)
   @Delete("diets/me")
-  deleteDiet(@Query() deleteDietDto: DeleteDietRequestQueryDto) {
-    return this.deleteDietUseCase.execute(deleteDietDto)
+  async delete(@Query() deleteDietDto: DeleteDietRequestQueryDto) {
+    await this.deleteDietUseCase.execute(deleteDietDto)
   }
 
-  @ApiCreatedResponse({ type: DeactiveDietResponseDto })
-  @Patch("diets/me")
-  deactiveDiet() {
-    return this.deactiveDietUseCase.execute()
+  @ApiNoContentResponse({})
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Patch("diets/me/active")
+  async deactivate() {
+    await this.deactivateDietsUseCase.execute()
   }
 }

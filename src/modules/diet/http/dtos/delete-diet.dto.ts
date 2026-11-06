@@ -5,7 +5,3 @@ export class DeleteDietRequestQueryDto {
   @IsUUID()
   dietId: string
 }
-
-export class DeleteDietResponseDto {
-  dietId: string
-}
