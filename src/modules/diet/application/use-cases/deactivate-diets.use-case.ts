@@ -2,33 +2,25 @@ import { Injectable } from "@nestjs/common"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { ActiveDietNotFoundError } from "../errors/active-diet-not-found.error"
-import { DeactiveDietOutput } from "../types/deactive-diet.type"
 
 @Injectable()
-export class DeactiveDietUseCase {
+export class DeactivateDietsUseCase {
   constructor(
     private readonly dietRepository: DietRepository,
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(): Promise<DeactiveDietOutput> {
+  async execute(): Promise<void> {
     const userId = this.requestContext.getUserId()
 
-    const activeDiet = await this.dietRepository.findOne({
-      userId,
-      isActive: true,
-    })
+    const activeDiets = await this.dietRepository.findMany(userId, true)
 
-    if (!activeDiet) {
+    if (activeDiets.length === 0) {
       throw new ActiveDietNotFoundError()
     }
 
-    const nonActiveDiet = await this.dietRepository.update(activeDiet.id, {
-      isActive: false,
-    })
+    const activeDietsIds = activeDiets.map(diet => diet.id)
 
-    return {
-      dietId: nonActiveDiet.id,
-    }
+    await this.dietRepository.deactivate(userId, activeDietsIds)
   }
 }

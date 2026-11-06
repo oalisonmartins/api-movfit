@@ -17,41 +17,46 @@ import {
 export class MacroTargetService {
   constructor(private readonly macroTargetRepository: MacroTargetRepository) {}
 
-  async getOrCalculate({
-    userId,
-    profile,
-    workoutPreference,
-  }: GetOrCalculateMacroTargetInput): Promise<GetOrCalculateMacroTargetOutput> {
-    const age = ageCalculator({ birthDate: profile.birthDate })
+  async getOrCalculate(input: GetOrCalculateMacroTargetInput): Promise<GetOrCalculateMacroTargetOutput> {
+    const age = ageCalculator({
+      birthDate: input.profile.birthDate,
+    })
 
     const tmb = this.calculateTmb({
-      currentWeightInKg: profile.currentWeightInKg,
-      heightInCm: profile.heightInCm,
+      currentWeightInKg: input.profile.currentWeightInKg,
+      heightInCm: input.profile.heightInCm,
       age,
-      biologicalSex: profile.biologicalSex,
+      biologicalSex: input.profile.biologicalSex,
     })
 
     const adjustedTdee = this.calculateTdee({
-      availableDaysPerWeek: workoutPreference.availableDaysPerWeek,
+      availableDaysPerWeek: input.workoutPreference.availableDaysPerWeek,
       tmb,
-      dietGoal: profile.goal,
+      dietGoal: input.profile.goal,
     })
 
     const macros = this.calculateMacros({
       adjustedTdee,
-      dietGoal: profile.goal,
-      biologicalSex: profile.biologicalSex,
+      dietGoal: input.profile.goal,
+      biologicalSex: input.profile.biologicalSex,
     })
 
     // A meta é sempre recalculada com os dados atuais (peso, objetivo, idade, dias de treino...)
     // e só é gravada quando muda.
-    const existentMacroTarget = await this.macroTargetRepository.findOne({ userId })
+    const existentMacroTarget = await this.macroTargetRepository.findOne({
+      userId: input.userId,
+    })
 
     if (existentMacroTarget && this.hasSameMacros(existentMacroTarget, macros)) {
-      return { macroTarget: this.toOutput(existentMacroTarget) }
+      return {
+        macroTarget: this.toOutput(existentMacroTarget),
+      }
     }
 
-    const savedMacroTarget = await this.macroTargetRepository.upsert({ userId, ...macros })
+    const savedMacroTarget = await this.macroTargetRepository.upsert({
+      userId: input.userId,
+      ...macros,
+    })
 
     return { macroTarget: this.toOutput(savedMacroTarget) }
   }

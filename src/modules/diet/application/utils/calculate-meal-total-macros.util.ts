@@ -1,32 +1,29 @@
-type MealFood = {
-  foodId: string
-  name: string
-  caloriesPer100g: number
-  proteinsPer100g: number
-  carbohydratesPer100g: number
-  fatsPer100g: number
-  fibersPer100g: number | null
-  addedSugarsPer100g: number | null
-  totalSugarsPer100g: number | null
-  amountInGrams: number
-}
+import { MealFood } from "../../meal/domain/entities/meal-food.entity"
 
-export const calculateMealTotalMacros = (mealFoods: MealFood[]) => {
+type FoodMacros = Pick<
+  MealFood,
+  | "calories"
+  | "proteinsInGrams"
+  | "carbohydratesInGrams"
+  | "fatsInGrams"
+  | "fibersInGrams"
+  | "addedSugarsInGrams"
+  | "totalSugarsInGrams"
+>
+
+export const calculateMealTotalMacros = (mealFoods: FoodMacros[]) => {
   return mealFoods.reduce(
     (total, food) => ({
-      totalCalories: total.totalCalories + (food.caloriesPer100g * food.amountInGrams) / 100,
-      totalProteinsInGrams: total.totalProteinsInGrams + (food.proteinsPer100g * food.amountInGrams) / 100,
-      totalCarbohydratesInGrams:
-        total.totalCarbohydratesInGrams + (food.carbohydratesPer100g * food.amountInGrams) / 100,
-      totalFatsInGrams: total.totalFatsInGrams + (food.fatsPer100g * food.amountInGrams) / 100,
-      totalFibersInGrams: food.fibersPer100g
-        ? total.totalFibersInGrams + (food.fibersPer100g * food.amountInGrams) / 100
-        : total.totalFibersInGrams,
-      totalAddedSugarsInGrams: food.addedSugarsPer100g
-        ? total.totalAddedSugarsInGrams + (food.addedSugarsPer100g * food.amountInGrams) / 100
+      totalCalories: total.totalCalories + food.calories,
+      totalProteinsInGrams: total.totalProteinsInGrams + food.proteinsInGrams,
+      totalCarbohydratesInGrams: total.totalCarbohydratesInGrams + food.carbohydratesInGrams,
+      totalFatsInGrams: total.totalFatsInGrams + food.fatsInGrams,
+      totalFibersInGrams: food.fibersInGrams ? total.totalFibersInGrams + food.fibersInGrams : total.totalFibersInGrams,
+      totalAddedSugarsInGrams: food.addedSugarsInGrams
+        ? total.totalAddedSugarsInGrams + food.addedSugarsInGrams
         : total.totalAddedSugarsInGrams,
-      totalSugarsInGrams: food.totalSugarsPer100g
-        ? total.totalSugarsInGrams + (food.totalSugarsPer100g * food.amountInGrams) / 100
+      totalSugarsInGrams: food.totalSugarsInGrams
+        ? total.totalSugarsInGrams + food.totalSugarsInGrams
         : total.totalSugarsInGrams,
     }),
     {

@@ -1,5 +1,5 @@
-import { ActiveDietHttpDto } from "./active-diet-http.dto"
+import { DietHttpDto } from "./diet-http.dto"
 
-export class GetActiveDietResponseDto {
-  diet: ActiveDietHttpDto
+export class GetActiveDietsResponseDto {
+  diets: DietHttpDto[]
 }

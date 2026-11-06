@@ -1,8 +1,7 @@
 import { Injectable } from "@nestjs/common"
-import { GetDietsInput, GetDietsOutput } from "src/modules/diet/application/types/get-diets.type"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import { DietPresenter } from "../../http/presenters/diet.presenter"
+import { Diet } from "../../domain/entities/diet.entity"
 
 @Injectable()
 export class GetDietsUseCase {
@@ -11,17 +10,11 @@ export class GetDietsUseCase {
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute({ isActive }: GetDietsInput): Promise<GetDietsOutput> {
+  async execute(): Promise<Diet[]> {
     const userId = this.requestContext.getUserId()
 
-    const diets = await this.dietRepository.findMany(userId, isActive)
+    const diets = await this.dietRepository.findMany(userId)
 
-    if (diets.length === 0) {
-      return { diets: [] }
-    }
-
-    return {
-      diets: diets.map(diet => DietPresenter.toHttp({ diet })),
-    }
+    return diets
   }
 }

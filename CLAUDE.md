@@ -37,14 +37,14 @@ modules/<nome>/
   application/
     use-cases/            # um arquivo por caso de uso, com método `execute()` e seu `*.use-case.spec.ts` ao lado
     errors/               # erros de domínio/aplicação, estendendo os erros HTTP em src/http/errors
-    types/                # DTOs internos de input/output dos use-cases
+    types/                # tipos de input dos use-cases (o retorno é a entidade de domínio)
   infra/
     repositories/         # implementação Prisma dos contratos de domain/repositories
     providers/             # implementações de contratos (ex: bcrypt, jwt, redis)
   http/
     <nome>.controller.ts
     dtos/                  # class-validator DTOs de entrada
-    presenters/            # formatação da resposta HTTP a partir da entidade/model
+    presenters/            # formatação da resposta HTTP a partir da entidade de domínio, aplicada no controller
   <nome>.module.ts
 ```
 
@@ -63,7 +63,7 @@ Pontos importantes desse padrão:
 ## Convenções de módulo
 
 - Um `<nome>.module.ts` por módulo, importado em `src/app.module.ts`. Módulos que dependem de outro módulo os importam explicitamente (ex.: `WeightLogModule` importa `UserModule` e `ProfileModule`).
-- Alguns domínios grandes (`diet`, `workout`, `nutrition`, `hydration`) são divididos em submódulos com module próprio (`diet-preference`, `workout-plan`, `workout-preference`, `nutrition-log`, `nutrition-entry`, `hydration-log`, `hydration-entry`), cada um seguindo a mesma estrutura em camadas.
+- Alguns domínios grandes (`diet`, `workout`, `nutrition`, `hydration`) são divididos em submódulos com module próprio (`diet-preference`, `meal`, `recipe`, `workout-plan`, `workout-preference`, `nutrition-log`, `nutrition-entry`, `hydration-log`, `hydration-entry`), cada um seguindo a mesma estrutura em camadas.
 - Nomes de arquivo em kebab-case com sufixo do papel: `*.use-case.ts`, `*.repository.ts`, `*.entity.ts`, `*.dto.ts`, `*.presenter.ts`, `*.error.ts`, `*.controller.ts`, `*.module.ts`, `*.provider.ts`, `*.guard.ts`, `*.decorator.ts`.
 
 ## Módulos principais

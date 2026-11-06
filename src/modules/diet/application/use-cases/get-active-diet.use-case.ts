@@ -1,29 +1,20 @@
 import { Injectable } from "@nestjs/common"
-import { ActiveDietNotFoundError } from "src/modules/diet/application/errors/active-diet-not-found.error"
-import { GetActiveDietOutput } from "src/modules/diet/application/types/get-active-diet.type"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import { ActiveDietPresenter } from "../../http/presenters/active-diet.presenter"
+import { Diet } from "../../domain/entities/diet.entity"
 
 @Injectable()
-export class GetActiveDietUseCase {
+export class GetActiveDietsUseCase {
   constructor(
     private readonly dietRepository: DietRepository,
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(): Promise<GetActiveDietOutput> {
+  async execute(): Promise<Diet[]> {
     const userId = this.requestContext.getUserId()
-    const language = this.requestContext.getLanguage()
 
-    const diet = await this.dietRepository.findActiveWithMeals(userId)
+    const activeDiets = await this.dietRepository.findMany(userId, true)
 
-    if (!diet) {
-      throw new ActiveDietNotFoundError()
-    }
-
-    return {
-      diet: ActiveDietPresenter.toHttp({ diet, language }),
-    }
+    return activeDiets
   }
 }

@@ -1,39 +1,23 @@
-type DietMeal = {
-  name: string
-  scheduledTimeInSeconds: number
-  foods: {
-    foodId: string
-    name: string
-    caloriesPer100g: number
-    proteinsPer100g: number
-    carbohydratesPer100g: number
-    fatsPer100g: number
-    fibersPer100g: number | null
-    addedSugarsPer100g: number | null
-    totalSugarsPer100g: number | null
-    amountInGrams: number
-  }[]
-  macros: {
-    totalCalories: number
-    totalProteinsInGrams: number
-    totalCarbohydratesInGrams: number
-    totalFatsInGrams: number
-    totalFibersInGrams: number
-    totalAddedSugarsInGrams: number
-    totalSugarsInGrams: number
-  }
+interface MealTotalMacros {
+  totalCalories: number
+  totalProteinsInGrams: number
+  totalCarbohydratesInGrams: number
+  totalFatsInGrams: number
+  totalFibersInGrams: number
+  totalAddedSugarsInGrams: number
+  totalSugarsInGrams: number
 }
 
-export const calculateDietTotalMacros = (dietMeals: DietMeal[]) => {
-  return dietMeals.reduce(
+export const calculateDietTotalMacros = (mealsTotalMacros: MealTotalMacros[]) => {
+  return mealsTotalMacros.reduce(
     (total, meal) => ({
-      totalCalories: total.totalCalories + meal.macros.totalCalories,
-      totalCarbohydratesInGrams: total.totalCarbohydratesInGrams + meal.macros.totalCarbohydratesInGrams,
-      totalProteinsInGrams: total.totalProteinsInGrams + meal.macros.totalProteinsInGrams,
-      totalFatsInGrams: total.totalFatsInGrams + meal.macros.totalFatsInGrams,
-      totalFibersInGrams: total.totalFibersInGrams + meal.macros.totalFibersInGrams,
-      totalAddedSugarsInGrams: total.totalAddedSugarsInGrams + meal.macros.totalAddedSugarsInGrams,
-      totalSugarsInGrams: total.totalSugarsInGrams + meal.macros.totalSugarsInGrams,
+      totalCalories: total.totalCalories + meal.totalCalories,
+      totalCarbohydratesInGrams: total.totalCarbohydratesInGrams + meal.totalCarbohydratesInGrams,
+      totalProteinsInGrams: total.totalProteinsInGrams + meal.totalProteinsInGrams,
+      totalFatsInGrams: total.totalFatsInGrams + meal.totalFatsInGrams,
+      totalFibersInGrams: total.totalFibersInGrams + meal.totalFibersInGrams,
+      totalAddedSugarsInGrams: total.totalAddedSugarsInGrams + meal.totalAddedSugarsInGrams,
+      totalSugarsInGrams: total.totalSugarsInGrams + meal.totalSugarsInGrams,
     }),
     {
       totalCalories: 0,

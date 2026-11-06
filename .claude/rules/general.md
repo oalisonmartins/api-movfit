@@ -106,12 +106,15 @@ Never manually modify generated Prisma Client files. Modify the schema or genera
 
 ### 5.3. Output Types
 
-- Every use case MUST return a typed output defined by an interface named `UseCaseOutput`.
-- Define output interfaces under the respective module's `application/types/` directory.
+- Every use case MUST return a domain entity, a list of domain entities, or `void`.
 - Use cases MUST NOT return Prisma models, raw database records, HTTP response DTOs, or presenter-specific output structures.
-- Return application-level data through the `UseCaseOutput` contract.
+- Controllers are responsible for applying the presenter to the use-case result. A use case MUST NOT call a presenter.
+- Do not create an `UseCaseOutput` interface to wrap a domain entity, and do not wrap the result in an object with a single key; the controller builds the response envelope (`{ diet }`, `{ diets }`).
+- Define an output interface named `UseCaseOutput`, under the respective module's `application/types/` directory, only when the operation legitimately returns application-level data that is not a domain entity.
+- A use case whose result the controller does not use (because the route answers `204 No Content`) MUST return `void`.
 - Delegate HTTP response formatting and presentation-specific transformations to the appropriate presenter under `http/presenters/`.
 - Keep application output types independent of the HTTP response format and database representation.
+- Modules not yet migrated to this convention still return `UseCaseOutput` interfaces. Follow this section for new use cases and when refactoring an existing one; do not migrate unrelated modules as part of another task. Reference implementations: `diet`, `workout/workout-plan` and `workout/workout-set-type`.
 
 ### 5.4. Repository Access
 
