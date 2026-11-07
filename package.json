@@ -6,15 +6,15 @@
   "private": true,
   "type": "commonjs",
   "license": "UNLICENSED",
-  "packageManager": "pnpm@12.5.1",
+  "packageManager": "pnpm@12.18.0",
   "engines": {
     "node": "24.x",
-    "pnpm": "12.5.1"
+    "pnpm": "12.18.0"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.5.1",
+      "version": "12.18.0",
       "onFail": "error"
     },
     "runtime": {
