@@ -9,6 +9,7 @@ import { CreateWorkoutPlanUseCase } from "./application/use-cases/create-workout
 import { GetActiveWorkoutPlansUseCase } from "./application/use-cases/get-active-workout-plans.use-case"
 import { GetWorkoutPlanUseCase } from "./application/use-cases/get-workout-plan.use-case"
 import { GetWorkoutPlanDaysUseCase } from "./application/use-cases/get-workout-plan-days.use-case"
+import { GetWorkoutPlanStreakUseCase } from "./application/use-cases/get-workout-plan-streak.use-case"
 import { GetWorkoutPlansUseCase } from "./application/use-cases/get-workout-plans.use-case"
 import { UpdateWorkoutPlanUseCase } from "./application/use-cases/update-workout-plan.use-case"
 import { WorkoutPlanController } from "./http/workout-plan.controller"
@@ -24,6 +25,7 @@ import { WorkoutPlanController } from "./http/workout-plan.controller"
     GetWorkoutPlanDaysUseCase,
     GetWorkoutPlanUseCase,
     ActivateWorkoutPlanUseCase,
+    GetWorkoutPlanStreakUseCase,
     RequestContextService,
   ],
 })

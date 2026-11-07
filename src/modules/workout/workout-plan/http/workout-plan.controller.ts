@@ -1,6 +1,20 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Param, Patch, Post, Put } from "@nestjs/common"
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  Patch,
+  Post,
+  Put,
+  Query,
+  UseInterceptors,
+} from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler"
+import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
+import { RequireTimezoneInterceptor } from "src/http/interceptors/require-timezone.interceptor"
 import { CreateWorkoutPlanUseCase } from "src/modules/workout/workout-plan/application/use-cases/create-workout-plan.use-case"
 import {
   CreateWorkoutPlanRequestDto,
@@ -10,12 +24,18 @@ import { ActivateWorkoutPlanUseCase } from "../application/use-cases/activate-wo
 import { GetActiveWorkoutPlansUseCase } from "../application/use-cases/get-active-workout-plans.use-case"
 import { GetWorkoutPlanUseCase } from "../application/use-cases/get-workout-plan.use-case"
 import { GetWorkoutPlanDaysUseCase } from "../application/use-cases/get-workout-plan-days.use-case"
+import { GetWorkoutPlanStreakUseCase } from "../application/use-cases/get-workout-plan-streak.use-case"
 import { GetWorkoutPlansUseCase } from "../application/use-cases/get-workout-plans.use-case"
 import { UpdateWorkoutPlanUseCase } from "../application/use-cases/update-workout-plan.use-case"
 import { ActivateWorkoutPlanRequestParamDto } from "./dtos/activate-workout-plan.dto"
 import { GetActiveWorkoutPlansResponseDto } from "./dtos/get-active-workout-plan.dto"
 import { GetWorkoutPlanRequestParamDto, GetWorkoutPlanResponseDto } from "./dtos/get-workout-plan.dto"
 import { GetWorkoutPlanDaysRequestParamDto, GetWorkoutPlanDaysResponseDto } from "./dtos/get-workout-plan-days.dto"
+import {
+  GetWorkoutPlanStreakRequestParamDto,
+  GetWorkoutPlanStreakRequestQueryDto,
+  GetWorkoutPlanStreakResponseDto,
+} from "./dtos/get-workout-plan-streak.dto"
 import { GetWorkoutPlansResponseDto } from "./dtos/get-workout-plans.dto"
 import {
   UpdateWorkoutPlanRequestDto,
@@ -24,6 +44,7 @@ import {
 } from "./dtos/update-workout-plan.dto"
 import { WorkoutDayPresenter } from "./presenters/workout-day.presenter"
 import { WorkoutPlanPresenter } from "./presenters/workout-plan.presenter"
+import { WorkoutPlanStreakPresenter } from "./presenters/workout-plan-streak.presenter"
 
 @Controller()
 export class WorkoutPlanController {
@@ -35,6 +56,7 @@ export class WorkoutPlanController {
     private readonly getWorkoutPlanDaysUseCase: GetWorkoutPlanDaysUseCase,
     private readonly getWorkoutPlanUseCase: GetWorkoutPlanUseCase,
     private readonly activateWorkoutPlanUseCase: ActivateWorkoutPlanUseCase,
+    private readonly getWorkoutPlanStreakUseCase: GetWorkoutPlanStreakUseCase,
   ) {}
 
   @ApiCreatedResponse({ type: CreateWorkoutPlanResponseDto })
@@ -101,5 +123,22 @@ export class WorkoutPlanController {
   async getDays(@Param() getWorkoutPlanDaysDto: GetWorkoutPlanDaysRequestParamDto) {
     const workoutDays = await this.getWorkoutPlanDaysUseCase.execute(getWorkoutPlanDaysDto)
     return { workoutDays: workoutDays.map(WorkoutDayPresenter.toHttp) }
+  }
+
+  @RequireTimezone()
+  @UseInterceptors(RequireTimezoneInterceptor)
+  @ApiOkResponse({ type: GetWorkoutPlanStreakResponseDto })
+  @HttpCode(HttpStatus.OK)
+  @Get("workouts/plans/me/:workoutPlanId/streak")
+  async getStreak(
+    @Param() getWorkoutPlanStreakParamDto: GetWorkoutPlanStreakRequestParamDto,
+    @Query() getWorkoutPlanStreakQueryDto: GetWorkoutPlanStreakRequestQueryDto,
+  ) {
+    const streak = await this.getWorkoutPlanStreakUseCase.execute({
+      workoutPlanId: getWorkoutPlanStreakParamDto.workoutPlanId,
+      from: getWorkoutPlanStreakQueryDto.from,
+      to: getWorkoutPlanStreakQueryDto.to,
+    })
+    return { streak: WorkoutPlanStreakPresenter.toHttp(streak) }
   }
 }
