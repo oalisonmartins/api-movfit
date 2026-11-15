@@ -90,13 +90,18 @@ Histórico de medidas corporais (cm) por ponto de medida (`BodyMeasurementSite`)
 
 ### onboarding
 - `GET /v1/onboarding/status` — progresso por etapa (`profile`, `dietPreference`, `workoutPreference`, `bodyMeasurement`).
-- `POST /v1/onboarding` — **fluxo recomendado**: recebe `{ profile, dietPreference, workoutPreference, bodyMeasurement? }` (o objetivo único `goal` fica em `profile`) (mesmos DTOs dos POSTs individuais) e persiste tudo em uma única transação via `TransactionRunner` (`CompleteOnboardingSetupUseCase`). Entidades já existentes são preservadas; usuário com onboarding concluído recebe 409 `ONBOARDING_ALREADY_COMPLETED`. Validações de domínio reutilizadas ficam em `application/validators/` (uma função `assert*` por arquivo `*.validator.ts`).
-- `PATCH /v1/onboarding` — fluxo legado etapa-a-etapa: só marca `hasCompletedOnboarding` quando as 4 entidades já existem.
+- `POST /v1/onboarding` — recebe `{ profile, dietPreference, workoutPreference, bodyMeasurement? }` (o objetivo único `goal` fica em `profile`; `bodyMeasurement` não aceita `date` — o log é sempre do dia atual no fuso do profile) e responde 204. `CompleteOnboardingUseCase` valida e delega a `UserRepository.completeOnboarding`, que persiste tudo em um único `$transaction`. Entidades já existentes são preservadas (upsert com `update: {}`); o WeightLog inicial só é criado se o usuário não tiver nenhum. Usuário com onboarding concluído recebe 409 `ONBOARDING_ALREADY_COMPLETED`. Validações de domínio reutilizadas ficam em `application/validators/` (uma função `assert*` por arquivo `*.validator.ts`).
+- Não há mais `PATCH /v1/onboarding`; `GET /v1/onboarding/status` marca `hasCompletedOnboarding` automaticamente quando as 4 entidades já existem.
 
 ### auth
 - Tokens (access `JWT_TOKEN_TTL`, refresh `JWT_REFRESH_TOKEN_TTL`) trafegam apenas no body/`Authorization: Bearer`; não há cookies.
 - `JwtTokenVerificator` traduz erros do `jsonwebtoken` para `EXPIRED_JSON_WEB_TOKEN`/`INVALID_JSON_WEB_TOKEN` (401) — refresh/signout com token inválido nunca devolvem 500.
-- `signin` valida apenas presença da senha (força é regra do signup). `signout` tem `@SkipOnboarding()`.
+- `signin` valida apenas presença da senha (força é regra do signup, `@IsValidStrongPassword()`). `signout` tem `@SkipOnboarding()`.
+- Revogação: `TokenBlacklist` (Redis, por `jti`) + `User.passwordChangedAt`. Tokens com `iat` anterior a `passwordChangedAt` são rejeitados (`assertTokenIssuedAfterPasswordChange`) no `JwtStrategy`, no refresh e no reset. O refresh é rotativo (o refresh token usado vai para a blacklist).
+- `PATCH /v1/auth/change-password` — `{ currentPassword, newPassword }`; revoga os tokens anteriores e devolve um novo par `{ accessToken, refreshToken }` (200). Senha atual errada → 400 `INCORRECT_CURRENT_PASSWORD`.
+- `POST /v1/auth/forgot-password` — `{ email }`, sempre 204 (não revela se o e-mail existe). Envia por e-mail (`MailModule`, `MailSender` → nodemailer + handlebars em `src/modules/mail/templates`) o link `PASSWORD_RESET_URL?token=...` com JWT `purpose: "password_reset"` (`JWT_PASSWORD_RESET_TOKEN_TTL`).
+- `GET /v1/auth/reset-password?token=` — destino padrão de `PASSWORD_RESET_URL`: página HTML (`ResetPasswordDeepLinkPresenter`, `meta refresh` + botão, sem script por causa da CSP do helmet) que abre o app em `PASSWORD_RESET_DEEP_LINK?token=...` (ex.: `movfit-app://reset-password`). Existe porque clientes de e-mail bloqueiam links com esquema próprio.
+- `POST /v1/auth/reset-password` — `{ token, newPassword }`, 204; token de uso único. Tokens de reset são rejeitados como access/refresh token.
 
 ### weight-log
 - O `WeightLog` é a **fonte da verdade** do peso; `Profile.currentWeightInKg` é um espelho do log mais recente.
