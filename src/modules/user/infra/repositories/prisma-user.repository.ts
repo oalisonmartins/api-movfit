@@ -1,15 +1,14 @@
 import { Injectable } from "@nestjs/common"
-import { User } from "generated/prisma/client"
-import { UserUpdateInput } from "generated/prisma/models"
+import type { UserUpdateInput } from "generated/prisma/models"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
+import { WeightLogMapper } from "src/modules/weight-log/infra/mappers/weight-log.mapper"
 import { CreateUserInput } from "../../application/types/create-user.type"
-import {
-  UserWithLastWeightLogHttpOutput,
-  UserWithLastWeightLogPresenter,
-} from "../../http/presenters/user-with-last-weight-log.presenter"
+import { User } from "../../domain/entities/user.entity"
+import type { UserWithLastWeightLog } from "../../domain/repositories/types/user-with-last-weight-log.type"
+import { UserMapper } from "../mappers/user.mapper"
 
 @Injectable()
 export class PrismaUserRepository extends BaseRepository implements UserRepository {
@@ -21,42 +20,52 @@ export class PrismaUserRepository extends BaseRepository implements UserReposito
   }
 
   async create(input: CreateUserInput): Promise<User> {
-    return await this.db.user.create({
+    const rawUser = await this.db.user.create({
       data: {
         name: input.name,
         email: input.email,
         passwordHash: input.password,
       },
     })
+
+    return UserMapper.toDomain(rawUser)
   }
 
   async findOneById(userId: string): Promise<User | null> {
-    return await this.db.user.findUnique({
+    const rawUser = await this.db.user.findUnique({
       where: { id: userId },
     })
+
+    return rawUser ? UserMapper.toDomain(rawUser) : null
   }
 
   async findOneByEmail(email: string): Promise<User | null> {
-    return await this.db.user.findUnique({
+    const rawUser = await this.db.user.findUnique({
       where: { email },
     })
+
+    return rawUser ? UserMapper.toDomain(rawUser) : null
   }
 
   async update(userId: string, input: UserUpdateInput): Promise<User> {
-    return await this.db.user.update({
+    const rawUser = await this.db.user.update({
       where: { id: userId },
       data: input,
     })
+
+    return UserMapper.toDomain(rawUser)
   }
 
   async changePassword(userId: string, newPassword: string): Promise<User> {
-    return await this.db.user.update({
+    const rawUser = await this.db.user.update({
       where: { id: userId },
       data: { passwordHash: newPassword, passwordChangedAt: new Date() },
     })
+
+    return UserMapper.toDomain(rawUser)
   }
 
-  async findManyWithLastWeightLog(): Promise<UserWithLastWeightLogHttpOutput[]> {
+  async findManyWithLastWeightLog(): Promise<UserWithLastWeightLog[]> {
     const users = await this.db.user.findMany({
       where: {
         hasCompletedOnboarding: true,
@@ -75,13 +84,15 @@ export class PrismaUserRepository extends BaseRepository implements UserReposito
       },
     })
 
-    return users.map(user =>
-      UserWithLastWeightLogPresenter.toHttp({
-        user,
-        profile: user.profile,
-        weightLog: user.weightLogs[0] ?? null,
-      }),
-    )
+    return users.map(({ profile, weightLogs, ...rawUser }) => {
+      const [lastWeightLog] = weightLogs
+
+      return {
+        user: UserMapper.toDomain(rawUser),
+        profile,
+        weightLog: lastWeightLog ? WeightLogMapper.toDomain(lastWeightLog) : null,
+      }
+    })
   }
 
   async markWeightReminderSent(userId: string, sentAt: Date): Promise<void> {

@@ -1,17 +1,9 @@
-import { Profile } from "src/modules/profile/domain/entities/profile.entity"
-import { WeightLog } from "src/modules/weight-log/domain/entities/weight-log.entity"
-import { User } from "../../domain/entities/user.entity"
-
-interface UserWithLastWeightLogHttpInput {
-  user: User
-  profile: Profile | null
-  weightLog: WeightLog | null
-}
+import type { UserWithLastWeightLog } from "../../domain/repositories/types/user-with-last-weight-log.type"
 
 export type UserWithLastWeightLogHttpOutput = ReturnType<typeof UserWithLastWeightLogPresenter.toHttp>
 
 export class UserWithLastWeightLogPresenter {
-  static toHttp({ user, profile, weightLog }: UserWithLastWeightLogHttpInput) {
+  static toHttp({ user, profile, weightLog }: UserWithLastWeightLog) {
     return {
       id: user.id,
       name: user.name,
