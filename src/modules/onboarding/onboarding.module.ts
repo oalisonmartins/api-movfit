@@ -1,7 +1,6 @@
 import { Module } from "@nestjs/common"
 import { DatabaseModule } from "src/infra/database/database.module"
 import { CompleteOnboardingUseCase } from "src/modules/onboarding/application/use-cases/complete-onboarding.use-case"
-import { CompleteOnboardingSetupUseCase } from "src/modules/onboarding/application/use-cases/complete-onboarding-setup.use-case"
 import { GetOnboardingStatusUseCase } from "src/modules/onboarding/application/use-cases/get-onboarding-status.use-case"
 import { OnboardingController } from "src/modules/onboarding/http/onboarding.controller"
 import { ProfileModule } from "src/modules/profile/profile.module"
@@ -25,13 +24,7 @@ import { OnboardingService } from "./application/services/onboarding.service"
     WeightLogModule,
   ],
   controllers: [OnboardingController],
-  providers: [
-    OnboardingService,
-    GetOnboardingStatusUseCase,
-    CompleteOnboardingUseCase,
-    CompleteOnboardingSetupUseCase,
-    RequestContextService,
-  ],
+  providers: [OnboardingService, GetOnboardingStatusUseCase, CompleteOnboardingUseCase, RequestContextService],
   exports: [OnboardingService],
 })
 export class OnboardingModule {}

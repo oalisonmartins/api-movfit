@@ -1,5 +1,4 @@
 import { Injectable } from "@nestjs/common"
-import type { UserUpdateInput } from "generated/prisma/models"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
@@ -7,6 +6,7 @@ import { UserRepository } from "src/modules/user/domain/repositories/user.reposi
 import { WeightLogMapper } from "src/modules/weight-log/infra/mappers/weight-log.mapper"
 import { CreateUserInput } from "../../application/types/create-user.type"
 import { User } from "../../domain/entities/user.entity"
+import type { CompleteOnboardingInput } from "../../domain/repositories/types/complete-onboarding-input.type"
 import type { UserWithLastWeightLog } from "../../domain/repositories/types/user-with-last-weight-log.type"
 import { UserMapper } from "../mappers/user.mapper"
 
@@ -47,13 +47,86 @@ export class PrismaUserRepository extends BaseRepository implements UserReposito
     return rawUser ? UserMapper.toDomain(rawUser) : null
   }
 
-  async update(userId: string, input: UserUpdateInput): Promise<User> {
-    const rawUser = await this.db.user.update({
-      where: { id: userId },
-      data: input,
-    })
+  /**
+   * Persiste todas as etapas do onboarding atomicamente. Entidades que o usuário já criou pelos
+   * endpoints individuais são preservadas (upsert com `update: {}`).
+   */
+  async completeOnboarding({
+    userId,
+    date,
+    profile,
+    dietPreference,
+    workoutPreference,
+    measurements,
+  }: CompleteOnboardingInput): Promise<void> {
+    await this.db.$transaction(async tx => {
+      const { currentWeightInKg } = await tx.profile.upsert({
+        where: { userId },
+        create: { userId, ...profile },
+        update: {},
+      })
 
-    return UserMapper.toDomain(rawUser)
+      await tx.dietPreference.upsert({
+        where: { userId },
+        create: { userId, ...dietPreference },
+        update: {},
+      })
+
+      await tx.workoutPreference.upsert({
+        where: { userId },
+        create: {
+          userId,
+          experienceLevel: workoutPreference.experienceLevel,
+          sessionsDuration: workoutPreference.sessionsDuration,
+          availableDaysPerWeek: workoutPreference.availableDaysPerWeek,
+          availableTimePerDayInSeconds: workoutPreference.availableTimePerDayInSeconds,
+          emphasizedMuscles: workoutPreference.emphasizedMuscles,
+        },
+        update: {},
+      })
+
+      const bodyMeasurementLog = await tx.bodyMeasurementLog.upsert({
+        where: { userId_date: { userId, date } },
+        create: { userId, date },
+        update: {},
+      })
+
+      if (measurements.length > 0) {
+        await tx.bodyMeasurementEntry.createMany({
+          data: measurements.map(({ site, valueInCm }) => ({
+            userId,
+            bodyMeasurementLogId: bodyMeasurementLog.id,
+            site,
+            valueInCm,
+          })),
+          skipDuplicates: true,
+        })
+      }
+
+      // O WeightLog é a fonte da verdade do peso: só cria o primeiro registro, espelhando o profile.
+      const existingWeightLog = await tx.weightLog.findFirst({
+        where: { userId },
+        select: { id: true },
+      })
+
+      if (existingWeightLog === null) {
+        await tx.weightLog.create({
+          data: { userId, date, weightInKg: currentWeightInKg },
+        })
+      }
+
+      await tx.user.update({
+        where: { id: userId },
+        data: { hasCompletedOnboarding: true },
+      })
+    })
+  }
+
+  async markOnboardingAsCompleted(userId: string): Promise<void> {
+    await this.db.user.update({
+      where: { id: userId },
+      data: { hasCompletedOnboarding: true },
+    })
   }
 
   async changePassword(userId: string, newPassword: string): Promise<User> {

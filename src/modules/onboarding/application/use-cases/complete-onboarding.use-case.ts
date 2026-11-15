@@ -1,51 +1,48 @@
 import { Injectable } from "@nestjs/common"
-import { IncompleteOnboardingError } from "src/application/errors/incomplete-onboarding.error"
 import { UserNotFoundError } from "src/application/errors/user-not-found.error"
-import { BodyMeasurementLogRepository } from "src/modules/body-measurement/domain/repositories/body-measurement-log.repository"
-import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
-import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
+import { assertUniqueMeasurementSites } from "src/modules/body-measurement/application/validators/assert-unique-measurement-sites.validator"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
-import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
+import { assertValidAvailableDaysPerWeek } from "src/modules/workout/workout-preference/application/validators/assert-valid-available-days-per-week.validator"
 import { RequestContextService } from "src/shared/context/request-context.service"
+import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
+import { OnboardingAlreadyCompletedError } from "../errors/onboarding-already-completed.error"
+import { CompleteOnboardingInput } from "../types/complete-onboarding-setup.type"
 
 @Injectable()
 export class CompleteOnboardingUseCase {
   constructor(
     private readonly userRepository: UserRepository,
-    private readonly profileRepository: ProfileRepository,
-    private readonly workoutPreferenceRepository: WorkoutPreferenceRepository,
-    private readonly dietPreferenceRepository: DietPreferenceRepository,
-    private readonly bodyMeasurementLogRepository: BodyMeasurementLogRepository,
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(): Promise<void> {
+  async execute({
+    profile,
+    dietPreference,
+    workoutPreference,
+    measurements = [],
+  }: CompleteOnboardingInput): Promise<void> {
     const userId = this.requestContext.getUserId()
+
     const user = await this.userRepository.findOneById(userId)
 
-    if (!user) {
+    if (user === null) {
       throw new UserNotFoundError()
     }
 
     if (user.hasCompletedOnboarding) {
-      return
+      throw new OnboardingAlreadyCompletedError()
     }
 
-    const [profile, dietPreferences, workoutPreferences, bodyMeasurementLog] = await Promise.all([
-      this.profileRepository.findOne(userId),
-      this.dietPreferenceRepository.findOne(userId),
-      this.workoutPreferenceRepository.findOne(userId),
-      this.bodyMeasurementLogRepository.findLatestByUserId({ userId }),
-    ])
+    assertValidAvailableDaysPerWeek(workoutPreference.availableDaysPerWeek)
+    assertUniqueMeasurementSites(measurements)
 
-    const hasUserCompletedAllOnboardingSteps = profile && dietPreferences && workoutPreferences && bodyMeasurementLog
-
-    if (!hasUserCompletedAllOnboardingSteps) {
-      throw new IncompleteOnboardingError()
-    }
-
-    await this.userRepository.update(userId, {
-      hasCompletedOnboarding: true,
+    await this.userRepository.completeOnboarding({
+      userId,
+      date: getTodayInTimezone(profile.timezone),
+      profile,
+      dietPreference,
+      workoutPreference,
+      measurements,
     })
   }
 }

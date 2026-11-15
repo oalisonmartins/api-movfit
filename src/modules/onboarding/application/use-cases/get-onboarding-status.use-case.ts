@@ -66,9 +66,7 @@ export class GetOnboardingStatusUseCase {
     const totalRemainingSteps = totalSteps - totalCompletedSteps
 
     if (totalCompletedSteps === totalSteps) {
-      await this.userRepository.update(userId, {
-        hasCompletedOnboarding: true,
-      })
+      await this.userRepository.markOnboardingAsCompleted(userId)
 
       return {
         totalSteps,
