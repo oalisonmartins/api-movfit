@@ -49,6 +49,13 @@ export class PrismaUserRepository extends BaseRepository implements UserReposito
     })
   }
 
+  async changePassword(userId: string, newPassword: string): Promise<User> {
+    return await this.db.user.update({
+      where: { id: userId },
+      data: { passwordHash: newPassword, passwordChangedAt: new Date() },
+    })
+  }
+
   async findManyWithLastWeightLog(): Promise<UserWithLastWeightLogHttpOutput[]> {
     const users = await this.db.user.findMany({
       where: {

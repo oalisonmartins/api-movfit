@@ -1,10 +1,11 @@
-import { IsJWT } from "class-validator"
-import { SignoutInput } from "src/modules/auth/application/types/signout.type"
+import { IsNotEmpty, IsString } from "class-validator"
 
-export class SignoutRequestDto implements SignoutInput {
-  @IsJWT()
-  readonly accessToken: string
+export class SignoutRequestDto {
+  @IsString()
+  @IsNotEmpty()
+  accessToken: string
 
-  @IsJWT()
-  readonly refreshToken: string
+  @IsString()
+  @IsNotEmpty()
+  refreshToken: string
 }

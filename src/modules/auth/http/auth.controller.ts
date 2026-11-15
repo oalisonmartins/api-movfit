@@ -1,5 +1,6 @@
-import { Body, Controller, HttpCode, HttpStatus, Post } from "@nestjs/common"
-import { ApiCreatedResponse, ApiNoContentResponse } from "@nestjs/swagger"
+import { Body, Controller, Get, Header, HttpCode, HttpStatus, Patch, Post, Query, Res } from "@nestjs/common"
+import { ConfigService } from "@nestjs/config"
+import { ApiCreatedResponse, ApiNoContentResponse, ApiOkResponse, ApiProduces } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler/dist"
 import { SkipOnboarding } from "src/http/decorators/skip-onboarding.decorator"
 import { RefreshTokensUseCase } from "src/modules/auth/application/use-cases/refresh-tokens.use-case"
@@ -11,8 +12,20 @@ import { RefreshTokensRequestDto } from "src/modules/auth/http/dtos/refresh-toke
 import { SigninRequestDto } from "src/modules/auth/http/dtos/signin.dto"
 import { SignoutRequestDto } from "src/modules/auth/http/dtos/signout.dto"
 import { SignupRequestDto } from "src/modules/auth/http/dtos/signup.dto"
-
+import { ChangePasswordUseCase } from "../application/use-cases/change-password.use-case"
+import { ForgotPasswordUseCase } from "../application/use-cases/forgot-password.use-case"
+import { ResetPasswordUseCase } from "../application/use-cases/reset-password.use-case"
 import { IsPublic } from "./decorators/is-public.decorator"
+import { ChangePasswordRequestDto } from "./dtos/change-password.dto"
+import { ForgotPasswordRequestDto } from "./dtos/forgot-password.dto"
+import { OpenResetPasswordLinkQueryDto } from "./dtos/open-reset-password-link.dto"
+import { ResetPasswordRequestDto } from "./dtos/reset-password.dto"
+import { ResetPasswordDeepLinkPresenter } from "./presenters/reset-password-deep-link.presenter"
+
+/** Subconjunto do `FastifyReply` usado aqui (o pacote `fastify` não é dependência direta). */
+interface ContentTypeReply {
+  type(contentType: string): unknown
+}
 
 @Controller("auth")
 export class AuthController {
@@ -21,43 +34,102 @@ export class AuthController {
     private readonly signupUseCase: SignupUseCase,
     private readonly signoutUseCase: SignoutUseCase,
     private readonly refreshTokensUseCase: RefreshTokensUseCase,
+    private readonly forgotPasswordUseCase: ForgotPasswordUseCase,
+    private readonly resetPasswordUseCase: ResetPasswordUseCase,
+    private readonly changePasswordUseCase: ChangePasswordUseCase,
+    private readonly configService: ConfigService,
   ) {}
 
   @IsPublic()
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
+  @Post("signup")
   @ApiCreatedResponse({ type: AuthResponseDto })
   @HttpCode(HttpStatus.CREATED)
-  @Post("signup")
-  async signup(@Body() requestDto: SignupRequestDto) {
+  signup(@Body() requestDto: SignupRequestDto) {
     return this.signupUseCase.execute(requestDto)
   }
 
   @IsPublic()
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
+  @Post("signin")
   @ApiCreatedResponse({ type: AuthResponseDto })
   @HttpCode(HttpStatus.CREATED)
-  @Post("signin")
-  async signin(@Body() requestDto: SigninRequestDto) {
+  signin(@Body() requestDto: SigninRequestDto) {
     return this.signinUseCase.execute(requestDto)
-  }
-
-  @SkipOnboarding()
-  @Throttle({ auth: { ttl: 60000, limit: 5 } })
-  @ApiNoContentResponse()
-  @HttpCode(HttpStatus.NO_CONTENT)
-  @Post("signout")
-  async signout(@Body() requestDto: SignoutRequestDto) {
-    return this.signoutUseCase.execute(requestDto)
   }
 
   @IsPublic()
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
-  @ApiCreatedResponse({ type: AuthResponseDto })
   @Post("refresh")
+  @ApiOkResponse({ type: AuthResponseDto })
+  @HttpCode(HttpStatus.OK)
   refreshTokens(@Body() requestDto: RefreshTokensRequestDto) {
     return this.refreshTokensUseCase.execute(requestDto)
+  }
+
+  @SkipOnboarding()
+  @Throttle({ auth: { ttl: 60000, limit: 5 } })
+  @Post("signout")
+  @ApiNoContentResponse({})
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async signout(@Body() requestDto: SignoutRequestDto) {
+    await this.signoutUseCase.execute(requestDto)
+  }
+
+  @IsPublic()
+  @SkipOnboarding()
+  @Throttle({ auth: { ttl: 60000, limit: 5 } })
+  @Post("forgot-password")
+  @ApiNoContentResponse({})
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async forgotPassword(@Body() forgotPasswordDto: ForgotPasswordRequestDto) {
+    await this.forgotPasswordUseCase.execute(forgotPasswordDto)
+  }
+
+  /**
+   * Destino do link enviado por e-mail (`PASSWORD_RESET_URL`). Devolve uma página que abre o app
+   * no deep link `PASSWORD_RESET_DEEP_LINK?token=...`; a redefinição em si é feita pelo POST.
+   */
+  @IsPublic()
+  @SkipOnboarding()
+  @Throttle({ auth: { ttl: 60000, limit: 5 } })
+  @Get("reset-password")
+  @ApiProduces("text/html")
+  @ApiOkResponse({ description: "Página que abre o app no deep link de redefinição de senha." })
+  @Header("Cache-Control", "no-store")
+  openResetPasswordLink(
+    @Query() { token }: OpenResetPasswordLinkQueryDto,
+    @Res({ passthrough: true }) reply: ContentTypeReply,
+  ) {
+    const deepLinkUrl = new URL(this.configService.getOrThrow<string>("PASSWORD_RESET_DEEP_LINK"))
+    deepLinkUrl.searchParams.set("token", token)
+
+    // Definido aqui (e não via @Header) para que erros de validação continuem sendo serializados em JSON.
+    reply.type("text/html; charset=utf-8")
+
+    return ResetPasswordDeepLinkPresenter.toHtml(deepLinkUrl.toString())
+  }
+
+  @IsPublic()
+  @SkipOnboarding()
+  @Throttle({ auth: { ttl: 60000, limit: 5 } })
+  @Post("reset-password")
+  @ApiNoContentResponse({})
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async resetPassword(@Body() resetPasswordDto: ResetPasswordRequestDto) {
+    await this.resetPasswordUseCase.execute(resetPasswordDto)
+  }
+
+  /** Revoga todos os tokens emitidos antes da troca e devolve um novo par para a sessão atual. */
+  @SkipOnboarding()
+  @Throttle({ auth: { ttl: 60000, limit: 5 } })
+  @Patch("change-password")
+  @ApiOkResponse({ type: AuthResponseDto })
+  @HttpCode(HttpStatus.OK)
+  changePassword(@Body() changePasswordDto: ChangePasswordRequestDto) {
+    return this.changePasswordUseCase.execute(changePasswordDto)
   }
 }

@@ -1,22 +1,19 @@
-import { IsEmail, IsString, IsStrongPassword } from "class-validator"
+import { IsEmail, IsNotEmpty, IsString } from "class-validator"
 import { SignupInput } from "src/modules/auth/application/types/signup.type"
+import { IsValidStrongPassword } from "../decorators/is-valid-strong-password.decorator"
 
 export class SignupRequestDto implements SignupInput {
   @IsString()
-  readonly name: string
+  @IsNotEmpty()
+  name: string
 
   @IsEmail({
     allow_underscores: true,
     domain_specific_validation: true,
   })
-  readonly email: string
+  @IsNotEmpty()
+  email: string
 
-  @IsStrongPassword({
-    minLength: 8,
-    minLowercase: 1,
-    minNumbers: 1,
-    minSymbols: 1,
-    minUppercase: 1,
-  })
-  readonly password: string
+  @IsValidStrongPassword()
+  password: string
 }

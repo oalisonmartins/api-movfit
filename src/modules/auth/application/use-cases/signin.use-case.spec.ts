@@ -26,6 +26,7 @@ describe("SigninUseCase", () => {
     hasCompletedOnboarding: true,
     passwordHash: "hash_da_senha",
     lastWeightReminderSentAt: null,
+    passwordChangedAt: null,
     createdAt: new Date(),
     updatedAt: new Date(),
   }

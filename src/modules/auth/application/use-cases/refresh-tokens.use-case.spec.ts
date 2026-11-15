@@ -1,7 +1,10 @@
 import type { TestingModule } from "@nestjs/testing"
 import { Test } from "@nestjs/testing"
+import { InvalidJwtError } from "src/application/errors/invalid-jwt.error"
+import { RevokedJwtError } from "src/application/errors/revoked-jwt.error"
 import { UserNotFoundError } from "src/application/errors/user-not-found.error"
 import { RefreshTokensUseCase } from "src/modules/auth/application/use-cases/refresh-tokens.use-case"
+import { TokenBlacklist } from "src/modules/auth/domain/contracts/token-blacklist.contract"
 import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generator.contract"
 import { TokenVerificator } from "src/modules/auth/domain/contracts/token-verificator.contract"
 import type { User } from "src/modules/user/domain/entities/user.entity"
@@ -13,16 +16,20 @@ describe("RefreshTokensUseCase", () => {
   let refreshTokenUseCase: RefreshTokensUseCase
   let tokenGenerator: TokenGenerator
   let tokenVerificator: TokenVerificator
+  let tokenBlacklist: TokenBlacklist
   let userRepository: UserRepository
 
   const mockInput: RefreshTokensInput = {
     refreshToken: "refresh_token_1",
   }
 
+  const frozenDate = new Date("2026-01-01T00:00:00Z")
+  const now = Math.floor(frozenDate.getTime() / 1000)
+
   const mockPayload: Payload = {
     sub: "usuario-1",
-    exp: 100,
-    iat: 100,
+    exp: now + 600,
+    iat: now,
     jti: "id-1",
   }
 
@@ -33,6 +40,7 @@ describe("RefreshTokensUseCase", () => {
     passwordHash: "12345678aA@",
     hasCompletedOnboarding: true,
     lastWeightReminderSentAt: null,
+    passwordChangedAt: null,
     createdAt: new Date(),
     updatedAt: new Date(),
   }
@@ -41,6 +49,9 @@ describe("RefreshTokensUseCase", () => {
   const mockedRefreshTokenResult = "refresh_token_novo"
 
   beforeEach(async () => {
+    jest.useFakeTimers()
+    jest.setSystemTime(frozenDate)
+
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         RefreshTokensUseCase,
@@ -58,6 +69,13 @@ describe("RefreshTokensUseCase", () => {
           },
         },
         {
+          provide: TokenBlacklist,
+          useValue: {
+            has: jest.fn().mockResolvedValue(false),
+            add: jest.fn(),
+          },
+        },
+        {
           provide: UserRepository,
           useValue: {
             findOneById: jest.fn(),
@@ -69,7 +87,12 @@ describe("RefreshTokensUseCase", () => {
     refreshTokenUseCase = module.get(RefreshTokensUseCase)
     tokenGenerator = module.get(TokenGenerator)
     tokenVerificator = module.get(TokenVerificator)
+    tokenBlacklist = module.get(TokenBlacklist)
     userRepository = module.get(UserRepository)
+  })
+
+  afterEach(() => {
+    jest.useRealTimers()
   })
 
   it("Deve inicializar corretamente", () => {
@@ -103,9 +126,40 @@ describe("RefreshTokensUseCase", () => {
     expect(userRepository.findOneById).toHaveBeenCalledWith(mockPayload.sub)
     expect(tokenGenerator.generateAccessToken).toHaveBeenCalledWith(mockPayload.sub)
     expect(tokenGenerator.generateRefreshToken).toHaveBeenCalledWith(mockPayload.sub)
+    expect(tokenBlacklist.add).toHaveBeenCalledWith(mockPayload.jti, 600)
     expect(result).toEqual({
       accessToken: mockedAccessTokenResult,
       refreshToken: mockedRefreshTokenResult,
     })
+  })
+
+  it("Deve rejeitar token de redefinição de senha", async () => {
+    jest.spyOn(tokenVerificator, "verify").mockResolvedValue({ ...mockPayload, purpose: "password_reset" })
+
+    await expect(refreshTokenUseCase.execute(mockInput)).rejects.toBeInstanceOf(InvalidJwtError)
+
+    expect(tokenGenerator.generateAccessToken).not.toHaveBeenCalled()
+  })
+
+  it("Deve rejeitar refresh token revogado", async () => {
+    jest.spyOn(tokenVerificator, "verify").mockResolvedValue(mockPayload)
+    jest.spyOn(tokenBlacklist, "has").mockResolvedValue(true)
+
+    await expect(refreshTokenUseCase.execute(mockInput)).rejects.toBeInstanceOf(RevokedJwtError)
+
+    expect(userRepository.findOneById).not.toHaveBeenCalled()
+    expect(tokenGenerator.generateAccessToken).not.toHaveBeenCalled()
+  })
+
+  it("Deve rejeitar refresh token emitido antes da troca de senha", async () => {
+    jest.spyOn(tokenVerificator, "verify").mockResolvedValue(mockPayload)
+    jest
+      .spyOn(userRepository, "findOneById")
+      .mockResolvedValue({ ...mockUser, passwordChangedAt: new Date((now + 1) * 1000) })
+
+    await expect(refreshTokenUseCase.execute(mockInput)).rejects.toBeInstanceOf(RevokedJwtError)
+
+    expect(tokenGenerator.generateAccessToken).not.toHaveBeenCalled()
+    expect(tokenBlacklist.add).not.toHaveBeenCalled()
   })
 })

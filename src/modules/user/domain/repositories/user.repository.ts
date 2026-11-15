@@ -8,6 +8,7 @@ export abstract class UserRepository {
   abstract findOneById(userId: string): Promise<User | null>
   abstract findOneByEmail(email: string): Promise<User | null>
   abstract update(userId: string, input: UserUpdateInput): Promise<User>
+  abstract changePassword(userId: string, newPassword: string): Promise<User>
   abstract findManyWithLastWeightLog(): Promise<UserWithLastWeightLogHttpOutput[]>
   abstract markWeightReminderSent(userId: string, sentAt: Date): Promise<void>
 }

@@ -1,8 +1,7 @@
 import { IsNotEmpty, IsString } from "class-validator"
-import { RefreshTokensInput } from "src/modules/auth/application/types/refresh-tokens.type"
 
-export class RefreshTokensRequestDto implements RefreshTokensInput {
+export class RefreshTokensRequestDto {
   @IsString()
   @IsNotEmpty()
-  readonly refreshToken: string
+  refreshToken: string
 }

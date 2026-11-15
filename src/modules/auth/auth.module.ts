@@ -16,8 +16,12 @@ import { BcryptPasswordHasher } from "src/modules/auth/infra/providers/bcrypt-pa
 import { JwtTokenGenerator } from "src/modules/auth/infra/providers/jwt-token-generator.provider"
 import { JwtTokenVerificator } from "src/modules/auth/infra/providers/jwt-token-verificator.provider"
 import { RedisTokenBlacklist } from "src/modules/auth/infra/providers/redis-token-blacklist.provider"
-
+import { RequestContextService } from "src/shared/context/request-context.service"
+import { MailModule } from "../mail/mail.module"
 import { UserModule } from "../user/user.module"
+import { ChangePasswordUseCase } from "./application/use-cases/change-password.use-case"
+import { ForgotPasswordUseCase } from "./application/use-cases/forgot-password.use-case"
+import { ResetPasswordUseCase } from "./application/use-cases/reset-password.use-case"
 
 @Module({
   imports: [
@@ -42,6 +46,7 @@ import { UserModule } from "../user/user.module"
       inject: [ConfigService],
     }),
     UserModule,
+    MailModule,
   ],
   controllers: [AuthController],
   providers: [
@@ -49,6 +54,10 @@ import { UserModule } from "../user/user.module"
     SignupUseCase,
     SignoutUseCase,
     RefreshTokensUseCase,
+    ForgotPasswordUseCase,
+    ResetPasswordUseCase,
+    ChangePasswordUseCase,
+    RequestContextService,
     JwtStrategy,
     {
       provide: TokenVerificator,
