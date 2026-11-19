@@ -53,6 +53,7 @@ Pontos importantes desse padrão:
 - **DI de repositórios/contratos**: a classe abstrata (ex.: `WeightLogRepository`, `TransactionRunner`) é registrada como token: `{ provide: WeightLogRepository, useClass: PrismaWeightLogRepository }`. Use-cases dependem sempre da abstração, nunca da implementação Prisma diretamente.
 - **Erros**: toda classe de erro de aplicação/domínio estende uma das classes em `src/http/errors/` (`BadRequestError`, `ConflictError`, `NotFoundError`, `UnauthorizedError`, `AuthorizationError`), que por sua vez estendem `AppError` (`src/shared/errors/app.error.ts`). Cada erro define um `code` único (string constante). O `HttpExceptionFilter` global (`src/http/filters/http-exception.filter.ts`) mapeia essas classes para status HTTP e serializa `{ error, status, message, code }`. Nunca lance `HttpException` do Nest diretamente dentro de use-cases — crie/estenda um erro de domínio.
 - **Contexto de requisição**: `RequestContextService` (`src/shared/context/request-context.service.ts`, baseado em `nestjs-cls`) carrega `userId`, `timezone`, `locale`, `language` durante o ciclo de vida da requisição. `userId` é setado pelo `JwtAuthGuard` global após validar o JWT; use `requestContext.getUserId()` dentro de use-cases em vez de receber o userId como parâmetro do controller.
+- **Contexto do profile por rota**: `@RequireTimezone()`, `@RequireLanguage()` e `@RequireUnitSystem()` (`src/http/decorators/`) marcam o que a rota precisa; `@UseInterceptors(ProfileContextInterceptor)` (`src/http/interceptors/profile-context.interceptor.ts`) faz **uma única** consulta ao profile e preenche no `RequestContextService` só os valores pedidos (sem profile → `IncompleteAccountError`).
 - **Guards globais** (registrados em `AppModule`, ordem importa): `JwtAuthGuard` → `OnboardingGuard` → `ThrottlerGuard`. Use `@IsPublic()` (`src/modules/auth/http/decorators/is-public.decorator.ts`) para pular autenticação, e `@SkipOnboarding()` (`src/http/decorators/skip-onboarding.decorator.ts`) para pular a checagem de onboarding completo em uma rota.
 - **Transações**: `TransactionRunner` (`src/shared/contracts/transaction.contract.ts`, implementado por `TransactionService` em `src/infra/database`) expõe `run(callback)` recebendo um `TransactionClient` do Prisma — use para operações que precisam ser atômicas entre múltiplos repositórios.
 - **Versionamento de API**: habilitado via URI (`/v1/...`), configurado em `main.ts`.
@@ -86,6 +87,7 @@ Histórico de medidas corporais (cm) por ponto de medida (`BodyMeasurementSite`)
 
 **Erros:**
 - `DUPLICATED_MEASURED_MUSCLE`: ponto medido 2+ vezes no mesmo POST.
+- `MEASUREMENT_VALUE_OUT_OF_RANGE`: medida fora de 1–300 cm (checado após converter de in para cm).
 - `BODY_MEASUREMENT_LOG_NOT_FOUND`: GET latest sem registros.
 
 ### onboarding
@@ -106,12 +108,20 @@ Histórico de medidas corporais (cm) por ponto de medida (`BodyMeasurementSite`)
 ### weight-log
 - O `WeightLog` é a **fonte da verdade** do peso; `Profile.currentWeightInKg` é um espelho do log mais recente.
 - `POST /v1/weight-log` faz upsert do dia (sem `date`, hoje no fuso do usuário) e, se o log for o mais recente, sincroniza o profile na mesma transação.
-- `PATCH /v1/profiles/me` com `currentWeightInKg` grava o WeightLog de hoje (fuso do profile) na mesma transação. `ProfileModule` e `WeightLogModule` se importam via `forwardRef`.
+- `PATCH /v1/profiles/me` com `currentWeight` (convertido para kg) grava o WeightLog de hoje (fuso do profile) na mesma transação. `ProfileModule` e `WeightLogModule` se importam via `forwardRef`.
 
 ### macro-target
 - `MacroTargetService.getOrCalculate` sempre recalcula com os dados atuais (peso, objetivo, idade, dias de treino) e só grava (upsert por `userId`) quando o resultado muda.
 
+### Unidades de medida (`UnitSystem`)
+- `Profile.unitSystem` (`METRIC` | `IMPERIAL`, enum em `src/shared/enums/unit-system.enum.ts`) define a unidade de **entrada e saída** da API: kg↔lb (peso corporal, `weightIncrement` do treino), cm↔in (altura, medidas corporais), ml↔fl oz americana (hidratação) e g↔oz avoirdupois (porções de alimento em dieta, receitas, refeições e nutrition entries: `amount`/`amountConsumed`). Como no rótulo nutricional americano (FDA), **macronutrientes continuam sempre em gramas** (`*InGrams`) e o catálogo segue com base "por 100 g".
+- O banco **sempre** guarda métrico (colunas `*InKg`, `*InCm`, `*InMl`); cálculos internos (metas de macro/hidratação, evolução) usam esses valores. Os campos HTTP são neutros (`weight`, `height`, `currentWeight`, `value`, `amount`, `targetConsumption`…) e as respostas incluem `unitSystem`.
+- Conversão: `toKilograms`/`toCentimeters`/`toMilliliters` no use-case (antes de chamar o repositório) e `fromKilograms`/`fromCentimeters`/`fromMilliliters` no presenter (pesos e comprimentos com 2 casas, volumes com 1). Colunas inteiras (`height_in_cm`, `*_in_ml`) são arredondadas após converter; altura é sempre inteira (cm ou in).
+- Rotas que convertem usam `@RequireUnitSystem()` + `ProfileContextInterceptor`, que carrega o `unitSystem` do profile no `RequestContextService` (`getUnitSystem()`). Exceções: criação de profile/onboarding usam o `unitSystem` do próprio payload, e `PATCH /v1/profiles/me` interpreta os valores no `unitSystem` enviado junto, se houver.
+- Faixas de validação dependentes de unidade são checadas no use-case, já em métrico, e não no DTO.
+- Exercício novo sem `weightIncrement` recebe o padrão do sistema do usuário (2,5 kg ou 5 lb); exercício existente sem o campo mantém o valor salvo.
+
 ### Datas
 - Utilitários em `src/shared/utils/` (date-fns + `@date-fns/tz`, um por arquivo). Dias de calendário (`@db.Date`) são meia-noite UTC.
-- Instantes (`consumedAt`, "agora") → `toCalendarDayInTimezone` / `getTodayInTimezone` com o fuso do `RequestContextService` (rota com `@RequireTimezone()` + `RequireTimezoneInterceptor`).
+- Instantes (`consumedAt`, "agora") → `toCalendarDayInTimezone` / `getTodayInTimezone` com o fuso do `RequestContextService` (rota com `@RequireTimezone()` + `ProfileContextInterceptor`).
 - Datas que já são dias de calendário vindas do cliente (`date`, `from`, `to`) → `toCalendarDay`. Ranges de instantes usam `getDayStartInTimezone` com limite superior exclusivo (`lt`).
