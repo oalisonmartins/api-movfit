@@ -1,7 +1,7 @@
 import { Controller, Get, Query, UseInterceptors } from "@nestjs/common"
 import { ApiOkResponse } from "@nestjs/swagger"
 import { RequireLanguage } from "src/http/decorators/require-language.decorator"
-import { RequireLanguageInterceptor } from "src/http/interceptors/require-language.interceptor"
+import { ProfileContextInterceptor } from "src/http/interceptors/profile-context.interceptor"
 import { ListFoodsUseCase } from "src/modules/food/application/use-cases/list-foods.use-case"
 import { ListFoodsRequestDto, ListFoodsResponseDto } from "src/modules/food/http/dtos/list-foods.dto"
 
@@ -10,7 +10,7 @@ export class FoodController {
   constructor(private readonly listFoodsUseCase: ListFoodsUseCase) {}
 
   @RequireLanguage()
-  @UseInterceptors(RequireLanguageInterceptor)
+  @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({ type: ListFoodsResponseDto })
   @Get("foods")
   listFoods(@Query() listFoods: ListFoodsRequestDto) {

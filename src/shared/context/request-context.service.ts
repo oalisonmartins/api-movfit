@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common"
 import { ClsService } from "nestjs-cls"
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
 import { RequestContextStorage } from "./request-context.type"
 
 @Injectable()
@@ -20,6 +21,14 @@ export class RequestContextService {
 
   setLanguage(language: string) {
     this.cls.set("language", language)
+  }
+
+  setUnitSystem(unitSystem: UnitSystem) {
+    this.cls.set("unitSystem", unitSystem)
+  }
+
+  getUnitSystem(): UnitSystem {
+    return this.cls.get("unitSystem")
   }
 
   getLanguage(): string {
