@@ -2,6 +2,7 @@ import type { TestingModule } from "@nestjs/testing"
 import { Test } from "@nestjs/testing"
 import { UserNotFoundError } from "src/application/errors/user-not-found.error"
 import { DuplicatedMeasuredMuscleError } from "src/modules/body-measurement/application/errors/duplicated-measured-muscle.error"
+import { MeasurementValueOutOfRangeError } from "src/modules/body-measurement/application/errors/measurement-value-out-of-range.error"
 import type { User } from "src/modules/user/domain/entities/user.entity"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
 import { InconsistentAvailableDaysPerWeekError } from "src/modules/workout/application/errors/inconsistent-available-days-per-week.error"
@@ -34,9 +35,9 @@ describe("CompleteOnboardingUseCase", () => {
       activityLevel: "MODERATELY_ACTIVE",
       biologicalSex: "MALE",
       birthDate: new Date("1995-05-10T00:00:00.000Z"),
-      currentWeightInKg: 78.4,
-      heightInCm: 178,
-      targetWeightInKg: 74,
+      currentWeight: 78.4,
+      height: 178,
+      targetWeight: 74,
       timezone: "America/Sao_Paulo",
       language: "pt",
       locale: "pt-BR",
@@ -55,7 +56,7 @@ describe("CompleteOnboardingUseCase", () => {
       availableTimePerDayInSeconds: 4200,
       emphasizedMuscles: ["CHEST"],
     },
-    measurements: [{ site: "CHEST", valueInCm: 104.5 }],
+    measurements: [{ site: "CHEST", value: 104.5 }],
     ...overrides,
   })
 
@@ -98,11 +99,52 @@ describe("CompleteOnboardingUseCase", () => {
     expect(userRepository.completeOnboarding).toHaveBeenCalledWith({
       userId: mockedUser.id,
       date: new Date("2026-01-16T00:00:00.000Z"),
-      profile: input.profile,
+      profile: {
+        goal: "LOSE_FAT",
+        activityLevel: "MODERATELY_ACTIVE",
+        biologicalSex: "MALE",
+        birthDate: new Date("1995-05-10T00:00:00.000Z"),
+        currentWeightInKg: 78.4,
+        heightInCm: 178,
+        targetWeightInKg: 74,
+        timezone: "America/Sao_Paulo",
+        language: "pt",
+        locale: "pt-BR",
+        unitSystem: "METRIC",
+      },
       dietPreference: input.dietPreference,
       workoutPreference: input.workoutPreference,
-      measurements: input.measurements,
+      measurements: [{ site: "CHEST", valueInCm: 104.5 }],
     })
+  })
+
+  it("Deve converter perfil e medidas enviados no sistema imperial para o sistema métrico", async () => {
+    const input = makeInput({ measurements: [{ site: "WAIST", value: 32 }] })
+    input.profile = {
+      ...input.profile,
+      unitSystem: "IMPERIAL",
+      height: 70,
+      currentWeight: 180,
+      targetWeight: undefined,
+    }
+
+    await completeOnboardingUseCase.execute(input)
+
+    const [persisted] = jest.mocked(userRepository.completeOnboarding).mock.calls[0]
+    expect(persisted.profile.unitSystem).toBe("IMPERIAL")
+    expect(persisted.profile.heightInCm).toBe(178)
+    expect(persisted.profile.currentWeightInKg).toBeCloseTo(81.6466, 4)
+    expect(persisted.profile.targetWeightInKg).toBeUndefined()
+    expect(persisted.measurements).toEqual([{ site: "WAIST", valueInCm: 81.28 }])
+  })
+
+  it("Deve rejeitar medidas fora da faixa válida após a conversão", async () => {
+    const input = makeInput({ measurements: [{ site: "WAIST", value: 200 }] })
+    input.profile = { ...input.profile, unitSystem: "IMPERIAL" }
+
+    await expect(completeOnboardingUseCase.execute(input)).rejects.toBeInstanceOf(MeasurementValueOutOfRangeError)
+
+    expect(userRepository.completeOnboarding).not.toHaveBeenCalled()
   })
 
   it("Deve registrar o log de medidas vazio quando a etapa opcional é pulada", async () => {
@@ -139,8 +181,8 @@ describe("CompleteOnboardingUseCase", () => {
   it("Deve rejeitar pontos de medida duplicados", async () => {
     const input = makeInput({
       measurements: [
-        { site: "CHEST", valueInCm: 104 },
-        { site: "CHEST", valueInCm: 105 },
+        { site: "CHEST", value: 104 },
+        { site: "CHEST", value: 105 },
       ],
     })
 

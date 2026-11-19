@@ -5,24 +5,24 @@ import { UpdateProfileInput, UpdateProfileOutput } from "src/modules/profile/app
 import { ACTIVITY_LEVELS, type ActivityLevel } from "src/modules/profile/domain/enums/activity-level.enum"
 import { BIOLOGICAL_SEXES, type BiologicalSex } from "src/modules/profile/domain/enums/biological-sex.enum"
 import { GOALS, type Goal } from "src/modules/profile/domain/enums/goal.enum"
-import { UNIT_SYSTEMS, type UnitSystem } from "src/modules/profile/domain/enums/unit-system.enum"
+import { UNIT_SYSTEMS, type UnitSystem } from "src/shared/enums/unit-system.enum"
 import { ProfileDto } from "./profile.dto"
 
 export class UpdateProfileRequestDto implements UpdateProfileInput {
   @IsOptional()
   @IsInt()
   @Type(() => Number)
-  heightInCm?: number
+  height?: number
 
   @IsOptional()
   @IsNumber({ maxDecimalPlaces: 2 })
   @Type(() => Number)
-  currentWeightInKg?: number
+  currentWeight?: number
 
   @IsOptional()
   @IsNumber({ maxDecimalPlaces: 2 })
   @Type(() => Number)
-  targetWeightInKg?: number
+  targetWeight?: number
 
   @IsOptional()
   @IsEnum(GOALS)

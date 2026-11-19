@@ -1,7 +1,7 @@
+import { UnitSystem } from "src/shared/enums/unit-system.enum"
 import { ActivityLevel } from "../enums/activity-level.enum"
 import { BiologicalSex } from "../enums/biological-sex.enum"
 import { Goal } from "../enums/goal.enum"
-import { UnitSystem } from "../enums/unit-system.enum"
 
 export class Profile {
   id: string

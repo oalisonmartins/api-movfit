@@ -3,6 +3,7 @@ import { ProfileRepository } from "src/modules/profile/domain/repositories/profi
 import { WeightLogRepository } from "src/modules/weight-log/domain/repositories/weight-log.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { TransactionRunner } from "src/shared/contracts/transaction.contract"
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
 import { UpdateProfileUseCase } from "./update-profile.use-case"
 
 const USER_ID = "user-1"
@@ -25,7 +26,7 @@ const makeProfile = () => ({
   updatedAt: new Date(),
 })
 
-const makeSut = async () => {
+const makeSut = async (unitSystem: UnitSystem = "METRIC") => {
   const profileRepository = { update: jest.fn().mockResolvedValue(makeProfile()) }
   const weightLogRepository = { create: jest.fn() }
   const transaction = { run: jest.fn(callback => callback()) }
@@ -36,7 +37,7 @@ const makeSut = async () => {
       { provide: ProfileRepository, useValue: profileRepository },
       { provide: WeightLogRepository, useValue: weightLogRepository },
       { provide: TransactionRunner, useValue: transaction },
-      { provide: RequestContextService, useValue: { getUserId: () => USER_ID } },
+      { provide: RequestContextService, useValue: { getUserId: () => USER_ID, getUnitSystem: () => unitSystem } },
     ],
   }).compile()
 
@@ -52,7 +53,7 @@ describe("UpdateProfileUseCase", () => {
     jest.useFakeTimers({ now: new Date("2026-01-17T01:30:00.000Z") }) // 16/01 22:30 em São Paulo
     const { sut, weightLogRepository, transaction } = await makeSut()
 
-    await sut.execute({ currentWeightInKg: 80 })
+    await sut.execute({ currentWeight: 80 })
 
     expect(transaction.run).toHaveBeenCalledTimes(1)
     expect(weightLogRepository.create).toHaveBeenCalledWith({
@@ -65,8 +66,45 @@ describe("UpdateProfileUseCase", () => {
   it("does not touch the weight history when the weight is not informed", async () => {
     const { sut, weightLogRepository } = await makeSut()
 
-    await sut.execute({ heightInCm: 180 })
+    await sut.execute({ height: 180 })
 
     expect(weightLogRepository.create).not.toHaveBeenCalled()
+  })
+
+  it("converts imperial measurements to the metric units persisted", async () => {
+    const { sut, profileRepository, weightLogRepository } = await makeSut("IMPERIAL")
+
+    await sut.execute({ height: 70, currentWeight: 180, targetWeight: 165 })
+
+    const [, profileInput] = profileRepository.update.mock.calls[0]
+    expect(profileInput.heightInCm).toBe(178)
+    expect(profileInput.currentWeightInKg).toBeCloseTo(81.6466, 4)
+    expect(profileInput.targetWeightInKg).toBeCloseTo(74.8427, 4)
+    expect(weightLogRepository.create.mock.calls[0][0].weightInKg).toBeCloseTo(81.6466, 4)
+  })
+
+  it("interprets the values in the unit system sent in the same request", async () => {
+    const { sut, profileRepository } = await makeSut("METRIC")
+
+    await sut.execute({ unitSystem: "IMPERIAL", currentWeight: 180 })
+
+    const [, profileInput] = profileRepository.update.mock.calls[0]
+    expect(profileInput.unitSystem).toBe("IMPERIAL")
+    expect(profileInput.currentWeightInKg).toBeCloseTo(81.6466, 4)
+  })
+
+  it("presents the profile in the unit system of the profile", async () => {
+    const { sut, profileRepository } = await makeSut("IMPERIAL")
+    profileRepository.update.mockResolvedValue({
+      ...makeProfile(),
+      unitSystem: "IMPERIAL",
+      heightInCm: 178,
+      currentWeightInKg: 81.6466266,
+      targetWeightInKg: null,
+    })
+
+    const { profile } = await sut.execute({ goal: "MAINTENANCE" })
+
+    expect(profile).toMatchObject({ unitSystem: "IMPERIAL", height: 70, currentWeight: 180, targetWeight: null })
   })
 })

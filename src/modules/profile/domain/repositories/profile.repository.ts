@@ -1,6 +1,6 @@
-import { CreateProfileInput } from "../../application/types/create-profile.type"
-import { UpdateProfileInput } from "../../application/types/update-profile.type"
 import { Profile } from "../entities/profile.entity"
+import { CreateProfileInput } from "./types/create-profile.type"
+import { UpdateProfileInput } from "./types/update-profile.type"
 
 export abstract class ProfileRepository {
   abstract findOne(userId: string): Promise<Profile | null>

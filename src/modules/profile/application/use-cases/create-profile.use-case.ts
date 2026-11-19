@@ -4,6 +4,7 @@ import { ProfileRepository } from "../../domain/repositories/profile.repository"
 import { ProfilePresenter } from "../../http/presenters/profile.presenter"
 import { ProfileAlreadyExistsError } from "../errors/profile-already-exists.error"
 import { CreateProfileInput, CreateProfileOutput } from "../types/create-profile.type"
+import { toMetricProfile } from "../utils/to-metric-profile.util"
 
 @Injectable()
 export class CreateProfileUseCase {
@@ -21,19 +22,7 @@ export class CreateProfileUseCase {
       throw new ProfileAlreadyExistsError()
     }
 
-    const createdProfile = await this.profileRepository.create(userId, {
-      goal: input.goal,
-      activityLevel: input.activityLevel,
-      biologicalSex: input.biologicalSex,
-      birthDate: input.birthDate,
-      currentWeightInKg: input.currentWeightInKg,
-      heightInCm: input.heightInCm,
-      timezone: input.timezone,
-      unitSystem: input.unitSystem,
-      targetWeightInKg: input.targetWeightInKg,
-      language: input.language,
-      locale: input.locale,
-    })
+    const createdProfile = await this.profileRepository.create(userId, toMetricProfile(input))
 
     return {
       profile: ProfilePresenter.toHttp(createdProfile),

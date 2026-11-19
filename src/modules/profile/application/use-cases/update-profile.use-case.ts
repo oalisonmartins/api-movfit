@@ -5,6 +5,8 @@ import { WeightLogRepository } from "src/modules/weight-log/domain/repositories/
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { TransactionRunner } from "src/shared/contracts/transaction.contract"
 import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
+import { toCentimeters } from "src/shared/utils/to-centimeters.util"
+import { toKilograms } from "src/shared/utils/to-kilograms.util"
 import { ProfilePresenter } from "../../http/presenters/profile.presenter"
 
 @Injectable()
@@ -18,12 +20,16 @@ export class UpdateProfileUseCase {
 
   async execute(input: UpdateProfileInput): Promise<UpdateProfileOutput> {
     const userId = this.requestContext.getUserId()
+    // Os valores chegam no sistema de medidas enviado junto (se houver) ou no atual do perfil.
+    const unitSystem = input.unitSystem ?? this.requestContext.getUnitSystem()
+    const currentWeightInKg =
+      input.currentWeight === undefined ? undefined : toKilograms(input.currentWeight, unitSystem)
 
     const updatedProfile = await this.transaction.run(async () => {
       const profile = await this.profileRepository.update(userId, {
-        heightInCm: input.heightInCm,
-        targetWeightInKg: input.targetWeightInKg,
-        currentWeightInKg: input.currentWeightInKg,
+        heightInCm: input.height === undefined ? undefined : Math.round(toCentimeters(input.height, unitSystem)),
+        targetWeightInKg: input.targetWeight === undefined ? undefined : toKilograms(input.targetWeight, unitSystem),
+        currentWeightInKg,
         goal: input.goal,
         activityLevel: input.activityLevel,
         biologicalSex: input.biologicalSex,
@@ -35,10 +41,10 @@ export class UpdateProfileUseCase {
       })
 
       // O WeightLog é a fonte da verdade do peso: alterar o peso atual registra o peso de hoje.
-      if (input.currentWeightInKg !== undefined) {
+      if (currentWeightInKg !== undefined) {
         await this.weightLogRepository.create({
           userId,
-          weightInKg: input.currentWeightInKg,
+          weightInKg: currentWeightInKg,
           date: getTodayInTimezone(profile.timezone),
         })
       }

@@ -2,10 +2,10 @@ import { Injectable } from "@nestjs/common"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
-import type { CreateProfileInput } from "../../application/types/create-profile.type"
-import type { UpdateProfileInput } from "../../application/types/update-profile.type"
 import { Profile } from "../../domain/entities/profile.entity"
 import { ProfileRepository } from "../../domain/repositories/profile.repository"
+import type { CreateProfileInput } from "../../domain/repositories/types/create-profile.type"
+import type { UpdateProfileInput } from "../../domain/repositories/types/update-profile.type"
 
 @Injectable()
 export class PrismaProfileRepository extends BaseRepository implements ProfileRepository {

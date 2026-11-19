@@ -5,7 +5,7 @@ import { CreateProfileInput, CreateProfileOutput } from "src/modules/profile/app
 import { ACTIVITY_LEVELS, type ActivityLevel } from "src/modules/profile/domain/enums/activity-level.enum"
 import { BIOLOGICAL_SEXES, type BiologicalSex } from "src/modules/profile/domain/enums/biological-sex.enum"
 import { GOALS, type Goal } from "src/modules/profile/domain/enums/goal.enum"
-import { UNIT_SYSTEMS, type UnitSystem } from "src/modules/profile/domain/enums/unit-system.enum"
+import { UNIT_SYSTEMS, type UnitSystem } from "src/shared/enums/unit-system.enum"
 import { ProfileDto } from "./profile.dto"
 
 export class CreateProfileRequestDto implements CreateProfileInput {
@@ -24,16 +24,16 @@ export class CreateProfileRequestDto implements CreateProfileInput {
 
   @IsNumber()
   @Type(() => Number)
-  currentWeightInKg: number
+  currentWeight: number
 
   @IsInt()
   @Type(() => Number)
-  heightInCm: number
+  height: number
 
   @IsOptional()
   @IsNumber()
   @Type(() => Number)
-  targetWeightInKg?: number
+  targetWeight?: number
 
   @IsString()
   @IsTimeZone()
