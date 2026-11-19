@@ -421,6 +421,10 @@ model Recipe {
   coverImageUrl String? @map("cover_image_url")
   category      String?
 
+  // Receitas arquivadas saem da biblioteca do usuário e não podem ser vinculadas a novas
+  // refeições, mas continuam nas refeições que já as usam.
+  archivedAt DateTime? @map("archived_at") @db.Timestamptz()
+
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
 

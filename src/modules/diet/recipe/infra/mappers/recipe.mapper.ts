@@ -15,6 +15,7 @@ export class RecipeMapper {
       description: rawRecipe.description,
       coverImageUrl: rawRecipe.coverImageUrl,
       category: rawRecipe.category,
+      archivedAt: rawRecipe.archivedAt,
       createdAt: rawRecipe.createdAt,
       updatedAt: rawRecipe.updatedAt,
       ingredientFoods: rawRecipe.ingredientFoods.map(ingredientFood => ({

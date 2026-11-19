@@ -1,5 +1,7 @@
 import { Diet as PrismaDiet } from "generated/prisma/client"
+import { DietUpdateInput } from "generated/prisma/models"
 import { Diet } from "../../domain/entities/diet.entity"
+import { DietTotalMacrosInput } from "../../domain/repositories/types/diet-total-macros.type"
 
 export type RawPrismaDiet = PrismaDiet
 
@@ -21,6 +23,19 @@ export class DietMapper {
       totalSugarsInGrams: rawDiet.totalSugarsInGrams,
       createdAt: rawDiet.createdAt,
       updatedAt: rawDiet.updatedAt,
+    }
+  }
+
+  /** Converte uma variação de macros em incrementos atômicos dos totais da dieta. */
+  static toTotalMacrosIncrement(increment: DietTotalMacrosInput): DietUpdateInput {
+    return {
+      totalCalories: { increment: increment.totalCalories },
+      totalProteinsInGrams: { increment: increment.totalProteinsInGrams },
+      totalCarbohydratesInGrams: { increment: increment.totalCarbohydratesInGrams },
+      totalFatsInGrams: { increment: increment.totalFatsInGrams },
+      totalFibersInGrams: { increment: increment.totalFibersInGrams },
+      totalAddedSugarsInGrams: { increment: increment.totalAddedSugarsInGrams },
+      totalSugarsInGrams: { increment: increment.totalSugarsInGrams },
     }
   }
 }

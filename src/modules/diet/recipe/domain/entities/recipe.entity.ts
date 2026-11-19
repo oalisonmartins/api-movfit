@@ -7,6 +7,7 @@ export class Recipe {
   description: string | null
   coverImageUrl: string | null
   category: string | null
+  archivedAt: Date | null
   createdAt: Date
   updatedAt: Date
   ingredientFoods: RecipeFood[]

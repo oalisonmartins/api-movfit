@@ -1,16 +1,38 @@
 import { Module } from "@nestjs/common"
 import { DatabaseModule } from "src/infra/database/database.module"
+import { RecipeIngredientFoodsService } from "src/modules/diet/recipe/application/services/recipe-ingredient-foods.service"
+import { ArchiveRecipeUseCase } from "src/modules/diet/recipe/application/use-cases/archive-recipe.use-case"
+import { CreateRecipeUseCase } from "src/modules/diet/recipe/application/use-cases/create-recipe.use-case"
+import { DeleteRecipeUseCase } from "src/modules/diet/recipe/application/use-cases/delete-recipe.use-case"
+import { GetRecipeUseCase } from "src/modules/diet/recipe/application/use-cases/get-recipe.use-case"
+import { GetRecipesUseCase } from "src/modules/diet/recipe/application/use-cases/get-recipes.use-case"
+import { UnarchiveRecipeUseCase } from "src/modules/diet/recipe/application/use-cases/unarchive-recipe.use-case"
+import { UpdateRecipeUseCase } from "src/modules/diet/recipe/application/use-cases/update-recipe.use-case"
 import { RecipeRepository } from "src/modules/diet/recipe/domain/repositories/recipe.repository"
+import { RecipeController } from "src/modules/diet/recipe/http/recipe.controller"
 import { PrismaRecipeRepository } from "src/modules/diet/recipe/infra/repositories/prisma-recipe.repository"
+import { FoodModule } from "src/modules/food/food.module"
+import { ProfileModule } from "src/modules/profile/profile.module"
+import { RequestContextService } from "src/shared/context/request-context.service"
 
 @Module({
-  imports: [DatabaseModule],
-  exports: [RecipeRepository],
+  imports: [DatabaseModule, FoodModule, ProfileModule],
+  controllers: [RecipeController],
   providers: [
+    RequestContextService,
+    RecipeIngredientFoodsService,
+    CreateRecipeUseCase,
+    GetRecipesUseCase,
+    GetRecipeUseCase,
+    UpdateRecipeUseCase,
+    ArchiveRecipeUseCase,
+    UnarchiveRecipeUseCase,
+    DeleteRecipeUseCase,
     {
       provide: RecipeRepository,
       useClass: PrismaRecipeRepository,
     },
   ],
+  exports: [RecipeRepository, RecipeIngredientFoodsService],
 })
 export class RecipeModule {}
