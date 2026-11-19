@@ -14,7 +14,8 @@ import {
 } from "@nestjs/common"
 import { ApiCreatedResponse, ApiNoContentResponse, ApiOkResponse } from "@nestjs/swagger"
 import { RequireLanguage } from "src/http/decorators/require-language.decorator"
-import { RequireLanguageInterceptor } from "src/http/interceptors/require-language.interceptor"
+import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
+import { ProfileContextInterceptor } from "src/http/interceptors/profile-context.interceptor"
 import { ActivateDietUseCase } from "src/modules/diet/application/use-cases/activate-diet.use-case"
 import { CreateDietUseCase } from "src/modules/diet/application/use-cases/create-diet.use-case"
 import { DeactivateDietsUseCase } from "src/modules/diet/application/use-cases/deactivate-diets.use-case"
@@ -35,6 +36,7 @@ import {
   UpdateDietRequestParamDto,
   UpdateDietResponseDto,
 } from "src/modules/diet/http/dtos/update-diet.dto"
+import { RequestContextService } from "src/shared/context/request-context.service"
 import { MealPresenter } from "../meal/http/presenters/meal.presenter"
 import { GetActiveDietsResponseDto } from "./dtos/get-active-diet.dto"
 import { DietPresenter } from "./presenters/diet.presenter"
@@ -51,6 +53,7 @@ export class DietController {
     private readonly getDietMealsUseCase: GetDietMealsUseCase,
     private readonly updateDietUseCase: UpdateDietUseCase,
     private readonly activateDietUseCase: ActivateDietUseCase,
+    private readonly requestContext: RequestContextService,
   ) {}
 
   @ApiCreatedResponse({ type: CreateDietResponseDto })
@@ -88,11 +91,14 @@ export class DietController {
   @ApiOkResponse({ type: GetDietMealsResponseDto })
   @HttpCode(HttpStatus.OK)
   @RequireLanguage()
-  @UseInterceptors(RequireLanguageInterceptor)
+  @RequireUnitSystem()
+  @UseInterceptors(ProfileContextInterceptor)
   @Get("diets/me/:dietId/meals")
   async getMeals(@Param() getDietMealsDto: GetDietMealsRequestParamDto) {
     const meals = await this.getDietMealsUseCase.execute(getDietMealsDto)
-    return { meals: meals.map(MealPresenter.toHttp) }
+    const unitSystem = this.requestContext.getUnitSystem()
+
+    return { unitSystem, meals: meals.map(meal => MealPresenter.toHttp(meal, unitSystem)) }
   }
 
   @ApiOkResponse({ type: UpdateDietResponseDto })

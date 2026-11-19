@@ -1,5 +1,6 @@
 import { Type } from "class-transformer"
 import { IsDate } from "class-validator"
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
 import { GetNutritionEntriesInput, GetNutritionEntriesOutput } from "../../application/types/get-nutrition-entries.type"
 import { NutritionEntriesHttpOutput } from "../presenters/nutrition-entries.presenter"
 
@@ -35,11 +36,13 @@ class NutritionEntryListItemDto implements NutritionEntryListItem {
   date: Date
   dietId: string
   mealId: string
-  amountConsumedInGrams: number
+  /** Quantidade em g (METRIC) ou oz (IMPERIAL); os macros seguem sempre em gramas. */
+  amountConsumed: number
   macros: NutritionEntryMacrosDto
   food: NutritionEntryFoodDto
 }
 
 export class GetNutritionEntriesResponseDto implements GetNutritionEntriesOutput {
+  unitSystem: UnitSystem
   nutritionEntries: NutritionEntryListItemDto[]
 }

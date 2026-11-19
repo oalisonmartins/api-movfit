@@ -1,9 +1,11 @@
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
+import { fromGrams } from "src/shared/utils/from-grams.util"
 import { Recipe } from "../../domain/entities/recipe.entity"
 
 export type RecipeHttpOutput = ReturnType<typeof RecipePresenter.toHttp>
 
 export class RecipePresenter {
-  static toHttp(recipe: Recipe) {
+  static toHttp(recipe: Recipe, unitSystem: UnitSystem) {
     return {
       id: recipe.id,
       name: recipe.name,
@@ -14,7 +16,7 @@ export class RecipePresenter {
       createdAt: recipe.createdAt,
       ingredientFoods: recipe.ingredientFoods.map(ingredientFood => ({
         foodId: ingredientFood.foodId,
-        amountInGrams: ingredientFood.amountInGrams,
+        amount: fromGrams(ingredientFood.amountInGrams, unitSystem),
         calories: ingredientFood.calories,
         proteinsInGrams: ingredientFood.proteinsInGrams,
         carbohydratesInGrams: ingredientFood.carbohydratesInGrams,

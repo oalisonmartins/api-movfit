@@ -27,7 +27,11 @@ export class UpdateRecipeUseCase {
     }
 
     const ingredientFoods = input.ingredientFoods
-      ? await this.recipeIngredientFoods.build({ language, ingredientFoods: input.ingredientFoods })
+      ? await this.recipeIngredientFoods.build({
+          language,
+          unitSystem: this.requestContext.getUnitSystem(),
+          ingredientFoods: input.ingredientFoods,
+        })
       : undefined
 
     // As refeições referenciam a receita (não uma cópia dela), então os totais persistidos das

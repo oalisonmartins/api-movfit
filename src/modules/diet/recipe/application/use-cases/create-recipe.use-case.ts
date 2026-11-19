@@ -19,6 +19,7 @@ export class CreateRecipeUseCase {
 
     const ingredientFoods = await this.recipeIngredientFoods.build({
       language,
+      unitSystem: this.requestContext.getUnitSystem(),
       ingredientFoods: input.ingredientFoods,
     })
 

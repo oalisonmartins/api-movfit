@@ -4,6 +4,7 @@ import { DietRepository } from "src/modules/diet/domain/repositories/diet.reposi
 import { MealRepository } from "src/modules/diet/meal/domain/repositories/meal.repository"
 import { FoodRepository } from "src/modules/food/domain/repositories/food.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
 import { NutritionEntryRepository } from "../../domain/repositories/nutrition-entry.repository"
 import { DietMealNotFoundError } from "../errors/diet-meal-not-found.error"
 import type { AddNutritionEntryInput } from "../types/add-nutrition-entry.type"
@@ -26,12 +27,12 @@ const makeMeal = (overrides: Partial<{ id: string; dietId: string }> = {}) => ({
 
 const makeInput = (overrides: Partial<AddNutritionEntryInput> = {}): AddNutritionEntryInput => ({
   consumedAt: CONSUMED_AT,
-  amountConsumedInGrams: 200,
+  amountConsumed: 200,
   foodId: "food-1",
   ...overrides,
 })
 
-const makeSut = async () => {
+const makeSut = async (unitSystem: UnitSystem = "METRIC") => {
   const mealRepository = { findById: jest.fn(), findOne: jest.fn() }
   const dietRepository = { findOne: jest.fn() }
   const foodRepository = {
@@ -70,7 +71,12 @@ const makeSut = async () => {
       { provide: NutritionEntryRepository, useValue: nutritionEntryRepository },
       {
         provide: RequestContextService,
-        useValue: { getUserId: () => USER_ID, getTimezone: () => TIMEZONE, getLanguage: () => "pt" },
+        useValue: {
+          getUserId: () => USER_ID,
+          getTimezone: () => TIMEZONE,
+          getLanguage: () => "pt",
+          getUnitSystem: () => unitSystem,
+        },
       },
     ],
   }).compile()
@@ -148,5 +154,17 @@ describe("AddNutritionEntryUseCase", () => {
     expect(nutritionEntryRepository.create).toHaveBeenCalledWith(
       expect.objectContaining({ mealId: "meal-2", dietId: "diet-2" }),
     )
+  })
+
+  it("converts an amount informed in ounces to grams before calculating the macros", async () => {
+    const { sut, mealRepository, nutritionEntryRepository } = await makeSut("IMPERIAL")
+    mealRepository.findOne.mockResolvedValue(makeMeal())
+
+    await sut.execute(makeInput({ amountConsumed: 4 }))
+
+    const [createInput] = nutritionEntryRepository.create.mock.calls[0]
+    expect(createInput.amountConsumedInGrams).toBeCloseTo(113.398, 3)
+    expect(createInput.calories).toBeCloseTo(147.418, 3)
+    expect(createInput.proteinsInGrams).toBeCloseTo(3.0617, 4)
   })
 })

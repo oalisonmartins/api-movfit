@@ -13,7 +13,9 @@ import {
 } from "@nestjs/common"
 import { ApiCreatedResponse, ApiNoContentResponse, ApiOkResponse } from "@nestjs/swagger"
 import { RequireLanguage } from "src/http/decorators/require-language.decorator"
-import { RequireLanguageInterceptor } from "src/http/interceptors/require-language.interceptor"
+import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
+import { ProfileContextInterceptor } from "src/http/interceptors/profile-context.interceptor"
+import { RequestContextService } from "src/shared/context/request-context.service"
 import { ArchiveRecipeUseCase } from "../application/use-cases/archive-recipe.use-case"
 import { CreateRecipeUseCase } from "../application/use-cases/create-recipe.use-case"
 import { DeleteRecipeUseCase } from "../application/use-cases/delete-recipe.use-case"
@@ -40,38 +42,51 @@ export class RecipeController {
     private readonly archiveRecipeUseCase: ArchiveRecipeUseCase,
     private readonly unarchiveRecipeUseCase: UnarchiveRecipeUseCase,
     private readonly deleteRecipeUseCase: DeleteRecipeUseCase,
+    private readonly requestContext: RequestContextService,
   ) {}
 
   @ApiCreatedResponse({ type: CreateRecipeResponseDto })
   @HttpCode(HttpStatus.CREATED)
   @RequireLanguage()
-  @UseInterceptors(RequireLanguageInterceptor)
+  @RequireUnitSystem()
+  @UseInterceptors(ProfileContextInterceptor)
   @Post("recipes")
   async create(@Body() createRecipeDto: CreateRecipeRequestDto) {
     const createdRecipe = await this.createRecipeUseCase.execute(createRecipeDto)
-    return { recipe: RecipePresenter.toHttp(createdRecipe) }
+    const unitSystem = this.requestContext.getUnitSystem()
+
+    return { unitSystem, recipe: RecipePresenter.toHttp(createdRecipe, unitSystem) }
   }
 
   @ApiOkResponse({ type: GetRecipesResponseDto })
   @HttpCode(HttpStatus.OK)
+  @RequireUnitSystem()
+  @UseInterceptors(ProfileContextInterceptor)
   @Get("recipes/me")
   async getAll(@Query() getRecipesDto: GetRecipesRequestQueryDto) {
     const recipes = await this.getRecipesUseCase.execute(getRecipesDto)
-    return { recipes: recipes.map(RecipePresenter.toHttp) }
+    const unitSystem = this.requestContext.getUnitSystem()
+
+    return { unitSystem, recipes: recipes.map(recipe => RecipePresenter.toHttp(recipe, unitSystem)) }
   }
 
   @ApiOkResponse({ type: GetRecipeResponseDto })
   @HttpCode(HttpStatus.OK)
+  @RequireUnitSystem()
+  @UseInterceptors(ProfileContextInterceptor)
   @Get("recipes/me/:recipeId")
   async getOne(@Param() getRecipeDto: GetRecipeRequestParamDto) {
     const recipe = await this.getRecipeUseCase.execute(getRecipeDto)
-    return { recipe: RecipePresenter.toHttp(recipe) }
+    const unitSystem = this.requestContext.getUnitSystem()
+
+    return { unitSystem, recipe: RecipePresenter.toHttp(recipe, unitSystem) }
   }
 
   @ApiOkResponse({ type: UpdateRecipeResponseDto })
   @HttpCode(HttpStatus.OK)
   @RequireLanguage()
-  @UseInterceptors(RequireLanguageInterceptor)
+  @RequireUnitSystem()
+  @UseInterceptors(ProfileContextInterceptor)
   @Patch("recipes/me/:recipeId")
   async update(
     @Param() updateRecipeParamDto: UpdateRecipeRequestParamDto,
@@ -81,7 +96,9 @@ export class RecipeController {
       recipeId: updateRecipeParamDto.recipeId,
       ...updateRecipeDto,
     })
-    return { recipe: RecipePresenter.toHttp(updatedRecipe) }
+    const unitSystem = this.requestContext.getUnitSystem()
+
+    return { unitSystem, recipe: RecipePresenter.toHttp(updatedRecipe, unitSystem) }
   }
 
   @ApiNoContentResponse({})

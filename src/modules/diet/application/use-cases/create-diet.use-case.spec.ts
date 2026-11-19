@@ -62,7 +62,7 @@ const EXISTING_RECIPE = {
 const makeMeal = (overrides: Partial<CreateDietMealInput> = {}): CreateDietMealInput => ({
   name: "Almoço",
   scheduledTimeInSeconds: 43200,
-  foods: [{ foodId: FOOD.id, amountInGrams: 200 }],
+  foods: [{ foodId: FOOD.id, amount: 200 }],
   ...overrides,
 })
 
@@ -77,7 +77,7 @@ const makeSut = async () => {
     findManyByIds: jest.fn().mockResolvedValue([EXISTING_RECIPE]),
   }
   const profileRepository = {
-    findOne: jest.fn().mockResolvedValue({ goal: "GAIN_MUSCLE", language: "pt" }),
+    findOne: jest.fn().mockResolvedValue({ goal: "GAIN_MUSCLE", language: "pt", unitSystem: "METRIC" }),
   }
   const dietPreferenceRepository = { findOne: jest.fn().mockResolvedValue({ mealsPerDay: 4 }) }
   const workoutPreferenceRepository = { findOne: jest.fn().mockResolvedValue({ availableDaysPerWeek: 3 }) }
@@ -120,7 +120,7 @@ describe("CreateDietUseCase", () => {
             {
               name: "Panqueca proteica",
               description: "Café da manhã",
-              ingredientFoods: [{ foodId: "food-3", amountInGrams: 100 }],
+              ingredientFoods: [{ foodId: "food-3", amount: 100 }],
             },
           ],
         }),
@@ -159,7 +159,7 @@ describe("CreateDietUseCase", () => {
     await sut.execute({
       meals: [
         makeMeal({
-          recipes: [{ name: "Panqueca proteica", ingredientFoods: [{ foodId: "food-3", amountInGrams: 100 }] }],
+          recipes: [{ name: "Panqueca proteica", ingredientFoods: [{ foodId: "food-3", amount: 100 }] }],
         }),
       ],
     })
@@ -225,7 +225,7 @@ describe("CreateDietUseCase", () => {
               {
                 recipeId: EXISTING_RECIPE.id,
                 name: "Panqueca proteica",
-                ingredientFoods: [{ foodId: "food-3", amountInGrams: 100 }],
+                ingredientFoods: [{ foodId: "food-3", amount: 100 }],
               },
             ],
           }),
@@ -263,8 +263,8 @@ describe("CreateDietUseCase", () => {
               {
                 name: "Panqueca proteica",
                 ingredientFoods: [
-                  { foodId: "food-3", amountInGrams: 100 },
-                  { foodId: "food-3", amountInGrams: 50 },
+                  { foodId: "food-3", amount: 100 },
+                  { foodId: "food-3", amount: 50 },
                 ],
               },
             ],
@@ -288,5 +288,18 @@ describe("CreateDietUseCase", () => {
     profileRepository.findOne.mockResolvedValueOnce(null)
 
     await expect(sut.execute({ meals: [makeMeal()] })).rejects.toThrow(IncompleteAccountError)
+  })
+
+  it("converts food amounts informed in ounces to grams, calculating the macros over the grams", async () => {
+    const { sut, dietRepository, profileRepository } = await makeSut()
+    profileRepository.findOne.mockResolvedValue({ goal: "GAIN_MUSCLE", language: "pt", unitSystem: "IMPERIAL" })
+
+    await sut.execute({ meals: [makeMeal({ foods: [{ foodId: FOOD.id, amount: 4 }] })] })
+
+    const [createInput] = dietRepository.create.mock.calls[0]
+    const [mealFood] = createInput.meals[0].foods
+    expect(mealFood.amountInGrams).toBeCloseTo(113.398, 3)
+    expect(mealFood.calories).toBeCloseTo(113.398, 3)
+    expect(mealFood.proteinsInGrams).toBeCloseTo(11.3398, 4)
   })
 })

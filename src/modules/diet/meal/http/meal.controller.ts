@@ -1,7 +1,8 @@
 import { Body, Controller, Delete, HttpCode, HttpStatus, Param, Post, UseInterceptors } from "@nestjs/common"
 import { ApiCreatedResponse, ApiNoContentResponse } from "@nestjs/swagger"
 import { RequireLanguage } from "src/http/decorators/require-language.decorator"
-import { RequireLanguageInterceptor } from "src/http/interceptors/require-language.interceptor"
+import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
+import { ProfileContextInterceptor } from "src/http/interceptors/profile-context.interceptor"
 import { AddMealRecipeUseCase } from "../application/use-cases/add-meal-recipe.use-case"
 import { RemoveMealRecipeUseCase } from "../application/use-cases/remove-meal-recipe.use-case"
 import {
@@ -22,7 +23,8 @@ export class MealController {
   @ApiCreatedResponse({ type: AddMealRecipeResponseDto })
   @HttpCode(HttpStatus.CREATED)
   @RequireLanguage()
-  @UseInterceptors(RequireLanguageInterceptor)
+  @RequireUnitSystem()
+  @UseInterceptors(ProfileContextInterceptor)
   @Post("meals/me/:mealId/recipes")
   async addRecipe(
     @Param() addMealRecipeParamDto: AddMealRecipeRequestParamDto,
@@ -38,7 +40,7 @@ export class MealController {
   @ApiNoContentResponse({})
   @HttpCode(HttpStatus.NO_CONTENT)
   @RequireLanguage()
-  @UseInterceptors(RequireLanguageInterceptor)
+  @UseInterceptors(ProfileContextInterceptor)
   @Delete("meals/me/:mealId/recipes/:recipeId")
   async removeRecipe(@Param() removeMealRecipeDto: RemoveMealRecipeRequestParamDto) {
     await this.removeMealRecipeUseCase.execute(removeMealRecipeDto)

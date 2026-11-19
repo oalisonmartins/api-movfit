@@ -1,6 +1,8 @@
 import { Injectable } from "@nestjs/common"
 import { FoodNotFoundError } from "src/modules/food/application/errors/food-not-found.error"
 import { FoodRepository } from "src/modules/food/domain/repositories/food.repository"
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
+import { toGrams } from "src/shared/utils/to-grams.util"
 import { RecipeNotFoundError } from "../../recipe/application/errors/recipe-not-found.error"
 import { Recipe } from "../../recipe/domain/entities/recipe.entity"
 import { RecipeRepository } from "../../recipe/domain/repositories/recipe.repository"
@@ -23,6 +25,12 @@ import { assertUniqueRecipeIngredientFoods } from "../validators/assert-unique-r
  * para persistência, com os macros de cada refeição. Compartilhado pela criação e
  * pela atualização da dieta, que recebem as refeições no mesmo formato.
  */
+interface ResolveMealFoodsInput {
+  language: string
+  unitSystem: UnitSystem
+  foods: CreateDietMealFoodInput[]
+}
+
 @Injectable()
 export class DietMealsService {
   constructor(
@@ -30,7 +38,7 @@ export class DietMealsService {
     private readonly recipeRepository: RecipeRepository,
   ) {}
 
-  async build({ userId, language, meals }: BuildDietMealsInput) {
+  async build({ userId, language, unitSystem, meals }: BuildDietMealsInput) {
     const mealsScheduleTime = meals.map(meal => meal.scheduledTimeInSeconds)
 
     if (new Set(mealsScheduleTime).size !== mealsScheduleTime.length) {
@@ -68,7 +76,7 @@ export class DietMealsService {
         const recipes = dietMeal.recipes ?? []
 
         const [mealFoods, newRecipes] = await Promise.all([
-          this.resolveFoods(language, dietMeal.foods),
+          this.resolveFoods({ language, unitSystem, foods: dietMeal.foods }),
           Promise.all(
             recipes
               .filter(recipe => !recipe.recipeId)
@@ -82,7 +90,7 @@ export class DietMealsService {
                   description: recipe.description ?? null,
                   coverImageUrl: recipe.coverImageUrl ?? null,
                   category: recipe.category ?? null,
-                  ingredientFoods: await this.resolveFoods(language, recipe.ingredientFoods),
+                  ingredientFoods: await this.resolveFoods({ language, unitSystem, foods: recipe.ingredientFoods }),
                 }
               }),
           ),
@@ -133,9 +141,11 @@ export class DietMealsService {
     return new Map(recipes.map(recipe => [recipe.id, recipe]))
   }
 
-  private async resolveFoods(language: string, foods: CreateDietMealFoodInput[]) {
+  private async resolveFoods({ language, unitSystem, foods }: ResolveMealFoodsInput) {
     return Promise.all(
-      foods.map(async ({ foodId, amountInGrams }) => {
+      foods.map(async ({ foodId, amount }) => {
+        // Os macros do catálogo são por 100 g: a porção é sempre persistida e calculada em gramas.
+        const amountInGrams = toGrams(amount, unitSystem)
         const food = await this.foodRepository.findOne(language, foodId)
 
         if (!food) {

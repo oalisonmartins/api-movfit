@@ -37,6 +37,7 @@ export class UpdateDietUseCase {
     const computedMeals = await this.dietMeals.build({
       userId,
       language: profile.language,
+      unitSystem: profile.unitSystem,
       meals: input.meals,
     })
 

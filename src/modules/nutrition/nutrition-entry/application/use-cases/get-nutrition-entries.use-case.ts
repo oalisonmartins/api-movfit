@@ -20,6 +20,7 @@ export class GetNutritionEntriesUseCase {
     const language = this.requestContext.getLanguage() ?? "pt"
 
     const timezone = this.requestContext.getTimezone()
+    const unitSystem = this.requestContext.getUnitSystem()
 
     const nutritionEntries = await this.nutritionEntryRepository.findMany({
       userId,
@@ -31,12 +32,14 @@ export class GetNutritionEntriesUseCase {
 
     if (!nutritionEntries.length) {
       return {
+        unitSystem,
         nutritionEntries: [],
       }
     }
 
     return {
-      nutritionEntries: NutritionEntriesPresenter.toHttp({ nutritionEntries, language }),
+      unitSystem,
+      nutritionEntries: NutritionEntriesPresenter.toHttp({ nutritionEntries, language, unitSystem }),
     }
   }
 }

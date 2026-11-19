@@ -10,6 +10,7 @@ import {
   ValidateNested,
 } from "class-validator"
 import { MealFood } from "src/modules/diet/http/dtos/meal-food.dto"
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
 import { CreateRecipeInput } from "../../application/types/create-recipe.type"
 import { RecipeHttpDto } from "./recipe-http.dto"
 
@@ -41,5 +42,6 @@ export class CreateRecipeRequestDto implements CreateRecipeInput {
 }
 
 export class CreateRecipeResponseDto {
+  unitSystem: UnitSystem
   recipe: RecipeHttpDto
 }

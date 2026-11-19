@@ -13,6 +13,7 @@ import { NutritionEntryRepository } from "src/modules/nutrition/nutrition-entry/
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { getSecondsSinceStartOfDayInTimezone } from "src/shared/utils/get-seconds-since-start-of-day-in-timezone.util"
 import { toCalendarDayInTimezone } from "src/shared/utils/to-calendar-day-in-timezone.util"
+import { toGrams } from "src/shared/utils/to-grams.util"
 import { NutritionEntryPresenter } from "../../http/presenters/nutrition-entry.presenter"
 import { DietMealNotFoundError } from "../errors/diet-meal-not-found.error"
 
@@ -36,6 +37,8 @@ export class AddNutritionEntryUseCase {
     const timezone = this.requestContext.getTimezone()
     const language = this.requestContext.getLanguage()
     const userId = this.requestContext.getUserId()
+    // Os macros do catálogo são por 100 g: a porção é sempre persistida e calculada em gramas.
+    const amountConsumedInGrams = toGrams(input.amountConsumed, this.requestContext.getUnitSystem())
 
     const meal = await this.resolveMeal({ input, userId, timezone })
 
@@ -50,28 +53,28 @@ export class AddNutritionEntryUseCase {
       language,
       consumedAt: input.consumedAt,
       logDate: toCalendarDayInTimezone({ date: input.consumedAt, timezone }),
-      amountConsumedInGrams: input.amountConsumedInGrams,
+      amountConsumedInGrams,
       foodId: input.foodId,
       dietId: meal.dietId,
       mealId: meal.id,
-      calories: (nutritionEntryFood.caloriesPer100g * input.amountConsumedInGrams) / 100,
+      calories: (nutritionEntryFood.caloriesPer100g * amountConsumedInGrams) / 100,
       carbohydratesInGrams: nutritionEntryFood.carbohydratesPer100g
-        ? (nutritionEntryFood.carbohydratesPer100g * input.amountConsumedInGrams) / 100
+        ? (nutritionEntryFood.carbohydratesPer100g * amountConsumedInGrams) / 100
         : null,
       fatsInGrams: nutritionEntryFood.fatsPer100g
-        ? (nutritionEntryFood.fatsPer100g * input.amountConsumedInGrams) / 100
+        ? (nutritionEntryFood.fatsPer100g * amountConsumedInGrams) / 100
         : null,
       proteinsInGrams: nutritionEntryFood.proteinsPer100g
-        ? (nutritionEntryFood.proteinsPer100g * input.amountConsumedInGrams) / 100
+        ? (nutritionEntryFood.proteinsPer100g * amountConsumedInGrams) / 100
         : null,
       fibersInGrams: nutritionEntryFood.fibersPer100g
-        ? (nutritionEntryFood.fibersPer100g * input.amountConsumedInGrams) / 100
+        ? (nutritionEntryFood.fibersPer100g * amountConsumedInGrams) / 100
         : null,
       addedSugarsInGrams: nutritionEntryFood.addedSugarsPer100g
-        ? (nutritionEntryFood.addedSugarsPer100g * input.amountConsumedInGrams) / 100
+        ? (nutritionEntryFood.addedSugarsPer100g * amountConsumedInGrams) / 100
         : null,
       totalSugarsInGrams: nutritionEntryFood.totalSugarsPer100g
-        ? (nutritionEntryFood.totalSugarsPer100g * input.amountConsumedInGrams) / 100
+        ? (nutritionEntryFood.totalSugarsPer100g * amountConsumedInGrams) / 100
         : null,
     })
 

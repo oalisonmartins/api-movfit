@@ -1,22 +1,25 @@
 import { Injectable } from "@nestjs/common"
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
+import { fromGrams } from "src/shared/utils/from-grams.util"
 import { NutritionEntryWithFood } from "../../domain/entities/nutrition-entry.entity"
 
 interface NutritionEntriesHttpRequest {
   nutritionEntries: NutritionEntryWithFood[]
   language: string
+  unitSystem: UnitSystem
 }
 
 export type NutritionEntriesHttpOutput = ReturnType<typeof NutritionEntriesPresenter.toHttp>
 
 @Injectable()
 export class NutritionEntriesPresenter {
-  static toHttp({ nutritionEntries, language }: NutritionEntriesHttpRequest) {
+  static toHttp({ nutritionEntries, language, unitSystem }: NutritionEntriesHttpRequest) {
     return nutritionEntries.map(nutritionEntry => ({
       id: nutritionEntry.id,
       date: nutritionEntry.consumedAt,
       dietId: nutritionEntry.dietId,
       mealId: nutritionEntry.mealId,
-      amountConsumedInGrams: nutritionEntry.amountInGrams,
+      amountConsumed: fromGrams(nutritionEntry.amountInGrams, unitSystem),
       macros: {
         calories: nutritionEntry.calories,
         carbohydratesInGrams: nutritionEntry.carbohydratesInGrams,

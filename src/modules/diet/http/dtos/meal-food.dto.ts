@@ -1,5 +1,5 @@
 import { Type } from "class-transformer"
-import { IsInt, IsNotEmpty, IsString, IsUUID, Min } from "class-validator"
+import { IsNotEmpty, IsNumber, IsPositive, IsString, IsUUID } from "class-validator"
 
 export class MealFood {
   @IsString()
@@ -7,8 +7,9 @@ export class MealFood {
   @IsUUID()
   foodId: string
 
-  @IsInt()
+  // Em g (METRIC) ou oz (IMPERIAL).
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @IsPositive()
   @Type(() => Number)
-  @Min(1)
-  amountInGrams: number
+  amount: number
 }

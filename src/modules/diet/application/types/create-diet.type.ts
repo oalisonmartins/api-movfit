@@ -1,6 +1,7 @@
 export interface CreateDietMealFoodInput {
   foodId: string
-  amountInGrams: number
+  /** Quantidade em g (METRIC) ou oz (IMPERIAL), conforme o sistema de medidas do usuário. */
+  amount: number
 }
 
 /**

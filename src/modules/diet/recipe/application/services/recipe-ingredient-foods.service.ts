@@ -4,6 +4,7 @@ import { assertUniqueRecipeIngredientFoods } from "src/modules/diet/application/
 import { CreateRecipeInput } from "src/modules/diet/recipe/domain/repositories/types/create-recipe.type"
 import { FoodNotFoundError } from "src/modules/food/application/errors/food-not-found.error"
 import { FoodRepository } from "src/modules/food/domain/repositories/food.repository"
+import { toGrams } from "src/shared/utils/to-grams.util"
 import { BuildRecipeIngredientFoodsInput } from "../types/recipe-ingredient-foods.type"
 
 /**
@@ -17,12 +18,15 @@ export class RecipeIngredientFoodsService {
 
   async build({
     language,
+    unitSystem,
     ingredientFoods,
   }: BuildRecipeIngredientFoodsInput): Promise<CreateRecipeInput["ingredientFoods"]> {
     assertUniqueRecipeIngredientFoods(ingredientFoods)
 
     return Promise.all(
-      ingredientFoods.map(async ({ foodId, amountInGrams }) => {
+      ingredientFoods.map(async ({ foodId, amount }) => {
+        // Os macros do catálogo são por 100 g: a porção é sempre persistida e calculada em gramas.
+        const amountInGrams = toGrams(amount, unitSystem)
         const food = await this.foodRepository.findOne(language, foodId)
 
         if (!food) {

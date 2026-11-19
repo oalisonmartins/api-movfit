@@ -30,7 +30,7 @@ const FOOD = {
 const makeMeal = (overrides: Partial<CreateDietMealInput> = {}): CreateDietMealInput => ({
   name: "Almoço",
   scheduledTimeInSeconds: 43200,
-  foods: [{ foodId: FOOD.id, amountInGrams: 200 }],
+  foods: [{ foodId: FOOD.id, amount: 200 }],
   ...overrides,
 })
 
@@ -44,7 +44,7 @@ const makeSut = async () => {
   }
   const recipeRepository = { findManyByIds: jest.fn().mockResolvedValue([]) }
   const profileRepository = {
-    findOne: jest.fn().mockResolvedValue({ goal: "GAIN_MUSCLE", language: "pt" }),
+    findOne: jest.fn().mockResolvedValue({ goal: "GAIN_MUSCLE", language: "pt", unitSystem: "METRIC" }),
   }
 
   const module = await Test.createTestingModule({

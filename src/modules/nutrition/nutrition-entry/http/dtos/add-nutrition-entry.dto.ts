@@ -1,5 +1,5 @@
 import { Type } from "class-transformer"
-import { IsDate, IsInt, IsOptional, IsString, IsUUID } from "class-validator"
+import { IsDate, IsNumber, IsOptional, IsPositive, IsString, IsUUID } from "class-validator"
 
 import { AddNutritionEntryInput, AddNutritionEntryOutput } from "../../application/types/add-nutrition-entry.type"
 import { NutritionEntryDto } from "./nutrition-entry.dto"
@@ -9,9 +9,11 @@ export class AddNutritionEntryRequestDto implements AddNutritionEntryInput {
   @Type(() => Date)
   consumedAt: Date
 
-  @IsInt()
+  // Em g (METRIC) ou oz (IMPERIAL).
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @IsPositive()
   @Type(() => Number)
-  amountConsumedInGrams: number
+  amountConsumed: number
 
   @IsString()
   @IsUUID()
