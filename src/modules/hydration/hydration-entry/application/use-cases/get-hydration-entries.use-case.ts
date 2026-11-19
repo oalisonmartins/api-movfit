@@ -49,6 +49,7 @@ export class GetHydrationEntriesUseCase {
     return {
       hydrationEntries: HydrationEntriesPresenter.toHttp({
         hydrationEntries: hydrationEntriesMap,
+        unitSystem: this.requestContext.getUnitSystem(),
       }),
     }
   }

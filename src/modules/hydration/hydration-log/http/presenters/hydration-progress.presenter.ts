@@ -1,30 +1,34 @@
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
+import { fromMilliliters } from "src/shared/utils/from-milliliters.util"
 import type { HydrationLog } from "../../domain/entities/hydration-log.entity"
 
 interface HydrationProgressHttpInput {
   hydrationLog: HydrationLog
+  unitSystem: UnitSystem
 }
 
 export type HydrationProgressHttpOutput = ReturnType<typeof HydrationProgressPresenter.toHttp>
 
 export class HydrationProgressPresenter {
-  static toHttp(input: HydrationProgressHttpInput) {
+  static toHttp({ hydrationLog, unitSystem }: HydrationProgressHttpInput) {
+    const remainingInMl = Math.min(
+      Math.max(hydrationLog.dailyGoalInMl - hydrationLog.totalConsumedInMl, 0),
+      hydrationLog.dailyGoalInMl,
+    )
+    const consumedInMl = Math.max(hydrationLog.totalConsumedInMl, 0)
+
     return {
-      id: input.hydrationLog.id,
-      date: input.hydrationLog.date,
-      targetConsumptionInMl: input.hydrationLog.dailyGoalInMl,
+      id: hydrationLog.id,
+      date: hydrationLog.date,
+      unitSystem,
+      targetConsumption: fromMilliliters(hydrationLog.dailyGoalInMl, unitSystem),
       totalRemaining: {
-        inMl: Math.min(
-          Math.max(input.hydrationLog.dailyGoalInMl - input.hydrationLog.totalConsumedInMl, 0),
-          input.hydrationLog.dailyGoalInMl,
-        ),
-        inPercentage: Math.max(
-          Math.min(1 - input.hydrationLog.totalConsumedInMl / input.hydrationLog.dailyGoalInMl, 1),
-          0,
-        ),
+        amount: fromMilliliters(remainingInMl, unitSystem),
+        inPercentage: Math.max(Math.min(1 - hydrationLog.totalConsumedInMl / hydrationLog.dailyGoalInMl, 1), 0),
       },
       totalConsumed: {
-        inMl: Math.max(input.hydrationLog.totalConsumedInMl, 0),
-        inPercentage: Math.max(Math.min(input.hydrationLog.totalConsumedInMl / input.hydrationLog.dailyGoalInMl, 1), 0),
+        amount: fromMilliliters(consumedInMl, unitSystem),
+        inPercentage: Math.max(Math.min(hydrationLog.totalConsumedInMl / hydrationLog.dailyGoalInMl, 1), 0),
       },
     }
   }

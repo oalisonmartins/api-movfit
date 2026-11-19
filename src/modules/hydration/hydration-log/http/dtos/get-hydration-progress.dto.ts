@@ -1,5 +1,6 @@
 import { Type } from "class-transformer"
 import { IsDate, IsOptional } from "class-validator"
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
 
 export class GetHydrationProgressRequestDto {
   @IsOptional()
@@ -11,13 +12,15 @@ export class GetHydrationProgressRequestDto {
 export class GetHydrationProgressResponseDto {
   id: string
   date: Date
-  targetConsumptionInMl: number
+  unitSystem: UnitSystem
+  /** Meta diária em ml (METRIC) ou fl oz (IMPERIAL). */
+  targetConsumption: number
   totalRemaining: {
-    inMl: number
+    amount: number
     inPercentage: number
   }
   totalConsumed: {
-    inMl: number
+    amount: number
     inPercentage: number
   }
 }

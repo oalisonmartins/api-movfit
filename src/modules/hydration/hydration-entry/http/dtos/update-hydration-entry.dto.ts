@@ -1,12 +1,14 @@
 import { Type } from "class-transformer"
-import { IsDate, IsInt, IsNotEmpty, IsOptional, IsString } from "class-validator"
+import { IsDate, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString } from "class-validator"
 import { UpdateHydrationEntryInput } from "../../application/types/update-hydration-entry.type"
 
-export class UpdateHydrationEntryRequestDto implements Pick<UpdateHydrationEntryInput, "amountInMl" & "consumedAt"> {
+export class UpdateHydrationEntryRequestDto implements Pick<UpdateHydrationEntryInput, "amount" | "consumedAt"> {
   @IsOptional()
-  @IsInt()
+  // Em ml (METRIC) ou fl oz (IMPERIAL).
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @IsPositive()
   @Type(() => Number)
-  amountInMl?: number
+  amount?: number
 
   @IsOptional()
   @IsDate()

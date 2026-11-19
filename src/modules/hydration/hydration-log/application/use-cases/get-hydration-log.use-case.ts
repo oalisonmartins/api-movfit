@@ -23,7 +23,7 @@ export class GetHydrationLogUseCase {
     })
 
     return {
-      hydrationLog: HydrationLogPresenter.toHttp({ hydrationLog }),
+      hydrationLog: HydrationLogPresenter.toHttp({ hydrationLog, unitSystem: this.requestContext.getUnitSystem() }),
     }
   }
 }

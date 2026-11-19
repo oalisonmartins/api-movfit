@@ -1,7 +1,8 @@
 import { Body, Controller, Delete, Get, Patch, Post, Query, UseInterceptors } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
 import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
-import { RequireTimezoneInterceptor } from "src/http/interceptors/require-timezone.interceptor"
+import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
+import { ProfileContextInterceptor } from "src/http/interceptors/profile-context.interceptor"
 import { CreateHydrationEntryUseCase } from "src/modules/hydration/hydration-entry/application/use-cases/create-hydration-entry.use-case"
 import {
   CreateHydrationEntryRequestDto,
@@ -25,11 +26,12 @@ export class HydrationEntryController {
 
   @ApiCreatedResponse({ type: CreateHydrationEntryResponseDto })
   @RequireTimezone()
-  @UseInterceptors(RequireTimezoneInterceptor)
+  @RequireUnitSystem()
+  @UseInterceptors(ProfileContextInterceptor)
   @Post("hydration-entries/me")
   createHydrationEntry(@Body() createHydrationEntryRequestDto: CreateHydrationEntryRequestDto) {
     return this.createHydrationEntryUseCase.execute({
-      amountInMl: createHydrationEntryRequestDto.amountInMl,
+      amount: createHydrationEntryRequestDto.amount,
       consumedAt: createHydrationEntryRequestDto.consumedAt,
     })
   }
@@ -41,7 +43,8 @@ export class HydrationEntryController {
   }
 
   @RequireTimezone()
-  @UseInterceptors(RequireTimezoneInterceptor)
+  @RequireUnitSystem()
+  @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({})
   @Patch("hydration-entries/me")
   updateHydrationEntry(@Body() updateHydrationEntryDto: UpdateHydrationEntryRequestDto) {
@@ -49,7 +52,8 @@ export class HydrationEntryController {
   }
 
   @RequireTimezone()
-  @UseInterceptors(RequireTimezoneInterceptor)
+  @RequireUnitSystem()
+  @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({ type: GetHydrationEntriesResponseDto })
   @Get("hydration-entries/me")
   getHydrationEntries(@Query() getHydrationEntriesDto: GetHydrationEntriesRequestDto) {

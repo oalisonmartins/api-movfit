@@ -18,7 +18,7 @@ export class GetHydrationEntriesResponseDto {
     hydrationLogId: string
     id: string
     userId: string
-    amountConsumedInMl: number
+    amountConsumed: number
     consumedAt: Date
   }[]
 }

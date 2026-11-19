@@ -1,7 +1,8 @@
 import { Controller, Get, Param, Query, UseInterceptors } from "@nestjs/common"
 import { ApiOkResponse } from "@nestjs/swagger"
 import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
-import { RequireTimezoneInterceptor } from "src/http/interceptors/require-timezone.interceptor"
+import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
+import { ProfileContextInterceptor } from "src/http/interceptors/profile-context.interceptor"
 import { GetHydrationLogUseCase } from "src/modules/hydration/hydration-log/application/use-cases/get-hydration-log.use-case"
 import { GetHydrationLogsUseCase } from "src/modules/hydration/hydration-log/application/use-cases/get-hydration-logs.use-case"
 import {
@@ -16,7 +17,8 @@ import { GetHydrationProgressUseCase } from "../application/use-cases/get-hydrat
 import { GetHydrationProgressRequestDto, GetHydrationProgressResponseDto } from "./dtos/get-hydration-progress.dto"
 
 @RequireTimezone()
-@UseInterceptors(RequireTimezoneInterceptor)
+@RequireUnitSystem()
+@UseInterceptors(ProfileContextInterceptor)
 @Controller()
 export class HydrationLogController {
   constructor(

@@ -1,6 +1,7 @@
 export interface UpdateHydrationEntryInput {
   hydrationLogId: string
   hydrationEntryId: string
-  amountInMl?: number
+  /** Quantidade em ml (METRIC) ou fl oz (IMPERIAL), conforme o sistema de medidas do usuário. */
+  amount?: number
   consumedAt?: Date
 }

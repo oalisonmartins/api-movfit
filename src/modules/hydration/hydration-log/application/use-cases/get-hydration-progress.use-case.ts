@@ -27,6 +27,7 @@ export class GetHydrationProgressUseCase {
 
     return HydrationProgressPresenter.toHttp({
       hydrationLog,
+      unitSystem: this.requestContext.getUnitSystem(),
     })
   }
 }

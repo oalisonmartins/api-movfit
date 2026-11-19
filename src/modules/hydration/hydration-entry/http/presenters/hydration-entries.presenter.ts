@@ -1,7 +1,10 @@
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
+import { fromMilliliters } from "src/shared/utils/from-milliliters.util"
 import { HydrationEntry } from "../../domain/entities/hydration-entry.entity"
 
 interface HydrationEntriesHttpInput {
   hydrationEntries: Map<string, HydrationEntry[]>
+  unitSystem: UnitSystem
 }
 
 export type HydrationEntriesHttpOutput = ReturnType<typeof HydrationEntriesPresenter.toHttp>
@@ -17,7 +20,7 @@ export class HydrationEntriesPresenter {
         hydrationLogId,
         id: hydrationEntry.id,
         userId: hydrationEntry.userId,
-        amountConsumedInMl: hydrationEntry.amountInMl,
+        amountConsumed: fromMilliliters(hydrationEntry.amountInMl, input.unitSystem),
         consumedAt: hydrationEntry.consumedAt,
       }))
     })
