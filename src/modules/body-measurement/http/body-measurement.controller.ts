@@ -1,8 +1,9 @@
 import { Body, Controller, Get, Post, Query, UseInterceptors } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
 import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
+import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
 import { SkipOnboarding } from "src/http/decorators/skip-onboarding.decorator"
-import { RequireTimezoneInterceptor } from "src/http/interceptors/require-timezone.interceptor"
+import { ProfileContextInterceptor } from "src/http/interceptors/profile-context.interceptor"
 import { CreateBodyMeasurementLogUseCase } from "../application/use-cases/create-body-measurement-log.use-case"
 import { GetBodyMeasurementsEvolutionUseCase } from "../application/use-cases/get-body-measurements-evolution.use-case"
 import { GetLatestBodyMeasurementLogUseCase } from "../application/use-cases/get-latest-body-measurement-log.use-case"
@@ -29,7 +30,8 @@ export class BodyMeasurementController {
 
   @SkipOnboarding()
   @RequireTimezone()
-  @UseInterceptors(RequireTimezoneInterceptor)
+  @RequireUnitSystem()
+  @UseInterceptors(ProfileContextInterceptor)
   @ApiCreatedResponse({ type: CreateBodyMeasurementLogResponseDto })
   @Post("body-measurements/logs")
   createBodyMeasurementLog(@Body() createBodyMeasurementLogDto: CreateBodyMeasurementLogRequestDto) {
@@ -43,12 +45,16 @@ export class BodyMeasurementController {
     return this.getSuggestedMeasurementMusclesUseCase.execute()
   }
 
+  @RequireUnitSystem()
+  @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({ type: GetLatestBodyMeasurementLogResponseDto })
   @Get("body-measurements/logs/me/latest")
   getLatestBodyMeasurementLog() {
     return this.getLatestBodyMeasurementLogUseCase.execute()
   }
 
+  @RequireUnitSystem()
+  @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({ type: GetBodyMeasurementEvolutionResponseDto })
   @Get("body-measurements/me/evolution")
   getBodyMeasurementsEvolution(@Query() getBodyMeasurementsEvolutionsDto: GetBodyMeasurementsEvolutionRequestQueryDto) {

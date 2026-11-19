@@ -22,7 +22,10 @@ export class GetLatestBodyMeasurementLogUseCase {
     }
 
     return {
-      bodyMeasurementLog: BodyMeasurementLogPresenter.toHttp({ bodyMeasurementLog }),
+      bodyMeasurementLog: BodyMeasurementLogPresenter.toHttp({
+        bodyMeasurementLog,
+        unitSystem: this.requestContext.getUnitSystem(),
+      }),
     }
   }
 }

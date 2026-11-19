@@ -1,7 +1,10 @@
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
+import { fromCentimeters } from "src/shared/utils/from-centimeters.util"
 import { BodyMeasurementEntry } from "../../domain/entities/body-measurement-entry.entity"
 
 interface BodyMeasurementEntryHttpInput {
   bodyMeasurementEntry: BodyMeasurementEntry
+  unitSystem: UnitSystem
 }
 
 export type BodyMeasurementEntryHttpOutput = ReturnType<typeof BodyMeasurementEntryPresenter.toHttp>
@@ -11,7 +14,7 @@ export class BodyMeasurementEntryPresenter {
     return {
       id: input.bodyMeasurementEntry.id,
       site: input.bodyMeasurementEntry.site,
-      valueInCm: input.bodyMeasurementEntry.valueInCm,
+      value: fromCentimeters(input.bodyMeasurementEntry.valueInCm, input.unitSystem),
     }
   }
 }

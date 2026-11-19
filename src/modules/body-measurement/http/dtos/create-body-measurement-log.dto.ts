@@ -1,5 +1,14 @@
 import { Type } from "class-transformer"
-import { ArrayMaxSize, IsArray, IsDate, IsEnum, IsNumber, IsOptional, Max, Min, ValidateNested } from "class-validator"
+import {
+  ArrayMaxSize,
+  IsArray,
+  IsDate,
+  IsEnum,
+  IsNumber,
+  IsOptional,
+  IsPositive,
+  ValidateNested,
+} from "class-validator"
 import {
   BODY_MEASUREMENT_SITES,
   type BodyMeasurementSite,
@@ -11,18 +20,15 @@ import type {
 } from "../../application/types/create-body-measurement-log.type"
 import { BodyMeasurementLogDto } from "./body-measurement-log.dto"
 
-const MIN_MEASUREMENT_IN_CM = 1 as const
-const MAX_MEASUREMENT_IN_CM = 300 as const
-
 export class BodyMeasurementRequestDto implements BodyMeasurementInput {
   @IsEnum(BODY_MEASUREMENT_SITES)
   site: BodyMeasurementSite
 
+  // Em cm (METRIC) ou in (IMPERIAL); a faixa válida é checada após a conversão para cm.
   @IsNumber({ maxDecimalPlaces: 2 })
   @Type(() => Number)
-  @Min(MIN_MEASUREMENT_IN_CM)
-  @Max(MAX_MEASUREMENT_IN_CM)
-  valueInCm: number
+  @IsPositive()
+  value: number
 }
 
 export class CreateBodyMeasurementLogRequestDto implements CreateBodyMeasurementLogInput {

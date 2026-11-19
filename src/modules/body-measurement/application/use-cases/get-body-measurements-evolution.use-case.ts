@@ -45,7 +45,10 @@ export class GetBodyMeasurementsEvolutionUseCase {
     )
 
     return {
-      bodyMeasurementEvolution: BodyMeasurementEvolutionPresenter.toHttp({ siteEvolutions }),
+      bodyMeasurementEvolution: BodyMeasurementEvolutionPresenter.toHttp({
+        siteEvolutions,
+        unitSystem: this.requestContext.getUnitSystem(),
+      }),
     }
   }
 

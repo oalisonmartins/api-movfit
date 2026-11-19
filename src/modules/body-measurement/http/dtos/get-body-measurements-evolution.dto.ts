@@ -4,6 +4,7 @@ import {
   BODY_MEASUREMENT_SITES,
   type BodyMeasurementSite,
 } from "src/modules/body-measurement/domain/enums/body-measurement-site.enum"
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
 import type {
   GetBodyMeasurementEvolutionInput,
   GetBodyMeasurementEvolutionOutput,
@@ -33,13 +34,14 @@ export class GetBodyMeasurementsEvolutionRequestQueryDto implements GetBodyMeasu
 export class SiteMeasurementRecordDto {
   id: string
   date: Date
-  valueInCm: number
+  /** Valor em cm (METRIC) ou in (IMPERIAL). */
+  value: number
 }
 
 export class SiteEvolutionSummaryDto {
-  initialValueInCm: number
-  currentValueInCm: number
-  differenceInCm: number
+  initialValue: number
+  currentValue: number
+  difference: number
   differenceInPercentage: number
 }
 
@@ -51,6 +53,7 @@ export class SiteEvolutionDto {
 }
 
 export class BodyMeasurementEvolutionDto implements BodyMeasurementEvolutionHttpOutput {
+  unitSystem: UnitSystem
   totalSites: number
   sites: SiteEvolutionDto[]
 }

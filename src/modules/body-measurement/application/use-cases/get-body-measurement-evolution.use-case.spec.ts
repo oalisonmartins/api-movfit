@@ -35,7 +35,7 @@ describe("GetBodyMeasurementsEvolutionUseCase", () => {
         },
       ]),
     }
-    const requestContext = { getUserId: jest.fn().mockReturnValue("user-1") }
+    const requestContext = { getUserId: jest.fn().mockReturnValue("user-1"), getUnitSystem: () => "METRIC" }
     const useCase = new GetBodyMeasurementsEvolutionUseCase(bodyMeasurementLogRepository as any, requestContext as any)
 
     const from = new Date("2026-01-01T00:00:00.000Z")
@@ -54,33 +54,33 @@ describe("GetBodyMeasurementsEvolutionUseCase", () => {
         site: "BICEPS",
         totalMeasurements: 2,
         summary: {
-          initialValueInCm: 35,
-          currentValueInCm: 36.2,
-          differenceInCm: 1.2,
+          initialValue: 35,
+          currentValue: 36.2,
+          difference: 1.2,
           differenceInPercentage: 3.43,
         },
         history: [
-          { id: "entry-1", date: new Date("2026-01-01T00:00:00.000Z"), valueInCm: 35 },
-          { id: "entry-3", date: new Date("2026-02-01T00:00:00.000Z"), valueInCm: 36.2 },
+          { id: "entry-1", date: new Date("2026-01-01T00:00:00.000Z"), value: 35 },
+          { id: "entry-3", date: new Date("2026-02-01T00:00:00.000Z"), value: 36.2 },
         ],
       },
       {
         site: "QUADRICEPS",
         totalMeasurements: 1,
         summary: {
-          initialValueInCm: 58.5,
-          currentValueInCm: 58.5,
-          differenceInCm: 0,
+          initialValue: 58.5,
+          currentValue: 58.5,
+          difference: 0,
           differenceInPercentage: 0,
         },
-        history: [{ id: "entry-2", date: new Date("2026-01-01T00:00:00.000Z"), valueInCm: 58.5 }],
+        history: [{ id: "entry-2", date: new Date("2026-01-01T00:00:00.000Z"), value: 58.5 }],
       },
     ])
   })
 
   it("returns an empty evolution when the user has no measurements", async () => {
     const bodyMeasurementLogRepository = { findManyByUserId: jest.fn().mockResolvedValue([]) }
-    const requestContext = { getUserId: jest.fn().mockReturnValue("user-1") }
+    const requestContext = { getUserId: jest.fn().mockReturnValue("user-1"), getUnitSystem: () => "METRIC" }
     const useCase = new GetBodyMeasurementsEvolutionUseCase(bodyMeasurementLogRepository as any, requestContext as any)
 
     const result = await useCase.execute({})
@@ -90,6 +90,6 @@ describe("GetBodyMeasurementsEvolutionUseCase", () => {
       sites: undefined,
       range: { from: undefined, to: undefined },
     })
-    expect(result.bodyMeasurementEvolution).toEqual({ totalSites: 0, sites: [] })
+    expect(result.bodyMeasurementEvolution).toEqual({ unitSystem: "METRIC", totalSites: 0, sites: [] })
   })
 })

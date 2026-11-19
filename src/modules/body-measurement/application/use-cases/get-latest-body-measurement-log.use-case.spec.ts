@@ -23,20 +23,20 @@ describe("GetLatestBodyMeasurementLogUseCase", () => {
         updatedAt: new Date("2026-01-16T15:45:00.000Z"),
       }),
     }
-    const requestContext = { getUserId: jest.fn().mockReturnValue("user-1") }
+    const requestContext = { getUserId: jest.fn().mockReturnValue("user-1"), getUnitSystem: () => "METRIC" }
     const useCase = new GetLatestBodyMeasurementLogUseCase(bodyMeasurementLogRepository as any, requestContext as any)
 
     const result = await useCase.execute()
 
     expect(bodyMeasurementLogRepository.findLatestByUserId).toHaveBeenCalledWith({ userId: "user-1" })
     expect(result.bodyMeasurementLog.measurements).toEqual([
-      { id: "body-measurement-entry-1", site: "QUADRICEPS", valueInCm: 60 },
+      { id: "body-measurement-entry-1", site: "QUADRICEPS", value: 60 },
     ])
   })
 
   it("throws when the user has no body measurement log", async () => {
     const bodyMeasurementLogRepository = { findLatestByUserId: jest.fn().mockResolvedValue(null) }
-    const requestContext = { getUserId: jest.fn().mockReturnValue("user-1") }
+    const requestContext = { getUserId: jest.fn().mockReturnValue("user-1"), getUnitSystem: () => "METRIC" }
     const useCase = new GetLatestBodyMeasurementLogUseCase(bodyMeasurementLogRepository as any, requestContext as any)
 
     await expect(useCase.execute()).rejects.toBeInstanceOf(BodyMeasurementLogNotFoundError)

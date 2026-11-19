@@ -9,6 +9,8 @@ import {
   CreateBodyMeasurementLogInput,
   CreateBodyMeasurementLogOutput,
 } from "../types/create-body-measurement-log.type"
+import { toMetricBodyMeasurements } from "../utils/to-metric-body-measurements.util"
+import { assertMeasurementValuesWithinRange } from "../validators/assert-measurement-values-within-range.validator"
 import { assertUniqueMeasurementSites } from "../validators/assert-unique-measurement-sites.validator"
 
 @Injectable()
@@ -21,9 +23,10 @@ export class CreateBodyMeasurementLogUseCase {
 
   async execute(input: CreateBodyMeasurementLogInput): Promise<CreateBodyMeasurementLogOutput> {
     const userId = this.requestContext.getUserId()
-    const measurements = input.measurements ?? []
+    const measurements = toMetricBodyMeasurements(input.measurements ?? [], this.requestContext.getUnitSystem())
 
     assertUniqueMeasurementSites(measurements)
+    assertMeasurementValuesWithinRange(measurements)
 
     const date = input.date ? toCalendarDay(input.date) : getTodayInTimezone(this.requestContext.getTimezone())
 
@@ -39,6 +42,7 @@ export class CreateBodyMeasurementLogUseCase {
     return {
       bodyMeasurementLog: BodyMeasurementLogPresenter.toHttp({
         bodyMeasurementLog: upsertedMeasurementLog,
+        unitSystem: this.requestContext.getUnitSystem(),
       }),
     }
   }
