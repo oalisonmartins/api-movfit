@@ -14,12 +14,14 @@ import {
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler"
 import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
-import { RequireTimezoneInterceptor } from "src/http/interceptors/require-timezone.interceptor"
+import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
+import { ProfileContextInterceptor } from "src/http/interceptors/profile-context.interceptor"
 import { CreateWorkoutPlanUseCase } from "src/modules/workout/workout-plan/application/use-cases/create-workout-plan.use-case"
 import {
   CreateWorkoutPlanRequestDto,
   CreateWorkoutPlanResponseDto,
 } from "src/modules/workout/workout-plan/http/dtos/create-workout-plan.dto"
+import { RequestContextService } from "src/shared/context/request-context.service"
 import { ActivateWorkoutPlanUseCase } from "../application/use-cases/activate-workout-plan.use-case"
 import { GetActiveWorkoutPlansUseCase } from "../application/use-cases/get-active-workout-plans.use-case"
 import { GetWorkoutPlanUseCase } from "../application/use-cases/get-workout-plan.use-case"
@@ -57,6 +59,7 @@ export class WorkoutPlanController {
     private readonly getWorkoutPlanUseCase: GetWorkoutPlanUseCase,
     private readonly activateWorkoutPlanUseCase: ActivateWorkoutPlanUseCase,
     private readonly getWorkoutPlanStreakUseCase: GetWorkoutPlanStreakUseCase,
+    private readonly requestContext: RequestContextService,
   ) {}
 
   @ApiCreatedResponse({ type: CreateWorkoutPlanResponseDto })
@@ -71,6 +74,8 @@ export class WorkoutPlanController {
     return { workoutPlan: WorkoutPlanPresenter.toHttp(createdWorkoutPlan) }
   }
 
+  @RequireUnitSystem()
+  @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({ type: UpdateWorkoutPlanResponseDto })
   @HttpCode(HttpStatus.OK)
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
@@ -117,16 +122,23 @@ export class WorkoutPlanController {
     await this.activateWorkoutPlanUseCase.execute(activateWorkoutPlanDto)
   }
 
+  @RequireUnitSystem()
+  @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({ type: GetWorkoutPlanDaysResponseDto })
   @HttpCode(HttpStatus.OK)
   @Get("workouts/plans/me/:workoutPlanId/days")
   async getDays(@Param() getWorkoutPlanDaysDto: GetWorkoutPlanDaysRequestParamDto) {
     const workoutDays = await this.getWorkoutPlanDaysUseCase.execute(getWorkoutPlanDaysDto)
-    return { workoutDays: workoutDays.map(WorkoutDayPresenter.toHttp) }
+    const unitSystem = this.requestContext.getUnitSystem()
+
+    return {
+      unitSystem,
+      workoutDays: workoutDays.map(workoutDay => WorkoutDayPresenter.toHttp(workoutDay, unitSystem)),
+    }
   }
 
   @RequireTimezone()
-  @UseInterceptors(RequireTimezoneInterceptor)
+  @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({ type: GetWorkoutPlanStreakResponseDto })
   @HttpCode(HttpStatus.OK)
   @Get("workouts/plans/me/:workoutPlanId/streak")

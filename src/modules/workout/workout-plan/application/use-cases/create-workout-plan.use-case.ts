@@ -67,6 +67,8 @@ export class CreateWorkoutPlanUseCase {
           exercise,
           workoutSetTypes,
           defaultWorkoutSetTypeId: defaultWorkoutSetType.id,
+          unitSystem: profile.unitSystem,
+          isNewExercise: true,
         }),
       ),
     }))

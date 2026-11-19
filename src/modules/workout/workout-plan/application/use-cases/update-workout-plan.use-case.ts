@@ -96,6 +96,8 @@ export class UpdateWorkoutPlanUseCase {
             exercise,
             workoutSetTypes,
             defaultWorkoutSetTypeId: defaultWorkoutSetType.id,
+            unitSystem: this.requestContext.getUnitSystem(),
+            isNewExercise: exercise.id === undefined,
           }),
         })),
       })),

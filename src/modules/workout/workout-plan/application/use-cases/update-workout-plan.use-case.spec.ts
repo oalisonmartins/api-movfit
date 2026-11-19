@@ -2,6 +2,7 @@ import { Test } from "@nestjs/testing"
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
 import { WorkoutSetTypeRepository } from "src/modules/workout/workout-set-type/domain/repositories/workout-set-type.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
 import { WorkoutDayRepository } from "../../domain/repositories/workout-day.repository"
 import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository"
 import { WorkoutDayNotFoundError } from "../errors/workout-day-not-found.error"
@@ -64,7 +65,7 @@ const makeTuesday = (overrides: Partial<UpdateWorkoutDayInput> = {}): UpdateWork
     ...overrides,
   })
 
-const makeSut = async () => {
+const makeSut = async (unitSystem: UnitSystem = "METRIC") => {
   const workoutPlanRepository = {
     findOneById: jest.fn().mockResolvedValue(makeStoredPlan()),
     findExerciseIdsWithPerformedSets: jest.fn().mockResolvedValue([]),
@@ -88,7 +89,7 @@ const makeSut = async () => {
       { provide: WorkoutDayRepository, useValue: workoutDayRepository },
       { provide: WorkoutPreferenceRepository, useValue: workoutPreferenceRepository },
       { provide: WorkoutSetTypeRepository, useValue: workoutSetTypeRepository },
-      { provide: RequestContextService, useValue: { getUserId: () => USER_ID } },
+      { provide: RequestContextService, useValue: { getUserId: () => USER_ID, getUnitSystem: () => unitSystem } },
     ],
   }).compile()
 
@@ -126,6 +127,30 @@ describe("UpdateWorkoutPlanUseCase", () => {
       expect.objectContaining({ id: "exercise-bench", targetSets: 3 }),
       expect.objectContaining({ id: undefined, order: 1, plannedSets: expect.any(Array) }),
     ])
+  })
+
+  it("converts informed weight increments and defaults only new exercises, in the user unit system", async () => {
+    const { sut, workoutPlanRepository } = await makeSut("IMPERIAL")
+
+    await sut.execute({
+      workoutPlanId: WORKOUT_PLAN_ID,
+      name: "ABC",
+      workoutDays: [
+        makeWorkoutDay({
+          exercises: [
+            makeExercise({ id: "exercise-bench", weightIncrement: 10 }),
+            makeExercise({ id: "exercise-fly", order: 1 }),
+            makeExercise({ order: 2 }),
+          ],
+        }),
+      ],
+    })
+
+    const [updateInput] = workoutPlanRepository.update.mock.calls[0]
+    const [bench, fly, newExercise] = updateInput.workoutDays[0].exercises
+    expect(bench.weightIncrementInKg).toBeCloseTo(4.5359237, 7)
+    expect(fly.weightIncrementInKg).toBeUndefined()
+    expect(newExercise.weightIncrementInKg).toBeCloseTo(2.26796185, 8)
   })
 
   it("archives removed exercises that already have performed sets", async () => {

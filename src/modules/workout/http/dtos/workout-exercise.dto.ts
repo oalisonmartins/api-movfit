@@ -76,5 +76,5 @@ export class WorkoutExerciseDto {
   @IsOptional()
   @IsNumber({ maxDecimalPlaces: 2 })
   @IsPositive()
-  weightIncrementInKg?: number
+  weightIncrement?: number
 }

@@ -12,7 +12,7 @@ import { DuplicatedWorkoutWeekDayError } from "../errors/duplicated-workout-week
 import { InvalidExerciseRepsRangeError } from "../errors/invalid-exercise-reps-range.error"
 import { InvalidWorkoutSetTypeError } from "../errors/invalid-workout-set-type.error"
 import { MissingWorkingSetError } from "../errors/missing-working-set.error"
-import type { WorkoutDayInput } from "../types/workout-day-input.type"
+import type { WorkoutDayInput, WorkoutExerciseInput } from "../types/workout-day-input.type"
 import { CreateWorkoutPlanUseCase } from "./create-workout-plan.use-case"
 
 const USER_ID = "user-1"
@@ -26,12 +26,22 @@ const WARM_UP_SET_TYPE = {
   userId: null,
 }
 
+const makeExercise = (overrides: Partial<WorkoutExerciseInput> = {}): WorkoutExerciseInput => ({
+  name: "Supino reto",
+  order: 0,
+  targetSets: 3,
+  minReps: 8,
+  maxReps: 12,
+  restTimeInSeconds: 120,
+  ...overrides,
+})
+
 const makeWorkoutDay = (overrides: Partial<WorkoutDayInput> = {}): WorkoutDayInput => ({
   name: "Push",
   isRest: false,
   estimatedDurationInSeconds: 3600,
   weekDay: "MONDAY",
-  exercises: [{ name: "Supino reto", order: 0, targetSets: 3, minReps: 8, maxReps: 12, restTimeInSeconds: 120 }],
+  exercises: [makeExercise()],
   ...overrides,
 })
 
@@ -54,7 +64,7 @@ const makeSut = async () => {
   const workoutPreferenceRepository = {
     findOne: jest.fn().mockResolvedValue({ availableDaysPerWeek: 3, availableTimePerDayInSeconds: 4200 }),
   }
-  const profileRepository = { findOne: jest.fn().mockResolvedValue({ goal: "GAIN_MUSCLE" }) }
+  const profileRepository = { findOne: jest.fn().mockResolvedValue({ goal: "GAIN_MUSCLE", unitSystem: "METRIC" }) }
   const workoutSetTypeRepository = {
     findAvailableByIds: jest.fn().mockResolvedValue([NORMAL_SET_TYPE, WARM_UP_SET_TYPE]),
     findSystemByKey: jest.fn().mockResolvedValue(NORMAL_SET_TYPE),
@@ -102,6 +112,7 @@ describe("CreateWorkoutPlanUseCase", () => {
           expect.objectContaining({
             name: exercise.name,
             targetSets: 3,
+            weightIncrementInKg: 2.5,
             plannedSets: [
               { order: 0, typeId: NORMAL_SET_TYPE.id },
               { order: 1, typeId: NORMAL_SET_TYPE.id },
@@ -111,6 +122,25 @@ describe("CreateWorkoutPlanUseCase", () => {
         ),
       })),
     })
+  })
+
+  it("stores weight increments in kilograms for imperial users", async () => {
+    const { sut, workoutPlanRepository, profileRepository } = await makeSut()
+    profileRepository.findOne.mockResolvedValue({ goal: "GAIN_MUSCLE", unitSystem: "IMPERIAL" })
+
+    await sut.execute({
+      name: "ABC",
+      workoutDays: [
+        makeWorkoutDay({
+          exercises: [makeExercise({ weightIncrement: 10 }), makeExercise({ name: "Crucifixo", order: 1 })],
+        }),
+      ],
+    })
+
+    const [createInput] = workoutPlanRepository.create.mock.calls[0]
+    const [informed, defaulted] = createInput.workoutDays[0].exercises
+    expect(informed.weightIncrementInKg).toBeCloseTo(4.5359237, 7)
+    expect(defaulted.weightIncrementInKg).toBeCloseTo(2.26796185, 8)
   })
 
   it("keeps the planned set types and counts only working sets as targetSets", async () => {

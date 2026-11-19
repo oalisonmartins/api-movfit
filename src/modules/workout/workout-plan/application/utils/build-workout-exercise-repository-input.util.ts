@@ -1,4 +1,7 @@
 import type { WorkoutSetType } from "src/modules/workout/workout-set-type/domain/entities/workout-set-type.entity"
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
+import { toKilograms } from "src/shared/utils/to-kilograms.util"
+import { DEFAULT_WEIGHT_INCREMENT_BY_UNIT_SYSTEM } from "../../domain/constants/default-weight-increment.constant"
 import type {
   CreateWorkoutExerciseInput,
   CreateWorkoutPlannedSetInput,
@@ -11,6 +14,22 @@ interface BuildWorkoutExerciseRepositoryInputParams {
   exercise: WorkoutExerciseInput
   workoutSetTypes: WorkoutSetType[]
   defaultWorkoutSetTypeId: string
+  unitSystem: UnitSystem
+  /** Exercício novo recebe o incremento padrão do sistema do usuário quando nenhum é informado. */
+  isNewExercise: boolean
+}
+
+const resolveWeightIncrementInKg = ({
+  exercise,
+  unitSystem,
+  isNewExercise,
+}: BuildWorkoutExerciseRepositoryInputParams): number | undefined => {
+  if (exercise.weightIncrement !== undefined) {
+    return toKilograms(exercise.weightIncrement, unitSystem)
+  }
+
+  // Exercício existente sem incremento informado mantém o valor já salvo.
+  return isNewExercise ? toKilograms(DEFAULT_WEIGHT_INCREMENT_BY_UNIT_SYSTEM[unitSystem], unitSystem) : undefined
 }
 
 const buildPlannedSets = ({
@@ -58,7 +77,7 @@ export const buildWorkoutExerciseRepositoryInput = (
     maxReps: exercise.maxReps,
     targetRepsInReserve: exercise.targetRepsInReserve,
     restTimeInSeconds: exercise.restTimeInSeconds,
-    weightIncrementInKg: exercise.weightIncrementInKg,
+    weightIncrementInKg: resolveWeightIncrementInKg(params),
     plannedSets,
   }
 }

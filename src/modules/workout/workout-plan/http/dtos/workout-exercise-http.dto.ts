@@ -12,6 +12,7 @@ export class WorkoutExerciseHttpDto {
   maxReps: number
   targetRepsInReserve: number | null
   restTimeInSeconds: number
-  weightIncrementInKg: number
+  /** Incremento de carga em kg (METRIC) ou lb (IMPERIAL). */
+  weightIncrement: number
   sets: WorkoutPlannedSetHttpDto[]
 }
