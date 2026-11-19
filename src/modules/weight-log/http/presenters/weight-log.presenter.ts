@@ -1,7 +1,10 @@
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
+import { fromKilograms } from "src/shared/utils/from-kilograms.util"
 import { WeightLog } from "../../domain/entities/weight-log.entity"
 
 interface WeightLogHttpInput {
   weightLog: WeightLog
+  unitSystem: UnitSystem
 }
 
 export type WeightLogHttpOutput = ReturnType<typeof WeightLogPresenter.toHttp>
@@ -11,7 +14,7 @@ export class WeightLogPresenter {
     return {
       id: input.weightLog.id,
       date: input.weightLog.date,
-      weightInKg: input.weightLog.weightInKg,
+      weight: fromKilograms(input.weightLog.weightInKg, input.unitSystem),
     }
   }
 }

@@ -4,6 +4,7 @@ import { RequestContextService } from "src/shared/context/request-context.servic
 import { TransactionRunner } from "src/shared/contracts/transaction.contract"
 import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
 import { toCalendarDay } from "src/shared/utils/to-calendar-day.util"
+import { toKilograms } from "src/shared/utils/to-kilograms.util"
 import { WeightLogRepository } from "../../domain/repositories/weight-log.repository"
 import { WeightLogPresenter } from "../../http/presenters/weight-log.presenter"
 import { CreateWeightLogInput, CreateWeightLogOutput } from "../types/create-weight-log.type"
@@ -19,6 +20,7 @@ export class CreateWeightLogUseCase {
 
   async execute(input: CreateWeightLogInput): Promise<CreateWeightLogOutput> {
     const userId = this.requestContext.getUserId()
+    const unitSystem = this.requestContext.getUnitSystem()
 
     const date = input.date ? toCalendarDay(input.date) : getTodayInTimezone(this.requestContext.getTimezone())
 
@@ -26,7 +28,7 @@ export class CreateWeightLogUseCase {
     const weightLog = await this.transaction.run(async () => {
       const upsertedWeightLog = await this.weightLogRepository.create({
         userId,
-        weightInKg: input.weightInKg,
+        weightInKg: toKilograms(input.weight, unitSystem),
         date,
       })
 
@@ -42,7 +44,7 @@ export class CreateWeightLogUseCase {
     })
 
     return {
-      weightLog: WeightLogPresenter.toHttp({ weightLog }),
+      weightLog: WeightLogPresenter.toHttp({ weightLog, unitSystem }),
     }
   }
 }

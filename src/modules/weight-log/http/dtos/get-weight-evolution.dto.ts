@@ -1,5 +1,6 @@
 import { Type } from "class-transformer"
 import { IsDate, IsOptional } from "class-validator"
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
 import type {
   GetWeightEvolutionInput,
   GetWeightEvolutionOutput,
@@ -22,17 +23,19 @@ export class GetWeightEvolutionRequestDto implements GetWeightEvolutionInput {
 export class WeightLogDto implements WeightLogHttpOutput {
   id: string
   date: Date
-  weightInKg: number
+  /** Peso em kg (METRIC) ou lb (IMPERIAL). */
+  weight: number
 }
 
 export class WeightEvolutionSummaryDto {
-  initialWeightInKg: number
-  currentWeightInKg: number
-  differenceInKg: number
+  initialWeight: number
+  currentWeight: number
+  difference: number
   differenceInPercentage: number
 }
 
 export class WeightEvolutionDto implements WeightEvolutionHttpOutput {
+  unitSystem: UnitSystem
   totalLogs: number
   summary: WeightEvolutionSummaryDto | null
   history: WeightLogDto[]

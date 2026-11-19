@@ -35,7 +35,11 @@ export class GetWeightEvolutionUseCase {
         : null
 
     return {
-      weightEvolution: WeightEvolutionPresenter.toHttp({ weightLogs, summary }),
+      weightEvolution: WeightEvolutionPresenter.toHttp({
+        weightLogs,
+        summary,
+        unitSystem: this.requestContext.getUnitSystem(),
+      }),
     }
   }
 }

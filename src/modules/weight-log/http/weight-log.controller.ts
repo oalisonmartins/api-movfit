@@ -1,7 +1,8 @@
 import { Body, Controller, Get, Post, Query, UseInterceptors } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
 import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
-import { RequireTimezoneInterceptor } from "src/http/interceptors/require-timezone.interceptor"
+import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
+import { ProfileContextInterceptor } from "src/http/interceptors/profile-context.interceptor"
 import { CreateWeightLogUseCase } from "../application/use-cases/create-weight-log.use-case"
 import { GetWeightEvolutionUseCase } from "../application/use-cases/get-weight-evolution.use-case"
 import { CreateWeightLogRequestDto, CreateWeightLogResponseDto } from "./dtos/create-weight-log.dto"
@@ -15,16 +16,19 @@ export class WeightLogController {
   ) {}
 
   @RequireTimezone()
-  @UseInterceptors(RequireTimezoneInterceptor)
+  @RequireUnitSystem()
+  @UseInterceptors(ProfileContextInterceptor)
   @ApiCreatedResponse({ type: CreateWeightLogResponseDto })
   @Post("weight-log")
   async create(@Body() createWeightLogRequestDto: CreateWeightLogRequestDto) {
     return this.createWeightLogUseCase.execute({
-      weightInKg: createWeightLogRequestDto.weightInKg,
+      weight: createWeightLogRequestDto.weight,
       date: createWeightLogRequestDto.date,
     })
   }
 
+  @RequireUnitSystem()
+  @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({ type: GetWeightEvolutionResponseDto })
   @Get("weight-logs/me/evolution")
   getWeightEvolution(@Query() getWeightEvolutionRequestDto: GetWeightEvolutionRequestDto) {
