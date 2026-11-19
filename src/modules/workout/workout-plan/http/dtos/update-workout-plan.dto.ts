@@ -1,8 +1,9 @@
 import { OmitType } from "@nestjs/swagger"
 import { Type } from "class-transformer"
-import { IsArray, IsNotEmpty, IsOptional, IsString, IsUUID, ValidateNested } from "class-validator"
+import { IsArray, IsEnum, IsNotEmpty, IsOptional, IsString, IsUUID, ValidateNested } from "class-validator"
 import { WorkoutDayDto } from "src/modules/workout/http/dtos/workout-day.dto"
 import { WorkoutExerciseDto } from "src/modules/workout/http/dtos/workout-exercise.dto"
+import { WORKOUT_PLAN_MODES, type WorkoutPlanMode } from "../../domain/enums/workout-plan-mode.enum"
 import { WorkoutPlanHttpDto } from "./workout-plan-http.dto"
 
 class UpdateWorkoutExerciseDto extends WorkoutExerciseDto {
@@ -33,6 +34,10 @@ export class UpdateWorkoutPlanRequestDto {
   @IsString()
   @IsNotEmpty()
   name: string
+
+  @IsOptional()
+  @IsEnum(WORKOUT_PLAN_MODES)
+  mode?: WorkoutPlanMode
 
   @IsArray()
   @ValidateNested({ each: true })

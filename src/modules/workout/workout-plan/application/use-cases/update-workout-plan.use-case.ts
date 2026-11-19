@@ -15,6 +15,8 @@ import type { UpdateWorkoutPlanInput } from "../types/update-workout-plan.type"
 import { WorkoutPlanChangesInput } from "../types/workout-plan-changes.type"
 import { buildWorkoutExerciseRepositoryInput } from "../utils/build-workout-exercise-repository-input.util"
 import { collectWorkoutSetTypeIds } from "../utils/collect-workout-set-type-ids.util"
+import { assertAllDaysSentOnModeChange } from "../validators/assert-all-days-sent-on-mode-change.validator"
+import { assertExercisesMatchWorkoutPlanMode } from "../validators/assert-exercises-match-workout-plan-mode.validator"
 import { assertNoExercisesOnRestDay } from "../validators/assert-no-exercises-on-rest-day.validator"
 import { assertTrainingDaysWithinAvailability } from "../validators/assert-training-days-within-availability.validator"
 import { assertUniqueWeekDays } from "../validators/assert-unique-week-days.validator"
@@ -56,6 +58,10 @@ export class UpdateWorkoutPlanUseCase {
       throw new SystemWorkoutSetTypeNotFoundError()
     }
 
+    const mode = input.mode ?? workoutPlan.mode
+
+    assertExercisesMatchWorkoutPlanMode({ mode, workoutDays: input.workoutDays })
+
     assertUniqueWeekDays(input.workoutDays)
     assertTrainingDaysWithinAvailability({
       workoutDays: input.workoutDays,
@@ -74,6 +80,13 @@ export class UpdateWorkoutPlanUseCase {
 
     this.assertPlanStructure({ storedWorkoutDays, workoutDays: input.workoutDays })
 
+    if (mode !== workoutPlan.mode) {
+      assertAllDaysSentOnModeChange({
+        storedWorkoutDayIds: storedWorkoutDays.map(workoutDay => workoutDay.id),
+        receivedWorkoutDayIds: input.workoutDays.map(workoutDay => workoutDay.id),
+      })
+    }
+
     const removedExerciseIds = this.findRemovedExerciseIds({ storedWorkoutDays, workoutDays: input.workoutDays })
     const archivedExerciseIds = await this.workoutPlanRepository.findExerciseIdsWithPerformedSets(removedExerciseIds)
     const deletedExerciseIds = removedExerciseIds.filter(exerciseId => !archivedExerciseIds.includes(exerciseId))
@@ -84,6 +97,7 @@ export class UpdateWorkoutPlanUseCase {
       deletedExerciseIds,
       workoutPlanId: workoutPlan.id,
       name: input.name,
+      mode,
       workoutDays: input.workoutDays.map(workoutDay => ({
         id: workoutDay.id,
         name: workoutDay.name,

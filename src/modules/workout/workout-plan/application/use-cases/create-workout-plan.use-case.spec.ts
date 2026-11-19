@@ -12,6 +12,7 @@ import { DuplicatedWorkoutWeekDayError } from "../errors/duplicated-workout-week
 import { InvalidExerciseRepsRangeError } from "../errors/invalid-exercise-reps-range.error"
 import { InvalidWorkoutSetTypeError } from "../errors/invalid-workout-set-type.error"
 import { MissingWorkingSetError } from "../errors/missing-working-set.error"
+import { SetTypesNotAllowedInBasicModeError } from "../errors/set-types-not-allowed-in-basic-mode.error"
 import type { WorkoutDayInput, WorkoutExerciseInput } from "../types/workout-day-input.type"
 import { CreateWorkoutPlanUseCase } from "./create-workout-plan.use-case"
 
@@ -106,6 +107,7 @@ describe("CreateWorkoutPlanUseCase", () => {
       userId: USER_ID,
       name: "ABC",
       goal: "GAIN_MUSCLE",
+      mode: "ADVANCED",
       workoutDays: workoutDays.map(workoutDay => ({
         ...workoutDay,
         exercises: workoutDay.exercises.map(exercise =>
@@ -237,6 +239,37 @@ describe("CreateWorkoutPlanUseCase", () => {
     const { sut, workoutPlanRepository } = await makeSut()
 
     await expect(sut.execute({ name: "ABC", workoutDays })).rejects.toBeInstanceOf(expectedError)
+
+    expect(workoutPlanRepository.create).not.toHaveBeenCalled()
+  })
+
+  it("creates a basic plan with standard sets only", async () => {
+    const { sut, workoutPlanRepository } = await makeSut()
+
+    await sut.execute({ name: "Iniciante", mode: "BASIC", workoutDays: [makeWorkoutDay()] })
+
+    const [createInput] = workoutPlanRepository.create.mock.calls[0]
+    expect(createInput.mode).toBe("BASIC")
+    expect(createInput.workoutDays[0].exercises[0]).toMatchObject({
+      targetSets: 3,
+      plannedSets: [
+        { order: 0, typeId: NORMAL_SET_TYPE.id },
+        { order: 1, typeId: NORMAL_SET_TYPE.id },
+        { order: 2, typeId: NORMAL_SET_TYPE.id },
+      ],
+    })
+  })
+
+  it("rejects typed sets in a basic plan", async () => {
+    const { sut, workoutPlanRepository } = await makeSut()
+
+    await expect(
+      sut.execute({
+        name: "Iniciante",
+        mode: "BASIC",
+        workoutDays: [makeWorkoutDay({ exercises: [makeExercise({ sets: [{ typeId: WARM_UP_SET_TYPE.id }] })] })],
+      }),
+    ).rejects.toBeInstanceOf(SetTypesNotAllowedInBasicModeError)
 
     expect(workoutPlanRepository.create).not.toHaveBeenCalled()
   })

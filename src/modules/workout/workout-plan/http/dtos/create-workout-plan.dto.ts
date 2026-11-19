@@ -1,12 +1,17 @@
 import { Type } from "class-transformer"
-import { IsArray, IsNotEmpty, IsString, ValidateNested } from "class-validator"
+import { IsArray, IsEnum, IsNotEmpty, IsOptional, IsString, ValidateNested } from "class-validator"
 import { WorkoutDayDto } from "src/modules/workout/http/dtos/workout-day.dto"
+import { WORKOUT_PLAN_MODES, type WorkoutPlanMode } from "../../domain/enums/workout-plan-mode.enum"
 import { WorkoutPlanHttpDto } from "./workout-plan-http.dto"
 
 export class CreateWorkoutPlanRequestDto {
   @IsString()
   @IsNotEmpty()
   name: string
+
+  @IsOptional()
+  @IsEnum(WORKOUT_PLAN_MODES)
+  mode?: WorkoutPlanMode
 
   @IsArray()
   @ValidateNested({ each: true })

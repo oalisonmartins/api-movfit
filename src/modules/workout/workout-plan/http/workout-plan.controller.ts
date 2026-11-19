@@ -69,6 +69,7 @@ export class WorkoutPlanController {
   async create(@Body() createWorkoutPlanDto: CreateWorkoutPlanRequestDto) {
     const createdWorkoutPlan = await this.createWorkoutPlanUseCase.execute({
       name: createWorkoutPlanDto.name,
+      mode: createWorkoutPlanDto.mode,
       workoutDays: createWorkoutPlanDto.workoutDays,
     })
     return { workoutPlan: WorkoutPlanPresenter.toHttp(createdWorkoutPlan) }
@@ -87,6 +88,7 @@ export class WorkoutPlanController {
     const updatedWorkoutPlan = await this.updateWorkoutPlanUseCase.execute({
       workoutPlanId: updateWorkoutPlanParamDto.workoutPlanId,
       name: updateWorkoutPlanDto.name,
+      mode: updateWorkoutPlanDto.mode,
       workoutDays: updateWorkoutPlanDto.workoutDays,
     })
     return { workoutPlan: WorkoutPlanPresenter.toHttp(updatedWorkoutPlan) }

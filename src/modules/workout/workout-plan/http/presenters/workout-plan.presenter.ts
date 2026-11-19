@@ -8,6 +8,7 @@ export class WorkoutPlanPresenter {
       id: workoutPlan.id,
       name: workoutPlan.name,
       goal: workoutPlan.goal,
+      mode: workoutPlan.mode,
       isActive: workoutPlan.isActive,
       createdAt: workoutPlan.createdAt,
     }

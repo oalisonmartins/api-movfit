@@ -5,8 +5,10 @@ import { RequestContextService } from "src/shared/context/request-context.servic
 import type { UnitSystem } from "src/shared/enums/unit-system.enum"
 import { WorkoutDayRepository } from "../../domain/repositories/workout-day.repository"
 import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository"
+import { SetTypesNotAllowedInBasicModeError } from "../errors/set-types-not-allowed-in-basic-mode.error"
 import { WorkoutDayNotFoundError } from "../errors/workout-day-not-found.error"
 import { WorkoutExerciseNotFoundError } from "../errors/workout-exercise-not-found.error"
+import { WorkoutPlanModeChangeRequiresAllDaysError } from "../errors/workout-plan-mode-change-requires-all-days.error"
 import { WorkoutPlanNotFoundError } from "../errors/workout-plan-not-found.error"
 import type { UpdateWorkoutDayInput, UpdateWorkoutExerciseInput } from "../types/update-workout-plan.type"
 import { UpdateWorkoutPlanUseCase } from "./update-workout-plan.use-case"
@@ -23,6 +25,7 @@ const makeStoredPlan = () => ({
   userId: USER_ID,
   name: "ABC",
   goal: "GAIN_MUSCLE",
+  mode: "ADVANCED",
   isActive: true,
   createdAt: new Date(),
   updatedAt: new Date(),
@@ -174,6 +177,63 @@ describe("UpdateWorkoutPlanUseCase", () => {
     await sut.execute({ workoutPlanId: WORKOUT_PLAN_ID, name: "ABC", workoutDays: [makeWorkoutDay()] })
 
     expect(workoutPlanRepository.findExerciseIdsWithPerformedSets).toHaveBeenCalledWith([])
+  })
+
+  it("keeps the stored mode when none is informed", async () => {
+    const { sut, workoutPlanRepository } = await makeSut()
+
+    await sut.execute({ workoutPlanId: WORKOUT_PLAN_ID, name: "ABC", workoutDays: [makeWorkoutDay()] })
+
+    expect(workoutPlanRepository.update).toHaveBeenCalledWith(expect.objectContaining({ mode: "ADVANCED" }))
+  })
+
+  it("rejects a mode change that does not resend every day of the plan", async () => {
+    const { sut, workoutPlanRepository } = await makeSut()
+
+    await expect(
+      sut.execute({ workoutPlanId: WORKOUT_PLAN_ID, name: "ABC", mode: "BASIC", workoutDays: [makeWorkoutDay()] }),
+    ).rejects.toBeInstanceOf(WorkoutPlanModeChangeRequiresAllDaysError)
+
+    expect(workoutPlanRepository.update).not.toHaveBeenCalled()
+  })
+
+  it("switches to the basic mode rewriting every exercise with standard sets only", async () => {
+    const { sut, workoutPlanRepository } = await makeSut()
+
+    await sut.execute({
+      workoutPlanId: WORKOUT_PLAN_ID,
+      name: "ABC",
+      mode: "BASIC",
+      workoutDays: [makeWorkoutDay(), makeTuesday()],
+    })
+
+    const [updateInput] = workoutPlanRepository.update.mock.calls[0]
+    expect(updateInput.mode).toBe("BASIC")
+    const plannedSets = updateInput.workoutDays.flatMap(
+      (workoutDay: { exercises: { plannedSets: { typeId: string }[] }[] }) =>
+        workoutDay.exercises.flatMap(exercise => exercise.plannedSets),
+    )
+    expect(plannedSets).toHaveLength(9)
+    expect(plannedSets.every((plannedSet: { typeId: string }) => plannedSet.typeId === NORMAL_SET_TYPE.id)).toBe(true)
+  })
+
+  it("rejects typed sets in a basic plan", async () => {
+    const { sut, workoutPlanRepository } = await makeSut()
+    workoutPlanRepository.findOneById.mockResolvedValue({ ...makeStoredPlan(), mode: "BASIC" })
+
+    await expect(
+      sut.execute({
+        workoutPlanId: WORKOUT_PLAN_ID,
+        name: "ABC",
+        workoutDays: [
+          makeWorkoutDay({
+            exercises: [makeExercise({ id: "exercise-bench", sets: [{ typeId: NORMAL_SET_TYPE.id }] })],
+          }),
+        ],
+      }),
+    ).rejects.toBeInstanceOf(SetTypesNotAllowedInBasicModeError)
+
+    expect(workoutPlanRepository.update).not.toHaveBeenCalled()
   })
 
   it("throws when the plan does not belong to the user", async () => {

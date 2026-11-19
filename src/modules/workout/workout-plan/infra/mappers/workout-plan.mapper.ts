@@ -10,6 +10,7 @@ export class WorkoutPlanMapper {
       name: rawWorkoutPlan.name,
       isActive: rawWorkoutPlan.isActive,
       goal: rawWorkoutPlan.goal,
+      mode: rawWorkoutPlan.mode,
       userId: rawWorkoutPlan.userId,
       createdAt: rawWorkoutPlan.createdAt,
       updatedAt: rawWorkoutPlan.updatedAt,

@@ -7,10 +7,12 @@ import { DEFAULT_WORKOUT_SET_TYPE_KEY } from "src/modules/workout/workout-set-ty
 import { WorkoutSetTypeRepository } from "src/modules/workout/workout-set-type/domain/repositories/workout-set-type.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { WorkoutPlan } from "../../domain/entities/workout-plan.entity"
+import { DEFAULT_WORKOUT_PLAN_MODE } from "../../domain/enums/workout-plan-mode.enum"
 import { WorkoutPlanRepository } from "../../domain/repositories/workout-plan.repository"
 import { CreateWorkoutPlanInput } from "../types/create-workout-plan.type"
 import { buildWorkoutExerciseRepositoryInput } from "../utils/build-workout-exercise-repository-input.util"
 import { collectWorkoutSetTypeIds } from "../utils/collect-workout-set-type-ids.util"
+import { assertExercisesMatchWorkoutPlanMode } from "../validators/assert-exercises-match-workout-plan-mode.validator"
 import { assertNoExercisesOnRestDay } from "../validators/assert-no-exercises-on-rest-day.validator"
 import { assertTrainingDaysWithinAvailability } from "../validators/assert-training-days-within-availability.validator"
 import { assertUniqueWeekDays } from "../validators/assert-unique-week-days.validator"
@@ -29,6 +31,9 @@ export class CreateWorkoutPlanUseCase {
 
   async execute(input: CreateWorkoutPlanInput): Promise<WorkoutPlan> {
     const userId = this.requestContext.getUserId()
+    const mode = input.mode ?? DEFAULT_WORKOUT_PLAN_MODE
+
+    assertExercisesMatchWorkoutPlanMode({ mode, workoutDays: input.workoutDays })
 
     const [workoutPreferences, profile, workoutSetTypes, defaultWorkoutSetType] = await Promise.all([
       this.workoutPreferenceRepository.findOne(userId),
@@ -77,6 +82,7 @@ export class CreateWorkoutPlanUseCase {
       userId,
       name: input.name,
       goal: profile.goal,
+      mode,
       workoutDays,
     })
 

@@ -35,6 +35,7 @@ export class PrismaWorkoutPlanRepository extends BaseRepository implements Worko
           userId: input.userId,
           name: input.name,
           goal: input.goal,
+          mode: input.mode,
           isActive: true,
         },
       })
@@ -93,6 +94,7 @@ export class PrismaWorkoutPlanRepository extends BaseRepository implements Worko
         },
         data: {
           name: input.name,
+          mode: input.mode,
         },
       })
 

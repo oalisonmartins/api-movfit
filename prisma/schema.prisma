@@ -71,6 +71,11 @@ enum WeekDay {
   SUNDAY
 }
 
+enum WorkoutPlanMode {
+  BASIC
+  ADVANCED
+}
+
 enum WorkoutSetTypeKey {
   WARM_UP
   FEEDER
@@ -495,7 +500,8 @@ model WorkoutPlan {
 
   name     String
   goal     Goal
-  isActive Boolean @default(true) @map("is_active")
+  mode     WorkoutPlanMode @default(ADVANCED)
+  isActive Boolean         @default(true) @map("is_active")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()

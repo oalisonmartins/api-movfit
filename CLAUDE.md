@@ -110,6 +110,11 @@ Histórico de medidas corporais (cm) por ponto de medida (`BodyMeasurementSite`)
 - `POST /v1/weight-log` faz upsert do dia (sem `date`, hoje no fuso do usuário) e, se o log for o mais recente, sincroniza o profile na mesma transação.
 - `PATCH /v1/profiles/me` com `currentWeight` (convertido para kg) grava o WeightLog de hoje (fuso do profile) na mesma transação. `ProfileModule` e `WeightLogModule` se importam via `forwardRef`.
 
+### workout-plan (modos)
+- `WorkoutPlan.mode` (`BASIC` | `ADVANCED`, default `ADVANCED`): escolhido no `POST /v1/workouts/plans` (`mode` opcional; ausente = `ADVANCED`, comportamento anterior).
+- `BASIC`: exercícios só com séries padrão (`NORMAL`), via `targetSets`; enviar `sets` com tipos → 400 `SET_TYPES_NOT_ALLOWED_IN_BASIC_MODE`. `ADVANCED`: séries planejadas com tipos (aquecimento, válida etc.), como antes.
+- `PUT /v1/workouts/plans/me/:id` aceita `mode` (ausente = mantém o salvo). Trocar de modo exige todos os dias do plano no payload (`WORKOUT_PLAN_MODE_CHANGE_REQUIRES_ALL_DAYS`): as séries planejadas de cada exercício são regravadas no modo novo, e as antigas se perdem. O histórico de séries executadas (`WorkoutSet`) não muda.
+
 ### macro-target
 - `MacroTargetService.getOrCalculate` sempre recalcula com os dados atuais (peso, objetivo, idade, dias de treino) e só grava (upsert por `userId`) quando o resultado muda.
 
