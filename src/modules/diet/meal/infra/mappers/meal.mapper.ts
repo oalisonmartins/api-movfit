@@ -1,9 +1,17 @@
-import { MealGetPayload as PrismaMealGetPayload } from "generated/prisma/models"
+import {
+  MealGetPayload as PrismaMealGetPayload,
+  MealRecipeGetPayload as PrismaMealRecipeGetPayload,
+} from "generated/prisma/models"
 import { Meal } from "../../domain/entities/meal.entity"
-import { MEAL_INCLUDE } from "./constants"
+import { MealRecipe } from "../../domain/entities/meal-recipe.entity"
+import { MEAL_INCLUDE, MEAL_RECIPE_INCLUDE } from "./constants"
 
 export type RawPrismaMeal = PrismaMealGetPayload<{
   include: typeof MEAL_INCLUDE
+}>
+
+export type RawPrismaMealRecipe = PrismaMealRecipeGetPayload<{
+  include: typeof MEAL_RECIPE_INCLUDE
 }>
 
 export class MealMapper {
@@ -28,12 +36,7 @@ export class MealMapper {
         createdAt: mealFood.createdAt,
         updatedAt: mealFood.updatedAt,
       })),
-      recipes: rawMeal.recipes.map(mealRecipe => ({
-        recipeId: mealRecipe.recipeId,
-        name: mealRecipe.recipe.name,
-        createdAt: mealRecipe.createdAt,
-        updatedAt: mealRecipe.updatedAt,
-      })),
+      recipes: rawMeal.recipes.map(MealMapper.toMealRecipeDomain),
       nutritionEntries: rawMeal.nutritionEntries.map(nutritionEntry => ({
         id: nutritionEntry.id,
         userId: nutritionEntry.userId,
@@ -49,6 +52,15 @@ export class MealMapper {
         addedSugarsInGrams: nutritionEntry.addedSugarsInGrams,
         totalSugarsInGrams: nutritionEntry.totalSugarsInGrams,
       })),
+    }
+  }
+
+  static toMealRecipeDomain(rawMealRecipe: RawPrismaMealRecipe): MealRecipe {
+    return {
+      recipeId: rawMealRecipe.recipeId,
+      name: rawMealRecipe.recipe.name,
+      createdAt: rawMealRecipe.createdAt,
+      updatedAt: rawMealRecipe.updatedAt,
     }
   }
 

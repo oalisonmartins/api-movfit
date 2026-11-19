@@ -1,3 +1,9 @@
+export const MEAL_RECIPE_INCLUDE = {
+  recipe: {
+    select: { name: true },
+  },
+} as const
+
 export const MEAL_INCLUDE = {
   foods: {
     orderBy: { createdAt: "desc" },
@@ -9,11 +15,7 @@ export const MEAL_INCLUDE = {
   },
   recipes: {
     orderBy: { createdAt: "desc" },
-    include: {
-      recipe: {
-        select: { name: true },
-      },
-    },
+    include: MEAL_RECIPE_INCLUDE,
   },
   nutritionEntries: {
     orderBy: { consumedAt: "desc" },
