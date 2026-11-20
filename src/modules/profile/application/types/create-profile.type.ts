@@ -4,7 +4,6 @@ import { ActivityLevel } from "../../domain/enums/activity-level.enum"
 import { Goal } from "../../domain/enums/goal.enum"
 import { ProfileHttpOutput } from "../../http/presenters/profile.presenter"
 
-/** Altura e pesos chegam no sistema de medidas informado em `unitSystem` (cm/kg ou in/lb). */
 export interface CreateProfileInput {
   biologicalSex: BiologicalSex
   unitSystem: UnitSystem

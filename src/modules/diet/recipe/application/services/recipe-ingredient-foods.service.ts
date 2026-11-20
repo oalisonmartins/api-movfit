@@ -7,11 +7,6 @@ import { FoodRepository } from "src/modules/food/domain/repositories/food.reposi
 import { toGrams } from "src/shared/utils/to-grams.util"
 import { BuildRecipeIngredientFoodsInput } from "../types/recipe-ingredient-foods.type"
 
-/**
- * Valida os ingredientes de uma receita e os resolve em porções com macros prontos para
- * persistência. Compartilhado pela criação e atualização de receitas e pela criação de
- * receitas dentro de uma refeição.
- */
 @Injectable()
 export class RecipeIngredientFoodsService {
   constructor(private readonly foodRepository: FoodRepository) {}
@@ -25,7 +20,6 @@ export class RecipeIngredientFoodsService {
 
     return Promise.all(
       ingredientFoods.map(async ({ foodId, amount }) => {
-        // Os macros do catálogo são por 100 g: a porção é sempre persistida e calculada em gramas.
         const amountInGrams = toGrams(amount, unitSystem)
         const food = await this.foodRepository.findOne(language, foodId)
 

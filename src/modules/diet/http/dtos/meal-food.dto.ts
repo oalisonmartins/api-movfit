@@ -7,7 +7,6 @@ export class MealFood {
   @IsUUID()
   foodId: string
 
-  // Em g (METRIC) ou oz (IMPERIAL).
   @IsNumber({ maxDecimalPlaces: 2 })
   @IsPositive()
   @Type(() => Number)

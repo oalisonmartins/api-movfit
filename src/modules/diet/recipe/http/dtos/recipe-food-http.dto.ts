@@ -1,6 +1,5 @@
 export class RecipeFoodHttpDto {
   foodId: string
-  /** Quantidade em g (METRIC) ou oz (IMPERIAL); os macros seguem sempre em gramas. */
   amount: number
   calories: number
   proteinsInGrams: number

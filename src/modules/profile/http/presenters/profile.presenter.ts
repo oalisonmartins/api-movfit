@@ -13,7 +13,6 @@ export class ProfilePresenter {
       unitSystem: profile.unitSystem,
       biologicalSex: profile.biologicalSex,
       birthDate: profile.birthDate,
-      // Altura é sempre inteira (cm ou in); pesos com até 2 casas, no sistema de medidas do perfil.
       height: Math.round(fromCentimeters(profile.heightInCm, profile.unitSystem)),
       targetWeight:
         profile.targetWeightInKg === null ? null : fromKilograms(profile.targetWeightInKg, profile.unitSystem),

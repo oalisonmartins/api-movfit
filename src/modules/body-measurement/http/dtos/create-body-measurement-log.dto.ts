@@ -24,7 +24,6 @@ export class BodyMeasurementRequestDto implements BodyMeasurementInput {
   @IsEnum(BODY_MEASUREMENT_SITES)
   site: BodyMeasurementSite
 
-  // Em cm (METRIC) ou in (IMPERIAL); a faixa válida é checada após a conversão para cm.
   @IsNumber({ maxDecimalPlaces: 2 })
   @Type(() => Number)
   @IsPositive()

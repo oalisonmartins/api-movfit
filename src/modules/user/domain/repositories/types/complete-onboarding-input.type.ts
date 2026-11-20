@@ -5,9 +5,7 @@ import type { CreateWorkoutPreferenceInput } from "src/modules/workout/workout-p
 
 export interface CompleteOnboardingInput {
   userId: string
-  /** Dia de calendário (meia-noite UTC) usado no body measurement log e no weight log iniciais. */
   date: Date
-  /** Perfil e medidas já convertidos para o sistema métrico. */
   profile: CreateProfileInput
   dietPreference: CreateDietPreferenceInput
   workoutPreference: CreateWorkoutPreferenceInput

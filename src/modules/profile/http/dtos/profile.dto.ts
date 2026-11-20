@@ -9,11 +9,8 @@ export class ProfileDto {
   activityLevel: ActivityLevel
   biologicalSex: BiologicalSex
   birthDate: Date
-  /** Peso atual em kg (METRIC) ou lb (IMPERIAL). */
   currentWeight: number
-  /** Altura em cm (METRIC) ou in (IMPERIAL). */
   height: number
-  /** Peso alvo em kg (METRIC) ou lb (IMPERIAL). */
   targetWeight: number | null
   unitSystem: UnitSystem
   timezone: string

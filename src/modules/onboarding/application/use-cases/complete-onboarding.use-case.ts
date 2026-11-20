@@ -36,7 +36,6 @@ export class CompleteOnboardingUseCase {
       throw new OnboardingAlreadyCompletedError()
     }
 
-    // As medidas seguem o sistema de medidas escolhido no próprio perfil enviado.
     const metricMeasurements = toMetricBodyMeasurements(measurements, profile.unitSystem)
 
     assertValidAvailableDaysPerWeek(workoutPreference.availableDaysPerWeek)

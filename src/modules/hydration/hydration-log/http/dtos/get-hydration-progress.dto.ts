@@ -13,7 +13,6 @@ export class GetHydrationProgressResponseDto {
   id: string
   date: Date
   unitSystem: UnitSystem
-  /** Meta diária em ml (METRIC) ou fl oz (IMPERIAL). */
   targetConsumption: number
   totalRemaining: {
     amount: number

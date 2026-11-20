@@ -9,7 +9,6 @@ export class AddNutritionEntryRequestDto implements AddNutritionEntryInput {
   @Type(() => Date)
   consumedAt: Date
 
-  // Em g (METRIC) ou oz (IMPERIAL).
   @IsNumber({ maxDecimalPlaces: 2 })
   @IsPositive()
   @Type(() => Number)

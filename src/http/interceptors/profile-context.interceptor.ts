@@ -7,10 +7,6 @@ import { REQUIRE_LANGUAGE_KEY } from "../decorators/require-language.decorator"
 import { REQUIRE_TIMEZONE_KEY } from "../decorators/require-timezone.decorator"
 import { REQUIRE_UNIT_SYSTEM_KEY } from "../decorators/require-unit-system.decorator"
 
-/**
- * Carrega no contexto da requisição os dados do profile pedidos pela rota (`@RequireTimezone()`,
- * `@RequireLanguage()`, `@RequireUnitSystem()`) com uma única consulta ao profile.
- */
 @Injectable()
 export class ProfileContextInterceptor implements NestInterceptor {
   constructor(

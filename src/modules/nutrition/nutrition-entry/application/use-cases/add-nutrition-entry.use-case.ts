@@ -37,7 +37,6 @@ export class AddNutritionEntryUseCase {
     const timezone = this.requestContext.getTimezone()
     const language = this.requestContext.getLanguage()
     const userId = this.requestContext.getUserId()
-    // Os macros do catálogo são por 100 g: a porção é sempre persistida e calculada em gramas.
     const amountConsumedInGrams = toGrams(input.amountConsumed, this.requestContext.getUnitSystem())
 
     const meal = await this.resolveMeal({ input, userId, timezone })
@@ -86,10 +85,6 @@ export class AddNutritionEntryUseCase {
     }
   }
 
-  /**
-   * Resolve a refeição do usuário: pelo `mealId` informado ou, na falta dele, pelo horário de consumo
-   * (na dieta informada ou na dieta ativa). Garante que refeição e dieta pertencem ao usuário.
-   */
   private async resolveMeal({ input, userId, timezone }: ResolveMealInput): Promise<Meal> {
     if (input.mealId) {
       const meal = await this.mealRepository.findById({ userId, mealId: input.mealId })

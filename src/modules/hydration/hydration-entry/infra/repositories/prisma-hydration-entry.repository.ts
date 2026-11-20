@@ -73,10 +73,6 @@ export class PrismaHydrationEntryRepository extends BaseRepository implements Hy
     })
   }
 
-  /**
-   * Atualiza a entry e mantém os totais consistentes: estorna a quantidade anterior do log de origem
-   * e soma a nova no log de destino (o mesmo log quando o dia de consumo não muda).
-   */
   async update(input: UpdateHydrationEntryInput): Promise<HydrationEntry> {
     return this.db.$transaction(async tx => {
       const updatedHydrationEntry = await tx.hydrationEntry.update({

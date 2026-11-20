@@ -3,7 +3,6 @@ import type { ActivityLevel } from "../../enums/activity-level.enum"
 import type { BiologicalSex } from "../../enums/biological-sex.enum"
 import type { Goal } from "../../enums/goal.enum"
 
-/** Dados persistidos do perfil, sempre no sistema métrico. */
 export interface CreateProfileInput {
   biologicalSex: BiologicalSex
   unitSystem: UnitSystem

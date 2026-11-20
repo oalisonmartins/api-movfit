@@ -46,7 +46,6 @@ export class UpdateHydrationEntryUseCase {
     const consumptionDay = toCalendarDayInTimezone({ date: consumedAt, timezone: this.requestContext.getTimezone() })
     const dayHasChanged = input.consumedAt !== undefined && consumptionDay.getTime() !== hydrationLog.date.getTime()
 
-    // `amount_in_ml` é inteiro: arredonda após converter de fl oz.
     const amountInMl =
       input.amount === undefined
         ? hydrationEntry.amountInMl

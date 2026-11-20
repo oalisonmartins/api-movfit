@@ -6,8 +6,6 @@ export class HydrationLogDto implements HydrationLogHttpOutput {
   userId: string
   date: Date
   unitSystem: UnitSystem
-  /** Meta diária em ml (METRIC) ou fl oz (IMPERIAL). */
   targetConsumption: number
-  /** Total consumido em ml (METRIC) ou fl oz (IMPERIAL). */
   totalConsumed: number
 }

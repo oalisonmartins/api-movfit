@@ -6,7 +6,6 @@ import { BodyMeasurementLogHttpOutput } from "../presenters/body-measurement-log
 export class BodyMeasurementDto implements BodyMeasurementEntryHttpOutput {
   id: string
   site: BodyMeasurementSite
-  /** Valor em cm (METRIC) ou in (IMPERIAL). */
   value: number
 }
 

@@ -3,7 +3,6 @@ import { BodyMeasurementLogHttpOutput } from "../../http/presenters/body-measure
 
 export interface BodyMeasurementInput {
   site: BodyMeasurementSite
-  /** Valor em cm (METRIC) ou in (IMPERIAL), conforme o sistema de medidas do usuário. */
   value: number
 }
 

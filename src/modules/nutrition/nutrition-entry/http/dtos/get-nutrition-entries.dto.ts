@@ -36,7 +36,6 @@ class NutritionEntryListItemDto implements NutritionEntryListItem {
   date: Date
   dietId: string
   mealId: string
-  /** Quantidade em g (METRIC) ou oz (IMPERIAL); os macros seguem sempre em gramas. */
   amountConsumed: number
   macros: NutritionEntryMacrosDto
   food: NutritionEntryFoodDto

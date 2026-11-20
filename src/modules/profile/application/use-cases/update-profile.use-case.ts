@@ -20,7 +20,6 @@ export class UpdateProfileUseCase {
 
   async execute(input: UpdateProfileInput): Promise<UpdateProfileOutput> {
     const userId = this.requestContext.getUserId()
-    // Os valores chegam no sistema de medidas enviado junto (se houver) ou no atual do perfil.
     const unitSystem = input.unitSystem ?? this.requestContext.getUnitSystem()
     const currentWeightInKg =
       input.currentWeight === undefined ? undefined : toKilograms(input.currentWeight, unitSystem)
@@ -40,7 +39,6 @@ export class UpdateProfileUseCase {
         locale: input.locale,
       })
 
-      // O WeightLog é a fonte da verdade do peso: alterar o peso atual registra o peso de hoje.
       if (currentWeightInKg !== undefined) {
         await this.weightLogRepository.create({
           userId,

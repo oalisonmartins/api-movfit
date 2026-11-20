@@ -23,7 +23,6 @@ export class GetWeightEvolutionRequestDto implements GetWeightEvolutionInput {
 export class WeightLogDto implements WeightLogHttpOutput {
   id: string
   date: Date
-  /** Peso em kg (METRIC) ou lb (IMPERIAL). */
   weight: number
 }
 

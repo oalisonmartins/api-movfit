@@ -34,7 +34,6 @@ export class GetBodyMeasurementsEvolutionRequestQueryDto implements GetBodyMeasu
 export class SiteMeasurementRecordDto {
   id: string
   date: Date
-  /** Valor em cm (METRIC) ou in (IMPERIAL). */
   value: number
 }
 

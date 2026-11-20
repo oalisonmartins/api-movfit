@@ -20,11 +20,6 @@ import { assertMealIsNotEmpty } from "../validators/assert-meal-is-not-empty.val
 import { assertUniqueMealRecipes } from "../validators/assert-unique-meal-recipes.validator"
 import { assertUniqueRecipeIngredientFoods } from "../validators/assert-unique-recipe-ingredient-foods.validator"
 
-/**
- * Valida as refeições enviadas e resolve seus alimentos e receitas em dados prontos
- * para persistência, com os macros de cada refeição. Compartilhado pela criação e
- * pela atualização da dieta, que recebem as refeições no mesmo formato.
- */
 interface ResolveMealFoodsInput {
   language: string
   unitSystem: UnitSystem
@@ -144,7 +139,6 @@ export class DietMealsService {
   private async resolveFoods({ language, unitSystem, foods }: ResolveMealFoodsInput) {
     return Promise.all(
       foods.map(async ({ foodId, amount }) => {
-        // Os macros do catálogo são por 100 g: a porção é sempre persistida e calculada em gramas.
         const amountInGrams = toGrams(amount, unitSystem)
         const food = await this.foodRepository.findOne(language, foodId)
 

@@ -31,7 +31,6 @@ export class CreateHydrationEntryUseCase {
     const hydrationEntry = await this.hydrationEntryRepository.create({
       userId,
       hydrationLogId: hydrationLog.id,
-      // `amount_in_ml` é inteiro: arredonda após converter de fl oz.
       amountInMl: Math.round(toMilliliters(input.amount, unitSystem)),
       consumedAt,
     })

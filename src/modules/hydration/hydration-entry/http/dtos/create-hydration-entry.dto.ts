@@ -5,7 +5,6 @@ import { CreateHydrationEntryOutput } from "../../application/types/create-hydra
 import { HydrationEntryDto } from "./hydration-entry.dto"
 
 export class CreateHydrationEntryRequestDto {
-  // Em ml (METRIC) ou fl oz (IMPERIAL).
   @IsNumber({ maxDecimalPlaces: 2 })
   @IsPositive()
   @Type(() => Number)

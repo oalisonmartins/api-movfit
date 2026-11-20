@@ -15,7 +15,6 @@ interface BuildWorkoutExerciseRepositoryInputParams {
   workoutSetTypes: WorkoutSetType[]
   defaultWorkoutSetTypeId: string
   unitSystem: UnitSystem
-  /** Exercício novo recebe o incremento padrão do sistema do usuário quando nenhum é informado. */
   isNewExercise: boolean
 }
 
@@ -28,7 +27,6 @@ const resolveWeightIncrementInKg = ({
     return toKilograms(exercise.weightIncrement, unitSystem)
   }
 
-  // Exercício existente sem incremento informado mantém o valor já salvo.
   return isNewExercise ? toKilograms(DEFAULT_WEIGHT_INCREMENT_BY_UNIT_SYSTEM[unitSystem], unitSystem) : undefined
 }
 

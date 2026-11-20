@@ -16,7 +16,6 @@ export interface WorkoutExerciseInput {
   maxReps: number
   targetRepsInReserve?: number
   restTimeInSeconds: number
-  /** Incremento de carga em kg (METRIC) ou lb (IMPERIAL), conforme o sistema de medidas do usuário. */
   weightIncrement?: number
 }
 

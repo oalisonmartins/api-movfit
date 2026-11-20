@@ -4,7 +4,6 @@ import { UpdateHydrationEntryInput } from "../../application/types/update-hydrat
 
 export class UpdateHydrationEntryRequestDto implements Pick<UpdateHydrationEntryInput, "amount" | "consumedAt"> {
   @IsOptional()
-  // Em ml (METRIC) ou fl oz (IMPERIAL).
   @IsNumber({ maxDecimalPlaces: 2 })
   @IsPositive()
   @Type(() => Number)
