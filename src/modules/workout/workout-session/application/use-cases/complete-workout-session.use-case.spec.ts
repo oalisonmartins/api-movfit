@@ -92,7 +92,7 @@ describe("CompleteWorkoutSessionUseCase", () => {
       sets: [
         {
           workoutExerciseId: "exercise-1",
-          order: 0,
+          order: 1,
           typeId: "system-warm-up",
           isPlanned: true,
           reps: 12,
@@ -103,7 +103,7 @@ describe("CompleteWorkoutSessionUseCase", () => {
         },
         {
           workoutExerciseId: "exercise-1",
-          order: 1,
+          order: 2,
           typeId: "custom-type-1",
           isPlanned: false,
           reps: 8,

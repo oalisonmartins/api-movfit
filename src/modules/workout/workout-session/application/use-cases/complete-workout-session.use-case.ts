@@ -17,6 +17,8 @@ import type {
 import { assertValidWorkoutSessionExercises } from "../validators/assert-valid-workout-session-exercises.validator"
 import { assertValidWorkoutSessionPeriod } from "../validators/assert-valid-workout-session-period.validator"
 
+const FIRST_SET_ORDER = 1
+
 const isWorkoutSetTypeKey = (typeId: string): typeId is WorkoutSetTypeKey =>
   WORKOUT_SET_TYPE_KEYS.some(key => key === typeId)
 
@@ -67,9 +69,9 @@ export class CompleteWorkoutSessionUseCase {
 
     const sets = input.exercises.flatMap(exercise =>
       exercise.sets.map(
-        (workoutSet, order): CreateCompletedWorkoutSessionSetInput => ({
+        (workoutSet, index): CreateCompletedWorkoutSessionSetInput => ({
           workoutExerciseId: exercise.workoutExerciseId,
-          order,
+          order: index + FIRST_SET_ORDER,
           typeId: setTypeIds.get(workoutSet.typeId) ?? workoutSet.typeId,
           isPlanned: workoutSet.isPlanned ?? true,
           reps: workoutSet.reps,

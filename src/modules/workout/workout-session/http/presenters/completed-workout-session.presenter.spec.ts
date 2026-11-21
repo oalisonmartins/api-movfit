@@ -23,7 +23,7 @@ describe("CompletedWorkoutSessionPresenter", () => {
             sets: [
               {
                 id: "set-1",
-                order: 0,
+                order: 1,
                 typeId: "system-normal",
                 typeKey: "NORMAL",
                 isPlanned: true,
