@@ -1,5 +1,6 @@
 import { Module } from "@nestjs/common"
 import { DatabaseModule } from "src/infra/database/database.module"
+import { GetFoodByBarcodeUseCase } from "src/modules/food/application/use-cases/get-food-by-barcode.use-case"
 import { ListFoodsUseCase } from "src/modules/food/application/use-cases/list-foods.use-case"
 import { FoodCatalog } from "src/modules/food/domain/contracts/food-catalog.contract"
 import { FoodRepository } from "src/modules/food/domain/repositories/food.repository"
@@ -15,6 +16,7 @@ import { ProfileModule } from "../profile/profile.module"
   providers: [
     RequestContextService,
     ListFoodsUseCase,
+    GetFoodByBarcodeUseCase,
     {
       provide: FoodRepository,
       useClass: PrismaFoodRepository,

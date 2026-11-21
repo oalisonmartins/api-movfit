@@ -1,13 +1,20 @@
-import { Controller, Get, Query, UseInterceptors } from "@nestjs/common"
-import { ApiOkResponse } from "@nestjs/swagger"
+import { Controller, Get, Param, Query, UseInterceptors } from "@nestjs/common"
+import { ApiInternalServerErrorResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
+import { Throttle } from "@nestjs/throttler"
 import { RequireLanguage } from "src/http/decorators/require-language.decorator"
 import { ProfileContextInterceptor } from "src/http/interceptors/profile-context.interceptor"
 import { ListFoodsUseCase } from "src/modules/food/application/use-cases/list-foods.use-case"
 import { ListFoodsRequestDto, ListFoodsResponseDto } from "src/modules/food/http/dtos/list-foods.dto"
+import { GetFoodByBarcodeUseCase } from "../application/use-cases/get-food-by-barcode.use-case"
+import { GetFoodByBarcodeRequestParamsDto, GetFoodByBarcodeResponseDto } from "./dtos/get-food-by-barcode.dto"
+import { FoodPresenter } from "./presenters/food.presenter"
 
 @Controller()
 export class FoodController {
-  constructor(private readonly listFoodsUseCase: ListFoodsUseCase) {}
+  constructor(
+    private readonly listFoodsUseCase: ListFoodsUseCase,
+    private readonly getFoodByBarcodeUseCase: GetFoodByBarcodeUseCase,
+  ) {}
 
   @RequireLanguage()
   @UseInterceptors(ProfileContextInterceptor)
@@ -19,5 +26,23 @@ export class FoodController {
       limit: listFoods.limit ?? 10,
       offset: listFoods.offset ?? 0,
     })
+  }
+
+  @RequireLanguage()
+  @UseInterceptors(ProfileContextInterceptor)
+  @Throttle({ heavy: { ttl: 60000, limit: 30 } })
+  @ApiOperation({
+    summary: "Busca um alimento pelo código de barras",
+    description:
+      "Procura no banco e, se não houver, na Open Food Facts. O produto encontrado lá é salvo com source OPENFOODFACTS e devolvido com id.",
+  })
+  @ApiOkResponse({ type: GetFoodByBarcodeResponseDto })
+  @ApiNotFoundResponse({ description: "FOOD_NOT_FOUND_BY_BARCODE" })
+  @ApiInternalServerErrorResponse({ description: "FOOD_CATALOG_UNAVAILABLE" })
+  @Get("foods/barcode/:barcode")
+  async getFoodByBarcode(@Param() params: GetFoodByBarcodeRequestParamsDto): Promise<GetFoodByBarcodeResponseDto> {
+    const food = await this.getFoodByBarcodeUseCase.execute({ barcode: params.barcode })
+
+    return { food: FoodPresenter.toHttp({ food }) }
   }
 }

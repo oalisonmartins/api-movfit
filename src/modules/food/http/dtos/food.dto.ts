@@ -10,11 +10,11 @@ export class FoodDto implements FoodHttpOutput {
   nutriScore: string | null
   source: FoodSource
   macros: {
-    addedSugarsPer100g: number
-    totalSugarsPer100g: number
+    addedSugarsPer100g: number | null
+    totalSugarsPer100g: number | null
     proteinsPer100g: number
     caloriesPer100g: number
     carbsPer100g: number
-    fibersPer100g: number
+    fibersPer100g: number | null
   }
 }
