@@ -1,8 +1,10 @@
 import { Module } from "@nestjs/common"
 import { DatabaseModule } from "src/infra/database/database.module"
 import { ListFoodsUseCase } from "src/modules/food/application/use-cases/list-foods.use-case"
+import { FoodCatalog } from "src/modules/food/domain/contracts/food-catalog.contract"
 import { FoodRepository } from "src/modules/food/domain/repositories/food.repository"
 import { FoodController } from "src/modules/food/http/food.controller"
+import { OpenFoodFactsFoodCatalog } from "src/modules/food/infra/providers/open-food-facts.provider"
 import { PrismaFoodRepository } from "src/modules/food/infra/repositories/prisma-food.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { ProfileModule } from "../profile/profile.module"
@@ -16,6 +18,10 @@ import { ProfileModule } from "../profile/profile.module"
     {
       provide: FoodRepository,
       useClass: PrismaFoodRepository,
+    },
+    {
+      provide: FoodCatalog,
+      useClass: OpenFoodFactsFoodCatalog,
     },
   ],
   exports: [FoodRepository],
