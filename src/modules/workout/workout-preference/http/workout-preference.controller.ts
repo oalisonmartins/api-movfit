@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Patch, Post } from "@nestjs/common"
-import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
+import { ApiBadRequestResponse, ApiCreatedResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler"
 import { SkipOnboarding } from "src/http/decorators/skip-onboarding.decorator"
 import { CreateWorkoutPreferenceUseCase } from "src/modules/workout/workout-preference/application/use-cases/create-workout-preference.use-case"
@@ -40,7 +40,13 @@ export class WorkoutPreferenceController {
   }
 
   @Throttle({ heavy: { ttl: 60000, limit: 10 } })
+  @ApiOperation({
+    summary: "Atualiza a preferência de treino do usuário",
+    description:
+      "Campos omitidos não mudam. `sessionsDuration` recalcula `availableTimePerDayInSeconds` e `availableWeekDays` recalcula `availableDaysPerWeek`.",
+  })
   @ApiOkResponse({ type: UpdateWorkoutPreferenceResponseDto })
+  @ApiBadRequestResponse({ description: "INVALID_AVAILABLE_WEEK_DAYS ou erro de validação do corpo" })
   @Patch("workouts/preferences/me")
   async updateWorkoutPreference(
     @Body() updateWorkoutPreferenceDto: UpdateWorkoutPreferenceRequestDto,

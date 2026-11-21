@@ -110,6 +110,12 @@ Histórico de medidas corporais (cm) por ponto de medida (`BodyMeasurementSite`)
 - `POST /v1/weight-log` faz upsert do dia (sem `date`, hoje no fuso do usuário) e, se o log for o mais recente, sincroniza o profile na mesma transação.
 - `PATCH /v1/profiles/me` com `currentWeight` (convertido para kg) grava o WeightLog de hoje (fuso do profile) na mesma transação. `ProfileModule` e `WeightLogModule` se importam via `forwardRef`.
 
+### workout-preference
+- `WorkoutPreference.availableWeekDays` (`WeekDay[]`) guarda os dias da semana escolhidos para treinar; `availableDaysPerWeek` continua existindo e é sempre derivado de `availableWeekDays.length`. A migração preencheu os registros antigos com os primeiros N dias a partir de segunda.
+- `POST /v1/onboarding` e `POST /v1/workouts/preferences` aceitam `availableWeekDays` (de 1 a 7 dias únicos, gravados na ordem da semana). Sem `availableWeekDays`, `availableDaysPerWeek` continua aceito e os dias viram os N primeiros a partir de segunda; com os dois, a contagem precisa bater (`INCONSISTENT_AVAILABLE_DAYS_PER_WEEK`). Dias vazios ou repetidos → 400 `INVALID_AVAILABLE_WEEK_DAYS`.
+- `PATCH /v1/workouts/preferences/me` — `{ experienceLevel?, sessionsDuration?, availableWeekDays?, emphasizedMuscles? }`, responde `{ workoutPreference }`. `sessionsDuration` recalcula `availableTimePerDayInSeconds` (`SHORT` 40 min, `MEDIUM` 70 min, `LONG` 100 min, iguais ao app). Sem preferência → 403 `INCOMPLETE_ACCOUNT`.
+- O presenter devolve `availableWeekDays` junto com `availableDaysPerWeek`.
+
 ### workout-plan (modos)
 - `WorkoutPlan.mode` (`BASIC` | `ADVANCED`, default `ADVANCED`): escolhido no `POST /v1/workouts/plans` (`mode` opcional; ausente = `ADVANCED`, comportamento anterior).
 - `BASIC`: exercícios só com séries padrão (`NORMAL`), via `targetSets`; enviar `sets` com tipos → 400 `SET_TYPES_NOT_ALLOWED_IN_BASIC_MODE`. `ADVANCED`: séries planejadas com tipos (aquecimento, válida etc.), como antes.
