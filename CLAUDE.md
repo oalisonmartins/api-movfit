@@ -132,6 +132,13 @@ Histórico de medidas corporais (cm) por ponto de medida (`BodyMeasurementSite`)
 - `POST /v1/uploads/images` — `{ contentType, sizeInBytes }`; aceita `image/jpeg`, `image/png` e `image/webp` (400 `UNSUPPORTED_IMAGE_TYPE`) até 5 MB (400 `IMAGE_TOO_LARGE`). Responde 201 `{ imageUpload: { method: "PUT", uploadUrl, headers, publicUrl, expiresAt } }`. A URL vale 5 minutos e assina `Content-Type` e `Content-Length`: o app precisa enviar o arquivo com exatamente esses headers. Chave: `users/<userId>/recipes/<uuid>.<extensão>`.
 - Receitas (`POST`/`PATCH /v1/recipes/me`) continuam aceitando qualquer URL em `coverImageUrl`; quando a URL está sob `IMAGE_STORAGE_PUBLIC_BASE_URL`, a chave precisa ser do próprio usuário (400 `UPLOADED_IMAGE_NOT_OWNED`).
 
+### workout-session (sessões sincronizadas)
+- Submódulo `workout/workout-session`, com `CompletedWorkoutSessionRepository` registrado no `WorkoutModule`. Só guarda sessões concluídas: a sessão em andamento continua no aparelho.
+- `POST /v1/workouts/sessions` — `{ clientId?, workoutDayId, startedAt, completedAt, totalRestedTimeInSeconds?, exercises[{ workoutExerciseId, sets[{ typeId, isPlanned?, reps?, weight?, repsInReserve?, notes?, completedAt? }] }] }`, responde 201 `{ unitSystem, workoutSession }`. `typeId` aceita a chave do tipo do sistema (`NORMAL`, `WARM_UP`…) ou o id de um tipo personalizado do usuário (arquivado também). `weight` vem no `unitSystem` do perfil e é gravado em kg; `order` das séries é a posição no array. `clientId` (id local) é único por usuário: reenviar devolve a sessão já gravada, sem duplicar. Exercícios precisam ser do dia (inclusive arquivados) e sem repetição.
+- `GET /v1/workouts/sessions/me?from&to` (dias `yyyy-MM-dd` no fuso do perfil, padrão: últimos 90 dias, máx. 366) e `GET /v1/workouts/sessions/me/:workoutSessionId`. Na resposta, `typeId` é a chave para tipos do sistema e o id para personalizados (mesma convenção do app), e os exercícios vêm na ordem do plano.
+- As sessões gravadas alimentam o `GET /v1/workouts/plans/me/:id/streak` já existente.
+- Erros: 400 `INVALID_WORKOUT_SESSION_PERIOD`, `EMPTY_WORKOUT_SESSION`, `INVALID_WORKOUT_SESSION_EXERCISE`, `INVALID_WORKOUT_SET_TYPE`, `INVALID_WORKOUT_SESSIONS_RANGE`; 404 `WORKOUT_DAY_NOT_FOUND`, `WORKOUT_SESSION_NOT_FOUND`.
+
 ### macro-target
 - `MacroTargetService.getOrCalculate` sempre recalcula com os dados atuais (peso, objetivo, idade, dias de treino) e só grava (upsert por `userId`) quando o resultado muda.
 
