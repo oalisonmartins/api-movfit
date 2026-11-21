@@ -26,6 +26,7 @@ import { MailModule } from "./modules/mail/mail.module"
 import { NutritionEntryModule } from "./modules/nutrition/nutrition-entry/nutrition-entry.module"
 import { NutritionLogModule } from "./modules/nutrition/nutrition-log/nutrition-log.module"
 import { ProfileModule } from "./modules/profile/profile.module"
+import { UploadModule } from "./modules/upload/upload.module"
 import { UserModule } from "./modules/user/user.module"
 import { WorkoutPlanModule } from "./modules/workout/workout-plan/workout-plan.module"
 import { WorkoutPreferenceModule } from "./modules/workout/workout-preference/workout-preference.module"
@@ -92,6 +93,7 @@ import { RequestContextService } from "./shared/context/request-context.service"
     WeightLogModule,
     BodyMeasurementModule,
     MailModule,
+    UploadModule,
   ],
   providers: [
     AppService,
