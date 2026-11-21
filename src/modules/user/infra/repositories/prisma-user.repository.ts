@@ -7,8 +7,10 @@ import { WeightLogMapper } from "src/modules/weight-log/infra/mappers/weight-log
 import { CreateUserInput } from "../../application/types/create-user.type"
 import { User } from "../../domain/entities/user.entity"
 import type { CompleteOnboardingInput } from "../../domain/repositories/types/complete-onboarding-input.type"
+import type { UserDataExport } from "../../domain/repositories/types/user-data-export.type"
 import type { UserWithLastWeightLog } from "../../domain/repositories/types/user-with-last-weight-log.type"
 import { UserMapper } from "../mappers/user.mapper"
+import { USER_DATA_EXPORT_INCLUDE, UserDataExportMapper } from "../mappers/user-data-export.mapper"
 
 @Injectable()
 export class PrismaUserRepository extends BaseRepository implements UserRepository {
@@ -183,5 +185,14 @@ export class PrismaUserRepository extends BaseRepository implements UserReposito
       await tx.diet.deleteMany({ where: { userId } })
       await tx.user.delete({ where: { id: userId } })
     })
+  }
+
+  async findDataExport(userId: string): Promise<UserDataExport | null> {
+    const rawUser = await this.db.user.findUnique({
+      where: { id: userId },
+      include: USER_DATA_EXPORT_INCLUDE,
+    })
+
+    return rawUser ? UserDataExportMapper.toExport(rawUser) : null
   }
 }
