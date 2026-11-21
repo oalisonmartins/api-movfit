@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto"
+
 import { Injectable } from "@nestjs/common"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
@@ -40,39 +42,49 @@ export class PrismaWorkoutPlanRepository extends BaseRepository implements Worko
         },
       })
 
-      for (const workoutDay of input.workoutDays) {
-        const createdWorkoutDay = await tx.workoutDay.create({
-          data: {
-            workoutPlanId: createdWorkoutPlan.id,
-            name: workoutDay.name,
-            weekDay: workoutDay.weekDay,
-            estimatedDurationInSeconds: workoutDay.estimatedDurationInSeconds,
-            coverImageUrl: workoutDay.coverImageUrl,
-            isRest: workoutDay.isRest,
-          },
-        })
+      const workoutDays = input.workoutDays.map(workoutDay => ({
+        ...workoutDay,
+        id: randomUUID(),
+        exercises: workoutDay.exercises.map(exercise => ({ ...exercise, id: randomUUID() })),
+      }))
+      const exercises = workoutDays.flatMap(workoutDay =>
+        workoutDay.exercises.map(exercise => ({ ...exercise, workoutDayId: workoutDay.id })),
+      )
 
-        for (const exercise of workoutDay.exercises) {
-          await tx.workoutExercise.create({
-            data: {
-              workoutDayId: createdWorkoutDay.id,
-              name: exercise.name,
-              order: exercise.order,
-              primaryMuscle: exercise.primaryMuscle,
-              isBodyweight: exercise.isBodyweight,
-              targetSets: exercise.targetSets,
-              minReps: exercise.minReps,
-              maxReps: exercise.maxReps,
-              targetRepsInReserve: exercise.targetRepsInReserve,
-              restTimeInSeconds: exercise.restTimeInSeconds,
-              weightIncrementInKg: exercise.weightIncrementInKg,
-              plannedSets: {
-                create: exercise.plannedSets,
-              },
-            },
-          })
-        }
-      }
+      await tx.workoutDay.createMany({
+        data: workoutDays.map(workoutDay => ({
+          id: workoutDay.id,
+          workoutPlanId: createdWorkoutPlan.id,
+          name: workoutDay.name,
+          weekDay: workoutDay.weekDay,
+          estimatedDurationInSeconds: workoutDay.estimatedDurationInSeconds,
+          coverImageUrl: workoutDay.coverImageUrl,
+          isRest: workoutDay.isRest,
+        })),
+      })
+
+      await tx.workoutExercise.createMany({
+        data: exercises.map(exercise => ({
+          id: exercise.id,
+          workoutDayId: exercise.workoutDayId,
+          name: exercise.name,
+          order: exercise.order,
+          primaryMuscle: exercise.primaryMuscle,
+          isBodyweight: exercise.isBodyweight,
+          targetSets: exercise.targetSets,
+          minReps: exercise.minReps,
+          maxReps: exercise.maxReps,
+          targetRepsInReserve: exercise.targetRepsInReserve,
+          restTimeInSeconds: exercise.restTimeInSeconds,
+          weightIncrementInKg: exercise.weightIncrementInKg,
+        })),
+      })
+
+      await tx.workoutPlannedSet.createMany({
+        data: exercises.flatMap(exercise =>
+          exercise.plannedSets.map(plannedSet => ({ ...plannedSet, workoutExerciseId: exercise.id })),
+        ),
+      })
 
       const workoutPlan = await tx.workoutPlan.findUniqueOrThrow({
         where: {
