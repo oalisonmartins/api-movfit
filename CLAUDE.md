@@ -127,6 +127,11 @@ Histórico de medidas corporais (cm) por ponto de medida (`BodyMeasurementSite`)
 - `GET /v1/foods/barcode/:barcode` (8 a 14 dígitos, `@RequireLanguage()`) responde `{ food }` no mesmo formato do `GET /v1/foods`. `GetFoodByBarcodeUseCase` procura primeiro no banco (`FoodRepository.findByBarcode`, aceitando a forma UPC-A/EAN-13 equivalente, com nome no idioma do perfil e fallback en → pt → es); sem resultado, consulta o contrato `FoodCatalog`, implementado por `OpenFoodFactsFoodCatalog` (`fetch` nativo em `https://world.openfoodfacts.org/api/v2/product/:barcode`, `User-Agent` de `OPEN_FOOD_FACTS_USER_AGENT`, timeout de 8 s), e grava o produto com `source = OPENFOODFACTS` (upsert por `source + barcode`, nomes em pt/en/es + idioma do perfil).
 - Produto sem nome, calorias (kcal, ou kJ convertido) ou proteínas/carboidratos/gorduras por 100 g conta como não encontrado. Erros: 404 `FOOD_NOT_FOUND_BY_BARCODE`; 500 `FOOD_CATALOG_UNAVAILABLE` (Open Food Facts fora do ar, erro HTTP ou timeout).
 
+### upload
+- Módulo `upload`: contrato `ImageStorage` (`createUploadUrl({ key, contentType, sizeInBytes })` → `{ uploadUrl, publicUrl, expiresAt }` e `extractKeyFromPublicUrl`), implementado por `S3ImageStorage` (`@aws-sdk/client-s3` + `@aws-sdk/s3-request-presigner`, compatível com Cloudflare R2), configurado pelas variáveis `IMAGE_STORAGE_*`. Sem configuração, o servidor sobe e a rota responde 500 `IMAGE_STORAGE_NOT_CONFIGURED`.
+- `POST /v1/uploads/images` — `{ contentType, sizeInBytes }`; aceita `image/jpeg`, `image/png` e `image/webp` (400 `UNSUPPORTED_IMAGE_TYPE`) até 5 MB (400 `IMAGE_TOO_LARGE`). Responde 201 `{ imageUpload: { method: "PUT", uploadUrl, headers, publicUrl, expiresAt } }`. A URL vale 5 minutos e assina `Content-Type` e `Content-Length`: o app precisa enviar o arquivo com exatamente esses headers. Chave: `users/<userId>/recipes/<uuid>.<extensão>`.
+- Receitas (`POST`/`PATCH /v1/recipes/me`) continuam aceitando qualquer URL em `coverImageUrl`; quando a URL está sob `IMAGE_STORAGE_PUBLIC_BASE_URL`, a chave precisa ser do próprio usuário (400 `UPLOADED_IMAGE_NOT_OWNED`).
+
 ### macro-target
 - `MacroTargetService.getOrCalculate` sempre recalcula com os dados atuais (peso, objetivo, idade, dias de treino) e só grava (upsert por `userId`) quando o resultado muda.
 
