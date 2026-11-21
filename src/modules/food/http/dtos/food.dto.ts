@@ -15,6 +15,7 @@ export class FoodDto implements FoodHttpOutput {
     proteinsPer100g: number
     caloriesPer100g: number
     carbsPer100g: number
+    fatsPer100g: number
     fibersPer100g: number | null
   }
 }

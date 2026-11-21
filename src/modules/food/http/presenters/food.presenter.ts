@@ -20,6 +20,7 @@ export class FoodPresenter {
         caloriesPer100g: food.caloriesPer100g,
         proteinsPer100g: food.proteinsPer100g,
         carbsPer100g: food.carbohydratesPer100g,
+        fatsPer100g: food.fatsPer100g,
         fibersPer100g: food.fibersPer100g,
         addedSugarsPer100g: food.addedSugarsPer100g,
         totalSugarsPer100g: food.totalSugarsPer100g,
