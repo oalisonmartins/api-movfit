@@ -10,6 +10,7 @@ export class WorkoutPreferencePresenter {
       sessionsDuration: workoutPreference.sessionsDuration,
       emphasizedMuscles: workoutPreference.emphasizedMuscles,
       availableDaysPerWeek: workoutPreference.availableDaysPerWeek,
+      availableWeekDays: workoutPreference.availableWeekDays,
       availableTimePerDayInSeconds: workoutPreference.availableTimePerDayInSeconds,
     }
   }

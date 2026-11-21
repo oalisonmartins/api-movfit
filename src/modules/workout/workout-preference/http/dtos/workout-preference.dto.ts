@@ -1,3 +1,5 @@
+import { ApiProperty } from "@nestjs/swagger"
+import { WEEK_DAYS, type WeekDay } from "src/modules/workout/workout-plan/domain/enums/week-day.enum"
 import { AvailableDaysPerWeek } from "../../application/types/available-days-per-week.type"
 import { EmphasizedMuscle } from "../../domain/enums/emphasized-muscle.enum"
 import { ExperienceLevel } from "../../domain/enums/experience-level.enum"
@@ -8,6 +10,10 @@ export class WorkoutPreferenceDto implements WorkoutPreferenceHttpOutput {
   id: string
   availableTimePerDayInSeconds: number
   availableDaysPerWeek: AvailableDaysPerWeek
+
+  @ApiProperty({ enum: WEEK_DAYS, isArray: true })
+  availableWeekDays: WeekDay[]
+
   emphasizedMuscles: EmphasizedMuscle[]
   experienceLevel: ExperienceLevel
   sessionsDuration: SessionsDuration
