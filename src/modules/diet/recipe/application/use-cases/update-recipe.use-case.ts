@@ -23,13 +23,18 @@ export class UpdateRecipeUseCase {
     const userId = this.requestContext.getUserId()
     const language = this.requestContext.getLanguage()
 
-    assertUploadedImageBelongsToUser({ imageUrl: input.coverImageUrl, userId, imageStorage: this.imageStorage })
-
     const recipe = await this.recipeRepository.findOne(language, userId, recipeId)
 
     if (recipe === null) {
       throw new RecipeNotFoundError()
     }
+
+    assertUploadedImageBelongsToUser({
+      imageUrl: input.coverImageUrl,
+      userId,
+      imageStorage: this.imageStorage,
+      currentImageUrl: recipe.coverImageUrl,
+    })
 
     const ingredientFoods = input.ingredientFoods
       ? await this.recipeIngredientFoods.build({

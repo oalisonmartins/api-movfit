@@ -5,20 +5,20 @@ interface AssertUploadedImageBelongsToUserInput {
   imageUrl: string | null | undefined
   userId: string
   imageStorage: ImageStorage
+  currentImageUrl?: string | null
 }
 
 export const assertUploadedImageBelongsToUser = ({
   imageUrl,
   userId,
   imageStorage,
+  currentImageUrl,
 }: AssertUploadedImageBelongsToUserInput): void => {
-  if (!imageUrl) return
+  if (!imageUrl || imageUrl === currentImageUrl) return
 
   const key = imageStorage.extractKeyFromPublicUrl(imageUrl)
 
-  if (key === null) return
-
-  if (!key.startsWith(`users/${userId}/`) || key.includes("..")) {
+  if (key === null || !key.startsWith(`users/${userId}/`) || key.includes("..")) {
     throw new UploadedImageNotOwnedError()
   }
 }

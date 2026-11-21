@@ -11,11 +11,28 @@ const imageStorage = {
 } as unknown as ImageStorage
 
 describe("assertUploadedImageBelongsToUser", () => {
-  it("accepts external urls and empty values", () => {
+  it("accepts empty values", () => {
+    expect(() => assertUploadedImageBelongsToUser({ imageUrl: null, userId: "user-1", imageStorage })).not.toThrow()
+    expect(() =>
+      assertUploadedImageBelongsToUser({ imageUrl: undefined, userId: "user-1", imageStorage }),
+    ).not.toThrow()
+  })
+
+  it("rejects urls outside the image storage", () => {
     expect(() =>
       assertUploadedImageBelongsToUser({ imageUrl: "https://cdn.other.com/a.jpg", userId: "user-1", imageStorage }),
+    ).toThrow(UploadedImageNotOwnedError)
+  })
+
+  it("keeps the current image even when it is outside the image storage", () => {
+    expect(() =>
+      assertUploadedImageBelongsToUser({
+        imageUrl: "https://cdn.other.com/a.jpg",
+        userId: "user-1",
+        imageStorage,
+        currentImageUrl: "https://cdn.other.com/a.jpg",
+      }),
     ).not.toThrow()
-    expect(() => assertUploadedImageBelongsToUser({ imageUrl: null, userId: "user-1", imageStorage })).not.toThrow()
   })
 
   it("accepts images uploaded by the same user", () => {
