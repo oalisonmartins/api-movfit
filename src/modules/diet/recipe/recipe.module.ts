@@ -13,10 +13,11 @@ import { RecipeController } from "src/modules/diet/recipe/http/recipe.controller
 import { PrismaRecipeRepository } from "src/modules/diet/recipe/infra/repositories/prisma-recipe.repository"
 import { FoodModule } from "src/modules/food/food.module"
 import { ProfileModule } from "src/modules/profile/profile.module"
+import { UploadModule } from "src/modules/upload/upload.module"
 import { RequestContextService } from "src/shared/context/request-context.service"
 
 @Module({
-  imports: [DatabaseModule, FoodModule, ProfileModule],
+  imports: [DatabaseModule, FoodModule, ProfileModule, UploadModule],
   controllers: [RecipeController],
   providers: [
     RequestContextService,

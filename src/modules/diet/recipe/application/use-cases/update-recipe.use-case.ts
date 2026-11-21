@@ -1,6 +1,8 @@
 import { Injectable } from "@nestjs/common"
 import { calculateMealTotalMacros } from "src/modules/diet/application/utils/calculate-meal-total-macros.util"
 import { subtractTotalMacros } from "src/modules/diet/application/utils/subtract-total-macros.util"
+import { assertUploadedImageBelongsToUser } from "src/modules/upload/application/validators/assert-uploaded-image-belongs-to-user.validator"
+import { ImageStorage } from "src/modules/upload/domain/contracts/image-storage.contract"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { Recipe } from "../../domain/entities/recipe.entity"
 import { RecipeRepository } from "../../domain/repositories/recipe.repository"
@@ -14,11 +16,14 @@ export class UpdateRecipeUseCase {
     private readonly recipeRepository: RecipeRepository,
     private readonly requestContext: RequestContextService,
     private readonly recipeIngredientFoods: RecipeIngredientFoodsService,
+    private readonly imageStorage: ImageStorage,
   ) {}
 
   async execute({ recipeId, ...input }: UpdateRecipeInput): Promise<Recipe> {
     const userId = this.requestContext.getUserId()
     const language = this.requestContext.getLanguage()
+
+    assertUploadedImageBelongsToUser({ imageUrl: input.coverImageUrl, userId, imageStorage: this.imageStorage })
 
     const recipe = await this.recipeRepository.findOne(userId, recipeId)
 
