@@ -4,7 +4,7 @@ import { WorkoutPreferenceRepository } from "src/modules/workout/workout-prefere
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { WorkoutPreferencePresenter } from "../../http/presenters/workout-preference.presenter"
 import { CreateWorkoutPreferenceInput, CreateWorkoutPreferenceOutput } from "../types/create-workout-preference.type"
-import { assertValidAvailableDaysPerWeek } from "../validators/assert-valid-available-days-per-week.validator"
+import { resolveAvailableWeekDays } from "../utils/resolve-available-week-days.util"
 
 @Injectable()
 export class CreateWorkoutPreferenceUseCase {
@@ -22,10 +22,14 @@ export class CreateWorkoutPreferenceUseCase {
       throw new WorkoutPreferenceAlreadyExistsError()
     }
 
-    assertValidAvailableDaysPerWeek(input.availableDaysPerWeek)
+    const availableWeekDays = resolveAvailableWeekDays({
+      availableWeekDays: input.availableWeekDays,
+      availableDaysPerWeek: input.availableDaysPerWeek,
+    })
 
     const createdWorkoutPreference = await this.workoutPreferenceRepository.create(userId, {
-      availableDaysPerWeek: input.availableDaysPerWeek,
+      availableDaysPerWeek: availableWeekDays.length,
+      availableWeekDays,
       availableTimePerDayInSeconds: input.availableTimePerDayInSeconds,
       experienceLevel: input.experienceLevel,
       sessionsDuration: input.sessionsDuration,

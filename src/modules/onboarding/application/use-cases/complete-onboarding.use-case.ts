@@ -5,7 +5,7 @@ import { assertMeasurementValuesWithinRange } from "src/modules/body-measurement
 import { assertUniqueMeasurementSites } from "src/modules/body-measurement/application/validators/assert-unique-measurement-sites.validator"
 import { toMetricProfile } from "src/modules/profile/application/utils/to-metric-profile.util"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
-import { assertValidAvailableDaysPerWeek } from "src/modules/workout/workout-preference/application/validators/assert-valid-available-days-per-week.validator"
+import { resolveAvailableWeekDays } from "src/modules/workout/workout-preference/application/utils/resolve-available-week-days.util"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
 import { OnboardingAlreadyCompletedError } from "../errors/onboarding-already-completed.error"
@@ -38,7 +38,10 @@ export class CompleteOnboardingUseCase {
 
     const metricMeasurements = toMetricBodyMeasurements(measurements, profile.unitSystem)
 
-    assertValidAvailableDaysPerWeek(workoutPreference.availableDaysPerWeek)
+    const availableWeekDays = resolveAvailableWeekDays({
+      availableWeekDays: workoutPreference.availableWeekDays,
+      availableDaysPerWeek: workoutPreference.availableDaysPerWeek,
+    })
     assertUniqueMeasurementSites(metricMeasurements)
     assertMeasurementValuesWithinRange(metricMeasurements)
 
@@ -47,7 +50,14 @@ export class CompleteOnboardingUseCase {
       date: getTodayInTimezone(profile.timezone),
       profile: toMetricProfile(profile),
       dietPreference,
-      workoutPreference,
+      workoutPreference: {
+        experienceLevel: workoutPreference.experienceLevel,
+        sessionsDuration: workoutPreference.sessionsDuration,
+        availableDaysPerWeek: availableWeekDays.length,
+        availableWeekDays,
+        availableTimePerDayInSeconds: workoutPreference.availableTimePerDayInSeconds,
+        emphasizedMuscles: workoutPreference.emphasizedMuscles,
+      },
       measurements: metricMeasurements,
     })
   }

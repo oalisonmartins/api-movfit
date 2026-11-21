@@ -6,6 +6,7 @@ import { MeasurementValueOutOfRangeError } from "src/modules/body-measurement/ap
 import type { User } from "src/modules/user/domain/entities/user.entity"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
 import { InconsistentAvailableDaysPerWeekError } from "src/modules/workout/application/errors/inconsistent-available-days-per-week.error"
+import { InvalidAvailableWeekDaysError } from "src/modules/workout/application/errors/invalid-available-week-days.error"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { OnboardingAlreadyCompletedError } from "../errors/onboarding-already-completed.error"
 import type { CompleteOnboardingInput } from "../types/complete-onboarding-setup.type"
@@ -113,9 +114,41 @@ describe("CompleteOnboardingUseCase", () => {
         unitSystem: "METRIC",
       },
       dietPreference: input.dietPreference,
-      workoutPreference: input.workoutPreference,
+      workoutPreference: {
+        ...input.workoutPreference,
+        availableDaysPerWeek: 4,
+        availableWeekDays: ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY"],
+      },
       measurements: [{ site: "CHEST", valueInCm: 104.5 }],
     })
+  })
+
+  it("Deve persistir os dias da semana escolhidos e derivar a quantidade de dias", async () => {
+    const input = makeInput()
+    input.workoutPreference = {
+      ...input.workoutPreference,
+      availableDaysPerWeek: undefined,
+      availableWeekDays: ["SATURDAY", "MONDAY", "WEDNESDAY"],
+    }
+
+    await completeOnboardingUseCase.execute(input)
+
+    const [persisted] = jest.mocked(userRepository.completeOnboarding).mock.calls[0]
+    expect(persisted.workoutPreference.availableWeekDays).toEqual(["MONDAY", "WEDNESDAY", "SATURDAY"])
+    expect(persisted.workoutPreference.availableDaysPerWeek).toBe(3)
+  })
+
+  it("Deve rejeitar dias da semana repetidos", async () => {
+    const input = makeInput()
+    input.workoutPreference = {
+      ...input.workoutPreference,
+      availableDaysPerWeek: undefined,
+      availableWeekDays: ["MONDAY", "MONDAY"],
+    }
+
+    await expect(completeOnboardingUseCase.execute(input)).rejects.toBeInstanceOf(InvalidAvailableWeekDaysError)
+
+    expect(userRepository.completeOnboarding).not.toHaveBeenCalled()
   })
 
   it("Deve converter perfil e medidas enviados no sistema imperial para o sistema métrico", async () => {

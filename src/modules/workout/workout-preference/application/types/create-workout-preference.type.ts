@@ -1,3 +1,4 @@
+import type { WeekDay } from "src/modules/workout/workout-plan/domain/enums/week-day.enum"
 import { ExperienceLevel } from "src/modules/workout/workout-preference/domain/enums/experience-level.enum"
 import { SessionsDuration } from "src/modules/workout/workout-preference/domain/enums/sessions-duration.enum"
 import { EmphasizedMuscle } from "../../domain/enums/emphasized-muscle.enum"
@@ -6,7 +7,8 @@ import { WorkoutPreferenceHttpOutput } from "../../http/presenters/workout-prefe
 export interface CreateWorkoutPreferenceInput {
   experienceLevel: ExperienceLevel
   sessionsDuration: SessionsDuration
-  availableDaysPerWeek: number
+  availableDaysPerWeek?: number
+  availableWeekDays?: WeekDay[]
   availableTimePerDayInSeconds: number
   emphasizedMuscles?: EmphasizedMuscle[]
 }

@@ -79,6 +79,7 @@ export class PrismaUserRepository extends BaseRepository implements UserReposito
           experienceLevel: workoutPreference.experienceLevel,
           sessionsDuration: workoutPreference.sessionsDuration,
           availableDaysPerWeek: workoutPreference.availableDaysPerWeek,
+          availableWeekDays: workoutPreference.availableWeekDays,
           availableTimePerDayInSeconds: workoutPreference.availableTimePerDayInSeconds,
           emphasizedMuscles: workoutPreference.emphasizedMuscles,
         },

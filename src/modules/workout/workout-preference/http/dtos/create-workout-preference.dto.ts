@@ -1,5 +1,7 @@
+import { ApiPropertyOptional } from "@nestjs/swagger"
 import { Type } from "class-transformer"
 import { ArrayMaxSize, IsArray, IsEnum, IsInt, IsOptional, Max, Min } from "class-validator"
+import { WEEK_DAYS, type WeekDay } from "src/modules/workout/workout-plan/domain/enums/week-day.enum"
 import type { AvailableDaysPerWeek } from "../../application/types/available-days-per-week.type"
 import {
   CreateWorkoutPreferenceInput,
@@ -13,11 +15,19 @@ import { WorkoutPreferenceDto } from "./workout-preference.dto"
 const ONE_DAY_IN_SECONDS = 86400 as const
 
 export class CreateWorkoutPreferenceRequestDto implements CreateWorkoutPreferenceInput {
+  @ApiPropertyOptional({ minimum: 0, maximum: 7, deprecated: true })
+  @IsOptional()
   @IsInt()
   @Type(() => Number)
   @Min(0)
   @Max(7)
-  availableDaysPerWeek: AvailableDaysPerWeek
+  availableDaysPerWeek?: AvailableDaysPerWeek
+
+  @ApiPropertyOptional({ enum: WEEK_DAYS, isArray: true, minItems: 1, maxItems: 7, uniqueItems: true })
+  @IsOptional()
+  @IsArray()
+  @IsEnum(WEEK_DAYS, { each: true })
+  availableWeekDays?: WeekDay[]
 
   @IsInt()
   @Type(() => Number)
