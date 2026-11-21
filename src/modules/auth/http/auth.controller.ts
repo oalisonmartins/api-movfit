@@ -15,11 +15,13 @@ import { SignupRequestDto } from "src/modules/auth/http/dtos/signup.dto"
 import { ChangePasswordUseCase } from "../application/use-cases/change-password.use-case"
 import { ForgotPasswordUseCase } from "../application/use-cases/forgot-password.use-case"
 import { ResetPasswordUseCase } from "../application/use-cases/reset-password.use-case"
+import { SigninWithSocialProviderUseCase } from "../application/use-cases/signin-with-social-provider.use-case"
 import { IsPublic } from "./decorators/is-public.decorator"
 import { ChangePasswordRequestDto } from "./dtos/change-password.dto"
 import { ForgotPasswordRequestDto } from "./dtos/forgot-password.dto"
 import { OpenResetPasswordLinkQueryDto } from "./dtos/open-reset-password-link.dto"
 import { ResetPasswordRequestDto } from "./dtos/reset-password.dto"
+import { SigninWithSocialProviderRequestDto } from "./dtos/signin-with-social-provider.dto"
 import { ResetPasswordDeepLinkPresenter } from "./presenters/reset-password-deep-link.presenter"
 
 /** Subconjunto do `FastifyReply` usado aqui (o pacote `fastify` não é dependência direta). */
@@ -37,6 +39,7 @@ export class AuthController {
     private readonly forgotPasswordUseCase: ForgotPasswordUseCase,
     private readonly resetPasswordUseCase: ResetPasswordUseCase,
     private readonly changePasswordUseCase: ChangePasswordUseCase,
+    private readonly signinWithSocialProviderUseCase: SigninWithSocialProviderUseCase,
     private readonly configService: ConfigService,
   ) {}
 
@@ -58,6 +61,20 @@ export class AuthController {
   @HttpCode(HttpStatus.CREATED)
   signin(@Body() requestDto: SigninRequestDto) {
     return this.signinUseCase.execute(requestDto)
+  }
+
+  @IsPublic()
+  @SkipOnboarding()
+  @Throttle({ auth: { ttl: 60000, limit: 5 } })
+  @Post("social")
+  @ApiCreatedResponse({ type: AuthResponseDto })
+  @HttpCode(HttpStatus.CREATED)
+  signinWithSocialProvider(@Body() requestDto: SigninWithSocialProviderRequestDto) {
+    return this.signinWithSocialProviderUseCase.execute({
+      provider: requestDto.provider,
+      identityToken: requestDto.identityToken,
+      name: requestDto.name,
+    })
   }
 
   @IsPublic()

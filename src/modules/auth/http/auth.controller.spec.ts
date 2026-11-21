@@ -10,6 +10,7 @@ import { SignupInput } from "../application/types/signup.type"
 import { ChangePasswordUseCase } from "../application/use-cases/change-password.use-case"
 import { ForgotPasswordUseCase } from "../application/use-cases/forgot-password.use-case"
 import { ResetPasswordUseCase } from "../application/use-cases/reset-password.use-case"
+import { SigninWithSocialProviderUseCase } from "../application/use-cases/signin-with-social-provider.use-case"
 import { AuthController } from "./auth.controller"
 
 describe("AuthController", () => {
@@ -43,6 +44,10 @@ describe("AuthController", () => {
     execute: jest.fn(),
   }
 
+  const signinWithSocialProviderUseCaseMock = {
+    execute: jest.fn(),
+  }
+
   const configServiceMock = {
     getOrThrow: jest.fn().mockReturnValue("movfit-app://reset-password"),
   }
@@ -61,6 +66,7 @@ describe("AuthController", () => {
       forgotPasswordUseCaseMock as unknown as ForgotPasswordUseCase,
       resetPasswordUseCaseMock as unknown as ResetPasswordUseCase,
       changePasswordUseCaseMock as unknown as ChangePasswordUseCase,
+      signinWithSocialProviderUseCaseMock as unknown as SigninWithSocialProviderUseCase,
       configServiceMock as unknown as ConfigService,
     )
   })
@@ -154,6 +160,23 @@ describe("AuthController", () => {
 
     expect(changePasswordUseCaseMock.execute).toHaveBeenCalledWith(changePasswordRequestDto)
     expect(changePasswordResponse).toEqual(authResponseDto)
+  })
+
+  it("Should call SigninWithSocialProviderUseCase correctly", async () => {
+    signinWithSocialProviderUseCaseMock.execute.mockResolvedValue(authResponseDto)
+
+    const response = await controller.signinWithSocialProvider({
+      provider: "APPLE",
+      identityToken: "identity-token",
+      name: "Maria",
+    })
+
+    expect(signinWithSocialProviderUseCaseMock.execute).toHaveBeenCalledWith({
+      provider: "APPLE",
+      identityToken: "identity-token",
+      name: "Maria",
+    })
+    expect(response).toEqual(authResponseDto)
   })
 
   it("Should render the page that opens the reset password deep link", () => {
