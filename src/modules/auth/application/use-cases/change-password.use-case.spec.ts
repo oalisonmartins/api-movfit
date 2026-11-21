@@ -1,6 +1,7 @@
 import type { TestingModule } from "@nestjs/testing"
 import { Test } from "@nestjs/testing"
 import { UserNotFoundError } from "src/application/errors/user-not-found.error"
+import { CurrentPasswordRequiredError } from "src/modules/auth/application/errors/current-password-required.error"
 import { IncorrectCurrentPasswordError } from "src/modules/auth/application/errors/incorrect-current-password.error"
 import { ChangePasswordUseCase } from "src/modules/auth/application/use-cases/change-password.use-case"
 import { PasswordHasher } from "src/modules/auth/domain/contracts/password-hasher.contract"
@@ -112,6 +113,23 @@ describe("ChangePasswordUseCase", () => {
     expect(passwordHasher.hash).not.toHaveBeenCalled()
     expect(userRepository.changePassword).not.toHaveBeenCalled()
     expect(tokenGenerator.generateAccessToken).not.toHaveBeenCalled()
+  })
+
+  it("Deve criar a primeira senha de uma conta sem senha sem pedir a senha atual", async () => {
+    jest.spyOn(userRepository, "findOneById").mockResolvedValue({ ...mockedUser, passwordHash: null })
+
+    await changePasswordUseCase.execute({ newPassword: mockedInput.newPassword })
+
+    expect(passwordHasher.compare).not.toHaveBeenCalled()
+    expect(userRepository.changePassword).toHaveBeenCalledWith(mockedUser.id, "hash_novo")
+  })
+
+  it("Deve exigir a senha atual quando a conta já tem senha", async () => {
+    await expect(changePasswordUseCase.execute({ newPassword: mockedInput.newPassword })).rejects.toBeInstanceOf(
+      CurrentPasswordRequiredError,
+    )
+
+    expect(userRepository.changePassword).not.toHaveBeenCalled()
   })
 
   it("Deve lançar UserNotFoundError quando o usuário não existe", async () => {

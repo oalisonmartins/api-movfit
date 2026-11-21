@@ -15,6 +15,7 @@ export class GetMePresenter {
       email: user.email,
       name: user.name,
       hasCompletedOnboarding: user.hasCompletedOnboarding,
+      hasPassword: user.passwordHash !== null,
       profile: {
         locale: profile.locale,
         timezone: profile.timezone,

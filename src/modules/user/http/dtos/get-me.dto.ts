@@ -6,6 +6,7 @@ export class GetMeResponseDto implements GetMeResponse {
     name: string
     email: string
     hasCompletedOnboarding: boolean
+    hasPassword: boolean
     profile: {
       locale: string
       timezone: string

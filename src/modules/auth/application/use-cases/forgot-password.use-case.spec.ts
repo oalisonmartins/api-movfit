@@ -81,6 +81,19 @@ describe("ForgotPasswordUseCase", () => {
     })
   })
 
+  it("Deve enviar o link também para contas sem senha, permitindo criar a primeira senha", async () => {
+    jest.spyOn(userRepository, "findOneByEmail").mockResolvedValue({ ...mockedUser, passwordHash: null })
+    jest.spyOn(tokenGenerator, "generatePasswordResetToken").mockResolvedValue(mockedToken)
+
+    await forgotPasswordUseCase.execute(mockedInput)
+
+    expect(mailSender.sendPasswordResetEmail).toHaveBeenCalledWith({
+      name: mockedUser.name,
+      email: mockedUser.email,
+      token: mockedToken,
+    })
+  })
+
   it("Não deve revelar que o e-mail não existe nem enviar e-mail", async () => {
     jest.spyOn(userRepository, "findOneByEmail").mockResolvedValue(null)
 

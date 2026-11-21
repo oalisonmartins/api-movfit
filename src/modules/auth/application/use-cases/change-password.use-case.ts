@@ -4,9 +4,15 @@ import { UserRepository } from "src/modules/user/domain/repositories/user.reposi
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { PasswordHasher } from "../../domain/contracts/password-hasher.contract"
 import { TokenGenerator } from "../../domain/contracts/token-generator.contract"
+import { CurrentPasswordRequiredError } from "../errors/current-password-required.error"
 import { IncorrectCurrentPasswordError } from "../errors/incorrect-current-password.error"
 import { AuthOutput } from "../types/auth.type"
 import { ChangePasswordInput } from "../types/change-password.type"
+
+interface AssertCurrentPasswordInput {
+  currentPassword?: string
+  passwordHash: string | null
+}
 
 @Injectable()
 export class ChangePasswordUseCase {
@@ -26,15 +32,7 @@ export class ChangePasswordUseCase {
       throw new UserNotFoundError()
     }
 
-    if (user.passwordHash === null) {
-      throw new IncorrectCurrentPasswordError()
-    }
-
-    const isValidPassword = await this.passwordHasher.compare(currentPassword, user.passwordHash)
-
-    if (!isValidPassword) {
-      throw new IncorrectCurrentPasswordError()
-    }
+    await this.assertCurrentPassword({ currentPassword, passwordHash: user.passwordHash })
 
     const newPasswordHash = await this.passwordHasher.hash(newPassword)
 
@@ -48,5 +46,21 @@ export class ChangePasswordUseCase {
     ])
 
     return { accessToken, refreshToken }
+  }
+
+  private async assertCurrentPassword({ currentPassword, passwordHash }: AssertCurrentPasswordInput): Promise<void> {
+    if (passwordHash === null) {
+      return
+    }
+
+    if (currentPassword === undefined) {
+      throw new CurrentPasswordRequiredError()
+    }
+
+    const isValidPassword = await this.passwordHasher.compare(currentPassword, passwordHash)
+
+    if (!isValidPassword) {
+      throw new IncorrectCurrentPasswordError()
+    }
   }
 }
