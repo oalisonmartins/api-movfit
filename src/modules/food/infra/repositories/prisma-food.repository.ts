@@ -7,6 +7,7 @@ import { FoodRepository } from "src/modules/food/domain/repositories/food.reposi
 import { toCamelCase } from "src/shared/utils/case-converter.util"
 import { ListFoodsInput } from "../../application/types/list-foods.type"
 import { Food } from "../../domain/entities/food.entity"
+import { CreateCatalogFoodInput } from "../../domain/repositories/types/create-catalog-food.type"
 import { FindFoodByBarcodeInput } from "../../domain/repositories/types/find-food-by-barcode.type"
 
 const FALLBACK_NAME_LANGUAGES = ["en", "pt", "es"] as const
@@ -85,6 +86,16 @@ export class PrismaFoodRepository extends BaseRepository implements FoodReposito
     })
 
     if (!rawFood) return null
+
+    return { ...rawFood, name: this.resolveNameWithFallback(rawFood, language) }
+  }
+
+  async createFromCatalog({ language, source, barcode, names, ...nutrition }: CreateCatalogFoodInput): Promise<Food> {
+    const rawFood = await this.db.food.upsert({
+      where: { source_barcode: { source, barcode } },
+      create: { source, barcode, name: names, ...nutrition },
+      update: {},
+    })
 
     return { ...rawFood, name: this.resolveNameWithFallback(rawFood, language) }
   }
