@@ -1,18 +1,34 @@
-import { Body, Controller, HttpCode, HttpStatus, Post, UseInterceptors } from "@nestjs/common"
-import { ApiBadRequestResponse, ApiCreatedResponse, ApiNotFoundResponse, ApiOperation } from "@nestjs/swagger"
+import { Body, Controller, Get, HttpCode, HttpStatus, Param, Post, Query, UseInterceptors } from "@nestjs/common"
+import {
+  ApiBadRequestResponse,
+  ApiCreatedResponse,
+  ApiNotFoundResponse,
+  ApiOkResponse,
+  ApiOperation,
+} from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler"
+import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
 import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
 import { ProfileContextInterceptor } from "src/http/interceptors/profile-context.interceptor"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { CompleteWorkoutSessionUseCase } from "../application/use-cases/complete-workout-session.use-case"
+import { GetWorkoutSessionUseCase } from "../application/use-cases/get-workout-session.use-case"
+import { GetWorkoutSessionsUseCase } from "../application/use-cases/get-workout-sessions.use-case"
 import { CompleteWorkoutSessionRequestDto } from "./dtos/complete-workout-session.dto"
 import { CompletedWorkoutSessionResponseDto } from "./dtos/completed-workout-session-http.dto"
+import {
+  GetWorkoutSessionRequestParamDto,
+  GetWorkoutSessionsRequestQueryDto,
+  GetWorkoutSessionsResponseDto,
+} from "./dtos/get-workout-sessions.dto"
 import { CompletedWorkoutSessionPresenter } from "./presenters/completed-workout-session.presenter"
 
 @Controller()
 export class WorkoutSessionController {
   constructor(
     private readonly completeWorkoutSessionUseCase: CompleteWorkoutSessionUseCase,
+    private readonly getWorkoutSessionsUseCase: GetWorkoutSessionsUseCase,
+    private readonly getWorkoutSessionUseCase: GetWorkoutSessionUseCase,
     private readonly requestContext: RequestContextService,
   ) {}
 
@@ -52,6 +68,37 @@ export class WorkoutSessionController {
         })),
       })),
     })
+    const unitSystem = this.requestContext.getUnitSystem()
+
+    return { unitSystem, workoutSession: CompletedWorkoutSessionPresenter.toHttp(workoutSession, unitSystem) }
+  }
+
+  @RequireTimezone()
+  @RequireUnitSystem()
+  @UseInterceptors(ProfileContextInterceptor)
+  @ApiOperation({ summary: "Lista as sessões de treino concluídas no período, da mais recente para a mais antiga" })
+  @ApiOkResponse({ type: GetWorkoutSessionsResponseDto })
+  @ApiBadRequestResponse({ description: "INVALID_WORKOUT_SESSIONS_RANGE" })
+  @Get("workouts/sessions/me")
+  async getMany(@Query() queryDto: GetWorkoutSessionsRequestQueryDto): Promise<GetWorkoutSessionsResponseDto> {
+    const workoutSessions = await this.getWorkoutSessionsUseCase.execute({ from: queryDto.from, to: queryDto.to })
+    const unitSystem = this.requestContext.getUnitSystem()
+
+    return {
+      unitSystem,
+      workoutSessions: workoutSessions.map(workoutSession =>
+        CompletedWorkoutSessionPresenter.toHttp(workoutSession, unitSystem),
+      ),
+    }
+  }
+
+  @RequireUnitSystem()
+  @UseInterceptors(ProfileContextInterceptor)
+  @ApiOkResponse({ type: CompletedWorkoutSessionResponseDto })
+  @ApiNotFoundResponse({ description: "WORKOUT_SESSION_NOT_FOUND" })
+  @Get("workouts/sessions/me/:workoutSessionId")
+  async getOne(@Param() paramDto: GetWorkoutSessionRequestParamDto): Promise<CompletedWorkoutSessionResponseDto> {
+    const workoutSession = await this.getWorkoutSessionUseCase.execute({ workoutSessionId: paramDto.workoutSessionId })
     const unitSystem = this.requestContext.getUnitSystem()
 
     return { unitSystem, workoutSession: CompletedWorkoutSessionPresenter.toHttp(workoutSession, unitSystem) }
