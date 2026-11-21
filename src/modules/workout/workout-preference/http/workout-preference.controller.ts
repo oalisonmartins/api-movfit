@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post } from "@nestjs/common"
+import { Body, Controller, Get, Patch, Post } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler"
 import { SkipOnboarding } from "src/http/decorators/skip-onboarding.decorator"
@@ -9,12 +9,19 @@ import {
   CreateWorkoutPreferenceResponseDto,
 } from "src/modules/workout/workout-preference/http/dtos/create-workout-preference.dto"
 import { GetWorkoutPreferenceResponseDto } from "src/modules/workout/workout-preference/http/dtos/get-workout-preference.dto"
+import { UpdateWorkoutPreferenceUseCase } from "../application/use-cases/update-workout-preference.use-case"
+import {
+  UpdateWorkoutPreferenceRequestDto,
+  UpdateWorkoutPreferenceResponseDto,
+} from "./dtos/update-workout-preference.dto"
+import { WorkoutPreferencePresenter } from "./presenters/workout-preference.presenter"
 
 @Controller()
 export class WorkoutPreferenceController {
   constructor(
     private readonly createWorkoutPreferenceUseCase: CreateWorkoutPreferenceUseCase,
     private readonly getWorkoutPreferenceUseCase: GetWorkoutPreferenceUseCase,
+    private readonly updateWorkoutPreferenceUseCase: UpdateWorkoutPreferenceUseCase,
   ) {}
 
   @SkipOnboarding()
@@ -30,5 +37,21 @@ export class WorkoutPreferenceController {
   @Get("workouts/preferences/me")
   getWorkoutPreference() {
     return this.getWorkoutPreferenceUseCase.execute()
+  }
+
+  @Throttle({ heavy: { ttl: 60000, limit: 10 } })
+  @ApiOkResponse({ type: UpdateWorkoutPreferenceResponseDto })
+  @Patch("workouts/preferences/me")
+  async updateWorkoutPreference(
+    @Body() updateWorkoutPreferenceDto: UpdateWorkoutPreferenceRequestDto,
+  ): Promise<UpdateWorkoutPreferenceResponseDto> {
+    const workoutPreference = await this.updateWorkoutPreferenceUseCase.execute({
+      experienceLevel: updateWorkoutPreferenceDto.experienceLevel,
+      sessionsDuration: updateWorkoutPreferenceDto.sessionsDuration,
+      availableWeekDays: updateWorkoutPreferenceDto.availableWeekDays,
+      emphasizedMuscles: updateWorkoutPreferenceDto.emphasizedMuscles,
+    })
+
+    return { workoutPreference: WorkoutPreferencePresenter.toHttp(workoutPreference) }
   }
 }

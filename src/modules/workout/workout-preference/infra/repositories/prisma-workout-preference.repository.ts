@@ -5,6 +5,7 @@ import { TransactionContextService } from "src/infra/database/services/transacti
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
 import { WorkoutPreference } from "../../domain/entities/workout-preference.entity"
 import { CreateWorkoutPreferenceRepositoryInput } from "../../domain/repositories/types/create-workout-preference.type"
+import { UpdateWorkoutPreferenceRepositoryInput } from "../../domain/repositories/types/update-workout-preference.type"
 import { WorkoutPreferenceMapper } from "../mappers/workout-preference.mapper"
 
 @Injectable()
@@ -30,6 +31,22 @@ export class PrismaWorkoutPreferenceRepository extends BaseRepository implements
     const raw = await this.db.workoutPreference.create({
       data: {
         userId,
+        experienceLevel: input.experienceLevel,
+        sessionsDuration: input.sessionsDuration,
+        availableDaysPerWeek: input.availableDaysPerWeek,
+        availableWeekDays: input.availableWeekDays,
+        availableTimePerDayInSeconds: input.availableTimePerDayInSeconds,
+        emphasizedMuscles: input.emphasizedMuscles,
+      },
+    })
+
+    return WorkoutPreferenceMapper.toDomain(raw)
+  }
+
+  async update({ userId, ...input }: UpdateWorkoutPreferenceRepositoryInput): Promise<WorkoutPreference> {
+    const raw = await this.db.workoutPreference.update({
+      where: { userId },
+      data: {
         experienceLevel: input.experienceLevel,
         sessionsDuration: input.sessionsDuration,
         availableDaysPerWeek: input.availableDaysPerWeek,
