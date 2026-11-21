@@ -17,7 +17,7 @@ export class SigninUseCase {
   async execute(input: SigninInput): Promise<AuthOutput> {
     const user = await this.userRepository.findOneByEmail(input.email)
 
-    if (!user) {
+    if (!user || user.passwordHash === null) {
       throw new InvalidEmailOrPasswordError()
     }
 

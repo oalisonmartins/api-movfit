@@ -26,6 +26,10 @@ export class ChangePasswordUseCase {
       throw new UserNotFoundError()
     }
 
+    if (user.passwordHash === null) {
+      throw new IncorrectCurrentPasswordError()
+    }
+
     const isValidPassword = await this.passwordHasher.compare(currentPassword, user.passwordHash)
 
     if (!isValidPassword) {

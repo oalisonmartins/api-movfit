@@ -73,6 +73,13 @@ describe("SigninUseCase", () => {
     expect(signinUseCase).toBeDefined()
   })
 
+  it("Deve lançar erro quando a conta não tem senha (criada por login social)", async () => {
+    jest.spyOn(userRepository, "findOneByEmail").mockResolvedValue({ ...mockedUser, passwordHash: null })
+
+    await expect(signinUseCase.execute(mockInput)).rejects.toThrow(new InvalidEmailOrPasswordError())
+    expect(passwordHasher.compare).not.toHaveBeenCalled()
+  })
+
   it("Deve lançar erro se usuário não for encontrado/credenciais inválidas", async () => {
     jest.spyOn(userRepository, "findOneByEmail").mockResolvedValue(null)
 

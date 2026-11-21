@@ -119,11 +119,16 @@ enum SessionsDuration {
   LONG
 }
 
+enum AuthProvider {
+  APPLE
+  GOOGLE
+}
+
 model User {
-  id           String @id @default(uuid())
+  id           String  @id @default(uuid())
   name         String
-  email        String @db.Citext
-  passwordHash String @map("password_hash")
+  email        String  @db.Citext
+  passwordHash String? @map("password_hash")
 
   hasCompletedOnboarding   Boolean   @default(false) @map("has_completed_onboarding")
   lastWeightReminderSentAt DateTime? @map("last_weight_reminder_sent_at") @db.Timestamptz()
@@ -158,8 +163,27 @@ model User {
 
   workoutSetTypes WorkoutSetType[]
 
+  authProviders UserAuthProvider[]
+
   @@unique([email])
   @@map("users")
+}
+
+model UserAuthProvider {
+  id String @id @default(uuid())
+
+  provider       AuthProvider
+  providerUserId String       @map("provider_user_id")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerUserId])
+  @@index([userId])
+  @@map("user_auth_providers")
 }
 
 model MacroTarget {
