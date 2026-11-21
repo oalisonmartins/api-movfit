@@ -3,6 +3,7 @@ import { PrismaNeon } from "@prisma/adapter-neon"
 import { type Prisma, PrismaClient } from "generated/prisma/client"
 import type { WorkoutSetTypeKey } from "generated/prisma/enums"
 import foods from "./foods-seed.json"
+import tacoFoods from "./taco-foods.json"
 
 const adapter = new PrismaNeon({ connectionString: process.env.DATABASE_URL })
 const prisma = new PrismaClient({ adapter })
@@ -24,6 +25,12 @@ const SYSTEM_WORKOUT_SET_TYPES: SystemWorkoutSetType[] = [
 const main = async () => {
   const { count } = await prisma.food.createMany({ data: foods as Prisma.FoodCreateManyInput[], skipDuplicates: true })
   console.log(`${count} alimentos importados.`)
+
+  const { count: tacoCount } = await prisma.food.createMany({
+    data: tacoFoods.map(food => ({ ...food, source: "TACO" as const })),
+    skipDuplicates: true,
+  })
+  console.log(`${tacoCount} alimentos da TACO importados.`)
 
   for (const setType of SYSTEM_WORKOUT_SET_TYPES) {
     await prisma.workoutSetType.upsert({

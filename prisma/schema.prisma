@@ -394,6 +394,7 @@ model Food {
 
   name          Json
   barcode       String?
+  externalId    String?    @map("external_id")
   brand         String?
   coverImageUrl String?    @map("cover_image_url")
   nutriScore    String?    @map("nutri_score")
@@ -415,6 +416,7 @@ model Food {
   nutritionEntries NutritionEntry[]
 
   @@unique([source, barcode])
+  @@unique([source, externalId])
   @@map("foods")
 }
 

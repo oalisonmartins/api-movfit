@@ -1,0 +1,6569 @@
+[
+  {
+    "externalId": "1",
+    "name": {
+      "pt": "Arroz, integral, cozido"
+    },
+    "caloriesPer100g": 124.0,
+    "proteinsPer100g": 2.6,
+    "carbohydratesPer100g": 25.8,
+    "fatsPer100g": 1.0,
+    "fibersPer100g": 2.7
+  },
+  {
+    "externalId": "2",
+    "name": {
+      "pt": "Arroz, integral, cru"
+    },
+    "caloriesPer100g": 360.0,
+    "proteinsPer100g": 7.3,
+    "carbohydratesPer100g": 77.5,
+    "fatsPer100g": 1.9,
+    "fibersPer100g": 4.8
+  },
+  {
+    "externalId": "3",
+    "name": {
+      "pt": "Arroz, tipo 1, cozido"
+    },
+    "caloriesPer100g": 128.0,
+    "proteinsPer100g": 2.5,
+    "carbohydratesPer100g": 28.1,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 1.6
+  },
+  {
+    "externalId": "4",
+    "name": {
+      "pt": "Arroz, tipo 1, cru"
+    },
+    "caloriesPer100g": 358.0,
+    "proteinsPer100g": 7.2,
+    "carbohydratesPer100g": 78.8,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 1.6
+  },
+  {
+    "externalId": "5",
+    "name": {
+      "pt": "Arroz, tipo 2, cozido"
+    },
+    "caloriesPer100g": 130.0,
+    "proteinsPer100g": 2.6,
+    "carbohydratesPer100g": 28.2,
+    "fatsPer100g": 0.4,
+    "fibersPer100g": 1.1
+  },
+  {
+    "externalId": "6",
+    "name": {
+      "pt": "Arroz, tipo 2, cru"
+    },
+    "caloriesPer100g": 358.0,
+    "proteinsPer100g": 7.2,
+    "carbohydratesPer100g": 78.9,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 1.7
+  },
+  {
+    "externalId": "7",
+    "name": {
+      "pt": "Aveia, flocos, crua"
+    },
+    "caloriesPer100g": 394.0,
+    "proteinsPer100g": 13.9,
+    "carbohydratesPer100g": 66.6,
+    "fatsPer100g": 8.5,
+    "fibersPer100g": 9.1
+  },
+  {
+    "externalId": "8",
+    "name": {
+      "pt": "Biscoito, doce, maisena"
+    },
+    "caloriesPer100g": 443.0,
+    "proteinsPer100g": 8.1,
+    "carbohydratesPer100g": 75.2,
+    "fatsPer100g": 12.0,
+    "fibersPer100g": 2.1
+  },
+  {
+    "externalId": "9",
+    "name": {
+      "pt": "Biscoito, doce, recheado com chocolate"
+    },
+    "caloriesPer100g": 472.0,
+    "proteinsPer100g": 6.4,
+    "carbohydratesPer100g": 70.5,
+    "fatsPer100g": 19.6,
+    "fibersPer100g": 3.0
+  },
+  {
+    "externalId": "10",
+    "name": {
+      "pt": "Biscoito, doce, recheado com morango"
+    },
+    "caloriesPer100g": 471.0,
+    "proteinsPer100g": 5.7,
+    "carbohydratesPer100g": 71.0,
+    "fatsPer100g": 19.6,
+    "fibersPer100g": 1.5
+  },
+  {
+    "externalId": "11",
+    "name": {
+      "pt": "Biscoito, doce, wafer, recheado de chocolate"
+    },
+    "caloriesPer100g": 502.0,
+    "proteinsPer100g": 5.6,
+    "carbohydratesPer100g": 67.5,
+    "fatsPer100g": 24.7,
+    "fibersPer100g": 1.8
+  },
+  {
+    "externalId": "12",
+    "name": {
+      "pt": "Biscoito, doce, wafer, recheado de morango"
+    },
+    "caloriesPer100g": 513.0,
+    "proteinsPer100g": 4.5,
+    "carbohydratesPer100g": 67.4,
+    "fatsPer100g": 26.4,
+    "fibersPer100g": 0.8
+  },
+  {
+    "externalId": "13",
+    "name": {
+      "pt": "Biscoito, salgado, cream cracker"
+    },
+    "caloriesPer100g": 432.0,
+    "proteinsPer100g": 10.1,
+    "carbohydratesPer100g": 68.7,
+    "fatsPer100g": 14.4,
+    "fibersPer100g": 2.5
+  },
+  {
+    "externalId": "14",
+    "name": {
+      "pt": "Bolo, mistura para"
+    },
+    "caloriesPer100g": 419.0,
+    "proteinsPer100g": 6.2,
+    "carbohydratesPer100g": 84.7,
+    "fatsPer100g": 6.1,
+    "fibersPer100g": 1.7
+  },
+  {
+    "externalId": "15",
+    "name": {
+      "pt": "Bolo, pronto, aipim"
+    },
+    "caloriesPer100g": 324.0,
+    "proteinsPer100g": 4.4,
+    "carbohydratesPer100g": 47.9,
+    "fatsPer100g": 12.7,
+    "fibersPer100g": 0.7
+  },
+  {
+    "externalId": "16",
+    "name": {
+      "pt": "Bolo, pronto, chocolate"
+    },
+    "caloriesPer100g": 410.0,
+    "proteinsPer100g": 6.2,
+    "carbohydratesPer100g": 54.7,
+    "fatsPer100g": 18.5,
+    "fibersPer100g": 1.4
+  },
+  {
+    "externalId": "17",
+    "name": {
+      "pt": "Bolo, pronto, coco"
+    },
+    "caloriesPer100g": 333.0,
+    "proteinsPer100g": 5.7,
+    "carbohydratesPer100g": 52.3,
+    "fatsPer100g": 11.3,
+    "fibersPer100g": 1.1
+  },
+  {
+    "externalId": "18",
+    "name": {
+      "pt": "Bolo, pronto, milho"
+    },
+    "caloriesPer100g": 311.0,
+    "proteinsPer100g": 4.8,
+    "carbohydratesPer100g": 45.1,
+    "fatsPer100g": 12.4,
+    "fibersPer100g": 0.7
+  },
+  {
+    "externalId": "19",
+    "name": {
+      "pt": "Canjica, branca, crua"
+    },
+    "caloriesPer100g": 358.0,
+    "proteinsPer100g": 7.2,
+    "carbohydratesPer100g": 78.1,
+    "fatsPer100g": 1.0,
+    "fibersPer100g": 5.5
+  },
+  {
+    "externalId": "20",
+    "name": {
+      "pt": "Canjica, com leite integral"
+    },
+    "caloriesPer100g": 112.0,
+    "proteinsPer100g": 2.4,
+    "carbohydratesPer100g": 23.6,
+    "fatsPer100g": 1.2,
+    "fibersPer100g": 1.2
+  },
+  {
+    "externalId": "21",
+    "name": {
+      "pt": "Cereais, milho, flocos, com sal"
+    },
+    "caloriesPer100g": 370.0,
+    "proteinsPer100g": 7.3,
+    "carbohydratesPer100g": 80.8,
+    "fatsPer100g": 1.6,
+    "fibersPer100g": 5.3
+  },
+  {
+    "externalId": "22",
+    "name": {
+      "pt": "Cereais, milho, flocos, sem sal"
+    },
+    "caloriesPer100g": 363.0,
+    "proteinsPer100g": 6.9,
+    "carbohydratesPer100g": 80.4,
+    "fatsPer100g": 1.2,
+    "fibersPer100g": 1.8
+  },
+  {
+    "externalId": "23",
+    "name": {
+      "pt": "Cereais, mingau, milho, infantil"
+    },
+    "caloriesPer100g": 394.0,
+    "proteinsPer100g": 6.4,
+    "carbohydratesPer100g": 87.3,
+    "fatsPer100g": 1.1,
+    "fibersPer100g": 3.2
+  },
+  {
+    "externalId": "24",
+    "name": {
+      "pt": "Cereais, mistura para vitamina, trigo, cevada e aveia"
+    },
+    "caloriesPer100g": 381.0,
+    "proteinsPer100g": 8.9,
+    "carbohydratesPer100g": 81.6,
+    "fatsPer100g": 2.1,
+    "fibersPer100g": 5.0
+  },
+  {
+    "externalId": "25",
+    "name": {
+      "pt": "Cereal matinal, milho"
+    },
+    "caloriesPer100g": 365.0,
+    "proteinsPer100g": 7.2,
+    "carbohydratesPer100g": 83.8,
+    "fatsPer100g": 1.0,
+    "fibersPer100g": 4.1
+  },
+  {
+    "externalId": "26",
+    "name": {
+      "pt": "Cereal matinal, milho, açúcar"
+    },
+    "caloriesPer100g": 377.0,
+    "proteinsPer100g": 4.7,
+    "carbohydratesPer100g": 88.8,
+    "fatsPer100g": 0.7,
+    "fibersPer100g": 2.1
+  },
+  {
+    "externalId": "27",
+    "name": {
+      "pt": "Creme de arroz, pó"
+    },
+    "caloriesPer100g": 386.0,
+    "proteinsPer100g": 7.0,
+    "carbohydratesPer100g": 83.9,
+    "fatsPer100g": 1.2,
+    "fibersPer100g": 1.1
+  },
+  {
+    "externalId": "28",
+    "name": {
+      "pt": "Creme de milho, pó"
+    },
+    "caloriesPer100g": 333.0,
+    "proteinsPer100g": 4.8,
+    "carbohydratesPer100g": 86.1,
+    "fatsPer100g": 1.6,
+    "fibersPer100g": 3.7
+  },
+  {
+    "externalId": "29",
+    "name": {
+      "pt": "Curau, milho verde"
+    },
+    "caloriesPer100g": 78.0,
+    "proteinsPer100g": 2.4,
+    "carbohydratesPer100g": 13.9,
+    "fatsPer100g": 1.6,
+    "fibersPer100g": 0.5
+  },
+  {
+    "externalId": "30",
+    "name": {
+      "pt": "Curau, milho verde, mistura para"
+    },
+    "caloriesPer100g": 402.0,
+    "proteinsPer100g": 2.2,
+    "carbohydratesPer100g": 79.8,
+    "fatsPer100g": 13.4,
+    "fibersPer100g": 2.5
+  },
+  {
+    "externalId": "31",
+    "name": {
+      "pt": "Farinha, de arroz, enriquecida"
+    },
+    "caloriesPer100g": 363.0,
+    "proteinsPer100g": 1.3,
+    "carbohydratesPer100g": 85.5,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 0.6
+  },
+  {
+    "externalId": "32",
+    "name": {
+      "pt": "Farinha, de centeio, integral"
+    },
+    "caloriesPer100g": 336.0,
+    "proteinsPer100g": 12.5,
+    "carbohydratesPer100g": 73.3,
+    "fatsPer100g": 1.8,
+    "fibersPer100g": 15.5
+  },
+  {
+    "externalId": "33",
+    "name": {
+      "pt": "Farinha, de milho, amarela"
+    },
+    "caloriesPer100g": 351.0,
+    "proteinsPer100g": 7.2,
+    "carbohydratesPer100g": 79.1,
+    "fatsPer100g": 1.5,
+    "fibersPer100g": 5.5
+  },
+  {
+    "externalId": "34",
+    "name": {
+      "pt": "Farinha, de rosca"
+    },
+    "caloriesPer100g": 371.0,
+    "proteinsPer100g": 11.4,
+    "carbohydratesPer100g": 75.8,
+    "fatsPer100g": 1.5,
+    "fibersPer100g": 4.8
+  },
+  {
+    "externalId": "35",
+    "name": {
+      "pt": "Farinha, de trigo"
+    },
+    "caloriesPer100g": 360.0,
+    "proteinsPer100g": 9.8,
+    "carbohydratesPer100g": 75.1,
+    "fatsPer100g": 1.4,
+    "fibersPer100g": 2.3
+  },
+  {
+    "externalId": "36",
+    "name": {
+      "pt": "Farinha, láctea, de cereais"
+    },
+    "caloriesPer100g": 415.0,
+    "proteinsPer100g": 11.9,
+    "carbohydratesPer100g": 77.8,
+    "fatsPer100g": 5.8,
+    "fibersPer100g": 1.9
+  },
+  {
+    "externalId": "37",
+    "name": {
+      "pt": "Lasanha, massa fresca, cozida"
+    },
+    "caloriesPer100g": 164.0,
+    "proteinsPer100g": 5.8,
+    "carbohydratesPer100g": 32.5,
+    "fatsPer100g": 1.2,
+    "fibersPer100g": 1.6
+  },
+  {
+    "externalId": "38",
+    "name": {
+      "pt": "Lasanha, massa fresca, crua"
+    },
+    "caloriesPer100g": 220.0,
+    "proteinsPer100g": 7.0,
+    "carbohydratesPer100g": 45.1,
+    "fatsPer100g": 1.3,
+    "fibersPer100g": 1.6
+  },
+  {
+    "externalId": "39",
+    "name": {
+      "pt": "Macarrão, instantâneo"
+    },
+    "caloriesPer100g": 436.0,
+    "proteinsPer100g": 8.8,
+    "carbohydratesPer100g": 62.4,
+    "fatsPer100g": 17.2,
+    "fibersPer100g": 5.6
+  },
+  {
+    "externalId": "40",
+    "name": {
+      "pt": "Macarrão, trigo, cru"
+    },
+    "caloriesPer100g": 371.0,
+    "proteinsPer100g": 10.0,
+    "carbohydratesPer100g": 77.9,
+    "fatsPer100g": 1.3,
+    "fibersPer100g": 2.9
+  },
+  {
+    "externalId": "41",
+    "name": {
+      "pt": "Macarrão, trigo, cru, com ovos"
+    },
+    "caloriesPer100g": 371.0,
+    "proteinsPer100g": 10.3,
+    "carbohydratesPer100g": 76.6,
+    "fatsPer100g": 2.0,
+    "fibersPer100g": 2.3
+  },
+  {
+    "externalId": "42",
+    "name": {
+      "pt": "Milho, amido, cru"
+    },
+    "caloriesPer100g": 361.0,
+    "proteinsPer100g": 0.6,
+    "carbohydratesPer100g": 87.1,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 0.7
+  },
+  {
+    "externalId": "43",
+    "name": {
+      "pt": "Milho, fubá, cru"
+    },
+    "caloriesPer100g": 353.0,
+    "proteinsPer100g": 7.2,
+    "carbohydratesPer100g": 78.9,
+    "fatsPer100g": 1.9,
+    "fibersPer100g": 4.7
+  },
+  {
+    "externalId": "44",
+    "name": {
+      "pt": "Milho, verde, cru"
+    },
+    "caloriesPer100g": 138.0,
+    "proteinsPer100g": 6.6,
+    "carbohydratesPer100g": 28.6,
+    "fatsPer100g": 0.6,
+    "fibersPer100g": 3.9
+  },
+  {
+    "externalId": "45",
+    "name": {
+      "pt": "Milho, verde, enlatado, drenado"
+    },
+    "caloriesPer100g": 98.0,
+    "proteinsPer100g": 3.2,
+    "carbohydratesPer100g": 17.1,
+    "fatsPer100g": 2.4,
+    "fibersPer100g": 4.6
+  },
+  {
+    "externalId": "46",
+    "name": {
+      "pt": "Mingau tradicional, pó"
+    },
+    "caloriesPer100g": 373.0,
+    "proteinsPer100g": 0.6,
+    "carbohydratesPer100g": 89.3,
+    "fatsPer100g": 0.4,
+    "fibersPer100g": 0.9
+  },
+  {
+    "externalId": "47",
+    "name": {
+      "pt": "Pamonha, barra para cozimento, pré-cozida"
+    },
+    "caloriesPer100g": 171.0,
+    "proteinsPer100g": 2.6,
+    "carbohydratesPer100g": 30.7,
+    "fatsPer100g": 4.8,
+    "fibersPer100g": 2.4
+  },
+  {
+    "externalId": "48",
+    "name": {
+      "pt": "Pão, aveia, forma"
+    },
+    "caloriesPer100g": 343.0,
+    "proteinsPer100g": 12.4,
+    "carbohydratesPer100g": 59.6,
+    "fatsPer100g": 5.7,
+    "fibersPer100g": 6.0
+  },
+  {
+    "externalId": "49",
+    "name": {
+      "pt": "Pão, de soja"
+    },
+    "caloriesPer100g": 309.0,
+    "proteinsPer100g": 11.3,
+    "carbohydratesPer100g": 56.5,
+    "fatsPer100g": 3.6,
+    "fibersPer100g": 5.7
+  },
+  {
+    "externalId": "50",
+    "name": {
+      "pt": "Pão, glúten, forma"
+    },
+    "caloriesPer100g": 253.0,
+    "proteinsPer100g": 12.0,
+    "carbohydratesPer100g": 44.1,
+    "fatsPer100g": 2.7,
+    "fibersPer100g": 2.5
+  },
+  {
+    "externalId": "51",
+    "name": {
+      "pt": "Pão, milho, forma"
+    },
+    "caloriesPer100g": 292.0,
+    "proteinsPer100g": 8.3,
+    "carbohydratesPer100g": 56.4,
+    "fatsPer100g": 3.1,
+    "fibersPer100g": 4.3
+  },
+  {
+    "externalId": "52",
+    "name": {
+      "pt": "Pão, trigo, forma, integral"
+    },
+    "caloriesPer100g": 253.0,
+    "proteinsPer100g": 9.4,
+    "carbohydratesPer100g": 49.9,
+    "fatsPer100g": 3.7,
+    "fibersPer100g": 6.9
+  },
+  {
+    "externalId": "53",
+    "name": {
+      "pt": "Pão, trigo, francês"
+    },
+    "caloriesPer100g": 300.0,
+    "proteinsPer100g": 8.0,
+    "carbohydratesPer100g": 58.6,
+    "fatsPer100g": 3.1,
+    "fibersPer100g": 2.3
+  },
+  {
+    "externalId": "54",
+    "name": {
+      "pt": "Pão, trigo, sovado"
+    },
+    "caloriesPer100g": 311.0,
+    "proteinsPer100g": 8.4,
+    "carbohydratesPer100g": 61.5,
+    "fatsPer100g": 2.8,
+    "fibersPer100g": 2.4
+  },
+  {
+    "externalId": "55",
+    "name": {
+      "pt": "Pastel, de carne, cru"
+    },
+    "caloriesPer100g": 289.0,
+    "proteinsPer100g": 10.7,
+    "carbohydratesPer100g": 42.0,
+    "fatsPer100g": 8.8,
+    "fibersPer100g": 1.0
+  },
+  {
+    "externalId": "56",
+    "name": {
+      "pt": "Pastel, de carne, frito"
+    },
+    "caloriesPer100g": 388.0,
+    "proteinsPer100g": 10.1,
+    "carbohydratesPer100g": 43.8,
+    "fatsPer100g": 20.1,
+    "fibersPer100g": 1.0
+  },
+  {
+    "externalId": "57",
+    "name": {
+      "pt": "Pastel, de queijo, cru"
+    },
+    "caloriesPer100g": 308.0,
+    "proteinsPer100g": 9.9,
+    "carbohydratesPer100g": 45.9,
+    "fatsPer100g": 9.6,
+    "fibersPer100g": 1.1
+  },
+  {
+    "externalId": "58",
+    "name": {
+      "pt": "Pastel, de queijo, frito"
+    },
+    "caloriesPer100g": 422.0,
+    "proteinsPer100g": 8.7,
+    "carbohydratesPer100g": 48.1,
+    "fatsPer100g": 22.7,
+    "fibersPer100g": 0.9
+  },
+  {
+    "externalId": "59",
+    "name": {
+      "pt": "Pastel, massa, crua"
+    },
+    "caloriesPer100g": 310.0,
+    "proteinsPer100g": 6.9,
+    "carbohydratesPer100g": 57.4,
+    "fatsPer100g": 5.5,
+    "fibersPer100g": 1.4
+  },
+  {
+    "externalId": "60",
+    "name": {
+      "pt": "Pastel, massa, frita"
+    },
+    "caloriesPer100g": 570.0,
+    "proteinsPer100g": 6.0,
+    "carbohydratesPer100g": 49.3,
+    "fatsPer100g": 40.9,
+    "fibersPer100g": 1.3
+  },
+  {
+    "externalId": "61",
+    "name": {
+      "pt": "Pipoca, com óleo de soja, sem sal"
+    },
+    "caloriesPer100g": 448.0,
+    "proteinsPer100g": 9.9,
+    "carbohydratesPer100g": 70.3,
+    "fatsPer100g": 15.9,
+    "fibersPer100g": 14.3
+  },
+  {
+    "externalId": "62",
+    "name": {
+      "pt": "Polenta, pré-cozida"
+    },
+    "caloriesPer100g": 103.0,
+    "proteinsPer100g": 2.3,
+    "carbohydratesPer100g": 23.3,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 2.4
+  },
+  {
+    "externalId": "63",
+    "name": {
+      "pt": "Torrada, pão francês"
+    },
+    "caloriesPer100g": 377.0,
+    "proteinsPer100g": 10.5,
+    "carbohydratesPer100g": 74.6,
+    "fatsPer100g": 3.3,
+    "fibersPer100g": 3.4
+  },
+  {
+    "externalId": "64",
+    "name": {
+      "pt": "Abóbora, cabotian, cozida"
+    },
+    "caloriesPer100g": 48.0,
+    "proteinsPer100g": 1.4,
+    "carbohydratesPer100g": 10.8,
+    "fatsPer100g": 0.7,
+    "fibersPer100g": 2.5
+  },
+  {
+    "externalId": "65",
+    "name": {
+      "pt": "Abóbora, cabotian, crua"
+    },
+    "caloriesPer100g": 39.0,
+    "proteinsPer100g": 1.7,
+    "carbohydratesPer100g": 8.4,
+    "fatsPer100g": 0.5,
+    "fibersPer100g": 2.2
+  },
+  {
+    "externalId": "66",
+    "name": {
+      "pt": "Abóbora, menina brasileira, crua"
+    },
+    "caloriesPer100g": 14.0,
+    "proteinsPer100g": 0.6,
+    "carbohydratesPer100g": 3.3,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 1.2
+  },
+  {
+    "externalId": "67",
+    "name": {
+      "pt": "Abóbora, moranga, crua"
+    },
+    "caloriesPer100g": 12.0,
+    "proteinsPer100g": 1.0,
+    "carbohydratesPer100g": 2.7,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.7
+  },
+  {
+    "externalId": "68",
+    "name": {
+      "pt": "Abóbora, moranga, refogada"
+    },
+    "caloriesPer100g": 29.0,
+    "proteinsPer100g": 0.4,
+    "carbohydratesPer100g": 6.0,
+    "fatsPer100g": 0.8,
+    "fibersPer100g": 1.5
+  },
+  {
+    "externalId": "69",
+    "name": {
+      "pt": "Abobora, pescoço, crua"
+    },
+    "caloriesPer100g": 24.0,
+    "proteinsPer100g": 0.7,
+    "carbohydratesPer100g": 6.1,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.3
+  },
+  {
+    "externalId": "70",
+    "name": {
+      "pt": "Abobrinha, italiana, cozida"
+    },
+    "caloriesPer100g": 15.0,
+    "proteinsPer100g": 1.1,
+    "carbohydratesPer100g": 3.0,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 1.6
+  },
+  {
+    "externalId": "71",
+    "name": {
+      "pt": "Abobrinha, italiana, crua"
+    },
+    "caloriesPer100g": 19.0,
+    "proteinsPer100g": 1.1,
+    "carbohydratesPer100g": 4.3,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.4
+  },
+  {
+    "externalId": "72",
+    "name": {
+      "pt": "Abobrinha, italiana, refogada"
+    },
+    "caloriesPer100g": 24.0,
+    "proteinsPer100g": 1.1,
+    "carbohydratesPer100g": 4.2,
+    "fatsPer100g": 0.8,
+    "fibersPer100g": 1.4
+  },
+  {
+    "externalId": "73",
+    "name": {
+      "pt": "Abobrinha, paulista, crua"
+    },
+    "caloriesPer100g": 31.0,
+    "proteinsPer100g": 0.6,
+    "carbohydratesPer100g": 7.9,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.6
+  },
+  {
+    "externalId": "74",
+    "name": {
+      "pt": "Acelga, crua"
+    },
+    "caloriesPer100g": 21.0,
+    "proteinsPer100g": 1.4,
+    "carbohydratesPer100g": 4.6,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.1
+  },
+  {
+    "externalId": "75",
+    "name": {
+      "pt": "Agrião, cru"
+    },
+    "caloriesPer100g": 17.0,
+    "proteinsPer100g": 2.7,
+    "carbohydratesPer100g": 2.3,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 2.1
+  },
+  {
+    "externalId": "76",
+    "name": {
+      "pt": "Aipo, cru"
+    },
+    "caloriesPer100g": 19.0,
+    "proteinsPer100g": 0.8,
+    "carbohydratesPer100g": 4.3,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.0
+  },
+  {
+    "externalId": "77",
+    "name": {
+      "pt": "Alface, americana, crua"
+    },
+    "caloriesPer100g": 9.0,
+    "proteinsPer100g": 0.6,
+    "carbohydratesPer100g": 1.7,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.0
+  },
+  {
+    "externalId": "78",
+    "name": {
+      "pt": "Alface, crespa, crua"
+    },
+    "caloriesPer100g": 11.0,
+    "proteinsPer100g": 1.3,
+    "carbohydratesPer100g": 1.7,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 1.8
+  },
+  {
+    "externalId": "79",
+    "name": {
+      "pt": "Alface, lisa, crua"
+    },
+    "caloriesPer100g": 14.0,
+    "proteinsPer100g": 1.7,
+    "carbohydratesPer100g": 2.4,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.3
+  },
+  {
+    "externalId": "80",
+    "name": {
+      "pt": "Alface, roxa, crua"
+    },
+    "caloriesPer100g": 13.0,
+    "proteinsPer100g": 0.9,
+    "carbohydratesPer100g": 2.5,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 2.0
+  },
+  {
+    "externalId": "81",
+    "name": {
+      "pt": "Alfavaca, crua"
+    },
+    "caloriesPer100g": 29.0,
+    "proteinsPer100g": 2.7,
+    "carbohydratesPer100g": 5.2,
+    "fatsPer100g": 0.5,
+    "fibersPer100g": 4.1
+  },
+  {
+    "externalId": "82",
+    "name": {
+      "pt": "Alho, cru"
+    },
+    "caloriesPer100g": 113.0,
+    "proteinsPer100g": 7.0,
+    "carbohydratesPer100g": 23.9,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 4.3
+  },
+  {
+    "externalId": "83",
+    "name": {
+      "pt": "Alho-poró, cru"
+    },
+    "caloriesPer100g": 32.0,
+    "proteinsPer100g": 1.4,
+    "carbohydratesPer100g": 6.9,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.5
+  },
+  {
+    "externalId": "84",
+    "name": {
+      "pt": "Almeirão, cru"
+    },
+    "caloriesPer100g": 18.0,
+    "proteinsPer100g": 1.8,
+    "carbohydratesPer100g": 3.3,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 2.6
+  },
+  {
+    "externalId": "85",
+    "name": {
+      "pt": "Almeirão, refogado"
+    },
+    "caloriesPer100g": 65.0,
+    "proteinsPer100g": 1.7,
+    "carbohydratesPer100g": 5.7,
+    "fatsPer100g": 4.8,
+    "fibersPer100g": 3.4
+  },
+  {
+    "externalId": "86",
+    "name": {
+      "pt": "Batata, baroa, cozida"
+    },
+    "caloriesPer100g": 80.0,
+    "proteinsPer100g": 0.9,
+    "carbohydratesPer100g": 18.9,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 1.8
+  },
+  {
+    "externalId": "87",
+    "name": {
+      "pt": "Batata, baroa, crua"
+    },
+    "caloriesPer100g": 101.0,
+    "proteinsPer100g": 1.0,
+    "carbohydratesPer100g": 24.0,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 2.1
+  },
+  {
+    "externalId": "88",
+    "name": {
+      "pt": "Batata, doce, cozida"
+    },
+    "caloriesPer100g": 77.0,
+    "proteinsPer100g": 0.6,
+    "carbohydratesPer100g": 18.4,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.2
+  },
+  {
+    "externalId": "89",
+    "name": {
+      "pt": "Batata, doce, crua"
+    },
+    "caloriesPer100g": 118.0,
+    "proteinsPer100g": 1.3,
+    "carbohydratesPer100g": 28.2,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.6
+  },
+  {
+    "externalId": "90",
+    "name": {
+      "pt": "Batata, frita, tipo chips, industrializada"
+    },
+    "caloriesPer100g": 543.0,
+    "proteinsPer100g": 5.6,
+    "carbohydratesPer100g": 51.2,
+    "fatsPer100g": 36.6,
+    "fibersPer100g": 2.5
+  },
+  {
+    "externalId": "91",
+    "name": {
+      "pt": "Batata, inglesa, cozida"
+    },
+    "caloriesPer100g": 52.0,
+    "proteinsPer100g": 1.2,
+    "carbohydratesPer100g": 11.9,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 1.3
+  },
+  {
+    "externalId": "92",
+    "name": {
+      "pt": "Batata, inglesa, crua"
+    },
+    "caloriesPer100g": 64.0,
+    "proteinsPer100g": 1.8,
+    "carbohydratesPer100g": 14.7,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 1.2
+  },
+  {
+    "externalId": "93",
+    "name": {
+      "pt": "Batata, inglesa, frita"
+    },
+    "caloriesPer100g": 267.0,
+    "proteinsPer100g": 5.0,
+    "carbohydratesPer100g": 35.6,
+    "fatsPer100g": 13.1,
+    "fibersPer100g": 8.1
+  },
+  {
+    "externalId": "94",
+    "name": {
+      "pt": "Batata, inglesa, sauté"
+    },
+    "caloriesPer100g": 68.0,
+    "proteinsPer100g": 1.3,
+    "carbohydratesPer100g": 14.1,
+    "fatsPer100g": 0.9,
+    "fibersPer100g": 1.4
+  },
+  {
+    "externalId": "95",
+    "name": {
+      "pt": "Berinjela, cozida"
+    },
+    "caloriesPer100g": 19.0,
+    "proteinsPer100g": 0.7,
+    "carbohydratesPer100g": 4.5,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.5
+  },
+  {
+    "externalId": "96",
+    "name": {
+      "pt": "Berinjela, crua"
+    },
+    "caloriesPer100g": 20.0,
+    "proteinsPer100g": 1.2,
+    "carbohydratesPer100g": 4.4,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.9
+  },
+  {
+    "externalId": "97",
+    "name": {
+      "pt": "Beterraba, cozida"
+    },
+    "caloriesPer100g": 32.0,
+    "proteinsPer100g": 1.3,
+    "carbohydratesPer100g": 7.2,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.9
+  },
+  {
+    "externalId": "98",
+    "name": {
+      "pt": "Beterraba, crua"
+    },
+    "caloriesPer100g": 49.0,
+    "proteinsPer100g": 1.9,
+    "carbohydratesPer100g": 11.1,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 3.4
+  },
+  {
+    "externalId": "99",
+    "name": {
+      "pt": "Biscoito, polvilho doce"
+    },
+    "caloriesPer100g": 438.0,
+    "proteinsPer100g": 1.3,
+    "carbohydratesPer100g": 80.5,
+    "fatsPer100g": 12.2,
+    "fibersPer100g": 1.2
+  },
+  {
+    "externalId": "100",
+    "name": {
+      "pt": "Brócolis, cozido"
+    },
+    "caloriesPer100g": 25.0,
+    "proteinsPer100g": 2.1,
+    "carbohydratesPer100g": 4.4,
+    "fatsPer100g": 0.5,
+    "fibersPer100g": 3.4
+  },
+  {
+    "externalId": "101",
+    "name": {
+      "pt": "Brócolis, cru"
+    },
+    "caloriesPer100g": 25.0,
+    "proteinsPer100g": 3.6,
+    "carbohydratesPer100g": 4.0,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 2.9
+  },
+  {
+    "externalId": "102",
+    "name": {
+      "pt": "Cará, cozido"
+    },
+    "caloriesPer100g": 78.0,
+    "proteinsPer100g": 1.5,
+    "carbohydratesPer100g": 18.9,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.6
+  },
+  {
+    "externalId": "103",
+    "name": {
+      "pt": "Cará, cru"
+    },
+    "caloriesPer100g": 96.0,
+    "proteinsPer100g": 2.3,
+    "carbohydratesPer100g": 23.0,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 7.3
+  },
+  {
+    "externalId": "104",
+    "name": {
+      "pt": "Caruru, cru"
+    },
+    "caloriesPer100g": 34.0,
+    "proteinsPer100g": 3.2,
+    "carbohydratesPer100g": 6.0,
+    "fatsPer100g": 0.6,
+    "fibersPer100g": 4.5
+  },
+  {
+    "externalId": "105",
+    "name": {
+      "pt": "Catalonha, crua"
+    },
+    "caloriesPer100g": 24.0,
+    "proteinsPer100g": 1.9,
+    "carbohydratesPer100g": 4.8,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 2.0
+  },
+  {
+    "externalId": "106",
+    "name": {
+      "pt": "Catalonha, refogada"
+    },
+    "caloriesPer100g": 63.0,
+    "proteinsPer100g": 2.0,
+    "carbohydratesPer100g": 4.8,
+    "fatsPer100g": 4.8,
+    "fibersPer100g": 3.7
+  },
+  {
+    "externalId": "107",
+    "name": {
+      "pt": "Cebola, crua"
+    },
+    "caloriesPer100g": 39.0,
+    "proteinsPer100g": 1.7,
+    "carbohydratesPer100g": 8.9,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.2
+  },
+  {
+    "externalId": "108",
+    "name": {
+      "pt": "Cebolinha, crua"
+    },
+    "caloriesPer100g": 20.0,
+    "proteinsPer100g": 1.9,
+    "carbohydratesPer100g": 3.4,
+    "fatsPer100g": 0.4,
+    "fibersPer100g": 3.6
+  },
+  {
+    "externalId": "109",
+    "name": {
+      "pt": "Cenoura, cozida"
+    },
+    "caloriesPer100g": 30.0,
+    "proteinsPer100g": 0.8,
+    "carbohydratesPer100g": 6.7,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 2.6
+  },
+  {
+    "externalId": "110",
+    "name": {
+      "pt": "Cenoura, crua"
+    },
+    "caloriesPer100g": 34.0,
+    "proteinsPer100g": 1.3,
+    "carbohydratesPer100g": 7.7,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 3.2
+  },
+  {
+    "externalId": "111",
+    "name": {
+      "pt": "Chicória, crua"
+    },
+    "caloriesPer100g": 14.0,
+    "proteinsPer100g": 1.1,
+    "carbohydratesPer100g": 2.9,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.2
+  },
+  {
+    "externalId": "112",
+    "name": {
+      "pt": "Chuchu, cozido"
+    },
+    "caloriesPer100g": 19.0,
+    "proteinsPer100g": 0.4,
+    "carbohydratesPer100g": 4.8,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 1.0
+  },
+  {
+    "externalId": "113",
+    "name": {
+      "pt": "Chuchu, cru"
+    },
+    "caloriesPer100g": 17.0,
+    "proteinsPer100g": 0.7,
+    "carbohydratesPer100g": 4.1,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.3
+  },
+  {
+    "externalId": "114",
+    "name": {
+      "pt": "Coentro, folhas desidratadas"
+    },
+    "caloriesPer100g": 309.0,
+    "proteinsPer100g": 20.9,
+    "carbohydratesPer100g": 48.0,
+    "fatsPer100g": 10.4,
+    "fibersPer100g": 37.3
+  },
+  {
+    "externalId": "115",
+    "name": {
+      "pt": "Couve, manteiga, crua"
+    },
+    "caloriesPer100g": 27.0,
+    "proteinsPer100g": 2.9,
+    "carbohydratesPer100g": 4.3,
+    "fatsPer100g": 0.5,
+    "fibersPer100g": 3.1
+  },
+  {
+    "externalId": "116",
+    "name": {
+      "pt": "Couve, manteiga, refogada"
+    },
+    "caloriesPer100g": 90.0,
+    "proteinsPer100g": 1.7,
+    "carbohydratesPer100g": 8.7,
+    "fatsPer100g": 6.6,
+    "fibersPer100g": 5.7
+  },
+  {
+    "externalId": "117",
+    "name": {
+      "pt": "Couve-flor, crua"
+    },
+    "caloriesPer100g": 23.0,
+    "proteinsPer100g": 1.9,
+    "carbohydratesPer100g": 4.5,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 2.4
+  },
+  {
+    "externalId": "118",
+    "name": {
+      "pt": "Couve-flor, cozida"
+    },
+    "caloriesPer100g": 19.0,
+    "proteinsPer100g": 1.2,
+    "carbohydratesPer100g": 3.9,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 2.1
+  },
+  {
+    "externalId": "119",
+    "name": {
+      "pt": "Espinafre, Nova Zelândia, cru"
+    },
+    "caloriesPer100g": 16.0,
+    "proteinsPer100g": 2.0,
+    "carbohydratesPer100g": 2.6,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 2.1
+  },
+  {
+    "externalId": "120",
+    "name": {
+      "pt": "Espinafre, Nova Zelândia, refogado"
+    },
+    "caloriesPer100g": 67.0,
+    "proteinsPer100g": 2.7,
+    "carbohydratesPer100g": 4.2,
+    "fatsPer100g": 5.4,
+    "fibersPer100g": 2.5
+  },
+  {
+    "externalId": "121",
+    "name": {
+      "pt": "Farinha, de mandioca, crua"
+    },
+    "caloriesPer100g": 361.0,
+    "proteinsPer100g": 1.6,
+    "carbohydratesPer100g": 87.9,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 6.4
+  },
+  {
+    "externalId": "122",
+    "name": {
+      "pt": "Farinha, de mandioca, torrada"
+    },
+    "caloriesPer100g": 365.0,
+    "proteinsPer100g": 1.2,
+    "carbohydratesPer100g": 89.2,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 6.5
+  },
+  {
+    "externalId": "123",
+    "name": {
+      "pt": "Farinha, de puba"
+    },
+    "caloriesPer100g": 360.0,
+    "proteinsPer100g": 1.6,
+    "carbohydratesPer100g": 87.3,
+    "fatsPer100g": 0.5,
+    "fibersPer100g": 4.2
+  },
+  {
+    "externalId": "124",
+    "name": {
+      "pt": "Fécula, de mandioca"
+    },
+    "caloriesPer100g": 331.0,
+    "proteinsPer100g": 0.5,
+    "carbohydratesPer100g": 81.1,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 0.6
+  },
+  {
+    "externalId": "125",
+    "name": {
+      "pt": "Feijão, broto, cru"
+    },
+    "caloriesPer100g": 39.0,
+    "proteinsPer100g": 4.2,
+    "carbohydratesPer100g": 7.8,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.0
+  },
+  {
+    "externalId": "126",
+    "name": {
+      "pt": "Inhame, cru"
+    },
+    "caloriesPer100g": 97.0,
+    "proteinsPer100g": 2.1,
+    "carbohydratesPer100g": 23.2,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 1.7
+  },
+  {
+    "externalId": "127",
+    "name": {
+      "pt": "Jiló, cru"
+    },
+    "caloriesPer100g": 27.0,
+    "proteinsPer100g": 1.4,
+    "carbohydratesPer100g": 6.2,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 4.8
+  },
+  {
+    "externalId": "128",
+    "name": {
+      "pt": "Jurubeba, crua"
+    },
+    "caloriesPer100g": 126.0,
+    "proteinsPer100g": 4.4,
+    "carbohydratesPer100g": 23.1,
+    "fatsPer100g": 3.9,
+    "fibersPer100g": 23.9
+  },
+  {
+    "externalId": "129",
+    "name": {
+      "pt": "Mandioca, cozida"
+    },
+    "caloriesPer100g": 125.0,
+    "proteinsPer100g": 0.6,
+    "carbohydratesPer100g": 30.1,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 1.6
+  },
+  {
+    "externalId": "130",
+    "name": {
+      "pt": "Mandioca, crua"
+    },
+    "caloriesPer100g": 151.0,
+    "proteinsPer100g": 1.1,
+    "carbohydratesPer100g": 36.2,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 1.9
+  },
+  {
+    "externalId": "131",
+    "name": {
+      "pt": "Mandioca, farofa, temperada"
+    },
+    "caloriesPer100g": 406.0,
+    "proteinsPer100g": 2.1,
+    "carbohydratesPer100g": 80.3,
+    "fatsPer100g": 9.1,
+    "fibersPer100g": 7.8
+  },
+  {
+    "externalId": "132",
+    "name": {
+      "pt": "Mandioca, frita"
+    },
+    "caloriesPer100g": 300.0,
+    "proteinsPer100g": 1.4,
+    "carbohydratesPer100g": 50.3,
+    "fatsPer100g": 11.2,
+    "fibersPer100g": 1.9
+  },
+  {
+    "externalId": "133",
+    "name": {
+      "pt": "Manjericão, cru"
+    },
+    "caloriesPer100g": 21.0,
+    "proteinsPer100g": 2.0,
+    "carbohydratesPer100g": 3.6,
+    "fatsPer100g": 0.4,
+    "fibersPer100g": 3.3
+  },
+  {
+    "externalId": "134",
+    "name": {
+      "pt": "Maxixe, cru"
+    },
+    "caloriesPer100g": 14.0,
+    "proteinsPer100g": 1.4,
+    "carbohydratesPer100g": 2.7,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.2
+  },
+  {
+    "externalId": "135",
+    "name": {
+      "pt": "Mostarda, folha, crua"
+    },
+    "caloriesPer100g": 18.0,
+    "proteinsPer100g": 2.1,
+    "carbohydratesPer100g": 3.2,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 1.9
+  },
+  {
+    "externalId": "136",
+    "name": {
+      "pt": "Nhoque, batata, cozido"
+    },
+    "caloriesPer100g": 181.0,
+    "proteinsPer100g": 5.9,
+    "carbohydratesPer100g": 36.8,
+    "fatsPer100g": 1.9,
+    "fibersPer100g": 1.8
+  },
+  {
+    "externalId": "137",
+    "name": {
+      "pt": "Nabo, cru"
+    },
+    "caloriesPer100g": 18.0,
+    "proteinsPer100g": 1.2,
+    "carbohydratesPer100g": 4.1,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.6
+  },
+  {
+    "externalId": "138",
+    "name": {
+      "pt": "Palmito, juçara, em conserva"
+    },
+    "caloriesPer100g": 23.0,
+    "proteinsPer100g": 1.8,
+    "carbohydratesPer100g": 4.3,
+    "fatsPer100g": 0.4,
+    "fibersPer100g": 3.2
+  },
+  {
+    "externalId": "139",
+    "name": {
+      "pt": "Palmito, pupunha, em conserva"
+    },
+    "caloriesPer100g": 29.0,
+    "proteinsPer100g": 2.5,
+    "carbohydratesPer100g": 5.5,
+    "fatsPer100g": 0.5,
+    "fibersPer100g": 2.6
+  },
+  {
+    "externalId": "140",
+    "name": {
+      "pt": "Pão, de queijo, assado"
+    },
+    "caloriesPer100g": 363.0,
+    "proteinsPer100g": 5.1,
+    "carbohydratesPer100g": 34.2,
+    "fatsPer100g": 24.6,
+    "fibersPer100g": 0.6
+  },
+  {
+    "externalId": "141",
+    "name": {
+      "pt": "Pão, de queijo, cru"
+    },
+    "caloriesPer100g": 295.0,
+    "proteinsPer100g": 3.6,
+    "carbohydratesPer100g": 38.5,
+    "fatsPer100g": 14.0,
+    "fibersPer100g": 1.0
+  },
+  {
+    "externalId": "142",
+    "name": {
+      "pt": "Pepino, cru"
+    },
+    "caloriesPer100g": 10.0,
+    "proteinsPer100g": 0.9,
+    "carbohydratesPer100g": 2.0,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 1.1
+  },
+  {
+    "externalId": "143",
+    "name": {
+      "pt": "Pimentão, amarelo, cru"
+    },
+    "caloriesPer100g": 28.0,
+    "proteinsPer100g": 1.2,
+    "carbohydratesPer100g": 6.0,
+    "fatsPer100g": 0.4,
+    "fibersPer100g": 1.9
+  },
+  {
+    "externalId": "144",
+    "name": {
+      "pt": "Pimentão, verde, cru"
+    },
+    "caloriesPer100g": 21.0,
+    "proteinsPer100g": 1.1,
+    "carbohydratesPer100g": 4.9,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 2.6
+  },
+  {
+    "externalId": "145",
+    "name": {
+      "pt": "Pimentão, vermelho, cru"
+    },
+    "caloriesPer100g": 23.0,
+    "proteinsPer100g": 1.0,
+    "carbohydratesPer100g": 5.5,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.6
+  },
+  {
+    "externalId": "146",
+    "name": {
+      "pt": "Polvilho, doce"
+    },
+    "caloriesPer100g": 351.0,
+    "proteinsPer100g": 0.4,
+    "carbohydratesPer100g": 86.8,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 0.2
+  },
+  {
+    "externalId": "147",
+    "name": {
+      "pt": "Quiabo, cru"
+    },
+    "caloriesPer100g": 30.0,
+    "proteinsPer100g": 1.9,
+    "carbohydratesPer100g": 6.4,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 4.6
+  },
+  {
+    "externalId": "148",
+    "name": {
+      "pt": "Rabanete, cru"
+    },
+    "caloriesPer100g": 14.0,
+    "proteinsPer100g": 1.4,
+    "carbohydratesPer100g": 2.7,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.2
+  },
+  {
+    "externalId": "149",
+    "name": {
+      "pt": "Repolho, branco, cru"
+    },
+    "caloriesPer100g": 17.0,
+    "proteinsPer100g": 0.9,
+    "carbohydratesPer100g": 3.9,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.9
+  },
+  {
+    "externalId": "150",
+    "name": {
+      "pt": "Repolho, roxo, cru"
+    },
+    "caloriesPer100g": 31.0,
+    "proteinsPer100g": 1.9,
+    "carbohydratesPer100g": 7.2,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.0
+  },
+  {
+    "externalId": "151",
+    "name": {
+      "pt": "Repolho, roxo, refogado"
+    },
+    "caloriesPer100g": 42.0,
+    "proteinsPer100g": 1.8,
+    "carbohydratesPer100g": 7.6,
+    "fatsPer100g": 1.2,
+    "fibersPer100g": 1.8
+  },
+  {
+    "externalId": "152",
+    "name": {
+      "pt": "Rúcula, crua"
+    },
+    "caloriesPer100g": 13.0,
+    "proteinsPer100g": 1.8,
+    "carbohydratesPer100g": 2.2,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.7
+  },
+  {
+    "externalId": "153",
+    "name": {
+      "pt": "Salsa, crua"
+    },
+    "caloriesPer100g": 33.0,
+    "proteinsPer100g": 3.3,
+    "carbohydratesPer100g": 5.7,
+    "fatsPer100g": 0.6,
+    "fibersPer100g": 1.9
+  },
+  {
+    "externalId": "154",
+    "name": {
+      "pt": "Seleta de legumes, enlatada"
+    },
+    "caloriesPer100g": 57.0,
+    "proteinsPer100g": 3.4,
+    "carbohydratesPer100g": 12.7,
+    "fatsPer100g": 0.4,
+    "fibersPer100g": 3.1
+  },
+  {
+    "externalId": "155",
+    "name": {
+      "pt": "Serralha, crua"
+    },
+    "caloriesPer100g": 30.0,
+    "proteinsPer100g": 2.7,
+    "carbohydratesPer100g": 4.9,
+    "fatsPer100g": 0.7,
+    "fibersPer100g": 3.5
+  },
+  {
+    "externalId": "156",
+    "name": {
+      "pt": "Taioba, crua"
+    },
+    "caloriesPer100g": 34.0,
+    "proteinsPer100g": 2.9,
+    "carbohydratesPer100g": 5.4,
+    "fatsPer100g": 0.9,
+    "fibersPer100g": 4.5
+  },
+  {
+    "externalId": "157",
+    "name": {
+      "pt": "Tomate, com semente, cru"
+    },
+    "caloriesPer100g": 15.0,
+    "proteinsPer100g": 1.1,
+    "carbohydratesPer100g": 3.1,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 1.2
+  },
+  {
+    "externalId": "158",
+    "name": {
+      "pt": "Tomate, extrato"
+    },
+    "caloriesPer100g": 61.0,
+    "proteinsPer100g": 2.4,
+    "carbohydratesPer100g": 15.0,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 2.8
+  },
+  {
+    "externalId": "159",
+    "name": {
+      "pt": "Tomate, molho industrializado"
+    },
+    "caloriesPer100g": 38.0,
+    "proteinsPer100g": 1.4,
+    "carbohydratesPer100g": 7.7,
+    "fatsPer100g": 0.9,
+    "fibersPer100g": 3.1
+  },
+  {
+    "externalId": "160",
+    "name": {
+      "pt": "Tomate, purê"
+    },
+    "caloriesPer100g": 28.0,
+    "proteinsPer100g": 1.4,
+    "carbohydratesPer100g": 6.9,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 1.0
+  },
+  {
+    "externalId": "161",
+    "name": {
+      "pt": "Tomate, salada"
+    },
+    "caloriesPer100g": 21.0,
+    "proteinsPer100g": 0.8,
+    "carbohydratesPer100g": 5.1,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 2.3
+  },
+  {
+    "externalId": "162",
+    "name": {
+      "pt": "Vagem, crua"
+    },
+    "caloriesPer100g": 25.0,
+    "proteinsPer100g": 1.8,
+    "carbohydratesPer100g": 5.3,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 2.4
+  },
+  {
+    "externalId": "163",
+    "name": {
+      "pt": "Abacate, cru"
+    },
+    "caloriesPer100g": 96.0,
+    "proteinsPer100g": 1.2,
+    "carbohydratesPer100g": 6.0,
+    "fatsPer100g": 8.4,
+    "fibersPer100g": 6.3
+  },
+  {
+    "externalId": "164",
+    "name": {
+      "pt": "Abacaxi, cru"
+    },
+    "caloriesPer100g": 48.0,
+    "proteinsPer100g": 0.9,
+    "carbohydratesPer100g": 12.3,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.0
+  },
+  {
+    "externalId": "165",
+    "name": {
+      "pt": "Abacaxi, polpa, congelada"
+    },
+    "caloriesPer100g": 31.0,
+    "proteinsPer100g": 0.5,
+    "carbohydratesPer100g": 7.8,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 0.3
+  },
+  {
+    "externalId": "166",
+    "name": {
+      "pt": "Abiu, cru"
+    },
+    "caloriesPer100g": 62.0,
+    "proteinsPer100g": 0.8,
+    "carbohydratesPer100g": 14.9,
+    "fatsPer100g": 0.7,
+    "fibersPer100g": 1.7
+  },
+  {
+    "externalId": "167",
+    "name": {
+      "pt": "Açaí, polpa, com xarope de guaraná e glucose"
+    },
+    "caloriesPer100g": 110.0,
+    "proteinsPer100g": 0.7,
+    "carbohydratesPer100g": 21.5,
+    "fatsPer100g": 3.7,
+    "fibersPer100g": 1.7
+  },
+  {
+    "externalId": "168",
+    "name": {
+      "pt": "Açaí, polpa, congelada"
+    },
+    "caloriesPer100g": 58.0,
+    "proteinsPer100g": 0.8,
+    "carbohydratesPer100g": 6.2,
+    "fatsPer100g": 3.9,
+    "fibersPer100g": 2.6
+  },
+  {
+    "externalId": "169",
+    "name": {
+      "pt": "Acerola, crua"
+    },
+    "caloriesPer100g": 33.0,
+    "proteinsPer100g": 0.9,
+    "carbohydratesPer100g": 8.0,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 1.5
+  },
+  {
+    "externalId": "170",
+    "name": {
+      "pt": "Acerola, polpa, congelada"
+    },
+    "caloriesPer100g": 22.0,
+    "proteinsPer100g": 0.6,
+    "carbohydratesPer100g": 5.5,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 0.7
+  },
+  {
+    "externalId": "171",
+    "name": {
+      "pt": "Ameixa, calda, enlatada"
+    },
+    "caloriesPer100g": 183.0,
+    "proteinsPer100g": 0.4,
+    "carbohydratesPer100g": 46.9,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 0.5
+  },
+  {
+    "externalId": "172",
+    "name": {
+      "pt": "Ameixa, crua"
+    },
+    "caloriesPer100g": 53.0,
+    "proteinsPer100g": 0.8,
+    "carbohydratesPer100g": 13.9,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 2.4
+  },
+  {
+    "externalId": "173",
+    "name": {
+      "pt": "Ameixa, em calda, enlatada, drenada"
+    },
+    "caloriesPer100g": 177.0,
+    "proteinsPer100g": 1.0,
+    "carbohydratesPer100g": 47.7,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 4.5
+  },
+  {
+    "externalId": "174",
+    "name": {
+      "pt": "Atemóia, crua"
+    },
+    "caloriesPer100g": 97.0,
+    "proteinsPer100g": 1.0,
+    "carbohydratesPer100g": 25.3,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 2.1
+  },
+  {
+    "externalId": "175",
+    "name": {
+      "pt": "Banana, da terra, crua"
+    },
+    "caloriesPer100g": 128.0,
+    "proteinsPer100g": 1.4,
+    "carbohydratesPer100g": 33.7,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 1.5
+  },
+  {
+    "externalId": "176",
+    "name": {
+      "pt": "Banana, doce em barra"
+    },
+    "caloriesPer100g": 280.0,
+    "proteinsPer100g": 2.2,
+    "carbohydratesPer100g": 75.7,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 3.8
+  },
+  {
+    "externalId": "177",
+    "name": {
+      "pt": "Banana, figo, crua"
+    },
+    "caloriesPer100g": 105.0,
+    "proteinsPer100g": 1.1,
+    "carbohydratesPer100g": 27.8,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.8
+  },
+  {
+    "externalId": "178",
+    "name": {
+      "pt": "Banana, maçã, crua"
+    },
+    "caloriesPer100g": 87.0,
+    "proteinsPer100g": 1.8,
+    "carbohydratesPer100g": 22.3,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.6
+  },
+  {
+    "externalId": "179",
+    "name": {
+      "pt": "Banana, nanica, crua"
+    },
+    "caloriesPer100g": 92.0,
+    "proteinsPer100g": 1.4,
+    "carbohydratesPer100g": 23.8,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.9
+  },
+  {
+    "externalId": "180",
+    "name": {
+      "pt": "Banana, ouro, crua"
+    },
+    "caloriesPer100g": 112.0,
+    "proteinsPer100g": 1.5,
+    "carbohydratesPer100g": 29.3,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 2.0
+  },
+  {
+    "externalId": "181",
+    "name": {
+      "pt": "Banana, pacova, crua"
+    },
+    "caloriesPer100g": 78.0,
+    "proteinsPer100g": 1.2,
+    "carbohydratesPer100g": 20.3,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.0
+  },
+  {
+    "externalId": "182",
+    "name": {
+      "pt": "Banana, prata, crua"
+    },
+    "caloriesPer100g": 98.0,
+    "proteinsPer100g": 1.3,
+    "carbohydratesPer100g": 26.0,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.0
+  },
+  {
+    "externalId": "183",
+    "name": {
+      "pt": "Cacau, cru"
+    },
+    "caloriesPer100g": 74.0,
+    "proteinsPer100g": 1.0,
+    "carbohydratesPer100g": 19.4,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.2
+  },
+  {
+    "externalId": "184",
+    "name": {
+      "pt": "Cajá-Manga, cru"
+    },
+    "caloriesPer100g": 46.0,
+    "proteinsPer100g": 1.3,
+    "carbohydratesPer100g": 11.4,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 2.6
+  },
+  {
+    "externalId": "185",
+    "name": {
+      "pt": "Cajá, polpa, congelada"
+    },
+    "caloriesPer100g": 26.0,
+    "proteinsPer100g": 0.6,
+    "carbohydratesPer100g": 6.4,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 1.4
+  },
+  {
+    "externalId": "186",
+    "name": {
+      "pt": "Caju, cru"
+    },
+    "caloriesPer100g": 43.0,
+    "proteinsPer100g": 1.0,
+    "carbohydratesPer100g": 10.3,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 1.7
+  },
+  {
+    "externalId": "187",
+    "name": {
+      "pt": "Caju, polpa, congelada"
+    },
+    "caloriesPer100g": 37.0,
+    "proteinsPer100g": 0.5,
+    "carbohydratesPer100g": 9.4,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 0.8
+  },
+  {
+    "externalId": "188",
+    "name": {
+      "pt": "Caju, suco concentrado, envasado"
+    },
+    "caloriesPer100g": 45.0,
+    "proteinsPer100g": 0.4,
+    "carbohydratesPer100g": 10.7,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 0.6
+  },
+  {
+    "externalId": "189",
+    "name": {
+      "pt": "Caqui, chocolate, cru"
+    },
+    "caloriesPer100g": 71.0,
+    "proteinsPer100g": 0.4,
+    "carbohydratesPer100g": 19.3,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 6.5
+  },
+  {
+    "externalId": "190",
+    "name": {
+      "pt": "Carambola, crua"
+    },
+    "caloriesPer100g": 46.0,
+    "proteinsPer100g": 0.9,
+    "carbohydratesPer100g": 11.5,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 2.0
+  },
+  {
+    "externalId": "191",
+    "name": {
+      "pt": "Ciriguela, crua"
+    },
+    "caloriesPer100g": 76.0,
+    "proteinsPer100g": 1.4,
+    "carbohydratesPer100g": 18.9,
+    "fatsPer100g": 0.4,
+    "fibersPer100g": 3.9
+  },
+  {
+    "externalId": "192",
+    "name": {
+      "pt": "Cupuaçu, cru"
+    },
+    "caloriesPer100g": 49.0,
+    "proteinsPer100g": 1.2,
+    "carbohydratesPer100g": 10.4,
+    "fatsPer100g": 1.0,
+    "fibersPer100g": 3.1
+  },
+  {
+    "externalId": "193",
+    "name": {
+      "pt": "Cupuaçu, polpa, congelada"
+    },
+    "caloriesPer100g": 49.0,
+    "proteinsPer100g": 0.8,
+    "carbohydratesPer100g": 11.4,
+    "fatsPer100g": 0.6,
+    "fibersPer100g": 1.6
+  },
+  {
+    "externalId": "194",
+    "name": {
+      "pt": "Figo, cru"
+    },
+    "caloriesPer100g": 41.0,
+    "proteinsPer100g": 1.0,
+    "carbohydratesPer100g": 10.2,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 1.8
+  },
+  {
+    "externalId": "195",
+    "name": {
+      "pt": "Figo, enlatado, em calda"
+    },
+    "caloriesPer100g": 184.0,
+    "proteinsPer100g": 0.6,
+    "carbohydratesPer100g": 50.3,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 2.0
+  },
+  {
+    "externalId": "196",
+    "name": {
+      "pt": "Fruta-pão, crua"
+    },
+    "caloriesPer100g": 67.0,
+    "proteinsPer100g": 1.1,
+    "carbohydratesPer100g": 17.2,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 5.5
+  },
+  {
+    "externalId": "197",
+    "name": {
+      "pt": "Goiaba, branca, com casca, crua"
+    },
+    "caloriesPer100g": 52.0,
+    "proteinsPer100g": 0.9,
+    "carbohydratesPer100g": 12.4,
+    "fatsPer100g": 0.5,
+    "fibersPer100g": 6.3
+  },
+  {
+    "externalId": "198",
+    "name": {
+      "pt": "Goiaba, doce em pasta"
+    },
+    "caloriesPer100g": 269.0,
+    "proteinsPer100g": 0.6,
+    "carbohydratesPer100g": 74.1,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 3.7
+  },
+  {
+    "externalId": "199",
+    "name": {
+      "pt": "Goiaba, doce, cascão"
+    },
+    "caloriesPer100g": 286.0,
+    "proteinsPer100g": 0.4,
+    "carbohydratesPer100g": 78.7,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 4.4
+  },
+  {
+    "externalId": "200",
+    "name": {
+      "pt": "Goiaba, vermelha, com casca, crua"
+    },
+    "caloriesPer100g": 54.0,
+    "proteinsPer100g": 1.1,
+    "carbohydratesPer100g": 13.0,
+    "fatsPer100g": 0.4,
+    "fibersPer100g": 6.2
+  },
+  {
+    "externalId": "201",
+    "name": {
+      "pt": "Graviola, crua"
+    },
+    "caloriesPer100g": 62.0,
+    "proteinsPer100g": 0.8,
+    "carbohydratesPer100g": 15.8,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 1.9
+  },
+  {
+    "externalId": "202",
+    "name": {
+      "pt": "Graviola, polpa, congelada"
+    },
+    "caloriesPer100g": 38.0,
+    "proteinsPer100g": 0.6,
+    "carbohydratesPer100g": 9.8,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.2
+  },
+  {
+    "externalId": "203",
+    "name": {
+      "pt": "Jabuticaba, crua"
+    },
+    "caloriesPer100g": 58.0,
+    "proteinsPer100g": 0.6,
+    "carbohydratesPer100g": 15.3,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.3
+  },
+  {
+    "externalId": "204",
+    "name": {
+      "pt": "Jaca, crua"
+    },
+    "caloriesPer100g": 88.0,
+    "proteinsPer100g": 1.4,
+    "carbohydratesPer100g": 22.5,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 2.4
+  },
+  {
+    "externalId": "205",
+    "name": {
+      "pt": "Jambo, cru"
+    },
+    "caloriesPer100g": 27.0,
+    "proteinsPer100g": 0.9,
+    "carbohydratesPer100g": 6.5,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 5.1
+  },
+  {
+    "externalId": "206",
+    "name": {
+      "pt": "Jamelão, cru"
+    },
+    "caloriesPer100g": 41.0,
+    "proteinsPer100g": 0.5,
+    "carbohydratesPer100g": 10.6,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.8
+  },
+  {
+    "externalId": "207",
+    "name": {
+      "pt": "Kiwi, cru"
+    },
+    "caloriesPer100g": 51.0,
+    "proteinsPer100g": 1.3,
+    "carbohydratesPer100g": 11.5,
+    "fatsPer100g": 0.6,
+    "fibersPer100g": 2.7
+  },
+  {
+    "externalId": "208",
+    "name": {
+      "pt": "Laranja, baía, crua"
+    },
+    "caloriesPer100g": 45.0,
+    "proteinsPer100g": 1.0,
+    "carbohydratesPer100g": 11.5,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.1
+  },
+  {
+    "externalId": "209",
+    "name": {
+      "pt": "Laranja, baía, suco"
+    },
+    "caloriesPer100g": 37.0,
+    "proteinsPer100g": 0.7,
+    "carbohydratesPer100g": 8.7,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 0.0
+  },
+  {
+    "externalId": "210",
+    "name": {
+      "pt": "Laranja, da terra, crua"
+    },
+    "caloriesPer100g": 51.0,
+    "proteinsPer100g": 1.1,
+    "carbohydratesPer100g": 12.9,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 4.0
+  },
+  {
+    "externalId": "211",
+    "name": {
+      "pt": "Laranja, da terra, suco"
+    },
+    "caloriesPer100g": 41.0,
+    "proteinsPer100g": 0.7,
+    "carbohydratesPer100g": 9.6,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.0
+  },
+  {
+    "externalId": "212",
+    "name": {
+      "pt": "Laranja, lima, crua"
+    },
+    "caloriesPer100g": 46.0,
+    "proteinsPer100g": 1.1,
+    "carbohydratesPer100g": 11.5,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.8
+  },
+  {
+    "externalId": "213",
+    "name": {
+      "pt": "Laranja, lima, suco"
+    },
+    "caloriesPer100g": 39.0,
+    "proteinsPer100g": 0.7,
+    "carbohydratesPer100g": 9.2,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 0.4
+  },
+  {
+    "externalId": "214",
+    "name": {
+      "pt": "Laranja, pêra, crua"
+    },
+    "caloriesPer100g": 37.0,
+    "proteinsPer100g": 1.0,
+    "carbohydratesPer100g": 8.9,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 0.8
+  },
+  {
+    "externalId": "215",
+    "name": {
+      "pt": "Laranja, pêra, suco"
+    },
+    "caloriesPer100g": 33.0,
+    "proteinsPer100g": 0.7,
+    "carbohydratesPer100g": 7.6,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 0.0
+  },
+  {
+    "externalId": "216",
+    "name": {
+      "pt": "Laranja, valência, crua"
+    },
+    "caloriesPer100g": 46.0,
+    "proteinsPer100g": 0.8,
+    "carbohydratesPer100g": 11.7,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 1.7
+  },
+  {
+    "externalId": "217",
+    "name": {
+      "pt": "Laranja, valência, suco"
+    },
+    "caloriesPer100g": 36.0,
+    "proteinsPer100g": 0.5,
+    "carbohydratesPer100g": 8.6,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 0.4
+  },
+  {
+    "externalId": "218",
+    "name": {
+      "pt": "Limão, cravo, suco"
+    },
+    "caloriesPer100g": 14.0,
+    "proteinsPer100g": 0.3,
+    "carbohydratesPer100g": 5.2,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 0.0
+  },
+  {
+    "externalId": "219",
+    "name": {
+      "pt": "Limão, galego, suco"
+    },
+    "caloriesPer100g": 22.0,
+    "proteinsPer100g": 0.6,
+    "carbohydratesPer100g": 7.3,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 0.0
+  },
+  {
+    "externalId": "220",
+    "name": {
+      "pt": "Limão, tahiti, cru"
+    },
+    "caloriesPer100g": 32.0,
+    "proteinsPer100g": 0.9,
+    "carbohydratesPer100g": 11.1,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.2
+  },
+  {
+    "externalId": "221",
+    "name": {
+      "pt": "Maçã, Argentina, com casca, crua"
+    },
+    "caloriesPer100g": 63.0,
+    "proteinsPer100g": 0.2,
+    "carbohydratesPer100g": 16.6,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 2.0
+  },
+  {
+    "externalId": "222",
+    "name": {
+      "pt": "Maçã, Fuji, com casca, crua"
+    },
+    "caloriesPer100g": 56.0,
+    "proteinsPer100g": 0.3,
+    "carbohydratesPer100g": 15.2,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 1.3
+  },
+  {
+    "externalId": "223",
+    "name": {
+      "pt": "Macaúba, crua"
+    },
+    "caloriesPer100g": 404.0,
+    "proteinsPer100g": 2.1,
+    "carbohydratesPer100g": 13.9,
+    "fatsPer100g": 40.7,
+    "fibersPer100g": 13.4
+  },
+  {
+    "externalId": "224",
+    "name": {
+      "pt": "Mamão, doce em calda, drenado"
+    },
+    "caloriesPer100g": 196.0,
+    "proteinsPer100g": 0.2,
+    "carbohydratesPer100g": 54.0,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.3
+  },
+  {
+    "externalId": "225",
+    "name": {
+      "pt": "Mamão, Formosa, cru"
+    },
+    "caloriesPer100g": 45.0,
+    "proteinsPer100g": 0.8,
+    "carbohydratesPer100g": 11.6,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.8
+  },
+  {
+    "externalId": "226",
+    "name": {
+      "pt": "Mamão, Papaia, cru"
+    },
+    "caloriesPer100g": 40.0,
+    "proteinsPer100g": 0.5,
+    "carbohydratesPer100g": 10.4,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.0
+  },
+  {
+    "externalId": "227",
+    "name": {
+      "pt": "Mamão verde, doce em calda, drenado"
+    },
+    "caloriesPer100g": 209.0,
+    "proteinsPer100g": 0.3,
+    "carbohydratesPer100g": 57.6,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.2
+  },
+  {
+    "externalId": "228",
+    "name": {
+      "pt": "Manga, Haden, crua"
+    },
+    "caloriesPer100g": 64.0,
+    "proteinsPer100g": 0.4,
+    "carbohydratesPer100g": 16.7,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 1.6
+  },
+  {
+    "externalId": "229",
+    "name": {
+      "pt": "Manga, Palmer, crua"
+    },
+    "caloriesPer100g": 72.0,
+    "proteinsPer100g": 0.4,
+    "carbohydratesPer100g": 19.4,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 1.6
+  },
+  {
+    "externalId": "230",
+    "name": {
+      "pt": "Manga, polpa, congelada"
+    },
+    "caloriesPer100g": 48.0,
+    "proteinsPer100g": 0.4,
+    "carbohydratesPer100g": 12.5,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 1.1
+  },
+  {
+    "externalId": "231",
+    "name": {
+      "pt": "Manga, Tommy Atkins, crua"
+    },
+    "caloriesPer100g": 51.0,
+    "proteinsPer100g": 0.9,
+    "carbohydratesPer100g": 12.8,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 2.1
+  },
+  {
+    "externalId": "232",
+    "name": {
+      "pt": "Maracujá, cru"
+    },
+    "caloriesPer100g": 68.0,
+    "proteinsPer100g": 2.0,
+    "carbohydratesPer100g": 12.3,
+    "fatsPer100g": 2.1,
+    "fibersPer100g": 1.1
+  },
+  {
+    "externalId": "233",
+    "name": {
+      "pt": "Maracujá, polpa, congelada"
+    },
+    "caloriesPer100g": 39.0,
+    "proteinsPer100g": 0.8,
+    "carbohydratesPer100g": 9.6,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 0.5
+  },
+  {
+    "externalId": "234",
+    "name": {
+      "pt": "Maracujá, suco concentrado, envasado"
+    },
+    "caloriesPer100g": 42.0,
+    "proteinsPer100g": 0.8,
+    "carbohydratesPer100g": 9.6,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 0.4
+  },
+  {
+    "externalId": "235",
+    "name": {
+      "pt": "Melancia, crua"
+    },
+    "caloriesPer100g": 33.0,
+    "proteinsPer100g": 0.9,
+    "carbohydratesPer100g": 8.1,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 0.1
+  },
+  {
+    "externalId": "236",
+    "name": {
+      "pt": "Melão, cru"
+    },
+    "caloriesPer100g": 29.0,
+    "proteinsPer100g": 0.7,
+    "carbohydratesPer100g": 7.5,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 0.3
+  },
+  {
+    "externalId": "237",
+    "name": {
+      "pt": "Mexerica, Murcote, crua"
+    },
+    "caloriesPer100g": 58.0,
+    "proteinsPer100g": 0.9,
+    "carbohydratesPer100g": 14.9,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 3.1
+  },
+  {
+    "externalId": "238",
+    "name": {
+      "pt": "Mexerica, Rio, crua"
+    },
+    "caloriesPer100g": 37.0,
+    "proteinsPer100g": 0.7,
+    "carbohydratesPer100g": 9.3,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 2.7
+  },
+  {
+    "externalId": "239",
+    "name": {
+      "pt": "Morango, cru"
+    },
+    "caloriesPer100g": 30.0,
+    "proteinsPer100g": 0.9,
+    "carbohydratesPer100g": 6.8,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 1.7
+  },
+  {
+    "externalId": "240",
+    "name": {
+      "pt": "Nêspera, crua"
+    },
+    "caloriesPer100g": 43.0,
+    "proteinsPer100g": 0.3,
+    "carbohydratesPer100g": 11.5,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 3.0
+  },
+  {
+    "externalId": "241",
+    "name": {
+      "pt": "Pequi, cru"
+    },
+    "caloriesPer100g": 205.0,
+    "proteinsPer100g": 2.3,
+    "carbohydratesPer100g": 13.0,
+    "fatsPer100g": 18.0,
+    "fibersPer100g": 19.0
+  },
+  {
+    "externalId": "242",
+    "name": {
+      "pt": "Pêra, Park, crua"
+    },
+    "caloriesPer100g": 61.0,
+    "proteinsPer100g": 0.2,
+    "carbohydratesPer100g": 16.1,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 3.0
+  },
+  {
+    "externalId": "243",
+    "name": {
+      "pt": "Pêra, Williams, crua"
+    },
+    "caloriesPer100g": 53.0,
+    "proteinsPer100g": 0.6,
+    "carbohydratesPer100g": 14.0,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 3.0
+  },
+  {
+    "externalId": "244",
+    "name": {
+      "pt": "Pêssego, Aurora, cru"
+    },
+    "caloriesPer100g": 36.0,
+    "proteinsPer100g": 0.8,
+    "carbohydratesPer100g": 9.3,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 1.4
+  },
+  {
+    "externalId": "245",
+    "name": {
+      "pt": "Pêssego, enlatado, em calda"
+    },
+    "caloriesPer100g": 63.0,
+    "proteinsPer100g": 0.7,
+    "carbohydratesPer100g": 16.9,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 1.0
+  },
+  {
+    "externalId": "246",
+    "name": {
+      "pt": "Pinha, crua"
+    },
+    "caloriesPer100g": 88.0,
+    "proteinsPer100g": 1.5,
+    "carbohydratesPer100g": 22.4,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 3.4
+  },
+  {
+    "externalId": "247",
+    "name": {
+      "pt": "Pitanga, crua"
+    },
+    "caloriesPer100g": 41.0,
+    "proteinsPer100g": 0.9,
+    "carbohydratesPer100g": 10.2,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 3.2
+  },
+  {
+    "externalId": "248",
+    "name": {
+      "pt": "Pitanga, polpa, congelada"
+    },
+    "caloriesPer100g": 19.0,
+    "proteinsPer100g": 0.3,
+    "carbohydratesPer100g": 4.8,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 0.7
+  },
+  {
+    "externalId": "249",
+    "name": {
+      "pt": "Romã, crua"
+    },
+    "caloriesPer100g": 56.0,
+    "proteinsPer100g": 0.4,
+    "carbohydratesPer100g": 15.1,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 0.4
+  },
+  {
+    "externalId": "250",
+    "name": {
+      "pt": "Tamarindo, cru"
+    },
+    "caloriesPer100g": 276.0,
+    "proteinsPer100g": 3.2,
+    "carbohydratesPer100g": 72.5,
+    "fatsPer100g": 0.5,
+    "fibersPer100g": 6.4
+  },
+  {
+    "externalId": "251",
+    "name": {
+      "pt": "Tangerina, Poncã, crua"
+    },
+    "caloriesPer100g": 38.0,
+    "proteinsPer100g": 0.8,
+    "carbohydratesPer100g": 9.6,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 0.9
+  },
+  {
+    "externalId": "252",
+    "name": {
+      "pt": "Tangerina, Poncã, suco"
+    },
+    "caloriesPer100g": 36.0,
+    "proteinsPer100g": 0.5,
+    "carbohydratesPer100g": 8.8,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 0.0
+  },
+  {
+    "externalId": "253",
+    "name": {
+      "pt": "Tucumã, cru"
+    },
+    "caloriesPer100g": 262.0,
+    "proteinsPer100g": 2.1,
+    "carbohydratesPer100g": 26.5,
+    "fatsPer100g": 19.1,
+    "fibersPer100g": 12.7
+  },
+  {
+    "externalId": "254",
+    "name": {
+      "pt": "Umbu, cru"
+    },
+    "caloriesPer100g": 37.0,
+    "proteinsPer100g": 0.8,
+    "carbohydratesPer100g": 9.4,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 2.0
+  },
+  {
+    "externalId": "255",
+    "name": {
+      "pt": "Umbu, polpa, congelada"
+    },
+    "caloriesPer100g": 34.0,
+    "proteinsPer100g": 0.5,
+    "carbohydratesPer100g": 8.8,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 1.3
+  },
+  {
+    "externalId": "256",
+    "name": {
+      "pt": "Uva, Itália, crua"
+    },
+    "caloriesPer100g": 53.0,
+    "proteinsPer100g": 0.7,
+    "carbohydratesPer100g": 13.6,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 0.9
+  },
+  {
+    "externalId": "257",
+    "name": {
+      "pt": "Uva, Rubi, crua"
+    },
+    "caloriesPer100g": 49.0,
+    "proteinsPer100g": 0.6,
+    "carbohydratesPer100g": 12.7,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 0.9
+  },
+  {
+    "externalId": "258",
+    "name": {
+      "pt": "Uva, suco concentrado, envasado"
+    },
+    "caloriesPer100g": 58.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 14.7,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 0.2
+  },
+  {
+    "externalId": "259",
+    "name": {
+      "pt": "Azeite, de dendê"
+    },
+    "caloriesPer100g": 884.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 100.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "260",
+    "name": {
+      "pt": "Azeite, de oliva, extra virgem"
+    },
+    "caloriesPer100g": 884.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 100.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "261",
+    "name": {
+      "pt": "Manteiga, com sal"
+    },
+    "caloriesPer100g": 726.0,
+    "proteinsPer100g": 0.4,
+    "carbohydratesPer100g": 0.1,
+    "fatsPer100g": 82.4,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "262",
+    "name": {
+      "pt": "Manteiga, sem sal"
+    },
+    "caloriesPer100g": 758.0,
+    "proteinsPer100g": 0.4,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 86.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "263",
+    "name": {
+      "pt": "Margarina, com óleo hidrogenado, com sal (65% de lipídeos)"
+    },
+    "caloriesPer100g": 596.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 67.4,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "264",
+    "name": {
+      "pt": "Margarina, com óleo hidrogenado, sem sal (80% de lipídeos)"
+    },
+    "caloriesPer100g": 723.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 81.7,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "265",
+    "name": {
+      "pt": "Margarina, com óleo interesterificado, com sal (65%de lipídeos)"
+    },
+    "caloriesPer100g": 594.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 67.2,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "266",
+    "name": {
+      "pt": "Margarina, com óleo interesterificado, sem sal (65% de lipídeos)"
+    },
+    "caloriesPer100g": 593.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 67.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "267",
+    "name": {
+      "pt": "Óleo, de babaçu"
+    },
+    "caloriesPer100g": 884.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 100.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "268",
+    "name": {
+      "pt": "Óleo, de canola"
+    },
+    "caloriesPer100g": 884.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 100.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "269",
+    "name": {
+      "pt": "Óleo, de girassol"
+    },
+    "caloriesPer100g": 884.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 100.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "270",
+    "name": {
+      "pt": "Óleo, de milho"
+    },
+    "caloriesPer100g": 884.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 100.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "271",
+    "name": {
+      "pt": "Óleo, de pequi"
+    },
+    "caloriesPer100g": 884.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 100.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "272",
+    "name": {
+      "pt": "Óleo, de soja"
+    },
+    "caloriesPer100g": 884.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 100.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "273",
+    "name": {
+      "pt": "Abadejo, filé, congelado, assado"
+    },
+    "caloriesPer100g": 112.0,
+    "proteinsPer100g": 23.5,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 1.2,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "274",
+    "name": {
+      "pt": "Abadejo, filé, congelado,cozido"
+    },
+    "caloriesPer100g": 91.0,
+    "proteinsPer100g": 19.3,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 0.9,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "275",
+    "name": {
+      "pt": "Abadejo, filé, congelado, cru"
+    },
+    "caloriesPer100g": 59.0,
+    "proteinsPer100g": 13.1,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 0.4,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "276",
+    "name": {
+      "pt": "Abadejo, filé, congelado, grelhado"
+    },
+    "caloriesPer100g": 130.0,
+    "proteinsPer100g": 27.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 1.3,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "277",
+    "name": {
+      "pt": "Atum, conserva em óleo"
+    },
+    "caloriesPer100g": 166.0,
+    "proteinsPer100g": 26.2,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 6.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "278",
+    "name": {
+      "pt": "Atum, fresco, cru"
+    },
+    "caloriesPer100g": 118.0,
+    "proteinsPer100g": 25.7,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 0.9,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "279",
+    "name": {
+      "pt": "Bacalhau, salgado, cru"
+    },
+    "caloriesPer100g": 136.0,
+    "proteinsPer100g": 29.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 1.3,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "280",
+    "name": {
+      "pt": "Bacalhau, salgado, refogado"
+    },
+    "caloriesPer100g": 140.0,
+    "proteinsPer100g": 24.0,
+    "carbohydratesPer100g": 1.2,
+    "fatsPer100g": 3.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "281",
+    "name": {
+      "pt": "Cação, posta, com farinha de trigo, frita"
+    },
+    "caloriesPer100g": 208.0,
+    "proteinsPer100g": 25.0,
+    "carbohydratesPer100g": 3.1,
+    "fatsPer100g": 10.0,
+    "fibersPer100g": 0.5
+  },
+  {
+    "externalId": "282",
+    "name": {
+      "pt": "Cação, posta, cozida"
+    },
+    "caloriesPer100g": 116.0,
+    "proteinsPer100g": 25.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 0.7,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "283",
+    "name": {
+      "pt": "Cação, posta, crua"
+    },
+    "caloriesPer100g": 83.0,
+    "proteinsPer100g": 17.9,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 0.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "284",
+    "name": {
+      "pt": "Camarão, Rio Grande, grande, cozido"
+    },
+    "caloriesPer100g": 90.0,
+    "proteinsPer100g": 19.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 1.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "285",
+    "name": {
+      "pt": "Camarão, Rio Grande, grande, cru"
+    },
+    "caloriesPer100g": 47.0,
+    "proteinsPer100g": 10.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 0.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "286",
+    "name": {
+      "pt": "Camarão, Sete Barbas, sem cabeça, com casca, frito"
+    },
+    "caloriesPer100g": 231.0,
+    "proteinsPer100g": 18.4,
+    "carbohydratesPer100g": 2.9,
+    "fatsPer100g": 15.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "287",
+    "name": {
+      "pt": "Caranguejo, cozido"
+    },
+    "caloriesPer100g": 83.0,
+    "proteinsPer100g": 18.5,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 0.4,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "288",
+    "name": {
+      "pt": "Corimba, cru"
+    },
+    "caloriesPer100g": 128.0,
+    "proteinsPer100g": 17.4,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 6.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "289",
+    "name": {
+      "pt": "Corimbatá, assado"
+    },
+    "caloriesPer100g": 261.0,
+    "proteinsPer100g": 19.9,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 19.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "290",
+    "name": {
+      "pt": "Corimbatá, cozido"
+    },
+    "caloriesPer100g": 239.0,
+    "proteinsPer100g": 20.1,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 16.9,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "291",
+    "name": {
+      "pt": "Corvina de água doce, crua"
+    },
+    "caloriesPer100g": 101.0,
+    "proteinsPer100g": 18.9,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 2.2,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "292",
+    "name": {
+      "pt": "Corvina do mar, crua"
+    },
+    "caloriesPer100g": 94.0,
+    "proteinsPer100g": 18.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 1.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "293",
+    "name": {
+      "pt": "Corvina grande, assada"
+    },
+    "caloriesPer100g": 147.0,
+    "proteinsPer100g": 26.8,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 3.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "294",
+    "name": {
+      "pt": "Corvina grande, cozida"
+    },
+    "caloriesPer100g": 100.0,
+    "proteinsPer100g": 23.4,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 2.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "295",
+    "name": {
+      "pt": "Dourada de água doce, fresca"
+    },
+    "caloriesPer100g": 131.0,
+    "proteinsPer100g": 18.8,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 5.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "296",
+    "name": {
+      "pt": "Lambari, congelado, cru"
+    },
+    "caloriesPer100g": 131.0,
+    "proteinsPer100g": 16.8,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 6.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "297",
+    "name": {
+      "pt": "Lambari, congelado, frito"
+    },
+    "caloriesPer100g": 327.0,
+    "proteinsPer100g": 28.4,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 22.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "298",
+    "name": {
+      "pt": "Lambari, fresco, cru"
+    },
+    "caloriesPer100g": 152.0,
+    "proteinsPer100g": 15.7,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 9.4,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "299",
+    "name": {
+      "pt": "Manjuba, com farinha de trigo, frita"
+    },
+    "caloriesPer100g": 344.0,
+    "proteinsPer100g": 23.5,
+    "carbohydratesPer100g": 10.2,
+    "fatsPer100g": 22.6,
+    "fibersPer100g": 0.4
+  },
+  {
+    "externalId": "300",
+    "name": {
+      "pt": "Manjuba, frita"
+    },
+    "caloriesPer100g": 349.0,
+    "proteinsPer100g": 30.1,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 24.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "301",
+    "name": {
+      "pt": "Merluza, filé, assado"
+    },
+    "caloriesPer100g": 122.0,
+    "proteinsPer100g": 26.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 0.9,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "302",
+    "name": {
+      "pt": "Merluza, filé, cru"
+    },
+    "caloriesPer100g": 89.0,
+    "proteinsPer100g": 16.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 2.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "303",
+    "name": {
+      "pt": "Merluza, filé, frito"
+    },
+    "caloriesPer100g": 192.0,
+    "proteinsPer100g": 26.9,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 8.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "304",
+    "name": {
+      "pt": "Pescada, branca, crua"
+    },
+    "caloriesPer100g": 111.0,
+    "proteinsPer100g": 16.3,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 4.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "305",
+    "name": {
+      "pt": "Pescada, branca, frita"
+    },
+    "caloriesPer100g": 223.0,
+    "proteinsPer100g": 27.4,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 11.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "306",
+    "name": {
+      "pt": "Pescada, filé, com farinha de trigo, frito"
+    },
+    "caloriesPer100g": 283.0,
+    "proteinsPer100g": 21.4,
+    "carbohydratesPer100g": 5.0,
+    "fatsPer100g": 19.1,
+    "fibersPer100g": 0.0
+  },
+  {
+    "externalId": "307",
+    "name": {
+      "pt": "Pescada, filé, cru"
+    },
+    "caloriesPer100g": 107.0,
+    "proteinsPer100g": 16.7,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 4.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "308",
+    "name": {
+      "pt": "Pescada, filé, frito"
+    },
+    "caloriesPer100g": 154.0,
+    "proteinsPer100g": 28.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 3.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "309",
+    "name": {
+      "pt": "Pescada, filé, molho escabeche"
+    },
+    "caloriesPer100g": 142.0,
+    "proteinsPer100g": 11.8,
+    "carbohydratesPer100g": 5.0,
+    "fatsPer100g": 8.0,
+    "fibersPer100g": 0.8
+  },
+  {
+    "externalId": "310",
+    "name": {
+      "pt": "Pescadinha, crua"
+    },
+    "caloriesPer100g": 76.0,
+    "proteinsPer100g": 15.5,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 1.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "311",
+    "name": {
+      "pt": "Pintado, assado"
+    },
+    "caloriesPer100g": 192.0,
+    "proteinsPer100g": 36.5,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 4.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "312",
+    "name": {
+      "pt": "Pintado, cru"
+    },
+    "caloriesPer100g": 91.0,
+    "proteinsPer100g": 18.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 1.3,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "313",
+    "name": {
+      "pt": "Pintado, grelhado"
+    },
+    "caloriesPer100g": 152.0,
+    "proteinsPer100g": 30.8,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 2.3,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "314",
+    "name": {
+      "pt": "Porquinho, cru"
+    },
+    "caloriesPer100g": 93.0,
+    "proteinsPer100g": 20.5,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 0.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "315",
+    "name": {
+      "pt": "Salmão, filé, com pele, fresco, grelhado"
+    },
+    "caloriesPer100g": 229.0,
+    "proteinsPer100g": 23.9,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 14.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "316",
+    "name": {
+      "pt": "Salmão, sem pele, fresco, cru"
+    },
+    "caloriesPer100g": 170.0,
+    "proteinsPer100g": 19.3,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 9.7,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "317",
+    "name": {
+      "pt": "Salmão, sem pele, fresco, grelhado"
+    },
+    "caloriesPer100g": 243.0,
+    "proteinsPer100g": 26.1,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 14.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "318",
+    "name": {
+      "pt": "Sardinha, assada"
+    },
+    "caloriesPer100g": 164.0,
+    "proteinsPer100g": 32.2,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 3.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "319",
+    "name": {
+      "pt": "Sardinha, conserva em óleo"
+    },
+    "caloriesPer100g": 285.0,
+    "proteinsPer100g": 15.9,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 24.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "320",
+    "name": {
+      "pt": "Sardinha, frita"
+    },
+    "caloriesPer100g": 257.0,
+    "proteinsPer100g": 33.4,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 12.7,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "321",
+    "name": {
+      "pt": "Sardinha, inteira, crua"
+    },
+    "caloriesPer100g": 114.0,
+    "proteinsPer100g": 21.1,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 2.7,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "322",
+    "name": {
+      "pt": "Tucunaré, filé, congelado, cru"
+    },
+    "caloriesPer100g": 88.0,
+    "proteinsPer100g": 18.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 1.2,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "323",
+    "name": {
+      "pt": "Apresuntado"
+    },
+    "caloriesPer100g": 129.0,
+    "proteinsPer100g": 13.5,
+    "carbohydratesPer100g": 2.9,
+    "fatsPer100g": 6.7,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "324",
+    "name": {
+      "pt": "Caldo de carne, tablete"
+    },
+    "caloriesPer100g": 241.0,
+    "proteinsPer100g": 7.8,
+    "carbohydratesPer100g": 15.1,
+    "fatsPer100g": 16.6,
+    "fibersPer100g": 0.6
+  },
+  {
+    "externalId": "325",
+    "name": {
+      "pt": "Caldo de galinha, tablete"
+    },
+    "caloriesPer100g": 251.0,
+    "proteinsPer100g": 6.3,
+    "carbohydratesPer100g": 10.6,
+    "fatsPer100g": 20.4,
+    "fibersPer100g": 11.8
+  },
+  {
+    "externalId": "326",
+    "name": {
+      "pt": "Carne, bovina, acém, moído, cozido"
+    },
+    "caloriesPer100g": 212.0,
+    "proteinsPer100g": 26.7,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 10.9,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "327",
+    "name": {
+      "pt": "Carne, bovina, acém, moído, cru"
+    },
+    "caloriesPer100g": 137.0,
+    "proteinsPer100g": 19.4,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 5.9,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "328",
+    "name": {
+      "pt": "Carne, bovina, acém, sem gordura, cozido"
+    },
+    "caloriesPer100g": 215.0,
+    "proteinsPer100g": 27.3,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 10.9,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "329",
+    "name": {
+      "pt": "Carne, bovina, acém, sem gordura, cru"
+    },
+    "caloriesPer100g": 144.0,
+    "proteinsPer100g": 20.8,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 6.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "330",
+    "name": {
+      "pt": "Carne, bovina, almôndegas, cruas"
+    },
+    "caloriesPer100g": 189.0,
+    "proteinsPer100g": 12.3,
+    "carbohydratesPer100g": 9.8,
+    "fatsPer100g": 11.2,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "331",
+    "name": {
+      "pt": "Carne, bovina, almôndegas, fritas"
+    },
+    "caloriesPer100g": 272.0,
+    "proteinsPer100g": 18.2,
+    "carbohydratesPer100g": 14.3,
+    "fatsPer100g": 15.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "332",
+    "name": {
+      "pt": "Carne, bovina, bucho, cozido"
+    },
+    "caloriesPer100g": 133.0,
+    "proteinsPer100g": 21.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 4.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "333",
+    "name": {
+      "pt": "Carne, bovina, bucho, cru"
+    },
+    "caloriesPer100g": 137.0,
+    "proteinsPer100g": 20.5,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 5.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "334",
+    "name": {
+      "pt": "Carne, bovina, capa de contra-filé, com gordura, crua"
+    },
+    "caloriesPer100g": 217.0,
+    "proteinsPer100g": 19.2,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 15.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "335",
+    "name": {
+      "pt": "Carne, bovina, capa de contra-filé, com gordura, grelhada"
+    },
+    "caloriesPer100g": 312.0,
+    "proteinsPer100g": 30.7,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 20.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "336",
+    "name": {
+      "pt": "Carne, bovina, capa de contra-filé, sem gordura, crua"
+    },
+    "caloriesPer100g": 131.0,
+    "proteinsPer100g": 21.5,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 4.3,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "337",
+    "name": {
+      "pt": "Carne, bovina, capa de contra-filé, sem gordura, grelhada"
+    },
+    "caloriesPer100g": 239.0,
+    "proteinsPer100g": 35.1,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 10.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "338",
+    "name": {
+      "pt": "Carne, bovina, charque, cozido"
+    },
+    "caloriesPer100g": 263.0,
+    "proteinsPer100g": 36.4,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 11.9,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "339",
+    "name": {
+      "pt": "Carne, bovina, charque, cru"
+    },
+    "caloriesPer100g": 249.0,
+    "proteinsPer100g": 22.7,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 16.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "340",
+    "name": {
+      "pt": "Carne, bovina, contra-filé, à milanesa"
+    },
+    "caloriesPer100g": 352.0,
+    "proteinsPer100g": 20.6,
+    "carbohydratesPer100g": 12.2,
+    "fatsPer100g": 24.0,
+    "fibersPer100g": 0.4
+  },
+  {
+    "externalId": "341",
+    "name": {
+      "pt": "Carne, bovina, contra-filé de costela, cru"
+    },
+    "caloriesPer100g": 202.0,
+    "proteinsPer100g": 19.8,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 13.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "342",
+    "name": {
+      "pt": "Carne, bovina, contra-filé de costela, grelhado"
+    },
+    "caloriesPer100g": 275.0,
+    "proteinsPer100g": 29.9,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 16.3,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "343",
+    "name": {
+      "pt": "Carne, bovina, contra-filé, com gordura, cru"
+    },
+    "caloriesPer100g": 206.0,
+    "proteinsPer100g": 21.2,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 12.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "344",
+    "name": {
+      "pt": "Carne, bovina, contra-filé, com gordura, grelhado"
+    },
+    "caloriesPer100g": 278.0,
+    "proteinsPer100g": 32.4,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 15.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "345",
+    "name": {
+      "pt": "Carne, bovina, contra-filé, sem gordura, cru"
+    },
+    "caloriesPer100g": 157.0,
+    "proteinsPer100g": 24.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 6.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "346",
+    "name": {
+      "pt": "Carne, bovina, contra-filé, sem gordura, grelhado"
+    },
+    "caloriesPer100g": 194.0,
+    "proteinsPer100g": 35.9,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 4.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "347",
+    "name": {
+      "pt": "Carne, bovina, costela, assada"
+    },
+    "caloriesPer100g": 373.0,
+    "proteinsPer100g": 28.8,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 27.7,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "348",
+    "name": {
+      "pt": "Carne, bovina, costela, crua"
+    },
+    "caloriesPer100g": 358.0,
+    "proteinsPer100g": 16.7,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 31.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "349",
+    "name": {
+      "pt": "Carne, bovina, coxão duro, sem gordura, cozido"
+    },
+    "caloriesPer100g": 217.0,
+    "proteinsPer100g": 31.9,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 8.9,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "350",
+    "name": {
+      "pt": "Carne, bovina, coxão duro, sem gordura, cru"
+    },
+    "caloriesPer100g": 148.0,
+    "proteinsPer100g": 21.5,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 6.2,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "351",
+    "name": {
+      "pt": "Carne, bovina, coxão mole, sem gordura, cozido"
+    },
+    "caloriesPer100g": 219.0,
+    "proteinsPer100g": 32.4,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 8.9,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "352",
+    "name": {
+      "pt": "Carne, bovina, coxão mole, sem gordura, cru"
+    },
+    "caloriesPer100g": 169.0,
+    "proteinsPer100g": 21.2,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 8.7,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "353",
+    "name": {
+      "pt": "Carne, bovina, cupim, assado"
+    },
+    "caloriesPer100g": 330.0,
+    "proteinsPer100g": 28.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 23.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "354",
+    "name": {
+      "pt": "Carne, bovina, cupim, cru"
+    },
+    "caloriesPer100g": 221.0,
+    "proteinsPer100g": 19.5,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 15.3,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "355",
+    "name": {
+      "pt": "Carne, bovina, fígado, cru"
+    },
+    "caloriesPer100g": 141.0,
+    "proteinsPer100g": 20.7,
+    "carbohydratesPer100g": 1.1,
+    "fatsPer100g": 5.4,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "356",
+    "name": {
+      "pt": "Carne, bovina, fígado, grelhado"
+    },
+    "caloriesPer100g": 225.0,
+    "proteinsPer100g": 29.9,
+    "carbohydratesPer100g": 4.2,
+    "fatsPer100g": 9.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "357",
+    "name": {
+      "pt": "Carne, bovina, filé mingnon, sem gordura, cru"
+    },
+    "caloriesPer100g": 143.0,
+    "proteinsPer100g": 21.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 5.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "358",
+    "name": {
+      "pt": "Carne, bovina, filé mingnon, sem gordura, grelhado"
+    },
+    "caloriesPer100g": 220.0,
+    "proteinsPer100g": 32.8,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 8.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "359",
+    "name": {
+      "pt": "Carne, bovina, flanco, sem gordura, cozido"
+    },
+    "caloriesPer100g": 196.0,
+    "proteinsPer100g": 29.4,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 7.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "360",
+    "name": {
+      "pt": "Carne, bovina, flanco, sem gordura, cru"
+    },
+    "caloriesPer100g": 141.0,
+    "proteinsPer100g": 20.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 6.2,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "361",
+    "name": {
+      "pt": "Carne, bovina, fraldinha, com gordura, cozida"
+    },
+    "caloriesPer100g": 338.0,
+    "proteinsPer100g": 24.2,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 26.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "362",
+    "name": {
+      "pt": "Carne, bovina, fraldinha, com gordura, crua"
+    },
+    "caloriesPer100g": 221.0,
+    "proteinsPer100g": 17.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 16.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "363",
+    "name": {
+      "pt": "Carne, bovina, lagarto, cozido"
+    },
+    "caloriesPer100g": 222.0,
+    "proteinsPer100g": 32.9,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 9.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "364",
+    "name": {
+      "pt": "Carne, bovina, lagarto, cru"
+    },
+    "caloriesPer100g": 135.0,
+    "proteinsPer100g": 20.5,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 5.2,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "365",
+    "name": {
+      "pt": "Carne, bovina, língua, cozida"
+    },
+    "caloriesPer100g": 315.0,
+    "proteinsPer100g": 21.4,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 24.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "366",
+    "name": {
+      "pt": "Carne, bovina, língua, crua"
+    },
+    "caloriesPer100g": 215.0,
+    "proteinsPer100g": 17.1,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 15.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "367",
+    "name": {
+      "pt": "Carne, bovina, maminha, crua"
+    },
+    "caloriesPer100g": 153.0,
+    "proteinsPer100g": 20.9,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 7.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "368",
+    "name": {
+      "pt": "Carne, bovina, maminha, grelhada"
+    },
+    "caloriesPer100g": 153.0,
+    "proteinsPer100g": 30.7,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 2.4,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "369",
+    "name": {
+      "pt": "Carne, bovina, miolo de alcatra, sem gordura, cru"
+    },
+    "caloriesPer100g": 163.0,
+    "proteinsPer100g": 21.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 7.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "370",
+    "name": {
+      "pt": "Carne, bovina, miolo de alcatra, sem gordura, grelhado"
+    },
+    "caloriesPer100g": 241.0,
+    "proteinsPer100g": 31.9,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 11.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "371",
+    "name": {
+      "pt": "Carne, bovina, músculo, sem gordura, cozido"
+    },
+    "caloriesPer100g": 194.0,
+    "proteinsPer100g": 31.2,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 6.7,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "372",
+    "name": {
+      "pt": "Carne, bovina, músculo, sem gordura, cru"
+    },
+    "caloriesPer100g": 142.0,
+    "proteinsPer100g": 21.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 5.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "373",
+    "name": {
+      "pt": "Carne, bovina, paleta, com gordura, crua"
+    },
+    "caloriesPer100g": 159.0,
+    "proteinsPer100g": 21.4,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 7.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "374",
+    "name": {
+      "pt": "Carne, bovina, paleta, sem gordura, cozida"
+    },
+    "caloriesPer100g": 194.0,
+    "proteinsPer100g": 29.7,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 7.4,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "375",
+    "name": {
+      "pt": "Carne, bovina, paleta, sem gordura, crua"
+    },
+    "caloriesPer100g": 141.0,
+    "proteinsPer100g": 21.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 5.7,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "376",
+    "name": {
+      "pt": "Carne, bovina, patinho, sem gordura, cru"
+    },
+    "caloriesPer100g": 133.0,
+    "proteinsPer100g": 21.7,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 4.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "377",
+    "name": {
+      "pt": "Carne, bovina, patinho, sem gordura, grelhado"
+    },
+    "caloriesPer100g": 219.0,
+    "proteinsPer100g": 35.9,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 7.3,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "378",
+    "name": {
+      "pt": "Carne, bovina, peito, sem gordura, cozido"
+    },
+    "caloriesPer100g": 338.0,
+    "proteinsPer100g": 22.2,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 27.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "379",
+    "name": {
+      "pt": "Carne, bovina, peito, sem gordura, cru"
+    },
+    "caloriesPer100g": 259.0,
+    "proteinsPer100g": 17.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 20.4,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "380",
+    "name": {
+      "pt": "Carne, bovina, picanha, com gordura, crua"
+    },
+    "caloriesPer100g": 213.0,
+    "proteinsPer100g": 18.8,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 14.7,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "381",
+    "name": {
+      "pt": "Carne, bovina, picanha, com gordura, grelhada"
+    },
+    "caloriesPer100g": 289.0,
+    "proteinsPer100g": 26.4,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 19.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "382",
+    "name": {
+      "pt": "Carne, bovina, picanha, sem gordura, crua"
+    },
+    "caloriesPer100g": 134.0,
+    "proteinsPer100g": 21.3,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 4.7,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "383",
+    "name": {
+      "pt": "Carne, bovina, picanha, sem gordura, grelhada"
+    },
+    "caloriesPer100g": 238.0,
+    "proteinsPer100g": 31.9,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 11.3,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "384",
+    "name": {
+      "pt": "Carne, bovina, seca, cozida"
+    },
+    "caloriesPer100g": 313.0,
+    "proteinsPer100g": 26.9,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 21.9,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "385",
+    "name": {
+      "pt": "Carne, bovina, seca, crua"
+    },
+    "caloriesPer100g": 313.0,
+    "proteinsPer100g": 19.7,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 25.4,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "386",
+    "name": {
+      "pt": "Coxinha de frango, frita"
+    },
+    "caloriesPer100g": 283.0,
+    "proteinsPer100g": 9.6,
+    "carbohydratesPer100g": 34.5,
+    "fatsPer100g": 11.8,
+    "fibersPer100g": 5.0
+  },
+  {
+    "externalId": "387",
+    "name": {
+      "pt": "Croquete, de carne, cru"
+    },
+    "caloriesPer100g": 246.0,
+    "proteinsPer100g": 12.0,
+    "carbohydratesPer100g": 13.9,
+    "fatsPer100g": 15.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "388",
+    "name": {
+      "pt": "Croquete, de carne, frito"
+    },
+    "caloriesPer100g": 347.0,
+    "proteinsPer100g": 16.9,
+    "carbohydratesPer100g": 18.1,
+    "fatsPer100g": 22.7,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "389",
+    "name": {
+      "pt": "Empada de frango, pré-cozida, assada"
+    },
+    "caloriesPer100g": 358.0,
+    "proteinsPer100g": 6.9,
+    "carbohydratesPer100g": 47.5,
+    "fatsPer100g": 15.6,
+    "fibersPer100g": 2.2
+  },
+  {
+    "externalId": "390",
+    "name": {
+      "pt": "Empada, de frango, pré-cozida"
+    },
+    "caloriesPer100g": 377.0,
+    "proteinsPer100g": 7.3,
+    "carbohydratesPer100g": 35.5,
+    "fatsPer100g": 22.9,
+    "fibersPer100g": 2.2
+  },
+  {
+    "externalId": "391",
+    "name": {
+      "pt": "Frango, asa, com pele, crua"
+    },
+    "caloriesPer100g": 213.0,
+    "proteinsPer100g": 18.1,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 15.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "392",
+    "name": {
+      "pt": "Frango, caipira, inteiro, com pele, cozido"
+    },
+    "caloriesPer100g": 243.0,
+    "proteinsPer100g": 23.9,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 15.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "393",
+    "name": {
+      "pt": "Frango, caipira, inteiro, sem pele, cozido"
+    },
+    "caloriesPer100g": 196.0,
+    "proteinsPer100g": 29.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 7.7,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "394",
+    "name": {
+      "pt": "Frango, coração, cru"
+    },
+    "caloriesPer100g": 222.0,
+    "proteinsPer100g": 12.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 18.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "395",
+    "name": {
+      "pt": "Frango, coração, grelhado"
+    },
+    "caloriesPer100g": 207.0,
+    "proteinsPer100g": 22.4,
+    "carbohydratesPer100g": 0.6,
+    "fatsPer100g": 12.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "396",
+    "name": {
+      "pt": "Frango, coxa, com pele, assada"
+    },
+    "caloriesPer100g": 215.0,
+    "proteinsPer100g": 28.5,
+    "carbohydratesPer100g": 0.1,
+    "fatsPer100g": 10.4,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "397",
+    "name": {
+      "pt": "Frango, coxa, com pele, crua"
+    },
+    "caloriesPer100g": 161.0,
+    "proteinsPer100g": 17.1,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 9.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "398",
+    "name": {
+      "pt": "Frango, coxa, sem pele, cozida"
+    },
+    "caloriesPer100g": 167.0,
+    "proteinsPer100g": 26.9,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 5.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "399",
+    "name": {
+      "pt": "Frango, coxa, sem pele, crua"
+    },
+    "caloriesPer100g": 120.0,
+    "proteinsPer100g": 17.8,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 4.9,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "400",
+    "name": {
+      "pt": "Frango, fígado, cru"
+    },
+    "caloriesPer100g": 106.0,
+    "proteinsPer100g": 17.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 3.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "401",
+    "name": {
+      "pt": "Frango, filé, à milanesa"
+    },
+    "caloriesPer100g": 221.0,
+    "proteinsPer100g": 28.5,
+    "carbohydratesPer100g": 7.5,
+    "fatsPer100g": 7.8,
+    "fibersPer100g": 1.1
+  },
+  {
+    "externalId": "402",
+    "name": {
+      "pt": "Frango, inteiro, com pele, cru"
+    },
+    "caloriesPer100g": 226.0,
+    "proteinsPer100g": 16.4,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 17.3,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "403",
+    "name": {
+      "pt": "Frango, inteiro, sem pele, assado"
+    },
+    "caloriesPer100g": 187.0,
+    "proteinsPer100g": 28.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 7.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "404",
+    "name": {
+      "pt": "Frango, inteiro, sem pele, cozido"
+    },
+    "caloriesPer100g": 170.0,
+    "proteinsPer100g": 25.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 7.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "405",
+    "name": {
+      "pt": "Frango, inteiro, sem pele, cru"
+    },
+    "caloriesPer100g": 129.0,
+    "proteinsPer100g": 20.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 4.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "406",
+    "name": {
+      "pt": "Frango, peito, com pele, assado"
+    },
+    "caloriesPer100g": 212.0,
+    "proteinsPer100g": 33.4,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 7.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "407",
+    "name": {
+      "pt": "Frango, peito, com pele, cru"
+    },
+    "caloriesPer100g": 149.0,
+    "proteinsPer100g": 20.8,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 6.7,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "408",
+    "name": {
+      "pt": "Frango, peito, sem pele, cozido"
+    },
+    "caloriesPer100g": 163.0,
+    "proteinsPer100g": 31.5,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 3.2,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "409",
+    "name": {
+      "pt": "Frango, peito, sem pele, cru"
+    },
+    "caloriesPer100g": 119.0,
+    "proteinsPer100g": 21.5,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 3.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "410",
+    "name": {
+      "pt": "Frango, peito, sem pele, grelhado"
+    },
+    "caloriesPer100g": 159.0,
+    "proteinsPer100g": 32.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 2.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "411",
+    "name": {
+      "pt": "Frango, sobrecoxa, com pele, assada"
+    },
+    "caloriesPer100g": 260.0,
+    "proteinsPer100g": 28.7,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 15.2,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "412",
+    "name": {
+      "pt": "Frango, sobrecoxa, com pele, crua"
+    },
+    "caloriesPer100g": 255.0,
+    "proteinsPer100g": 15.5,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 20.9,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "413",
+    "name": {
+      "pt": "Frango, sobrecoxa, sem pele, assada"
+    },
+    "caloriesPer100g": 233.0,
+    "proteinsPer100g": 29.2,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 12.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "414",
+    "name": {
+      "pt": "Frango, sobrecoxa, sem pele, crua"
+    },
+    "caloriesPer100g": 162.0,
+    "proteinsPer100g": 17.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 9.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "415",
+    "name": {
+      "pt": "Hambúrguer, bovino, cru"
+    },
+    "caloriesPer100g": 215.0,
+    "proteinsPer100g": 13.2,
+    "carbohydratesPer100g": 4.2,
+    "fatsPer100g": 16.2,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "416",
+    "name": {
+      "pt": "Hambúrguer, bovino, frito"
+    },
+    "caloriesPer100g": 258.0,
+    "proteinsPer100g": 20.0,
+    "carbohydratesPer100g": 6.3,
+    "fatsPer100g": 17.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "417",
+    "name": {
+      "pt": "Hambúrguer, bovino, grelhado"
+    },
+    "caloriesPer100g": 210.0,
+    "proteinsPer100g": 13.2,
+    "carbohydratesPer100g": 11.3,
+    "fatsPer100g": 12.4,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "418",
+    "name": {
+      "pt": "Lingüiça, frango, crua"
+    },
+    "caloriesPer100g": 218.0,
+    "proteinsPer100g": 14.2,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 17.4,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "419",
+    "name": {
+      "pt": "Lingüiça, frango, frita"
+    },
+    "caloriesPer100g": 245.0,
+    "proteinsPer100g": 18.3,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 18.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "420",
+    "name": {
+      "pt": "Lingüiça, frango, grelhada"
+    },
+    "caloriesPer100g": 244.0,
+    "proteinsPer100g": 18.2,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 18.4,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "421",
+    "name": {
+      "pt": "Lingüiça, porco, crua"
+    },
+    "caloriesPer100g": 227.0,
+    "proteinsPer100g": 16.1,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 17.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "422",
+    "name": {
+      "pt": "Lingüiça, porco, frita"
+    },
+    "caloriesPer100g": 280.0,
+    "proteinsPer100g": 20.5,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 21.3,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "423",
+    "name": {
+      "pt": "Lingüiça, porco, grelhada"
+    },
+    "caloriesPer100g": 296.0,
+    "proteinsPer100g": 23.2,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 21.9,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "424",
+    "name": {
+      "pt": "Mortadela"
+    },
+    "caloriesPer100g": 269.0,
+    "proteinsPer100g": 12.0,
+    "carbohydratesPer100g": 5.8,
+    "fatsPer100g": 21.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "425",
+    "name": {
+      "pt": "Peru, congelado, assado"
+    },
+    "caloriesPer100g": 163.0,
+    "proteinsPer100g": 26.2,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 5.7,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "426",
+    "name": {
+      "pt": "Peru, congelado, cru"
+    },
+    "caloriesPer100g": 94.0,
+    "proteinsPer100g": 18.1,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 1.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "427",
+    "name": {
+      "pt": "Porco, bisteca, crua"
+    },
+    "caloriesPer100g": 164.0,
+    "proteinsPer100g": 21.5,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 8.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "428",
+    "name": {
+      "pt": "Porco, bisteca, frita"
+    },
+    "caloriesPer100g": 311.0,
+    "proteinsPer100g": 33.7,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 18.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "429",
+    "name": {
+      "pt": "Porco, bisteca, grelhada"
+    },
+    "caloriesPer100g": 280.0,
+    "proteinsPer100g": 28.9,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 17.4,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "430",
+    "name": {
+      "pt": "Porco, costela, assada"
+    },
+    "caloriesPer100g": 402.0,
+    "proteinsPer100g": 30.2,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 30.3,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "431",
+    "name": {
+      "pt": "Porco, costela, crua"
+    },
+    "caloriesPer100g": 256.0,
+    "proteinsPer100g": 18.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 19.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "432",
+    "name": {
+      "pt": "Porco, lombo, assado"
+    },
+    "caloriesPer100g": 210.0,
+    "proteinsPer100g": 35.7,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 6.4,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "433",
+    "name": {
+      "pt": "Porco, lombo, cru"
+    },
+    "caloriesPer100g": 176.0,
+    "proteinsPer100g": 22.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 8.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "434",
+    "name": {
+      "pt": "Porco, orelha, salgada, crua"
+    },
+    "caloriesPer100g": 258.0,
+    "proteinsPer100g": 18.5,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 19.9,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "435",
+    "name": {
+      "pt": "Porco, pernil, assado"
+    },
+    "caloriesPer100g": 262.0,
+    "proteinsPer100g": 32.1,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 13.9,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "436",
+    "name": {
+      "pt": "Porco, pernil, cru"
+    },
+    "caloriesPer100g": 186.0,
+    "proteinsPer100g": 20.1,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 11.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "437",
+    "name": {
+      "pt": "Porco, rabo, salgado, cru"
+    },
+    "caloriesPer100g": 377.0,
+    "proteinsPer100g": 15.6,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 34.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "438",
+    "name": {
+      "pt": "Presunto, com capa de gordura"
+    },
+    "caloriesPer100g": 128.0,
+    "proteinsPer100g": 14.4,
+    "carbohydratesPer100g": 1.4,
+    "fatsPer100g": 6.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "439",
+    "name": {
+      "pt": "Presunto, sem capa de gordura"
+    },
+    "caloriesPer100g": 94.0,
+    "proteinsPer100g": 14.3,
+    "carbohydratesPer100g": 2.1,
+    "fatsPer100g": 2.7,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "440",
+    "name": {
+      "pt": "Quibe, assado"
+    },
+    "caloriesPer100g": 136.0,
+    "proteinsPer100g": 14.6,
+    "carbohydratesPer100g": 12.9,
+    "fatsPer100g": 2.7,
+    "fibersPer100g": 1.9
+  },
+  {
+    "externalId": "441",
+    "name": {
+      "pt": "Quibe, cru"
+    },
+    "caloriesPer100g": 109.0,
+    "proteinsPer100g": 12.4,
+    "carbohydratesPer100g": 10.8,
+    "fatsPer100g": 1.7,
+    "fibersPer100g": 1.6
+  },
+  {
+    "externalId": "442",
+    "name": {
+      "pt": "Quibe, frito"
+    },
+    "caloriesPer100g": 254.0,
+    "proteinsPer100g": 14.9,
+    "carbohydratesPer100g": 12.3,
+    "fatsPer100g": 15.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "443",
+    "name": {
+      "pt": "Salame"
+    },
+    "caloriesPer100g": 398.0,
+    "proteinsPer100g": 25.8,
+    "carbohydratesPer100g": 2.9,
+    "fatsPer100g": 30.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "444",
+    "name": {
+      "pt": "Toucinho, cru"
+    },
+    "caloriesPer100g": 593.0,
+    "proteinsPer100g": 11.5,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 60.3,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "445",
+    "name": {
+      "pt": "Toucinho, frito"
+    },
+    "caloriesPer100g": 697.0,
+    "proteinsPer100g": 27.3,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 64.3,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "446",
+    "name": {
+      "pt": "Bebida láctea, pêssego"
+    },
+    "caloriesPer100g": 55.0,
+    "proteinsPer100g": 2.1,
+    "carbohydratesPer100g": 7.6,
+    "fatsPer100g": 1.9,
+    "fibersPer100g": 0.3
+  },
+  {
+    "externalId": "447",
+    "name": {
+      "pt": "Creme de Leite"
+    },
+    "caloriesPer100g": 221.0,
+    "proteinsPer100g": 1.5,
+    "carbohydratesPer100g": 4.5,
+    "fatsPer100g": 22.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "448",
+    "name": {
+      "pt": "Iogurte, natural"
+    },
+    "caloriesPer100g": 51.0,
+    "proteinsPer100g": 4.1,
+    "carbohydratesPer100g": 1.9,
+    "fatsPer100g": 3.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "449",
+    "name": {
+      "pt": "Iogurte, natural, desnatado"
+    },
+    "caloriesPer100g": 41.0,
+    "proteinsPer100g": 3.8,
+    "carbohydratesPer100g": 5.8,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "450",
+    "name": {
+      "pt": "Iogurte, sabor abacaxi"
+    },
+    "caloriesPer100g": 0.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "451",
+    "name": {
+      "pt": "Iogurte, sabor morango"
+    },
+    "caloriesPer100g": 70.0,
+    "proteinsPer100g": 2.7,
+    "carbohydratesPer100g": 9.7,
+    "fatsPer100g": 2.3,
+    "fibersPer100g": 0.2
+  },
+  {
+    "externalId": "452",
+    "name": {
+      "pt": "Iogurte, sabor pêssego"
+    },
+    "caloriesPer100g": 68.0,
+    "proteinsPer100g": 2.5,
+    "carbohydratesPer100g": 9.4,
+    "fatsPer100g": 2.3,
+    "fibersPer100g": 0.7
+  },
+  {
+    "externalId": "453",
+    "name": {
+      "pt": "Leite, condensado"
+    },
+    "caloriesPer100g": 313.0,
+    "proteinsPer100g": 7.7,
+    "carbohydratesPer100g": 57.0,
+    "fatsPer100g": 6.7,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "454",
+    "name": {
+      "pt": "Leite, de cabra"
+    },
+    "caloriesPer100g": 66.0,
+    "proteinsPer100g": 3.1,
+    "carbohydratesPer100g": 5.2,
+    "fatsPer100g": 3.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "455",
+    "name": {
+      "pt": "Leite, de vaca, achocolatado"
+    },
+    "caloriesPer100g": 83.0,
+    "proteinsPer100g": 2.1,
+    "carbohydratesPer100g": 14.2,
+    "fatsPer100g": 2.2,
+    "fibersPer100g": 0.6
+  },
+  {
+    "externalId": "456",
+    "name": {
+      "pt": "Leite, de vaca, desnatado, pó"
+    },
+    "caloriesPer100g": 362.0,
+    "proteinsPer100g": 34.7,
+    "carbohydratesPer100g": 53.0,
+    "fatsPer100g": 0.9,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "457",
+    "name": {
+      "pt": "Leite, de vaca, desnatado, UHT"
+    },
+    "caloriesPer100g": 0.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "458",
+    "name": {
+      "pt": "Leite, de vaca, integral"
+    },
+    "caloriesPer100g": 0.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "459",
+    "name": {
+      "pt": "Leite, de vaca, integral, pó"
+    },
+    "caloriesPer100g": 497.0,
+    "proteinsPer100g": 25.4,
+    "carbohydratesPer100g": 39.2,
+    "fatsPer100g": 26.9,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "460",
+    "name": {
+      "pt": "Leite, fermentado"
+    },
+    "caloriesPer100g": 70.0,
+    "proteinsPer100g": 1.9,
+    "carbohydratesPer100g": 15.7,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "461",
+    "name": {
+      "pt": "Queijo, minas, frescal"
+    },
+    "caloriesPer100g": 264.0,
+    "proteinsPer100g": 17.4,
+    "carbohydratesPer100g": 3.2,
+    "fatsPer100g": 20.2,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "462",
+    "name": {
+      "pt": "Queijo, minas, meia cura"
+    },
+    "caloriesPer100g": 321.0,
+    "proteinsPer100g": 21.2,
+    "carbohydratesPer100g": 3.6,
+    "fatsPer100g": 24.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "463",
+    "name": {
+      "pt": "Queijo, mozarela"
+    },
+    "caloriesPer100g": 330.0,
+    "proteinsPer100g": 22.6,
+    "carbohydratesPer100g": 3.0,
+    "fatsPer100g": 25.2,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "464",
+    "name": {
+      "pt": "Queijo, parmesão"
+    },
+    "caloriesPer100g": 453.0,
+    "proteinsPer100g": 35.6,
+    "carbohydratesPer100g": 1.7,
+    "fatsPer100g": 33.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "465",
+    "name": {
+      "pt": "Queijo, pasteurizado"
+    },
+    "caloriesPer100g": 303.0,
+    "proteinsPer100g": 9.4,
+    "carbohydratesPer100g": 5.7,
+    "fatsPer100g": 27.4,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "466",
+    "name": {
+      "pt": "Queijo, petit suisse, morango"
+    },
+    "caloriesPer100g": 121.0,
+    "proteinsPer100g": 5.8,
+    "carbohydratesPer100g": 18.5,
+    "fatsPer100g": 2.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "467",
+    "name": {
+      "pt": "Queijo, prato"
+    },
+    "caloriesPer100g": 360.0,
+    "proteinsPer100g": 22.7,
+    "carbohydratesPer100g": 1.9,
+    "fatsPer100g": 29.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "468",
+    "name": {
+      "pt": "Queijo, requeijão, cremoso"
+    },
+    "caloriesPer100g": 257.0,
+    "proteinsPer100g": 9.6,
+    "carbohydratesPer100g": 2.4,
+    "fatsPer100g": 23.4,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "469",
+    "name": {
+      "pt": "Queijo, ricota"
+    },
+    "caloriesPer100g": 140.0,
+    "proteinsPer100g": 12.6,
+    "carbohydratesPer100g": 3.8,
+    "fatsPer100g": 8.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "470",
+    "name": {
+      "pt": "Bebida isotônica, sabores variados"
+    },
+    "caloriesPer100g": 26.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 6.4,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "471",
+    "name": {
+      "pt": "Café, infusão 10%"
+    },
+    "caloriesPer100g": 9.0,
+    "proteinsPer100g": 0.7,
+    "carbohydratesPer100g": 1.5,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "472",
+    "name": {
+      "pt": "Cana, aguardente"
+    },
+    "caloriesPer100g": 216.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "473",
+    "name": {
+      "pt": "Cana, caldo de"
+    },
+    "caloriesPer100g": 65.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 18.2,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 0.1
+  },
+  {
+    "externalId": "474",
+    "name": {
+      "pt": "Cerveja, pilsen"
+    },
+    "caloriesPer100g": 41.0,
+    "proteinsPer100g": 0.6,
+    "carbohydratesPer100g": 3.3,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "475",
+    "name": {
+      "pt": "Chá, erva-doce, infusão 5%"
+    },
+    "caloriesPer100g": 1.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.4,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "476",
+    "name": {
+      "pt": "Chá, mate, infusão 5%"
+    },
+    "caloriesPer100g": 3.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.6,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "477",
+    "name": {
+      "pt": "Chá, preto, infusão 5%"
+    },
+    "caloriesPer100g": 2.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.6,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "478",
+    "name": {
+      "pt": "Coco, água de"
+    },
+    "caloriesPer100g": 22.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 5.3,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": 0.1
+  },
+  {
+    "externalId": "479",
+    "name": {
+      "pt": "Refrigerante, tipo água tônica"
+    },
+    "caloriesPer100g": 31.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 8.0,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "480",
+    "name": {
+      "pt": "Refrigerante, tipo cola"
+    },
+    "caloriesPer100g": 34.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 8.7,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "481",
+    "name": {
+      "pt": "Refrigerante, tipo guaraná"
+    },
+    "caloriesPer100g": 39.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 10.0,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "482",
+    "name": {
+      "pt": "Refrigerante, tipo laranja"
+    },
+    "caloriesPer100g": 46.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 11.8,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "483",
+    "name": {
+      "pt": "Refrigerante, tipo limão"
+    },
+    "caloriesPer100g": 40.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 10.3,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "484",
+    "name": {
+      "pt": "Omelete, de queijo"
+    },
+    "caloriesPer100g": 268.0,
+    "proteinsPer100g": 15.6,
+    "carbohydratesPer100g": 0.4,
+    "fatsPer100g": 22.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "485",
+    "name": {
+      "pt": "Ovo, de codorna, inteiro, cru"
+    },
+    "caloriesPer100g": 177.0,
+    "proteinsPer100g": 13.7,
+    "carbohydratesPer100g": 0.8,
+    "fatsPer100g": 12.7,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "486",
+    "name": {
+      "pt": "Ovo, de galinha, clara, cozida/10minutos"
+    },
+    "caloriesPer100g": 59.0,
+    "proteinsPer100g": 13.4,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "487",
+    "name": {
+      "pt": "Ovo, de galinha, gema, cozida/10minutos"
+    },
+    "caloriesPer100g": 353.0,
+    "proteinsPer100g": 15.9,
+    "carbohydratesPer100g": 1.6,
+    "fatsPer100g": 30.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "488",
+    "name": {
+      "pt": "Ovo, de galinha, inteiro, cozido/10minutos"
+    },
+    "caloriesPer100g": 146.0,
+    "proteinsPer100g": 13.3,
+    "carbohydratesPer100g": 0.6,
+    "fatsPer100g": 9.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "489",
+    "name": {
+      "pt": "Ovo, de galinha, inteiro, cru"
+    },
+    "caloriesPer100g": 143.0,
+    "proteinsPer100g": 13.0,
+    "carbohydratesPer100g": 1.6,
+    "fatsPer100g": 8.9,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "490",
+    "name": {
+      "pt": "Ovo, de galinha, inteiro, frito"
+    },
+    "caloriesPer100g": 240.0,
+    "proteinsPer100g": 15.6,
+    "carbohydratesPer100g": 1.2,
+    "fatsPer100g": 18.6,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "491",
+    "name": {
+      "pt": "Achocolatado, pó"
+    },
+    "caloriesPer100g": 401.0,
+    "proteinsPer100g": 4.2,
+    "carbohydratesPer100g": 91.2,
+    "fatsPer100g": 2.2,
+    "fibersPer100g": 3.9
+  },
+  {
+    "externalId": "492",
+    "name": {
+      "pt": "Açúcar, cristal"
+    },
+    "caloriesPer100g": 387.0,
+    "proteinsPer100g": 0.3,
+    "carbohydratesPer100g": 99.6,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "493",
+    "name": {
+      "pt": "Açúcar, mascavo"
+    },
+    "caloriesPer100g": 369.0,
+    "proteinsPer100g": 0.8,
+    "carbohydratesPer100g": 94.5,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "494",
+    "name": {
+      "pt": "Açúcar, refinado"
+    },
+    "caloriesPer100g": 387.0,
+    "proteinsPer100g": 0.3,
+    "carbohydratesPer100g": 99.5,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "495",
+    "name": {
+      "pt": "Chocolate, ao leite"
+    },
+    "caloriesPer100g": 540.0,
+    "proteinsPer100g": 7.2,
+    "carbohydratesPer100g": 59.6,
+    "fatsPer100g": 30.3,
+    "fibersPer100g": 2.2
+  },
+  {
+    "externalId": "496",
+    "name": {
+      "pt": "Chocolate, ao leite, com castanha do Pará"
+    },
+    "caloriesPer100g": 559.0,
+    "proteinsPer100g": 7.4,
+    "carbohydratesPer100g": 55.4,
+    "fatsPer100g": 34.2,
+    "fibersPer100g": 2.5
+  },
+  {
+    "externalId": "497",
+    "name": {
+      "pt": "Chocolate, ao leite, dietético"
+    },
+    "caloriesPer100g": 557.0,
+    "proteinsPer100g": 6.9,
+    "carbohydratesPer100g": 56.3,
+    "fatsPer100g": 33.8,
+    "fibersPer100g": 2.8
+  },
+  {
+    "externalId": "498",
+    "name": {
+      "pt": "Chocolate, meio amargo"
+    },
+    "caloriesPer100g": 475.0,
+    "proteinsPer100g": 4.9,
+    "carbohydratesPer100g": 62.4,
+    "fatsPer100g": 29.9,
+    "fibersPer100g": 4.9
+  },
+  {
+    "externalId": "499",
+    "name": {
+      "pt": "Cocada branca"
+    },
+    "caloriesPer100g": 449.0,
+    "proteinsPer100g": 1.1,
+    "carbohydratesPer100g": 81.4,
+    "fatsPer100g": 13.6,
+    "fibersPer100g": 3.6
+  },
+  {
+    "externalId": "500",
+    "name": {
+      "pt": "Doce, de abóbora, cremoso"
+    },
+    "caloriesPer100g": 199.0,
+    "proteinsPer100g": 0.9,
+    "carbohydratesPer100g": 54.6,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 2.3
+  },
+  {
+    "externalId": "501",
+    "name": {
+      "pt": "Doce, de leite, cremoso"
+    },
+    "caloriesPer100g": 306.0,
+    "proteinsPer100g": 5.5,
+    "carbohydratesPer100g": 59.5,
+    "fatsPer100g": 6.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "502",
+    "name": {
+      "pt": "Geléia, mocotó, natural"
+    },
+    "caloriesPer100g": 106.0,
+    "proteinsPer100g": 2.1,
+    "carbohydratesPer100g": 24.2,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "503",
+    "name": {
+      "pt": "Glicose de milho"
+    },
+    "caloriesPer100g": 292.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 79.4,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "504",
+    "name": {
+      "pt": "Maria mole"
+    },
+    "caloriesPer100g": 301.0,
+    "proteinsPer100g": 3.8,
+    "carbohydratesPer100g": 73.6,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 0.7
+  },
+  {
+    "externalId": "505",
+    "name": {
+      "pt": "Maria mole, coco queimado"
+    },
+    "caloriesPer100g": 307.0,
+    "proteinsPer100g": 3.9,
+    "carbohydratesPer100g": 75.1,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 0.6
+  },
+  {
+    "externalId": "506",
+    "name": {
+      "pt": "Marmelada"
+    },
+    "caloriesPer100g": 257.0,
+    "proteinsPer100g": 0.4,
+    "carbohydratesPer100g": 70.8,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": 4.1
+  },
+  {
+    "externalId": "507",
+    "name": {
+      "pt": "Mel, de abelha"
+    },
+    "caloriesPer100g": 309.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 84.0,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "508",
+    "name": {
+      "pt": "Melado"
+    },
+    "caloriesPer100g": 297.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 76.6,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "509",
+    "name": {
+      "pt": "Quindim"
+    },
+    "caloriesPer100g": 411.0,
+    "proteinsPer100g": 4.7,
+    "carbohydratesPer100g": 46.3,
+    "fatsPer100g": 24.4,
+    "fibersPer100g": 3.2
+  },
+  {
+    "externalId": "510",
+    "name": {
+      "pt": "Rapadura"
+    },
+    "caloriesPer100g": 352.0,
+    "proteinsPer100g": 1.0,
+    "carbohydratesPer100g": 90.8,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "511",
+    "name": {
+      "pt": "Café, pó, torrado"
+    },
+    "caloriesPer100g": 419.0,
+    "proteinsPer100g": 14.7,
+    "carbohydratesPer100g": 65.8,
+    "fatsPer100g": 11.9,
+    "fibersPer100g": 51.2
+  },
+  {
+    "externalId": "512",
+    "name": {
+      "pt": "Capuccino, pó"
+    },
+    "caloriesPer100g": 417.0,
+    "proteinsPer100g": 11.3,
+    "carbohydratesPer100g": 73.6,
+    "fatsPer100g": 8.6,
+    "fibersPer100g": 2.4
+  },
+  {
+    "externalId": "513",
+    "name": {
+      "pt": "Fermento em pó, químico"
+    },
+    "caloriesPer100g": 90.0,
+    "proteinsPer100g": 0.5,
+    "carbohydratesPer100g": 43.9,
+    "fatsPer100g": 0.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "514",
+    "name": {
+      "pt": "Fermento, biológico, levedura, tablete"
+    },
+    "caloriesPer100g": 90.0,
+    "proteinsPer100g": 17.0,
+    "carbohydratesPer100g": 7.7,
+    "fatsPer100g": 1.5,
+    "fibersPer100g": 4.2
+  },
+  {
+    "externalId": "515",
+    "name": {
+      "pt": "Gelatina, sabores variados, pó"
+    },
+    "caloriesPer100g": 380.0,
+    "proteinsPer100g": 8.9,
+    "carbohydratesPer100g": 89.2,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "516",
+    "name": {
+      "pt": "Sal, dietético"
+    },
+    "caloriesPer100g": 0.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "517",
+    "name": {
+      "pt": "Sal, grosso"
+    },
+    "caloriesPer100g": 0.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "518",
+    "name": {
+      "pt": "Shoyu"
+    },
+    "caloriesPer100g": 61.0,
+    "proteinsPer100g": 3.3,
+    "carbohydratesPer100g": 11.6,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "519",
+    "name": {
+      "pt": "Tempero a base de sal"
+    },
+    "caloriesPer100g": 21.0,
+    "proteinsPer100g": 2.7,
+    "carbohydratesPer100g": 2.1,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "520",
+    "name": {
+      "pt": "Azeitona, preta, conserva"
+    },
+    "caloriesPer100g": 194.0,
+    "proteinsPer100g": 1.2,
+    "carbohydratesPer100g": 5.5,
+    "fatsPer100g": 20.3,
+    "fibersPer100g": 4.6
+  },
+  {
+    "externalId": "521",
+    "name": {
+      "pt": "Azeitona, verde, conserva"
+    },
+    "caloriesPer100g": 137.0,
+    "proteinsPer100g": 0.9,
+    "carbohydratesPer100g": 4.1,
+    "fatsPer100g": 14.2,
+    "fibersPer100g": 3.8
+  },
+  {
+    "externalId": "522",
+    "name": {
+      "pt": "Chantilly, spray, com gordura vegetal"
+    },
+    "caloriesPer100g": 315.0,
+    "proteinsPer100g": 0.5,
+    "carbohydratesPer100g": 16.9,
+    "fatsPer100g": 27.3,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "523",
+    "name": {
+      "pt": "Leite, de coco"
+    },
+    "caloriesPer100g": 166.0,
+    "proteinsPer100g": 1.0,
+    "carbohydratesPer100g": 2.2,
+    "fatsPer100g": 18.4,
+    "fibersPer100g": 0.7
+  },
+  {
+    "externalId": "524",
+    "name": {
+      "pt": "Maionese, tradicional com ovos"
+    },
+    "caloriesPer100g": 302.0,
+    "proteinsPer100g": 0.6,
+    "carbohydratesPer100g": 7.9,
+    "fatsPer100g": 30.5,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "525",
+    "name": {
+      "pt": "Acarajé"
+    },
+    "caloriesPer100g": 289.0,
+    "proteinsPer100g": 8.3,
+    "carbohydratesPer100g": 19.1,
+    "fatsPer100g": 19.9,
+    "fibersPer100g": 9.4
+  },
+  {
+    "externalId": "526",
+    "name": {
+      "pt": "Arroz carreteiro"
+    },
+    "caloriesPer100g": 154.0,
+    "proteinsPer100g": 10.8,
+    "carbohydratesPer100g": 11.6,
+    "fatsPer100g": 7.1,
+    "fibersPer100g": 1.5
+  },
+  {
+    "externalId": "527",
+    "name": {
+      "pt": "Baião de dois, arroz e feijão-de-corda"
+    },
+    "caloriesPer100g": 136.0,
+    "proteinsPer100g": 6.2,
+    "carbohydratesPer100g": 20.4,
+    "fatsPer100g": 3.2,
+    "fibersPer100g": 5.1
+  },
+  {
+    "externalId": "528",
+    "name": {
+      "pt": "Barreado"
+    },
+    "caloriesPer100g": 165.0,
+    "proteinsPer100g": 18.3,
+    "carbohydratesPer100g": 0.2,
+    "fatsPer100g": 9.5,
+    "fibersPer100g": 0.1
+  },
+  {
+    "externalId": "529",
+    "name": {
+      "pt": "Bife à cavalo, com contra filé"
+    },
+    "caloriesPer100g": 291.0,
+    "proteinsPer100g": 23.7,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 21.1,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "530",
+    "name": {
+      "pt": "Bolinho de arroz"
+    },
+    "caloriesPer100g": 274.0,
+    "proteinsPer100g": 8.0,
+    "carbohydratesPer100g": 41.7,
+    "fatsPer100g": 8.3,
+    "fibersPer100g": 2.7
+  },
+  {
+    "externalId": "531",
+    "name": {
+      "pt": "Camarão à baiana"
+    },
+    "caloriesPer100g": 101.0,
+    "proteinsPer100g": 7.9,
+    "carbohydratesPer100g": 3.2,
+    "fatsPer100g": 6.0,
+    "fibersPer100g": 0.4
+  },
+  {
+    "externalId": "532",
+    "name": {
+      "pt": "Charuto, de repolho"
+    },
+    "caloriesPer100g": 78.0,
+    "proteinsPer100g": 6.8,
+    "carbohydratesPer100g": 10.1,
+    "fatsPer100g": 1.1,
+    "fibersPer100g": 1.5
+  },
+  {
+    "externalId": "533",
+    "name": {
+      "pt": "Cuscuz, de milho, cozido com sal"
+    },
+    "caloriesPer100g": 113.0,
+    "proteinsPer100g": 2.2,
+    "carbohydratesPer100g": 25.3,
+    "fatsPer100g": 0.7,
+    "fibersPer100g": 2.1
+  },
+  {
+    "externalId": "534",
+    "name": {
+      "pt": "Cuscuz, paulista"
+    },
+    "caloriesPer100g": 142.0,
+    "proteinsPer100g": 2.6,
+    "carbohydratesPer100g": 22.5,
+    "fatsPer100g": 4.6,
+    "fibersPer100g": 2.4
+  },
+  {
+    "externalId": "535",
+    "name": {
+      "pt": "Cuxá, molho"
+    },
+    "caloriesPer100g": 80.0,
+    "proteinsPer100g": 5.6,
+    "carbohydratesPer100g": 5.7,
+    "fatsPer100g": 3.6,
+    "fibersPer100g": 3.0
+  },
+  {
+    "externalId": "536",
+    "name": {
+      "pt": "Dobradinha"
+    },
+    "caloriesPer100g": 125.0,
+    "proteinsPer100g": 19.8,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 4.4,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "537",
+    "name": {
+      "pt": "Estrogonofe de carne"
+    },
+    "caloriesPer100g": 173.0,
+    "proteinsPer100g": 15.0,
+    "carbohydratesPer100g": 3.0,
+    "fatsPer100g": 10.8,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "538",
+    "name": {
+      "pt": "Estrogonofe de frango"
+    },
+    "caloriesPer100g": 157.0,
+    "proteinsPer100g": 17.6,
+    "carbohydratesPer100g": 2.6,
+    "fatsPer100g": 8.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "539",
+    "name": {
+      "pt": "Feijão tropeiro mineiro"
+    },
+    "caloriesPer100g": 152.0,
+    "proteinsPer100g": 10.2,
+    "carbohydratesPer100g": 19.6,
+    "fatsPer100g": 6.8,
+    "fibersPer100g": 3.6
+  },
+  {
+    "externalId": "540",
+    "name": {
+      "pt": "Feijoada"
+    },
+    "caloriesPer100g": 117.0,
+    "proteinsPer100g": 8.7,
+    "carbohydratesPer100g": 11.6,
+    "fatsPer100g": 6.5,
+    "fibersPer100g": 5.1
+  },
+  {
+    "externalId": "541",
+    "name": {
+      "pt": "Frango, com açafrão"
+    },
+    "caloriesPer100g": 113.0,
+    "proteinsPer100g": 9.7,
+    "carbohydratesPer100g": 4.1,
+    "fatsPer100g": 6.2,
+    "fibersPer100g": 0.2
+  },
+  {
+    "externalId": "542",
+    "name": {
+      "pt": "Macarrão, molho bolognesa"
+    },
+    "caloriesPer100g": 120.0,
+    "proteinsPer100g": 4.9,
+    "carbohydratesPer100g": 22.5,
+    "fatsPer100g": 0.9,
+    "fibersPer100g": 0.8
+  },
+  {
+    "externalId": "543",
+    "name": {
+      "pt": "Maniçoba"
+    },
+    "caloriesPer100g": 134.0,
+    "proteinsPer100g": 10.0,
+    "carbohydratesPer100g": 3.4,
+    "fatsPer100g": 8.7,
+    "fibersPer100g": 2.2
+  },
+  {
+    "externalId": "544",
+    "name": {
+      "pt": "Quibebe"
+    },
+    "caloriesPer100g": 86.0,
+    "proteinsPer100g": 8.6,
+    "carbohydratesPer100g": 6.6,
+    "fatsPer100g": 2.7,
+    "fibersPer100g": 1.7
+  },
+  {
+    "externalId": "545",
+    "name": {
+      "pt": "Salada, de legumes, com maionese"
+    },
+    "caloriesPer100g": 96.0,
+    "proteinsPer100g": 1.1,
+    "carbohydratesPer100g": 8.9,
+    "fatsPer100g": 7.0,
+    "fibersPer100g": 2.2
+  },
+  {
+    "externalId": "546",
+    "name": {
+      "pt": "Salada, de legumes, cozida no vapor"
+    },
+    "caloriesPer100g": 35.0,
+    "proteinsPer100g": 2.0,
+    "carbohydratesPer100g": 7.1,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 2.5
+  },
+  {
+    "externalId": "547",
+    "name": {
+      "pt": "Salpicão, de frango"
+    },
+    "caloriesPer100g": 148.0,
+    "proteinsPer100g": 13.9,
+    "carbohydratesPer100g": 4.6,
+    "fatsPer100g": 7.8,
+    "fibersPer100g": 0.4
+  },
+  {
+    "externalId": "548",
+    "name": {
+      "pt": "Sarapatel"
+    },
+    "caloriesPer100g": 123.0,
+    "proteinsPer100g": 18.5,
+    "carbohydratesPer100g": 1.1,
+    "fatsPer100g": 4.4,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "549",
+    "name": {
+      "pt": "Tabule"
+    },
+    "caloriesPer100g": 57.0,
+    "proteinsPer100g": 2.0,
+    "carbohydratesPer100g": 10.6,
+    "fatsPer100g": 1.2,
+    "fibersPer100g": 2.1
+  },
+  {
+    "externalId": "550",
+    "name": {
+      "pt": "Tacacá"
+    },
+    "caloriesPer100g": 47.0,
+    "proteinsPer100g": 7.0,
+    "carbohydratesPer100g": 3.4,
+    "fatsPer100g": 0.4,
+    "fibersPer100g": 0.2
+  },
+  {
+    "externalId": "551",
+    "name": {
+      "pt": "Tapioca, com manteiga"
+    },
+    "caloriesPer100g": 348.0,
+    "proteinsPer100g": 0.1,
+    "carbohydratesPer100g": 63.6,
+    "fatsPer100g": 10.9,
+    "fibersPer100g": 0.0
+  },
+  {
+    "externalId": "552",
+    "name": {
+      "pt": "Tucupi, com pimenta-de-cheiro"
+    },
+    "caloriesPer100g": 27.0,
+    "proteinsPer100g": 2.1,
+    "carbohydratesPer100g": 4.7,
+    "fatsPer100g": 0.3,
+    "fibersPer100g": 0.2
+  },
+  {
+    "externalId": "553",
+    "name": {
+      "pt": "Vaca atolada"
+    },
+    "caloriesPer100g": 145.0,
+    "proteinsPer100g": 5.1,
+    "carbohydratesPer100g": 10.1,
+    "fatsPer100g": 9.3,
+    "fibersPer100g": 2.3
+  },
+  {
+    "externalId": "554",
+    "name": {
+      "pt": "Vatapá"
+    },
+    "caloriesPer100g": 255.0,
+    "proteinsPer100g": 6.0,
+    "carbohydratesPer100g": 9.7,
+    "fatsPer100g": 23.2,
+    "fibersPer100g": 1.7
+  },
+  {
+    "externalId": "555",
+    "name": {
+      "pt": "Virado à paulista"
+    },
+    "caloriesPer100g": 307.0,
+    "proteinsPer100g": 10.2,
+    "carbohydratesPer100g": 14.1,
+    "fatsPer100g": 25.6,
+    "fibersPer100g": 2.2
+  },
+  {
+    "externalId": "556",
+    "name": {
+      "pt": "Yakisoba"
+    },
+    "caloriesPer100g": 113.0,
+    "proteinsPer100g": 7.5,
+    "carbohydratesPer100g": 18.3,
+    "fatsPer100g": 2.6,
+    "fibersPer100g": 1.1
+  },
+  {
+    "externalId": "557",
+    "name": {
+      "pt": "Amendoim, grão, cru"
+    },
+    "caloriesPer100g": 544.0,
+    "proteinsPer100g": 27.2,
+    "carbohydratesPer100g": 20.3,
+    "fatsPer100g": 43.9,
+    "fibersPer100g": 8.0
+  },
+  {
+    "externalId": "558",
+    "name": {
+      "pt": "Amendoim, torrado, salgado"
+    },
+    "caloriesPer100g": 606.0,
+    "proteinsPer100g": 22.5,
+    "carbohydratesPer100g": 18.7,
+    "fatsPer100g": 54.0,
+    "fibersPer100g": 7.8
+  },
+  {
+    "externalId": "559",
+    "name": {
+      "pt": "Ervilha, em vagem"
+    },
+    "caloriesPer100g": 88.0,
+    "proteinsPer100g": 7.5,
+    "carbohydratesPer100g": 14.2,
+    "fatsPer100g": 0.5,
+    "fibersPer100g": 9.7
+  },
+  {
+    "externalId": "560",
+    "name": {
+      "pt": "Ervilha, enlatada, drenada"
+    },
+    "caloriesPer100g": 74.0,
+    "proteinsPer100g": 4.6,
+    "carbohydratesPer100g": 13.4,
+    "fatsPer100g": 0.4,
+    "fibersPer100g": 5.1
+  },
+  {
+    "externalId": "561",
+    "name": {
+      "pt": "Feijão, carioca, cozido"
+    },
+    "caloriesPer100g": 76.0,
+    "proteinsPer100g": 4.8,
+    "carbohydratesPer100g": 13.6,
+    "fatsPer100g": 0.5,
+    "fibersPer100g": 8.5
+  },
+  {
+    "externalId": "562",
+    "name": {
+      "pt": "Feijão, carioca, cru"
+    },
+    "caloriesPer100g": 329.0,
+    "proteinsPer100g": 20.0,
+    "carbohydratesPer100g": 61.2,
+    "fatsPer100g": 1.3,
+    "fibersPer100g": 18.4
+  },
+  {
+    "externalId": "563",
+    "name": {
+      "pt": "Feijão, fradinho, cozido"
+    },
+    "caloriesPer100g": 78.0,
+    "proteinsPer100g": 5.1,
+    "carbohydratesPer100g": 13.5,
+    "fatsPer100g": 0.6,
+    "fibersPer100g": 7.5
+  },
+  {
+    "externalId": "564",
+    "name": {
+      "pt": "Feijão, fradinho, cru"
+    },
+    "caloriesPer100g": 339.0,
+    "proteinsPer100g": 20.2,
+    "carbohydratesPer100g": 61.2,
+    "fatsPer100g": 2.4,
+    "fibersPer100g": 23.6
+  },
+  {
+    "externalId": "565",
+    "name": {
+      "pt": "Feijão, jalo, cozido"
+    },
+    "caloriesPer100g": 93.0,
+    "proteinsPer100g": 6.1,
+    "carbohydratesPer100g": 16.5,
+    "fatsPer100g": 0.5,
+    "fibersPer100g": 13.9
+  },
+  {
+    "externalId": "566",
+    "name": {
+      "pt": "Feijão, jalo, cru"
+    },
+    "caloriesPer100g": 328.0,
+    "proteinsPer100g": 20.1,
+    "carbohydratesPer100g": 61.5,
+    "fatsPer100g": 0.9,
+    "fibersPer100g": 30.3
+  },
+  {
+    "externalId": "567",
+    "name": {
+      "pt": "Feijão, preto, cozido"
+    },
+    "caloriesPer100g": 77.0,
+    "proteinsPer100g": 4.5,
+    "carbohydratesPer100g": 14.0,
+    "fatsPer100g": 0.5,
+    "fibersPer100g": 8.4
+  },
+  {
+    "externalId": "568",
+    "name": {
+      "pt": "Feijão, preto, cru"
+    },
+    "caloriesPer100g": 324.0,
+    "proteinsPer100g": 21.3,
+    "carbohydratesPer100g": 58.8,
+    "fatsPer100g": 1.2,
+    "fibersPer100g": 21.8
+  },
+  {
+    "externalId": "569",
+    "name": {
+      "pt": "Feijão, rajado, cozido"
+    },
+    "caloriesPer100g": 85.0,
+    "proteinsPer100g": 5.5,
+    "carbohydratesPer100g": 15.3,
+    "fatsPer100g": 0.4,
+    "fibersPer100g": 9.3
+  },
+  {
+    "externalId": "570",
+    "name": {
+      "pt": "Feijão, rajado, cru"
+    },
+    "caloriesPer100g": 326.0,
+    "proteinsPer100g": 17.3,
+    "carbohydratesPer100g": 62.9,
+    "fatsPer100g": 1.2,
+    "fibersPer100g": 24.0
+  },
+  {
+    "externalId": "571",
+    "name": {
+      "pt": "Feijão, rosinha, cozido"
+    },
+    "caloriesPer100g": 68.0,
+    "proteinsPer100g": 4.5,
+    "carbohydratesPer100g": 11.8,
+    "fatsPer100g": 0.5,
+    "fibersPer100g": 4.8
+  },
+  {
+    "externalId": "572",
+    "name": {
+      "pt": "Feijão, rosinha, cru"
+    },
+    "caloriesPer100g": 337.0,
+    "proteinsPer100g": 20.9,
+    "carbohydratesPer100g": 62.2,
+    "fatsPer100g": 1.3,
+    "fibersPer100g": 20.6
+  },
+  {
+    "externalId": "573",
+    "name": {
+      "pt": "Feijão, roxo, cozido"
+    },
+    "caloriesPer100g": 77.0,
+    "proteinsPer100g": 5.7,
+    "carbohydratesPer100g": 12.9,
+    "fatsPer100g": 0.5,
+    "fibersPer100g": 11.5
+  },
+  {
+    "externalId": "574",
+    "name": {
+      "pt": "Feijão, roxo, cru"
+    },
+    "caloriesPer100g": 331.0,
+    "proteinsPer100g": 22.2,
+    "carbohydratesPer100g": 60.0,
+    "fatsPer100g": 1.2,
+    "fibersPer100g": 33.8
+  },
+  {
+    "externalId": "575",
+    "name": {
+      "pt": "Grão-de-bico, cru"
+    },
+    "caloriesPer100g": 355.0,
+    "proteinsPer100g": 21.2,
+    "carbohydratesPer100g": 57.9,
+    "fatsPer100g": 5.4,
+    "fibersPer100g": 12.4
+  },
+  {
+    "externalId": "576",
+    "name": {
+      "pt": "Guandu, cru"
+    },
+    "caloriesPer100g": 344.0,
+    "proteinsPer100g": 19.0,
+    "carbohydratesPer100g": 64.0,
+    "fatsPer100g": 2.1,
+    "fibersPer100g": 21.3
+  },
+  {
+    "externalId": "577",
+    "name": {
+      "pt": "Lentilha, cozida"
+    },
+    "caloriesPer100g": 93.0,
+    "proteinsPer100g": 6.3,
+    "carbohydratesPer100g": 16.3,
+    "fatsPer100g": 0.5,
+    "fibersPer100g": 7.9
+  },
+  {
+    "externalId": "578",
+    "name": {
+      "pt": "Lentilha, crua"
+    },
+    "caloriesPer100g": 339.0,
+    "proteinsPer100g": 23.2,
+    "carbohydratesPer100g": 62.0,
+    "fatsPer100g": 0.8,
+    "fibersPer100g": 16.9
+  },
+  {
+    "externalId": "579",
+    "name": {
+      "pt": "Paçoca, amendoim"
+    },
+    "caloriesPer100g": 487.0,
+    "proteinsPer100g": 16.0,
+    "carbohydratesPer100g": 52.4,
+    "fatsPer100g": 26.1,
+    "fibersPer100g": 7.3
+  },
+  {
+    "externalId": "580",
+    "name": {
+      "pt": "Pé-de-moleque, amendoim"
+    },
+    "caloriesPer100g": 503.0,
+    "proteinsPer100g": 13.2,
+    "carbohydratesPer100g": 54.7,
+    "fatsPer100g": 28.0,
+    "fibersPer100g": 3.4
+  },
+  {
+    "externalId": "581",
+    "name": {
+      "pt": "Soja, farinha"
+    },
+    "caloriesPer100g": 404.0,
+    "proteinsPer100g": 36.0,
+    "carbohydratesPer100g": 38.4,
+    "fatsPer100g": 14.6,
+    "fibersPer100g": 20.2
+  },
+  {
+    "externalId": "582",
+    "name": {
+      "pt": "Soja, extrato solúvel, natural, fluido"
+    },
+    "caloriesPer100g": 39.0,
+    "proteinsPer100g": 2.4,
+    "carbohydratesPer100g": 4.3,
+    "fatsPer100g": 1.6,
+    "fibersPer100g": 0.4
+  },
+  {
+    "externalId": "583",
+    "name": {
+      "pt": "Soja, extrato solúvel, pó"
+    },
+    "caloriesPer100g": 459.0,
+    "proteinsPer100g": 35.7,
+    "carbohydratesPer100g": 28.5,
+    "fatsPer100g": 26.2,
+    "fibersPer100g": 7.3
+  },
+  {
+    "externalId": "584",
+    "name": {
+      "pt": "Soja, queijo (tofu)"
+    },
+    "caloriesPer100g": 64.0,
+    "proteinsPer100g": 6.6,
+    "carbohydratesPer100g": 2.1,
+    "fatsPer100g": 4.0,
+    "fibersPer100g": 0.8
+  },
+  {
+    "externalId": "585",
+    "name": {
+      "pt": "Tremoço, cru"
+    },
+    "caloriesPer100g": 381.0,
+    "proteinsPer100g": 33.6,
+    "carbohydratesPer100g": 43.8,
+    "fatsPer100g": 10.3,
+    "fibersPer100g": 32.3
+  },
+  {
+    "externalId": "586",
+    "name": {
+      "pt": "Tremoço, em conserva"
+    },
+    "caloriesPer100g": 121.0,
+    "proteinsPer100g": 11.1,
+    "carbohydratesPer100g": 12.4,
+    "fatsPer100g": 3.8,
+    "fibersPer100g": 14.4
+  },
+  {
+    "externalId": "587",
+    "name": {
+      "pt": "Amêndoa, torrada, salgada"
+    },
+    "caloriesPer100g": 581.0,
+    "proteinsPer100g": 18.6,
+    "carbohydratesPer100g": 29.5,
+    "fatsPer100g": 47.3,
+    "fibersPer100g": 11.6
+  },
+  {
+    "externalId": "588",
+    "name": {
+      "pt": "Castanha-de-caju, torrada, salgada"
+    },
+    "caloriesPer100g": 570.0,
+    "proteinsPer100g": 18.5,
+    "carbohydratesPer100g": 29.1,
+    "fatsPer100g": 46.3,
+    "fibersPer100g": 3.7
+  },
+  {
+    "externalId": "589",
+    "name": {
+      "pt": "Castanha-do-Brasil, crua"
+    },
+    "caloriesPer100g": 643.0,
+    "proteinsPer100g": 14.5,
+    "carbohydratesPer100g": 15.1,
+    "fatsPer100g": 63.5,
+    "fibersPer100g": 7.9
+  },
+  {
+    "externalId": "590",
+    "name": {
+      "pt": "Coco, cru"
+    },
+    "caloriesPer100g": 406.0,
+    "proteinsPer100g": 3.7,
+    "carbohydratesPer100g": 10.4,
+    "fatsPer100g": 42.0,
+    "fibersPer100g": 5.4
+  },
+  {
+    "externalId": "591",
+    "name": {
+      "pt": "Coco, verde, cru"
+    },
+    "caloriesPer100g": 0.0,
+    "proteinsPer100g": 0.0,
+    "carbohydratesPer100g": 0.0,
+    "fatsPer100g": 0.0,
+    "fibersPer100g": null
+  },
+  {
+    "externalId": "592",
+    "name": {
+      "pt": "Farinha, de mesocarpo de babaçu, crua"
+    },
+    "caloriesPer100g": 329.0,
+    "proteinsPer100g": 1.4,
+    "carbohydratesPer100g": 79.2,
+    "fatsPer100g": 0.2,
+    "fibersPer100g": 17.9
+  },
+  {
+    "externalId": "593",
+    "name": {
+      "pt": "Gergelim, semente"
+    },
+    "caloriesPer100g": 584.0,
+    "proteinsPer100g": 21.2,
+    "carbohydratesPer100g": 21.6,
+    "fatsPer100g": 50.4,
+    "fibersPer100g": 11.9
+  },
+  {
+    "externalId": "594",
+    "name": {
+      "pt": "Linhaça, semente"
+    },
+    "caloriesPer100g": 495.0,
+    "proteinsPer100g": 14.1,
+    "carbohydratesPer100g": 43.3,
+    "fatsPer100g": 32.3,
+    "fibersPer100g": 33.5
+  },
+  {
+    "externalId": "595",
+    "name": {
+      "pt": "Pinhão, cozido"
+    },
+    "caloriesPer100g": 174.0,
+    "proteinsPer100g": 3.0,
+    "carbohydratesPer100g": 43.9,
+    "fatsPer100g": 0.7,
+    "fibersPer100g": 15.6
+  },
+  {
+    "externalId": "596",
+    "name": {
+      "pt": "Pupunha, cozida"
+    },
+    "caloriesPer100g": 219.0,
+    "proteinsPer100g": 2.5,
+    "carbohydratesPer100g": 29.6,
+    "fatsPer100g": 12.8,
+    "fibersPer100g": 4.3
+  },
+  {
+    "externalId": "597",
+    "name": {
+      "pt": "Noz, crua"
+    },
+    "caloriesPer100g": 620.0,
+    "proteinsPer100g": 14.0,
+    "carbohydratesPer100g": 18.4,
+    "fatsPer100g": 59.4,
+    "fibersPer100g": 7.2
+  }
+]
