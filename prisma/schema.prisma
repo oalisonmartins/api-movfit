@@ -482,6 +482,7 @@ model WorkoutPreference {
   experienceLevel              ExperienceLevel    @map("experience_level")
   sessionsDuration             SessionsDuration   @map("sessions_duration")
   availableDaysPerWeek         Int                @map("available_days_per_week")
+  availableWeekDays            WeekDay[]          @default([]) @map("available_week_days")
   availableTimePerDayInSeconds Int                @map("available_time_per_day_in_seconds")
   emphasizedMuscles            EmphasizedMuscle[] @map("emphasized_muscles")
 

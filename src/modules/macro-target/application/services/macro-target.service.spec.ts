@@ -31,6 +31,7 @@ const workoutPreference: WorkoutPreference = {
   experienceLevel: "INTERMEDIATE",
   sessionsDuration: "MEDIUM",
   availableDaysPerWeek: 4,
+  availableWeekDays: ["MONDAY", "TUESDAY", "THURSDAY", "FRIDAY"],
   availableTimePerDayInSeconds: 4200,
   emphasizedMuscles: [],
   createdAt: new Date(),
