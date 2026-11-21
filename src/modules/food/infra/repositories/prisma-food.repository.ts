@@ -7,6 +7,9 @@ import { FoodRepository } from "src/modules/food/domain/repositories/food.reposi
 import { toCamelCase } from "src/shared/utils/case-converter.util"
 import { ListFoodsInput } from "../../application/types/list-foods.type"
 import { Food } from "../../domain/entities/food.entity"
+import { FindFoodByBarcodeInput } from "../../domain/repositories/types/find-food-by-barcode.type"
+
+const FALLBACK_NAME_LANGUAGES = ["en", "pt", "es"] as const
 
 @Injectable()
 export class PrismaFoodRepository extends BaseRepository implements FoodRepository {
@@ -71,5 +74,33 @@ export class PrismaFoodRepository extends BaseRepository implements FoodReposito
       .map(row => toCamelCase<PrismaFood>(row))
       .map(food => this.resolveName(food, language))
       .sort((a, b) => (a.name as string).localeCompare(b.name as string))
+  }
+
+  async findByBarcode({ language, barcodes }: FindFoodByBarcodeInput): Promise<Food | null> {
+    if (barcodes.length === 0) return null
+
+    const rawFood = await this.db.food.findFirst({
+      where: { barcode: { in: barcodes } },
+      orderBy: { createdAt: "asc" },
+    })
+
+    if (!rawFood) return null
+
+    return { ...rawFood, name: this.resolveNameWithFallback(rawFood, language) }
+  }
+
+  private resolveNameWithFallback(food: PrismaFood, language: string): string {
+    const names = food.name
+
+    if (names === null || typeof names !== "object" || Array.isArray(names)) return ""
+
+    for (const candidateLanguage of [language, ...FALLBACK_NAME_LANGUAGES]) {
+      const rawValue = names[candidateLanguage]
+      const resolvedName = Array.isArray(rawValue) ? rawValue[0] : rawValue
+
+      if (typeof resolvedName === "string" && resolvedName.length > 0) return resolvedName
+    }
+
+    return ""
   }
 }
