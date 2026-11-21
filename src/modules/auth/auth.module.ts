@@ -7,14 +7,18 @@ import { SigninUseCase } from "src/modules/auth/application/use-cases/signin.use
 import { SignoutUseCase } from "src/modules/auth/application/use-cases/signout.use-case"
 import { SignupUseCase } from "src/modules/auth/application/use-cases/signup.use-case"
 import { PasswordHasher } from "src/modules/auth/domain/contracts/password-hasher.contract"
+import { SocialTokenVerifier } from "src/modules/auth/domain/contracts/social-token-verifier.contract"
 import { TokenBlacklist } from "src/modules/auth/domain/contracts/token-blacklist.contract"
 import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generator.contract"
 import { TokenVerificator } from "src/modules/auth/domain/contracts/token-verificator.contract"
 import { AuthController } from "src/modules/auth/http/auth.controller"
 import { JwtStrategy } from "src/modules/auth/http/strategies/jwt.strategy"
+import { AppleTokenVerifier } from "src/modules/auth/infra/providers/apple-token-verifier.provider"
 import { BcryptPasswordHasher } from "src/modules/auth/infra/providers/bcrypt-password-hasher.provider"
+import { GoogleTokenVerifier } from "src/modules/auth/infra/providers/google-token-verifier.provider"
 import { JwtTokenGenerator } from "src/modules/auth/infra/providers/jwt-token-generator.provider"
 import { JwtTokenVerificator } from "src/modules/auth/infra/providers/jwt-token-verificator.provider"
+import { MultiProviderSocialTokenVerifier } from "src/modules/auth/infra/providers/multi-provider-social-token-verifier.provider"
 import { RedisTokenBlacklist } from "src/modules/auth/infra/providers/redis-token-blacklist.provider"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { MailModule } from "../mail/mail.module"
@@ -74,6 +78,12 @@ import { ResetPasswordUseCase } from "./application/use-cases/reset-password.use
     {
       provide: TokenBlacklist,
       useClass: RedisTokenBlacklist,
+    },
+    AppleTokenVerifier,
+    GoogleTokenVerifier,
+    {
+      provide: SocialTokenVerifier,
+      useClass: MultiProviderSocialTokenVerifier,
     },
   ],
   exports: [SigninUseCase, SignupUseCase],
