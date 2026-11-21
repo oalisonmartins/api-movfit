@@ -625,6 +625,8 @@ model WorkoutSession {
 
   totalRestedTimeInSeconds Int @default(0) @map("total_rested_time_in_seconds")
 
+  clientId String? @map("client_id")
+
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
 
@@ -638,6 +640,7 @@ model WorkoutSession {
 
   // No máximo uma sessão aberta (sem `completedAt`) por usuário.
   @@unique([userId], where: raw("completed_at IS NULL"), map: "workout_sessions_user_id_open_key")
+  @@unique([userId, clientId])
   @@index([userId, workoutDayId, completedAt])
   @@map("workout_sessions")
 }
@@ -646,10 +649,12 @@ model WorkoutSet {
   id String @id @default(uuid())
 
   order         Int
-  reps          Int
-  weightInKg    Float   @map("weight_in_kg")
-  repsInReserve Int?    @map("reps_in_reserve")
+  reps          Int?
+  weightInKg    Float?    @map("weight_in_kg")
+  repsInReserve Int?      @map("reps_in_reserve")
   notes         String?
+  isPlanned     Boolean   @default(true) @map("is_planned")
+  completedAt   DateTime? @map("completed_at") @db.Timestamptz()
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
