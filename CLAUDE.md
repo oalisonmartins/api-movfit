@@ -123,6 +123,10 @@ Histórico de medidas corporais (cm) por ponto de medida (`BodyMeasurementSite`)
 - `BASIC`: exercícios só com séries padrão (`NORMAL`), via `targetSets`; enviar `sets` com tipos → 400 `SET_TYPES_NOT_ALLOWED_IN_BASIC_MODE`. `ADVANCED`: séries planejadas com tipos (aquecimento, válida etc.), como antes.
 - `PUT /v1/workouts/plans/me/:id` aceita `mode` (ausente = mantém o salvo). Trocar de modo exige todos os dias do plano no payload (`WORKOUT_PLAN_MODE_CHANGE_REQUIRES_ALL_DAYS`): as séries planejadas de cada exercício são regravadas no modo novo, e as antigas se perdem. O histórico de séries executadas (`WorkoutSet`) não muda.
 
+### food (código de barras)
+- `GET /v1/foods/barcode/:barcode` (8 a 14 dígitos, `@RequireLanguage()`) responde `{ food }` no mesmo formato do `GET /v1/foods`. `GetFoodByBarcodeUseCase` procura primeiro no banco (`FoodRepository.findByBarcode`, aceitando a forma UPC-A/EAN-13 equivalente, com nome no idioma do perfil e fallback en → pt → es); sem resultado, consulta o contrato `FoodCatalog`, implementado por `OpenFoodFactsFoodCatalog` (`fetch` nativo em `https://world.openfoodfacts.org/api/v2/product/:barcode`, `User-Agent` de `OPEN_FOOD_FACTS_USER_AGENT`, timeout de 8 s), e grava o produto com `source = OPENFOODFACTS` (upsert por `source + barcode`, nomes em pt/en/es + idioma do perfil).
+- Produto sem nome, calorias (kcal, ou kJ convertido) ou proteínas/carboidratos/gorduras por 100 g conta como não encontrado. Erros: 404 `FOOD_NOT_FOUND_BY_BARCODE`; 500 `FOOD_CATALOG_UNAVAILABLE` (Open Food Facts fora do ar, erro HTTP ou timeout).
+
 ### macro-target
 - `MacroTargetService.getOrCalculate` sempre recalcula com os dados atuais (peso, objetivo, idade, dias de treino) e só grava (upsert por `userId`) quando o resultado muda.
 
