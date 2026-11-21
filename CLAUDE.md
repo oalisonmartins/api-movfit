@@ -139,6 +139,14 @@ Histórico de medidas corporais (cm) por ponto de medida (`BodyMeasurementSite`)
 - As sessões gravadas alimentam o `GET /v1/workouts/plans/me/:id/streak` já existente.
 - Erros: 400 `INVALID_WORKOUT_SESSION_PERIOD`, `EMPTY_WORKOUT_SESSION`, `INVALID_WORKOUT_SESSION_EXERCISE`, `INVALID_WORKOUT_SET_TYPE`, `INVALID_WORKOUT_SESSIONS_RANGE`; 404 `WORKOUT_DAY_NOT_FOUND`, `WORKOUT_SESSION_NOT_FOUND`.
 
+### user (exclusão e exportação)
+- `DELETE /v1/users/me` (204, `@SkipOnboarding()`) apaga o usuário definitivamente. `PrismaUserRepository.delete` remove, numa transação, sessões, planos de treino e dietas antes do usuário (as FKs `workout_planned_sets.type_id`, `workout_sets.type_id` e `diets.macro_target_id` são `NO ACTION` e barrariam a cascata direta); o resto cai por `onDelete: Cascade`. Os tokens emitidos deixam de valer porque o `JwtStrategy` e o refresh procuram o usuário.
+- `GET /v1/users/me/export` (`@SkipOnboarding()`) devolve um JSON (`formatVersion`, `exportedAt`, `account`, `profile`, preferências, peso, medidas, hidratação, alimentação, dietas, receitas, planos, sessões e tipos de série personalizados), com as medidas no sistema métrico como estão gravadas e `Content-Disposition: attachment`.
+
+### notification
+- `GET /v1/notification/stream` (SSE autenticado por `Authorization: Bearer`): eventos `connected` (ao abrir), `heartbeat` (a cada 25 s) e `weight-log-notification` (`{ message }`). `NotificationService` (em memória, por instância) implementa o contrato `NotificationPublisher`; com mais de uma instância da API, cada uma só entrega para as conexões abertas nela.
+- `WeightReminderCron` (a cada 30 min) roda `CheckWeightRemindersUseCase`: a partir das 07:00 no fuso do perfil, avisa quem está sem registro de peso há 14 dias e sem lembrete há 14 dias, no idioma do perfil (pt, en, es). Só grava `lastWeightReminderSentAt` quando havia conexão aberta.
+
 ### macro-target
 - `MacroTargetService.getOrCalculate` sempre recalcula com os dados atuais (peso, objetivo, idade, dias de treino) e só grava (upsert por `userId`) quando o resultado muda.
 
