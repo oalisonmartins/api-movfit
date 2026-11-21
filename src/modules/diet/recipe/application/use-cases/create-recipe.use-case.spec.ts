@@ -40,7 +40,7 @@ describe("CreateRecipeUseCase", () => {
 
     await sut.execute({ name: "Panqueca", coverImageUrl, ingredientFoods: [{ foodId: "food-1", amount: 100 }] })
 
-    expect(recipeRepository.create).toHaveBeenCalledWith("user-1", expect.objectContaining({ coverImageUrl }))
+    expect(recipeRepository.create).toHaveBeenCalledWith("pt", "user-1", expect.objectContaining({ coverImageUrl }))
   })
 
   it("rejects a cover image uploaded by another user", async () => {

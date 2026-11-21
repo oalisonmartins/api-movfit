@@ -39,7 +39,7 @@ export class RemoveMealRecipeUseCase {
       throw new EmptyMealError()
     }
 
-    const recipe = await this.recipeRepository.findOne(userId, input.recipeId)
+    const recipe = await this.recipeRepository.findOne(language, userId, input.recipeId)
 
     if (recipe === null) {
       throw new MealRecipeNotFoundError()

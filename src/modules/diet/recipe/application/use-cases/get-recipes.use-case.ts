@@ -13,8 +13,10 @@ export class GetRecipesUseCase {
 
   async execute(input: GetRecipesInput): Promise<Recipe[]> {
     const userId = this.requestContext.getUserId()
+    const language = this.requestContext.getLanguage()
 
     const recipes = await this.recipeRepository.findMany({
+      language,
       userId,
       isArchived: input.isArchived ?? false,
     })

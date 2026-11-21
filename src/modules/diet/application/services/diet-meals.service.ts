@@ -62,6 +62,7 @@ export class DietMealsService {
     }
 
     const existingRecipesById = await this.findExistingRecipes({
+      language,
       userId,
       meals: mealsSortedByScheduleTime,
     })
@@ -113,7 +114,11 @@ export class DietMealsService {
     )
   }
 
-  private async findExistingRecipes({ userId, meals }: FindExistingRecipesInput): Promise<Map<string, Recipe>> {
+  private async findExistingRecipes({
+    language,
+    userId,
+    meals,
+  }: FindExistingRecipesInput): Promise<Map<string, Recipe>> {
     const recipeIds = [
       ...new Set(
         meals
@@ -127,7 +132,7 @@ export class DietMealsService {
       return new Map()
     }
 
-    const recipes = await this.recipeRepository.findManyByIds({ userId, recipeIds })
+    const recipes = await this.recipeRepository.findManyByIds({ language, userId, recipeIds })
 
     if (recipes.length !== recipeIds.length) {
       throw new RecipeNotFoundError()

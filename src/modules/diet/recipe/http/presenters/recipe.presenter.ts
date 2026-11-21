@@ -16,6 +16,7 @@ export class RecipePresenter {
       createdAt: recipe.createdAt,
       ingredientFoods: recipe.ingredientFoods.map(ingredientFood => ({
         foodId: ingredientFood.foodId,
+        name: ingredientFood.name,
         amount: fromGrams(ingredientFood.amountInGrams, unitSystem),
         calories: ingredientFood.calories,
         proteinsInGrams: ingredientFood.proteinsInGrams,

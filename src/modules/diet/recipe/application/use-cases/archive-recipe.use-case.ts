@@ -13,8 +13,9 @@ export class ArchiveRecipeUseCase {
 
   async execute(input: ArchiveRecipeInput): Promise<void> {
     const userId = this.requestContext.getUserId()
+    const language = this.requestContext.getLanguage()
 
-    const recipe = await this.recipeRepository.findOne(userId, input.recipeId)
+    const recipe = await this.recipeRepository.findOne(language, userId, input.recipeId)
 
     if (recipe === null) {
       throw new RecipeNotFoundError()

@@ -21,7 +21,7 @@ export class PrismaRecipeRepository extends BaseRepository implements RecipeRepo
     super(prisma, transactionContext)
   }
 
-  async create(userId: string, input: CreateRecipeInput): Promise<Recipe> {
+  async create(language: string, userId: string, input: CreateRecipeInput): Promise<Recipe> {
     return await this.db.$transaction(async tx => {
       const createdRecipe = await tx.recipe.create({
         data: {
@@ -50,11 +50,11 @@ export class PrismaRecipeRepository extends BaseRepository implements RecipeRepo
         include: INGREDIENT_FOODS_INCLUDE,
       })
 
-      return RecipeMapper.toDomain(recipe)
+      return RecipeMapper.toDomain(recipe, language)
     })
   }
 
-  async findOne(userId: string, recipeId: string): Promise<Recipe | null> {
+  async findOne(language: string, userId: string, recipeId: string): Promise<Recipe | null> {
     const recipe = await this.db.recipe.findFirst({
       where: {
         id: recipeId,
@@ -63,10 +63,10 @@ export class PrismaRecipeRepository extends BaseRepository implements RecipeRepo
       include: INGREDIENT_FOODS_INCLUDE,
     })
 
-    return recipe ? RecipeMapper.toDomain(recipe) : null
+    return recipe ? RecipeMapper.toDomain(recipe, language) : null
   }
 
-  async findMany({ userId, isArchived }: FindRecipesRepositoryInput): Promise<Recipe[]> {
+  async findMany({ language, userId, isArchived }: FindRecipesRepositoryInput): Promise<Recipe[]> {
     const recipes = await this.db.recipe.findMany({
       where: {
         userId,
@@ -78,22 +78,22 @@ export class PrismaRecipeRepository extends BaseRepository implements RecipeRepo
       include: INGREDIENT_FOODS_INCLUDE,
     })
 
-    return recipes.map(RecipeMapper.toDomain)
+    return recipes.map(recipe => RecipeMapper.toDomain(recipe, language))
   }
 
-  async findManyByIds(input: FindRecipesByIdsRepositoryInput): Promise<Recipe[]> {
+  async findManyByIds({ language, userId, recipeIds }: FindRecipesByIdsRepositoryInput): Promise<Recipe[]> {
     const recipes = await this.db.recipe.findMany({
       where: {
-        userId: input.userId,
-        id: { in: input.recipeIds },
+        userId,
+        id: { in: recipeIds },
       },
       include: INGREDIENT_FOODS_INCLUDE,
     })
 
-    return recipes.map(RecipeMapper.toDomain)
+    return recipes.map(recipe => RecipeMapper.toDomain(recipe, language))
   }
 
-  async update(userId: string, recipeId: string, input: UpdateRecipeInput): Promise<Recipe> {
+  async update(language: string, userId: string, recipeId: string, input: UpdateRecipeInput): Promise<Recipe> {
     return await this.db.$transaction(async tx => {
       await tx.recipe.update({
         where: {
@@ -155,7 +155,7 @@ export class PrismaRecipeRepository extends BaseRepository implements RecipeRepo
         include: INGREDIENT_FOODS_INCLUDE,
       })
 
-      return RecipeMapper.toDomain(recipe)
+      return RecipeMapper.toDomain(recipe, language)
     })
   }
 

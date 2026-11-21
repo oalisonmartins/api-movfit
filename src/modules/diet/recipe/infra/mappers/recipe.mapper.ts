@@ -7,7 +7,7 @@ export type RawPrismaRecipe = PrismaRecipeGetPayload<{
 }>
 
 export class RecipeMapper {
-  static toDomain(rawRecipe: RawPrismaRecipe): Recipe {
+  static toDomain(rawRecipe: RawPrismaRecipe, language: string): Recipe {
     return {
       id: rawRecipe.id,
       userId: rawRecipe.userId,
@@ -20,6 +20,7 @@ export class RecipeMapper {
       updatedAt: rawRecipe.updatedAt,
       ingredientFoods: rawRecipe.ingredientFoods.map(ingredientFood => ({
         foodId: ingredientFood.foodId,
+        name: RecipeMapper.resolveFoodName(ingredientFood.food.name, language),
         amountInGrams: ingredientFood.amountInGrams,
         calories: ingredientFood.calories,
         proteinsInGrams: ingredientFood.proteinsInGrams,
@@ -32,5 +33,13 @@ export class RecipeMapper {
         updatedAt: ingredientFood.updatedAt,
       })),
     }
+  }
+
+  private static resolveFoodName(name: unknown, language: string): string {
+    const namesByLanguage = (name ?? {}) as Record<string, string | string[] | undefined>
+    const rawValue = namesByLanguage[language]
+    const resolvedName = Array.isArray(rawValue) ? rawValue[0] : rawValue
+
+    return resolvedName ?? ""
   }
 }

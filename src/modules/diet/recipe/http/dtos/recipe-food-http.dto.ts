@@ -1,5 +1,6 @@
 export class RecipeFoodHttpDto {
   foodId: string
+  name: string
   amount: number
   calories: number
   proteinsInGrams: number

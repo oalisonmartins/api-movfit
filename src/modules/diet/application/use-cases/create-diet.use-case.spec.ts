@@ -45,6 +45,7 @@ const EXISTING_RECIPE = {
   ingredientFoods: [
     {
       foodId: "food-2",
+      name: "Aveia",
       amountInGrams: 50,
       calories: 200,
       proteinsInGrams: 15,
@@ -182,6 +183,7 @@ describe("CreateDietUseCase", () => {
     })
 
     expect(recipeRepository.findManyByIds).toHaveBeenCalledWith({
+      language: "pt",
       userId: USER_ID,
       recipeIds: [EXISTING_RECIPE.id],
     })

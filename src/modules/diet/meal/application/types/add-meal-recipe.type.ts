@@ -11,6 +11,7 @@ export interface AddMealRecipeInput extends CreateDietMealRecipeInput {
 }
 
 export interface AddSavedMealRecipeInput {
+  language: string
   userId: string
   meal: Meal
   recipeId: string

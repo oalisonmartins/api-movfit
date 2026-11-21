@@ -35,20 +35,20 @@ export class AddMealRecipeUseCase {
     assertExclusiveMealRecipeSource([recipe])
 
     if (recipe.recipeId) {
-      return this.addSavedRecipe({ userId, meal, recipeId: recipe.recipeId })
+      return this.addSavedRecipe({ language, userId, meal, recipeId: recipe.recipeId })
     }
 
     return this.addNewRecipe({ userId, language, meal, recipe })
   }
 
-  private async addSavedRecipe({ userId, meal, recipeId }: AddSavedMealRecipeInput): Promise<MealRecipe> {
+  private async addSavedRecipe({ language, userId, meal, recipeId }: AddSavedMealRecipeInput): Promise<MealRecipe> {
     const isRecipeAlreadyInMeal = meal.recipes.some(mealRecipe => mealRecipe.recipeId === recipeId)
 
     if (isRecipeAlreadyInMeal) {
       throw new DuplicatedRecipeIntoMealError()
     }
 
-    const savedRecipe = await this.recipeRepository.findOne(userId, recipeId)
+    const savedRecipe = await this.recipeRepository.findOne(language, userId, recipeId)
 
     if (savedRecipe === null) {
       throw new RecipeNotFoundError()

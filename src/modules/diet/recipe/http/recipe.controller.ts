@@ -60,6 +60,7 @@ export class RecipeController {
 
   @ApiOkResponse({ type: GetRecipesResponseDto })
   @HttpCode(HttpStatus.OK)
+  @RequireLanguage()
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
   @Get("recipes/me")
@@ -72,6 +73,7 @@ export class RecipeController {
 
   @ApiOkResponse({ type: GetRecipeResponseDto })
   @HttpCode(HttpStatus.OK)
+  @RequireLanguage()
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
   @Get("recipes/me/:recipeId")
@@ -103,6 +105,8 @@ export class RecipeController {
 
   @ApiNoContentResponse({})
   @HttpCode(HttpStatus.NO_CONTENT)
+  @RequireLanguage()
+  @UseInterceptors(ProfileContextInterceptor)
   @Patch("recipes/me/:recipeId/archive")
   async archive(@Param() archiveRecipeDto: ArchiveRecipeRequestParamDto) {
     await this.archiveRecipeUseCase.execute(archiveRecipeDto)
@@ -110,6 +114,8 @@ export class RecipeController {
 
   @ApiNoContentResponse({})
   @HttpCode(HttpStatus.NO_CONTENT)
+  @RequireLanguage()
+  @UseInterceptors(ProfileContextInterceptor)
   @Patch("recipes/me/:recipeId/unarchive")
   async unarchive(@Param() unarchiveRecipeDto: UnarchiveRecipeRequestParamDto) {
     await this.unarchiveRecipeUseCase.execute(unarchiveRecipeDto)
@@ -117,6 +123,8 @@ export class RecipeController {
 
   @ApiNoContentResponse({})
   @HttpCode(HttpStatus.NO_CONTENT)
+  @RequireLanguage()
+  @UseInterceptors(ProfileContextInterceptor)
   @Delete("recipes/me/:recipeId")
   async delete(@Param() deleteRecipeDto: DeleteRecipeRequestParamDto) {
     await this.deleteRecipeUseCase.execute(deleteRecipeDto)

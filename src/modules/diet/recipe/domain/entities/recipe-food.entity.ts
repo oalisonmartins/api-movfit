@@ -1,5 +1,6 @@
 export class RecipeFood {
   foodId: string
+  name: string
   amountInGrams: number
   calories: number
   proteinsInGrams: number

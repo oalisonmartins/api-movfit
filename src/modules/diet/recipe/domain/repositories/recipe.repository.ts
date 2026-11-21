@@ -5,11 +5,11 @@ import { FindRecipesByIdsRepositoryInput } from "./types/find-recipes-by-ids.typ
 import { UpdateRecipeInput } from "./types/update-recipe.type"
 
 export abstract class RecipeRepository {
-  abstract create(userId: string, input: CreateRecipeInput): Promise<Recipe>
-  abstract findOne(userId: string, recipeId: string): Promise<Recipe | null>
+  abstract create(language: string, userId: string, input: CreateRecipeInput): Promise<Recipe>
+  abstract findOne(language: string, userId: string, recipeId: string): Promise<Recipe | null>
   abstract findMany(input: FindRecipesRepositoryInput): Promise<Recipe[]>
   abstract findManyByIds(input: FindRecipesByIdsRepositoryInput): Promise<Recipe[]>
-  abstract update(userId: string, recipeId: string, input: UpdateRecipeInput): Promise<Recipe>
+  abstract update(language: string, userId: string, recipeId: string, input: UpdateRecipeInput): Promise<Recipe>
   abstract archive(userId: string, recipeId: string): Promise<void>
   abstract unarchive(userId: string, recipeId: string): Promise<void>
   abstract delete(userId: string, recipeId: string): Promise<void>

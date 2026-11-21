@@ -28,7 +28,7 @@ export class CreateRecipeUseCase {
       ingredientFoods: input.ingredientFoods,
     })
 
-    const recipe = await this.recipeRepository.create(userId, {
+    const recipe = await this.recipeRepository.create(language, userId, {
       ...input,
       ingredientFoods,
     })

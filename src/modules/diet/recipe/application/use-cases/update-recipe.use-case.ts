@@ -25,7 +25,7 @@ export class UpdateRecipeUseCase {
 
     assertUploadedImageBelongsToUser({ imageUrl: input.coverImageUrl, userId, imageStorage: this.imageStorage })
 
-    const recipe = await this.recipeRepository.findOne(userId, recipeId)
+    const recipe = await this.recipeRepository.findOne(language, userId, recipeId)
 
     if (recipe === null) {
       throw new RecipeNotFoundError()
@@ -45,7 +45,7 @@ export class UpdateRecipeUseCase {
       ? subtractTotalMacros(calculateMealTotalMacros(ingredientFoods), calculateMealTotalMacros(recipe.ingredientFoods))
       : undefined
 
-    const updatedRecipe = await this.recipeRepository.update(userId, recipe.id, {
+    const updatedRecipe = await this.recipeRepository.update(language, userId, recipe.id, {
       ...input,
       ingredientFoods,
       dietsTotalMacrosIncrement,
