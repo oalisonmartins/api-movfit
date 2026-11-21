@@ -1,16 +1,36 @@
-import { Controller, Get } from "@nestjs/common"
-import { ApiOkResponse } from "@nestjs/swagger"
+import { Controller, Delete, Get, HttpCode, HttpStatus } from "@nestjs/common"
+import { ApiNoContentResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
+import { Throttle } from "@nestjs/throttler"
+import { SkipOnboarding } from "src/http/decorators/skip-onboarding.decorator"
 
+import { DeleteAccountUseCase } from "../application/use-cases/delete-account.use-case"
 import { GetMeUseCase } from "../application/use-cases/get-me.use-case"
 import { GetMeResponseDto } from "./dtos/get-me.dto"
 
 @Controller("users")
 export class UserController {
-  constructor(private readonly getMeUseCase: GetMeUseCase) {}
+  constructor(
+    private readonly getMeUseCase: GetMeUseCase,
+    private readonly deleteAccountUseCase: DeleteAccountUseCase,
+  ) {}
 
   @ApiOkResponse({ type: GetMeResponseDto })
   @Get("me")
   getMe() {
     return this.getMeUseCase.execute()
+  }
+
+  @SkipOnboarding()
+  @Throttle({ auth: { ttl: 60000, limit: 5 } })
+  @ApiOperation({
+    summary: "Exclui a conta do usuário autenticado",
+    description:
+      "Apaga definitivamente o usuário e todos os dados ligados a ele. Todos os tokens emitidos deixam de valer, porque a autenticação e o refresh procuram o usuário.",
+  })
+  @ApiNoContentResponse()
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Delete("me")
+  async deleteAccount(): Promise<void> {
+    await this.deleteAccountUseCase.execute()
   }
 }

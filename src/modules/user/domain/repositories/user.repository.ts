@@ -12,4 +12,5 @@ export abstract class UserRepository {
   abstract changePassword(userId: string, newPassword: string): Promise<User>
   abstract findManyWithLastWeightLog(): Promise<UserWithLastWeightLog[]>
   abstract markWeightReminderSent(userId: string, sentAt: Date): Promise<void>
+  abstract delete(userId: string): Promise<void>
 }

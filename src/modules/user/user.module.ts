@@ -6,6 +6,7 @@ import { RequestContextService } from "src/shared/context/request-context.servic
 
 import { DietModule } from "../diet/diet.module"
 import { WorkoutModule } from "../workout/workout.module"
+import { DeleteAccountUseCase } from "./application/use-cases/delete-account.use-case"
 import { GetMeUseCase } from "./application/use-cases/get-me.use-case"
 import { UserRepository } from "./domain/repositories/user.repository"
 import { UserController } from "./http/user.controller"
@@ -15,6 +16,7 @@ import { UserController } from "./http/user.controller"
   controllers: [UserController],
   providers: [
     GetMeUseCase,
+    DeleteAccountUseCase,
     RequestContextService,
     {
       provide: UserRepository,

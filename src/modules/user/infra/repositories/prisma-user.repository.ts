@@ -175,4 +175,13 @@ export class PrismaUserRepository extends BaseRepository implements UserReposito
       data: { lastWeightReminderSentAt: sentAt },
     })
   }
+
+  async delete(userId: string): Promise<void> {
+    await this.db.$transaction(async tx => {
+      await tx.workoutSession.deleteMany({ where: { userId } })
+      await tx.workoutPlan.deleteMany({ where: { userId } })
+      await tx.diet.deleteMany({ where: { userId } })
+      await tx.user.delete({ where: { id: userId } })
+    })
+  }
 }
