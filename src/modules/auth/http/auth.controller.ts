@@ -1,6 +1,14 @@
 import { Body, Controller, Get, Header, HttpCode, HttpStatus, Patch, Post, Query, Res } from "@nestjs/common"
 import { ConfigService } from "@nestjs/config"
-import { ApiCreatedResponse, ApiNoContentResponse, ApiOkResponse, ApiProduces } from "@nestjs/swagger"
+import {
+  ApiCreatedResponse,
+  ApiForbiddenResponse,
+  ApiNoContentResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiProduces,
+  ApiUnauthorizedResponse,
+} from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler/dist"
 import { SkipOnboarding } from "src/http/decorators/skip-onboarding.decorator"
 import { RefreshTokensUseCase } from "src/modules/auth/application/use-cases/refresh-tokens.use-case"
@@ -67,7 +75,14 @@ export class AuthController {
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
   @Post("social")
+  @ApiOperation({
+    summary: "Entra ou cria a conta com Apple ou Google",
+    description:
+      "Valida o identityToken no provedor, vincula a conta pelo e-mail verificado ou cria uma conta sem senha e devolve os tokens.",
+  })
   @ApiCreatedResponse({ type: AuthResponseDto })
+  @ApiUnauthorizedResponse({ description: "INVALID_SOCIAL_TOKEN" })
+  @ApiForbiddenResponse({ description: "SOCIAL_EMAIL_NOT_VERIFIED" })
   @HttpCode(HttpStatus.CREATED)
   signinWithSocialProvider(@Body() requestDto: SigninWithSocialProviderRequestDto) {
     return this.signinWithSocialProviderUseCase.execute({
