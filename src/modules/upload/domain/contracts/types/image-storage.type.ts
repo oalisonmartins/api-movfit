@@ -9,3 +9,8 @@ export interface ImageUploadUrl {
   publicUrl: string
   expiresAt: Date
 }
+
+export interface ListStoredImagesInput {
+  prefix: string
+  modifiedBefore: Date
+}

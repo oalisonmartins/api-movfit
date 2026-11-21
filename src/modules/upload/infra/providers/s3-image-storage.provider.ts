@@ -1,11 +1,15 @@
-import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3"
+import { DeleteObjectsCommand, ListObjectsV2Command, PutObjectCommand, S3Client } from "@aws-sdk/client-s3"
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner"
 import { Injectable } from "@nestjs/common"
 import { ConfigService } from "@nestjs/config"
 import { ImageStorageNotConfiguredError } from "../../application/errors/image-storage-not-configured.error"
 import { IMAGE_UPLOAD_URL_TTL_IN_SECONDS } from "../../domain/constants/image-upload.constant"
 import { ImageStorage } from "../../domain/contracts/image-storage.contract"
-import type { CreateImageUploadUrlInput, ImageUploadUrl } from "../../domain/contracts/types/image-storage.type"
+import type {
+  CreateImageUploadUrlInput,
+  ImageUploadUrl,
+  ListStoredImagesInput,
+} from "../../domain/contracts/types/image-storage.type"
 
 interface ImageStorageSettings {
   endpoint: string
@@ -57,6 +61,44 @@ export class S3ImageStorage extends ImageStorage {
     return publicUrl.startsWith(prefix) ? publicUrl.slice(prefix.length) : null
   }
 
+  isConfigured(): boolean {
+    return this.findSettings() !== null
+  }
+
+  async listKeys({ prefix, modifiedBefore }: ListStoredImagesInput): Promise<string[]> {
+    const settings = this.readSettings()
+    const client = this.getClient(settings)
+    const keys: string[] = []
+    let continuationToken: string | undefined
+
+    do {
+      const page = await client.send(
+        new ListObjectsV2Command({ Bucket: settings.bucket, Prefix: prefix, ContinuationToken: continuationToken }),
+      )
+
+      for (const object of page.Contents ?? []) {
+        if (object.Key && object.LastModified && object.LastModified < modifiedBefore) keys.push(object.Key)
+      }
+
+      continuationToken = page.IsTruncated ? page.NextContinuationToken : undefined
+    } while (continuationToken)
+
+    return keys
+  }
+
+  async deleteKeys(keys: string[]): Promise<void> {
+    if (keys.length === 0) return
+
+    const settings = this.readSettings()
+
+    await this.getClient(settings).send(
+      new DeleteObjectsCommand({
+        Bucket: settings.bucket,
+        Delete: { Objects: keys.map(key => ({ Key: key })), Quiet: true },
+      }),
+    )
+  }
+
   private getClient(settings: ImageStorageSettings): S3Client {
     if (!this.client) {
       this.client = new S3Client({
@@ -73,6 +115,16 @@ export class S3ImageStorage extends ImageStorage {
   }
 
   private readSettings(): ImageStorageSettings {
+    const settings = this.findSettings()
+
+    if (!settings) {
+      throw new ImageStorageNotConfiguredError()
+    }
+
+    return settings
+  }
+
+  private findSettings(): ImageStorageSettings | null {
     const endpoint = this.configService.get<string>("IMAGE_STORAGE_ENDPOINT")
     const region = this.configService.get<string>("IMAGE_STORAGE_REGION")
     const bucket = this.configService.get<string>("IMAGE_STORAGE_BUCKET")
@@ -81,7 +133,7 @@ export class S3ImageStorage extends ImageStorage {
     const publicBaseUrl = this.configService.get<string>("IMAGE_STORAGE_PUBLIC_BASE_URL")
 
     if (!endpoint || !region || !bucket || !accessKeyId || !secretAccessKey || !publicBaseUrl) {
-      throw new ImageStorageNotConfiguredError()
+      return null
     }
 
     return {
