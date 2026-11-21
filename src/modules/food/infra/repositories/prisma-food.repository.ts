@@ -9,8 +9,15 @@ import { ListFoodsInput } from "../../application/types/list-foods.type"
 import { Food } from "../../domain/entities/food.entity"
 import { CreateCatalogFoodInput } from "../../domain/repositories/types/create-catalog-food.type"
 import { FindFoodByBarcodeInput } from "../../domain/repositories/types/find-food-by-barcode.type"
+import { SaveSearchCatalogFoodsInput } from "../../domain/repositories/types/save-search-catalog-foods.type"
 
 const FALLBACK_NAME_LANGUAGES = ["en", "pt", "es"] as const
+const USDA_NAME_LANGUAGE = "en"
+
+const escapeLikePattern = (value: string) => value.replace(/[\\%_]/g, character => `\\${character}`)
+
+const toSearchWords = (name: string | undefined): string[] =>
+  (name ?? "").trim().split(/\s+/).filter(Boolean).map(escapeLikePattern)
 
 @Injectable()
 export class PrismaFoodRepository extends BaseRepository implements FoodRepository {
@@ -21,60 +28,89 @@ export class PrismaFoodRepository extends BaseRepository implements FoodReposito
     super(prisma, transactionContext)
   }
 
-  private resolveName(food: PrismaFood, language: string): Food {
-    const rawValue = (food.name as Record<string, string | string[]>)[language]
-
-    const resolvedName = Array.isArray(rawValue) ? rawValue[0] : rawValue
-
-    return {
-      ...food,
-      name: resolvedName ?? "",
-    }
-  }
-
   async findOne(language: string, foodId: string): Promise<Food | null> {
-    const result = await this.db.$queryRaw<PrismaFood[]>`
-      SELECT *
-      FROM "foods"
-      WHERE id = ${foodId}
-        AND name ? ${language}
-      LIMIT 1
-    `
+    const rawFood = await this.db.food.findUnique({ where: { id: foodId } })
 
-    const row = result[0]
-    if (!row) return null
+    if (!rawFood) return null
 
-    const food = toCamelCase<PrismaFood>(row)
-    return this.resolveName(food, language)
+    return { ...rawFood, name: this.resolveNameWithFallback(rawFood, language) }
   }
 
   async findMany(language: string, input: ListFoodsInput): Promise<Food[]> {
+    const searchWords = toSearchWords(input.name)
+    const localizedNames = Prisma.sql`COALESCE(foods.name -> ${language}, foods.name -> ${USDA_NAME_LANGUAGE})`
+    const searchCondition = searchWords.length
+      ? Prisma.sql`AND EXISTS (
+          SELECT 1
+          FROM jsonb_array_elements_text(
+            CASE
+              WHEN jsonb_typeof(${localizedNames}) = 'array' THEN ${localizedNames}
+              ELSE jsonb_build_array(${localizedNames})
+            END
+          ) AS elem
+          WHERE ${Prisma.join(
+            searchWords.map(word => Prisma.sql`unaccent(elem) ILIKE unaccent(${`%${word}%`})`),
+            " AND ",
+          )}
+        )`
+      : Prisma.empty
+    const relevanceRank = searchWords.length
+      ? Prisma.sql`CASE WHEN unaccent(display.display_name) ILIKE unaccent(${`${searchWords[0]}%`}) THEN 0 ELSE 1 END,
+          length(display.display_name),`
+      : Prisma.empty
+
     const result = await this.db.$queryRaw<PrismaFood[]>`
-      SELECT *
-      FROM "foods"
-      WHERE name ? ${language}
-        ${
-          input.name
-            ? Prisma.sql`AND EXISTS (
-                SELECT 1
-                FROM jsonb_array_elements_text(
-                  CASE
-                    WHEN jsonb_typeof(name -> ${language}) = 'array' THEN name -> ${language}
-                    ELSE jsonb_build_array(name -> ${language})
-                  END
-                ) AS elem
-                WHERE elem ILIKE ${`%${input.name}%`}
-              )`
-            : Prisma.empty
-        }
+      SELECT foods.*
+      FROM "foods" AS foods
+      CROSS JOIN LATERAL (
+        SELECT CASE
+          WHEN jsonb_typeof(${localizedNames}) = 'array' THEN ${localizedNames} ->> 0
+          ELSE ${localizedNames} #>> '{}'
+        END AS display_name
+      ) AS display
+      WHERE (foods.name ? ${language} OR (foods.source = 'USDA' AND foods.name ? ${USDA_NAME_LANGUAGE}))
+        ${searchCondition}
+      ORDER BY
+        CASE WHEN foods.name ? ${language} THEN 0 ELSE 1 END,
+        ${relevanceRank}
+        display.display_name
       LIMIT ${input.limit}
       OFFSET ${input.offset}
     `
 
     return result
       .map(row => toCamelCase<PrismaFood>(row))
-      .map(food => this.resolveName(food, language))
-      .sort((a, b) => (a.name as string).localeCompare(b.name as string))
+      .map(food => ({ ...food, name: this.resolveNameWithFallback(food, language) }))
+  }
+
+  async saveSearchCatalogFoods({
+    language,
+    source,
+    nameLanguage,
+    items,
+  }: SaveSearchCatalogFoodsInput): Promise<Food[]> {
+    if (items.length === 0) return []
+
+    await this.db.food.createMany({
+      data: items.map(({ externalId, name, ...nutrition }) => ({
+        source,
+        externalId,
+        name: { [nameLanguage]: name },
+        ...nutrition,
+      })),
+      skipDuplicates: true,
+    })
+
+    const rawFoods = await this.db.food.findMany({
+      where: { source, externalId: { in: items.map(item => item.externalId) } },
+    })
+    const rawFoodsByExternalId = new Map(rawFoods.map(rawFood => [rawFood.externalId, rawFood]))
+
+    return items.flatMap(item => {
+      const rawFood = rawFoodsByExternalId.get(item.externalId)
+
+      return rawFood ? [{ ...rawFood, name: this.resolveNameWithFallback(rawFood, language) }] : []
+    })
   }
 
   async findByBarcode({ language, barcodes }: FindFoodByBarcodeInput): Promise<Food | null> {

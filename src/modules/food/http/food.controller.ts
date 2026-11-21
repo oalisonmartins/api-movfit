@@ -18,6 +18,11 @@ export class FoodController {
 
   @RequireLanguage()
   @UseInterceptors(ProfileContextInterceptor)
+  @ApiOperation({
+    summary: "Busca alimentos pelo nome",
+    description:
+      "Busca no banco (TACO, Open Food Facts e alimentos já salvos da USDA) ignorando acentos. Na primeira página, se faltar resultado e o termo tiver 3 letras ou mais, completa com a USDA FoodData Central e salva os alimentos com source USDA.",
+  })
   @ApiOkResponse({ type: ListFoodsResponseDto })
   @Get("foods")
   listFoods(@Query() listFoods: ListFoodsRequestDto) {
