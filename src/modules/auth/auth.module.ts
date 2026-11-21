@@ -2,6 +2,7 @@ import { Module } from "@nestjs/common"
 import { ConfigModule, ConfigService } from "@nestjs/config"
 import { JwtModule } from "@nestjs/jwt"
 import { PassportModule } from "@nestjs/passport"
+import { DatabaseModule } from "src/infra/database/database.module"
 import { RefreshTokensUseCase } from "src/modules/auth/application/use-cases/refresh-tokens.use-case"
 import { SigninUseCase } from "src/modules/auth/application/use-cases/signin.use-case"
 import { SignoutUseCase } from "src/modules/auth/application/use-cases/signout.use-case"
@@ -26,6 +27,9 @@ import { UserModule } from "../user/user.module"
 import { ChangePasswordUseCase } from "./application/use-cases/change-password.use-case"
 import { ForgotPasswordUseCase } from "./application/use-cases/forgot-password.use-case"
 import { ResetPasswordUseCase } from "./application/use-cases/reset-password.use-case"
+import { SigninWithSocialProviderUseCase } from "./application/use-cases/signin-with-social-provider.use-case"
+import { UserAuthProviderRepository } from "./domain/repositories/user-auth-provider.repository"
+import { PrismaUserAuthProviderRepository } from "./infra/repositories/prisma-user-auth-provider.repository"
 
 @Module({
   imports: [
@@ -49,6 +53,7 @@ import { ResetPasswordUseCase } from "./application/use-cases/reset-password.use
       }),
       inject: [ConfigService],
     }),
+    DatabaseModule,
     UserModule,
     MailModule,
   ],
@@ -61,6 +66,7 @@ import { ResetPasswordUseCase } from "./application/use-cases/reset-password.use
     ForgotPasswordUseCase,
     ResetPasswordUseCase,
     ChangePasswordUseCase,
+    SigninWithSocialProviderUseCase,
     RequestContextService,
     JwtStrategy,
     {
@@ -84,6 +90,10 @@ import { ResetPasswordUseCase } from "./application/use-cases/reset-password.use
     {
       provide: SocialTokenVerifier,
       useClass: MultiProviderSocialTokenVerifier,
+    },
+    {
+      provide: UserAuthProviderRepository,
+      useClass: PrismaUserAuthProviderRepository,
     },
   ],
   exports: [SigninUseCase, SignupUseCase],
