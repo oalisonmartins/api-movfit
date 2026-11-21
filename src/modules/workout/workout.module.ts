@@ -9,6 +9,8 @@ import { WorkoutDayRepository } from "./workout-plan/domain/repositories/workout
 import { WorkoutPlanRepository } from "./workout-plan/domain/repositories/workout-plan.repository"
 import { WorkoutSessionRepository } from "./workout-plan/domain/repositories/workout-session.repository"
 import { WorkoutPreferenceRepository } from "./workout-preference/domain/repositories/workout-preference.repository"
+import { CompletedWorkoutSessionRepository } from "./workout-session/domain/repositories/completed-workout-session.repository"
+import { PrismaCompletedWorkoutSessionRepository } from "./workout-session/infra/repositories/prisma-completed-workout-session.repository"
 import { WorkoutSetTypeRepository } from "./workout-set-type/domain/repositories/workout-set-type.repository"
 import { PrismaWorkoutSetTypeRepository } from "./workout-set-type/infra/repositories/prisma-workout-set-type.repository"
 
@@ -35,6 +37,10 @@ import { PrismaWorkoutSetTypeRepository } from "./workout-set-type/infra/reposit
       provide: WorkoutSetTypeRepository,
       useClass: PrismaWorkoutSetTypeRepository,
     },
+    {
+      provide: CompletedWorkoutSessionRepository,
+      useClass: PrismaCompletedWorkoutSessionRepository,
+    },
   ],
   exports: [
     WorkoutPreferenceRepository,
@@ -42,6 +48,7 @@ import { PrismaWorkoutSetTypeRepository } from "./workout-set-type/infra/reposit
     WorkoutDayRepository,
     WorkoutSessionRepository,
     WorkoutSetTypeRepository,
+    CompletedWorkoutSessionRepository,
   ],
 })
 export class WorkoutModule {}

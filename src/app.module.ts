@@ -30,6 +30,7 @@ import { UploadModule } from "./modules/upload/upload.module"
 import { UserModule } from "./modules/user/user.module"
 import { WorkoutPlanModule } from "./modules/workout/workout-plan/workout-plan.module"
 import { WorkoutPreferenceModule } from "./modules/workout/workout-preference/workout-preference.module"
+import { WorkoutSessionModule } from "./modules/workout/workout-session/workout-session.module"
 import { WorkoutSetTypeModule } from "./modules/workout/workout-set-type/workout-set-type.module"
 import { RequestContextService } from "./shared/context/request-context.service"
 
@@ -94,6 +95,7 @@ import { RequestContextService } from "./shared/context/request-context.service"
     BodyMeasurementModule,
     MailModule,
     UploadModule,
+    WorkoutSessionModule,
   ],
   providers: [
     AppService,
