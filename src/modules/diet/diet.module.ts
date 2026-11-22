@@ -22,10 +22,15 @@ import { MacroTargetModule } from "../macro-target/macro-target.module"
 import { WorkoutModule } from "../workout/workout.module"
 import { DietPreferenceRepository } from "./diet-preference/domain/repositories/diet-preference.repository"
 import { PrismaDietPreferencesRepository } from "./diet-preference/infra/repositories/prisma-diet-preference.repository"
+import { MealPlannerService } from "./meal-planner/application/services/meal-planner.service"
+import { PlanDietPortionsUseCase } from "./meal-planner/application/use-cases/plan-diet-portions.use-case"
+import { MealPlannerFoodRepository } from "./meal-planner/domain/repositories/meal-planner-food.repository"
+import { MealPlannerController } from "./meal-planner/http/meal-planner.controller"
+import { PrismaMealPlannerFoodRepository } from "./meal-planner/infra/repositories/prisma-meal-planner-food.repository"
 
 @Module({
   imports: [DatabaseModule, MacroTargetModule, ProfileModule, WorkoutModule, MealModule, RecipeModule, FoodModule],
-  controllers: [DietController],
+  controllers: [DietController, MealPlannerController],
   providers: [
     RequestContextService,
     DietMealsService,
@@ -38,6 +43,12 @@ import { PrismaDietPreferencesRepository } from "./diet-preference/infra/reposit
     DeactivateDietsUseCase,
     UpdateDietUseCase,
     ActivateDietUseCase,
+    MealPlannerService,
+    PlanDietPortionsUseCase,
+    {
+      provide: MealPlannerFoodRepository,
+      useClass: PrismaMealPlannerFoodRepository,
+    },
     {
       provide: DietRepository,
       useClass: PrismaDietRepository,

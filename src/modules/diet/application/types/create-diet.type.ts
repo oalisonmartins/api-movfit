@@ -19,7 +19,17 @@ export interface CreateDietMealInput {
   recipes?: CreateDietMealRecipeInput[]
 }
 
+/** Alimento da refeição como o app envia: sem `amount`, o planejador calcula a quantidade pela meta da pessoa. */
+export interface DietMealFoodDraftInput {
+  foodId: string
+  amount?: number
+}
+
+export interface DietMealDraftInput extends Omit<CreateDietMealInput, "foods"> {
+  foods: DietMealFoodDraftInput[]
+}
+
 export interface CreateDietInput {
   name?: string
-  meals: CreateDietMealInput[]
+  meals: DietMealDraftInput[]
 }
