@@ -10,6 +10,7 @@ import type {
   ImageUploadUrl,
   ListStoredImagesInput,
 } from "../../domain/contracts/types/image-storage.type"
+import { removeTrailingSlashes } from "../../utils/remove-trailing-slashes.util"
 
 interface ImageStorageSettings {
   endpoint: string
@@ -21,8 +22,6 @@ interface ImageStorageSettings {
 }
 
 const DEFAULT_BUCKET = "uploads"
-
-const removeTrailingSlashes = (value: string): string => value.replace(/\/+$/, "")
 
 @Injectable()
 export class S3ImageStorage extends ImageStorage {
