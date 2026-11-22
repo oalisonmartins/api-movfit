@@ -10,6 +10,8 @@ const REQUEST_TIMEOUT_IN_MS = 8000
 const KILOJOULES_PER_KILOCALORIE = 4.184
 const LOCALIZED_NAME_LANGUAGES = ["pt", "en", "es"] as const
 const VALID_NUTRI_SCORES = ["a", "b", "c", "d", "e"]
+const SERVING_UNITS_IN_GRAMS = ["g", "ml"]
+const MAX_SERVING_SIZE_IN_GRAMS = 1000
 const REQUESTED_FIELDS = [
   "code",
   "product_name",
@@ -19,6 +21,8 @@ const REQUESTED_FIELDS = [
   "image_url",
   "nutriscore_grade",
   "nutriments",
+  "serving_quantity",
+  "serving_quantity_unit",
 ]
 
 type UnknownRecord = Record<string, unknown>
@@ -77,6 +81,16 @@ const readNutriScore = (product: UnknownRecord): string | null => {
   return nutriScore && VALID_NUTRI_SCORES.includes(nutriScore) ? nutriScore : null
 }
 
+/** Porção do rótulo; mL conta como grama (densidade ~1), outras unidades são ignoradas. */
+const readServingSizeInGrams = (product: UnknownRecord): number | null => {
+  const servingQuantity = readNonNegativeNumber(product, "serving_quantity")
+  const servingUnit = readText(product, "serving_quantity_unit")?.toLowerCase() ?? "g"
+
+  if (servingQuantity === null || servingQuantity === 0 || servingQuantity > MAX_SERVING_SIZE_IN_GRAMS) return null
+
+  return SERVING_UNITS_IN_GRAMS.includes(servingUnit) ? servingQuantity : null
+}
+
 const mapOpenFoodFactsProduct = (barcode: string, body: unknown): FoodCatalogProduct | null => {
   if (!isRecord(body) || !isRecord(body.product)) return null
 
@@ -114,6 +128,7 @@ const mapOpenFoodFactsProduct = (barcode: string, body: unknown): FoodCatalogPro
     fibersPer100g: readNonNegativeNumber(nutriments, "fiber_100g"),
     totalSugarsPer100g: readNonNegativeNumber(nutriments, "sugars_100g"),
     addedSugarsPer100g: readNonNegativeNumber(nutriments, "added-sugars_100g"),
+    servingSizeInGrams: readServingSizeInGrams(product),
   }
 }
 

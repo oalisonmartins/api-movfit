@@ -21,6 +21,7 @@ const catalogProduct: FoodCatalogProduct = {
   fibersPer100g: 3.4,
   totalSugarsPer100g: 56.3,
   addedSugarsPer100g: null,
+  servingSizeInGrams: 15,
 }
 
 const makeSut = async () => {
@@ -66,6 +67,7 @@ describe("GetFoodByBarcodeUseCase", () => {
         barcode: "7891000100103",
         names: { pt: "Creme de avelã", en: "Nutella", es: "Nutella" },
         caloriesPer100g: 539,
+        servingSizeInGrams: 15,
       }),
     )
   })

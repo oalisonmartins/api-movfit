@@ -126,10 +126,28 @@ export class PrismaFoodRepository extends BaseRepository implements FoodReposito
     return { ...rawFood, name: this.resolveNameWithFallback(rawFood, language) }
   }
 
-  async createFromCatalog({ language, source, barcode, names, ...nutrition }: CreateCatalogFoodInput): Promise<Food> {
+  async createFromCatalog({
+    language,
+    source,
+    barcode,
+    names,
+    servingSizeInGrams,
+    ...nutrition
+  }: CreateCatalogFoodInput): Promise<Food> {
+    const servingPortion = servingSizeInGrams
+      ? {
+          create: {
+            unit: "SERVING" as const,
+            gramsPerUnit: servingSizeInGrams,
+            isDefault: true,
+            source: "OPENFOODFACTS" as const,
+          },
+        }
+      : undefined
+
     const rawFood = await this.db.food.upsert({
       where: { source_barcode: { source, barcode } },
-      create: { source, barcode, name: names, ...nutrition },
+      create: { source, barcode, name: names, ...nutrition, portions: servingPortion },
       update: {},
     })
 

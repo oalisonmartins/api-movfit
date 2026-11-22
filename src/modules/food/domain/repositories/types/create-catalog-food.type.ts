@@ -15,4 +15,5 @@ export interface CreateCatalogFoodInput {
   fibersPer100g: number | null
   totalSugarsPer100g: number | null
   addedSugarsPer100g: number | null
+  servingSizeInGrams: number | null
 }
