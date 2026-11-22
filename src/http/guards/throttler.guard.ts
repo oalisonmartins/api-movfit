@@ -6,12 +6,6 @@ import type { AuthUser } from "src/modules/auth/types/auth-user.type"
 
 const DEFAULT_THROTTLER_NAME = "default"
 
-/**
- * - Throttlers nomeados (`auth`, `heavy`) só valem nas rotas que os declaram com `@Throttle({ <nome>: ... })`;
- *   o `default` vale para todas.
- * - Usuário autenticado é contado pelo id (vários usuários atrás do mesmo IP de operadora não se bloqueiam);
- *   rota pública, pelo IP.
- */
 @Injectable()
 export class AppThrottlerGuard extends ThrottlerGuard {
   protected override async handleRequest(requestProps: ThrottlerRequest): Promise<boolean> {
