@@ -2,7 +2,7 @@ import { Module } from "@nestjs/common"
 import { ConfigModule } from "@nestjs/config"
 import { APP_FILTER, APP_GUARD } from "@nestjs/core"
 import { ScheduleModule } from "@nestjs/schedule"
-import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler/dist"
+import { ThrottlerModule } from "@nestjs/throttler"
 import { RedisModule } from "@nestjs-modules/ioredis"
 import { ClsModule } from "nestjs-cls"
 import { HttpExceptionFilter } from "src/http/filters/http-exception.filter"
@@ -19,6 +19,7 @@ import { AppController } from "./app.controller"
 import { AppService } from "./app.service"
 import { JwtAuthGuard } from "./http/guards/jwt-auth.guard"
 import { OnboardingGuard } from "./http/guards/onboarding.guard"
+import { AppThrottlerGuard } from "./http/guards/throttler.guard"
 import { DietPreferenceModule } from "./modules/diet/diet-preference/diet-preference.module"
 import { HydrationEntryModule } from "./modules/hydration/hydration-entry/hydration-entry.module"
 import { HydrationLogModule } from "./modules/hydration/hydration-log/hydration-log.module"
@@ -46,26 +47,20 @@ import { RequestContextService } from "./shared/context/request-context.service"
     ThrottlerModule.forRoot([
       {
         ttl: 60000,
-        limit: 99999,
+        limit: 120,
       },
-      // {
-      //   name: 'auth',
-      //   ttl: 60000,
-      //   limit: 5,
-      //   blockDuration: 30000,
-      // },
-      // {
-      //   name: 'heavy',
-      //   ttl: 60000,
-      //   limit: 5,
-      //   blockDuration: 15000,
-      // },
-      // {
-      //   name: 'reports',
-      //   ttl: 60000,
-      //   limit: 10,
-      //   blockDuration: 10000,
-      // },
+      {
+        name: "auth",
+        ttl: 60000,
+        limit: 5,
+        blockDuration: 30000,
+      },
+      {
+        name: "heavy",
+        ttl: 60000,
+        limit: 5,
+        blockDuration: 15000,
+      },
     ]),
     ConfigModule.forRoot({
       isGlobal: true,
@@ -112,7 +107,7 @@ import { RequestContextService } from "./shared/context/request-context.service"
     },
     {
       provide: APP_GUARD,
-      useClass: ThrottlerGuard,
+      useClass: AppThrottlerGuard,
     },
     {
       provide: APP_FILTER,

@@ -4,6 +4,7 @@ import { AuthorizationError } from "../errors/authorization.error"
 import { BadRequestError } from "../errors/bad-request.error"
 import { ConflictError } from "../errors/conflict.error"
 import { NotFoundError } from "../errors/not-found.error"
+import { TooManyRequestsError } from "../errors/too-many-requests.error"
 import { UnauthorizedError } from "../errors/unauthorized.error"
 import { ErrorResponse } from "../types/error-response.types"
 
@@ -14,6 +15,7 @@ const ERROR_TYPES_BY_STATUS: Record<number, string> = {
   404: "NOT_FOUND",
   409: "CONFLICT",
   422: "UNPROCESSABLE_ENTITY",
+  429: "TOO_MANY_REQUESTS",
   500: "INTERNAL_SERVER_ERROR",
 }
 
@@ -81,6 +83,14 @@ export class HttpExceptionFilter implements ExceptionFilter {
     if (exception instanceof NotFoundError) {
       return {
         status: 404,
+        message: exception.message,
+        code: exception.code,
+      }
+    }
+
+    if (exception instanceof TooManyRequestsError) {
+      return {
+        status: 429,
         message: exception.message,
         code: exception.code,
       }
