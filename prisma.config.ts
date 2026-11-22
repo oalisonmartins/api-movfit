@@ -1,6 +1,9 @@
-import "dotenv/config";
+import {config} from "dotenv";
+
 import type { PrismaConfig } from 'prisma'
 import { env } from "prisma/config";
+
+config({ path: `.env.${process.env.NODE_ENV ?? "development"}`})
 
 export default({
   schema: "prisma/schema.prisma",
