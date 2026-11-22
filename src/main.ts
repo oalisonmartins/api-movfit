@@ -27,15 +27,17 @@ async function bootstrap() {
     }),
   )
 
-  const swaggerConfig = new DocumentBuilder()
-    .setTitle("API Movfit")
-    .setDescription("Documentação - Saas Movfit")
-    .setVersion("1.0")
-    .addBearerAuth()
-    .build()
+  if (process.env.NODE_ENV !== "production") {
+    const swaggerConfig = new DocumentBuilder()
+      .setTitle("API Movfit")
+      .setDescription("Documentação - Saas Movfit")
+      .setVersion("1.0")
+      .addBearerAuth()
+      .build()
 
-  const documentFactory = SwaggerModule.createDocument(app, swaggerConfig)
-  SwaggerModule.setup("docs", app, documentFactory)
+    const documentFactory = SwaggerModule.createDocument(app, swaggerConfig)
+    SwaggerModule.setup("docs", app, documentFactory)
+  }
 
   await app.register(helmet)
   await app.listen(Number(process.env.PORT), "0.0.0.0")
