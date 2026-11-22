@@ -11,11 +11,6 @@ import { AppModule } from "./app.module"
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(AppModule, new FastifyAdapter())
 
-  app.enableCors({
-    origin: process.env.FRONTEND_URL,
-    credentials: true,
-  })
-
   app.enableVersioning({
     type: VersioningType.URI,
     defaultVersion: "1",
