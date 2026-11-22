@@ -20,6 +20,8 @@ interface ImageStorageSettings {
   publicBaseUrl: string
 }
 
+const DEFAULT_BUCKET = "uploads"
+
 const removeTrailingSlashes = (value: string): string => value.replace(/\/+$/, "")
 
 @Injectable()
@@ -52,11 +54,13 @@ export class S3ImageStorage extends ImageStorage {
   }
 
   extractKeyFromPublicUrl(publicUrl: string): string | null {
-    const publicBaseUrl = this.configService.get<string>("IMAGE_STORAGE_PUBLIC_BASE_URL")
+    const settings = this.findSettings()
 
-    if (!publicBaseUrl) return null
+    if (!settings) {
+      return null
+    }
 
-    const prefix = `${removeTrailingSlashes(publicBaseUrl)}/`
+    const prefix = `${settings.publicBaseUrl}/`
 
     return publicUrl.startsWith(prefix) ? publicUrl.slice(prefix.length) : null
   }
@@ -104,6 +108,7 @@ export class S3ImageStorage extends ImageStorage {
       this.client = new S3Client({
         endpoint: settings.endpoint,
         region: settings.region,
+        forcePathStyle: true,
         credentials: {
           accessKeyId: settings.accessKeyId,
           secretAccessKey: settings.secretAccessKey,
@@ -125,16 +130,18 @@ export class S3ImageStorage extends ImageStorage {
   }
 
   private findSettings(): ImageStorageSettings | null {
-    const endpoint = this.configService.get<string>("IMAGE_STORAGE_ENDPOINT")
-    const region = this.configService.get<string>("IMAGE_STORAGE_REGION")
-    const bucket = this.configService.get<string>("IMAGE_STORAGE_BUCKET")
-    const accessKeyId = this.configService.get<string>("IMAGE_STORAGE_ACCESS_KEY_ID")
-    const secretAccessKey = this.configService.get<string>("IMAGE_STORAGE_SECRET_ACCESS_KEY")
-    const publicBaseUrl = this.configService.get<string>("IMAGE_STORAGE_PUBLIC_BASE_URL")
+    const endpoint = this.configService.get<string>("AWS_ENDPOINT_URL_S3")
+    const region = this.configService.get<string>("AWS_REGION")
+    const accessKeyId = this.configService.get<string>("AWS_ACCESS_KEY_ID")
+    const secretAccessKey = this.configService.get<string>("AWS_SECRET_ACCESS_KEY")
 
-    if (!endpoint || !region || !bucket || !accessKeyId || !secretAccessKey || !publicBaseUrl) {
+    if (!endpoint || !region || !accessKeyId || !secretAccessKey) {
       return null
     }
+
+    const bucket = this.configService.get<string>("IMAGE_STORAGE_BUCKET") || DEFAULT_BUCKET
+    const publicBaseUrl =
+      this.configService.get<string>("IMAGE_STORAGE_PUBLIC_BASE_URL") || `${removeTrailingSlashes(endpoint)}/${bucket}`
 
     return {
       endpoint,

@@ -4,12 +4,10 @@ import { ImageStorageNotConfiguredError } from "../../application/errors/image-s
 import { S3ImageStorage } from "./s3-image-storage.provider"
 
 const settings: Record<string, string> = {
-  IMAGE_STORAGE_ENDPOINT: "https://account-id.r2.cloudflarestorage.com",
-  IMAGE_STORAGE_REGION: "auto",
-  IMAGE_STORAGE_BUCKET: "movfit-images",
-  IMAGE_STORAGE_ACCESS_KEY_ID: "test-access-key",
-  IMAGE_STORAGE_SECRET_ACCESS_KEY: "test-secret-key",
-  IMAGE_STORAGE_PUBLIC_BASE_URL: "https://images.example.com/",
+  AWS_ENDPOINT_URL_S3: "https://storage.example.neon.tech/",
+  AWS_REGION: "aws-us-east-2",
+  AWS_ACCESS_KEY_ID: "test-access-key",
+  AWS_SECRET_ACCESS_KEY: "test-secret-key",
 }
 
 const makeSut = (overrides: Record<string, string | undefined> = {}) => {
@@ -30,17 +28,17 @@ describe("S3ImageStorage", () => {
     })
 
     const uploadUrl = new URL(output.uploadUrl)
-    expect(uploadUrl.host).toBe("movfit-images.account-id.r2.cloudflarestorage.com")
-    expect(uploadUrl.pathname).toBe("/users/user-1/recipes/image.jpg")
+    expect(uploadUrl.host).toBe("storage.example.neon.tech")
+    expect(uploadUrl.pathname).toBe("/uploads/users/user-1/recipes/image.jpg")
     expect(uploadUrl.searchParams.get("X-Amz-Expires")).toBe("300")
     expect(uploadUrl.searchParams.get("X-Amz-SignedHeaders")).toContain("content-length")
     expect(uploadUrl.searchParams.get("X-Amz-SignedHeaders")).toContain("content-type")
-    expect(output.publicUrl).toBe("https://images.example.com/users/user-1/recipes/image.jpg")
+    expect(output.publicUrl).toBe("https://storage.example.neon.tech/uploads/users/user-1/recipes/image.jpg")
     expect(output.expiresAt.getTime()).toBeGreaterThan(Date.now())
   })
 
   it("throws when the storage is not configured", async () => {
-    const sut = makeSut({ IMAGE_STORAGE_BUCKET: undefined })
+    const sut = makeSut({ AWS_ACCESS_KEY_ID: undefined })
 
     await expect(
       sut.createUploadUrl({ key: "users/user-1/recipes/image.jpg", contentType: "image/jpeg", sizeInBytes: 1 }),
@@ -50,10 +48,19 @@ describe("S3ImageStorage", () => {
   it("extracts the key only from urls under the public base url", () => {
     const sut = makeSut()
 
-    expect(sut.extractKeyFromPublicUrl("https://images.example.com/users/user-1/recipes/image.jpg")).toBe(
-      "users/user-1/recipes/image.jpg",
-    )
+    expect(
+      sut.extractKeyFromPublicUrl("https://storage.example.neon.tech/uploads/users/user-1/recipes/image.jpg"),
+    ).toBe("users/user-1/recipes/image.jpg")
     expect(sut.extractKeyFromPublicUrl("https://cdn.other.com/image.jpg")).toBeNull()
+  })
+
+  it("uses the configured public base url when provided", async () => {
+    const sut = makeSut({ IMAGE_STORAGE_PUBLIC_BASE_URL: "https://images.example.com/" })
+
+    const output = await sut.createUploadUrl({ key: "users/u/a.jpg", contentType: "image/jpeg", sizeInBytes: 1 })
+
+    expect(output.publicUrl).toBe("https://images.example.com/users/u/a.jpg")
+    expect(sut.extractKeyFromPublicUrl("https://images.example.com/users/u/a.jpg")).toBe("users/u/a.jpg")
   })
 
   describe("orphan cleanup", () => {
@@ -63,7 +70,7 @@ describe("S3ImageStorage", () => {
 
     it("reports whether the storage is configured", () => {
       expect(makeSut().isConfigured()).toBe(true)
-      expect(makeSut({ IMAGE_STORAGE_BUCKET: undefined }).isConfigured()).toBe(false)
+      expect(makeSut({ AWS_ACCESS_KEY_ID: undefined }).isConfigured()).toBe(false)
     })
 
     it("lists keys older than the limit across pages", async () => {
@@ -88,7 +95,7 @@ describe("S3ImageStorage", () => {
       const secondCommand = sendSpy.mock.calls[1][0]
       expect(secondCommand).toBeInstanceOf(ListObjectsV2Command)
       expect(secondCommand.input).toMatchObject({
-        Bucket: "movfit-images",
+        Bucket: "uploads",
         Prefix: "users/",
         ContinuationToken: "next-page",
       })
@@ -102,7 +109,7 @@ describe("S3ImageStorage", () => {
       const command = sendSpy.mock.calls[0][0]
       expect(command).toBeInstanceOf(DeleteObjectsCommand)
       expect(command.input).toMatchObject({
-        Bucket: "movfit-images",
+        Bucket: "uploads",
         Delete: { Objects: [{ Key: "users/1/recipes/old.jpg" }], Quiet: true },
       })
     })
