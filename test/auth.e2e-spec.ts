@@ -6,7 +6,6 @@ import { FastifyAdapter, NestFastifyApplication } from "@nestjs/platform-fastify
 import { ScheduleModule } from "@nestjs/schedule"
 import { Test, TestingModule } from "@nestjs/testing"
 import { RedisModule } from "@nestjs-modules/ioredis"
-import * as dotenv from "dotenv"
 import { ClsModule } from "nestjs-cls"
 import { AppService } from "src/app.service"
 import { JwtAuthGuard } from "src/http/guards/jwt-auth.guard"
@@ -34,16 +33,12 @@ import { WorkoutModule } from "../src/modules/workout/workout.module"
 import { WorkoutPlanModule } from "../src/modules/workout/workout-plan/workout-plan.module"
 import { WorkoutPreferenceModule } from "../src/modules/workout/workout-preference/workout-preference.module"
 
-dotenv.config({ path: ".env.test" })
-
 describe("AuthModule (e2e)", () => {
   let app: NestFastifyApplication
   let prismaService: PrismaService
 
   beforeAll(() => {
-    execSync(
-      'cross-env DATABASE_URL="postgresql://neondb_owner:***REMOVED***@ep-crimson-voice-acd9rdp5-pooler.sa-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require" pnpm prisma migrate deploy',
-    )
+    execSync("pnpm prisma migrate deploy", { env: process.env })
   })
 
   beforeEach(async () => {
@@ -56,7 +51,7 @@ describe("AuthModule (e2e)", () => {
         }),
         ConfigModule.forRoot({
           isGlobal: true,
-          envFilePath: ".env.test",
+          ignoreEnvFile: true,
         }),
         RedisModule.forRoot({
           type: "single",

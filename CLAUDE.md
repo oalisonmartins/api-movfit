@@ -58,9 +58,9 @@ Pontos importantes desse padrão:
 - **Rate limit**: `ThrottlerModule` em memória (por instância) com três throttlers: `default` (120 req/min por rota, vale para todas), `auth` (5/min, bloqueio de 30 s) e `heavy` (5/min, bloqueio de 15 s). O `AppThrottlerGuard` (`src/http/guards/throttler.guard.ts`) só aplica `auth`/`heavy` nas rotas que os declaram com `@Throttle({ auth: ... })`/`@Throttle({ heavy: ... })` (no `@nestjs/throttler` padrão, todo throttler nomeado vale para todas as rotas), conta usuário autenticado pelo id e rota pública pelo IP, e lança `RateLimitExceededError` (429 `RATE_LIMIT_EXCEEDED`). Atrás de proxy reverso, `TRUST_PROXY=true` faz o Fastify usar o IP de `X-Forwarded-For`. `@SkipThrottle()` pula todos.
 - **Transações**: `TransactionRunner` (`src/shared/contracts/transaction.contract.ts`, implementado por `TransactionService` em `src/infra/database`) expõe `run(callback)` recebendo um `TransactionClient` do Prisma — use para operações que precisam ser atômicas entre múltiplos repositórios.
 - **Versionamento de API**: habilitado via URI (`/v1/...`), configurado em `main.ts`.
-- **Swagger**: disponível em `/docs` quando o servidor está rodando.
+- **Swagger**: disponível em `/docs` fora de produção (desativado com `NODE_ENV=production`).
 - **Testes unitários**: ficam ao lado do arquivo testado, com o mesmo nome e sufixo `.spec.ts` (ex.: `application/use-cases/<nome>.use-case.spec.ts`, `infra/providers/<nome>.provider.spec.ts`, `http/<nome>.controller.spec.ts`, `src/shared/utils/<nome>.util.spec.ts`). Não use pastas `tests/`. Specs de use-case mockam os contratos de domínio (repositórios, providers) em vez de bater no banco.
-- **Testes e2e**: em `test/*.e2e-spec.ts`, rodando a aplicação Nest completa.
+- **Testes e2e**: em `test/*.e2e-spec.ts`, rodando a aplicação Nest completa. `test/setup-e2e.ts` carrega o `.env.development` e troca `DATABASE_URL` por `TEST_DATABASE_URL` (obrigatória e diferente de `DATABASE_URL`, porque os testes apagam dados); no módulo de teste, use `ConfigModule.forRoot({ ignoreEnvFile: true })`.
 
 ## Convenções de módulo
 
