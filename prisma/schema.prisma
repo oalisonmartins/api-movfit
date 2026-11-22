@@ -15,6 +15,62 @@ enum FoodSource {
   USDA
 }
 
+enum FoodCategory {
+  CEREALS_AND_GRAINS
+  VEGETABLES
+  FRUITS
+  FATS_AND_OILS
+  FISH_AND_SEAFOOD
+  MEATS
+  PROCESSED_MEATS
+  DAIRY
+  EGGS
+  LEGUMES
+  NUTS_AND_SEEDS
+  SWEETS
+  BEVERAGES
+  PREPARED_DISHES
+  CONDIMENTS_AND_OTHERS
+}
+
+enum FoodTag {
+  ANIMAL_ORIGIN
+  CONTAINS_MEAT
+  CONTAINS_RED_MEAT
+  CONTAINS_FISH_OR_SEAFOOD
+  CONTAINS_MILK
+  CONTAINS_LACTOSE
+  CONTAINS_EGG
+  CONTAINS_GLUTEN
+  CONTAINS_PEANUT
+  CONTAINS_TREE_NUTS
+  CONTAINS_SOY
+  HIGH_SUGAR
+  HIGH_SODIUM
+  RAW_INGREDIENT
+  ULTRA_PROCESSED
+  OFFAL
+  FRIED
+}
+
+enum HouseholdUnit {
+  UNIT
+  SLICE
+  FILLET
+  TABLESPOON
+  TEASPOON
+  SERVING_SPOON
+  LADLE
+  CUP
+  GLASS
+  SERVING
+}
+
+enum FoodPortionSource {
+  REFERENCE
+  OPENFOODFACTS
+}
+
 enum BiologicalSex {
   MALE
   FEMALE
@@ -408,16 +464,43 @@ model Food {
   totalSugarsPer100g   Float? @map("total_sugars_per_100g")
   addedSugarsPer100g   Float? @map("added_sugars_per_100g")
 
+  // Classificação usada pelo planejador de porções e pelas sugestões de alimentos. Preenchida pelo
+  // enriquecimento de alimentos; `enrichmentVersion` abaixo da versão atual significa "classificar de novo".
+  category          FoodCategory?
+  tags              FoodTag[]     @default([])
+  enrichmentVersion Int           @default(0) @map("enrichment_version")
+
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
 
+  portions         FoodPortion[]
   mealFoods        MealFood[]
   recipeFoods      RecipeFood[]
   nutritionEntries NutritionEntry[]
 
   @@unique([source, barcode])
   @@unique([source, externalId])
+  @@index([enrichmentVersion])
   @@map("foods")
+}
+
+// Medida caseira de um alimento (ex.: 1 colher de sopa de arroz cozido = 25 g).
+model FoodPortion {
+  id String @id @default(uuid())
+
+  unit         HouseholdUnit
+  gramsPerUnit Float             @map("grams_per_unit")
+  isDefault    Boolean           @default(false) @map("is_default")
+  source       FoodPortionSource
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
+
+  foodId String @map("food_id")
+  food   Food   @relation(fields: [foodId], references: [id], onDelete: Cascade)
+
+  @@unique([foodId, unit])
+  @@map("food_portions")
 }
 
 model RecipeFood {
