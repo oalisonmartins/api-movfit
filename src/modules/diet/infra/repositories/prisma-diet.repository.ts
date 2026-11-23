@@ -8,6 +8,7 @@ import { DietRepository } from "src/modules/diet/domain/repositories/diet.reposi
 import { CreateDietInput } from "src/modules/diet/domain/repositories/types/create-diet.type"
 import { CreateDietMealsInput } from "src/modules/diet/domain/repositories/types/create-diet-meals.type"
 import { UpdateDietInput } from "src/modules/diet/domain/repositories/types/update-diet.type"
+import { UpdateDietPortionsInput } from "src/modules/diet/domain/repositories/types/update-diet-portions.type"
 import { Diet } from "../../domain/entities/diet.entity"
 import { DietMapper } from "../mappers/diet.mapper"
 
@@ -140,6 +141,25 @@ export class PrismaDietRepository extends BaseRepository implements DietReposito
       })
 
       return DietMapper.toDomain(updatedDiet)
+    })
+  }
+
+  async updatePortions(userId: string, dietId: string, { meals, ...totals }: UpdateDietPortionsInput): Promise<void> {
+    await this.db.$transaction(async tx => {
+      await tx.diet.update({ where: { userId, id: dietId }, data: totals })
+
+      const storedMeals = await tx.meal.findMany({ where: { userId, dietId }, select: { id: true, name: true } })
+      const mealIdsByName = new Map(storedMeals.map(meal => [meal.name, meal.id]))
+
+      for (const meal of meals) {
+        const mealId = mealIdsByName.get(meal.name)
+
+        if (mealId === undefined) continue
+
+        for (const { foodId, ...portion } of meal.foods) {
+          await tx.mealFood.update({ where: { mealId_foodId: { mealId, foodId } }, data: portion })
+        }
+      }
     })
   }
 

@@ -1,6 +1,7 @@
 import { Module } from "@nestjs/common"
 import { DatabaseModule } from "src/infra/database/database.module"
 import { DietMealsService } from "src/modules/diet/application/services/diet-meals.service"
+import { RecalculateDietPortionsService } from "src/modules/diet/application/services/recalculate-diet-portions.service"
 import { ActivateDietUseCase } from "src/modules/diet/application/use-cases/activate-diet.use-case"
 import { CreateDietUseCase } from "src/modules/diet/application/use-cases/create-diet.use-case"
 import { DeactivateDietsUseCase } from "src/modules/diet/application/use-cases/deactivate-diets.use-case"
@@ -34,6 +35,7 @@ import { PrismaMealPlannerFoodRepository } from "./meal-planner/infra/repositori
   providers: [
     RequestContextService,
     DietMealsService,
+    RecalculateDietPortionsService,
     GetDietsUseCase,
     GetDietUseCase,
     GetDietMealsUseCase,
@@ -58,6 +60,6 @@ import { PrismaMealPlannerFoodRepository } from "./meal-planner/infra/repositori
       useClass: PrismaDietPreferencesRepository,
     },
   ],
-  exports: [DietRepository, DietPreferenceRepository],
+  exports: [DietRepository, DietPreferenceRepository, RecalculateDietPortionsService],
 })
 export class DietModule {}
