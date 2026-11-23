@@ -1,23 +1,20 @@
 import { Module } from "@nestjs/common"
 import { DatabaseModule } from "src/infra/database/database.module"
-import { HydrationGoalCalculator } from "src/modules/hydration/application/services/hydration-goal-calculator.service"
 import { HydrationEntryRepository } from "src/modules/hydration/hydration-entry/domain/repositories/hydration-entry.repository"
 import { PrismaHydrationEntryRepository } from "src/modules/hydration/hydration-entry/infra/repositories/prisma-hydration-entry.repository"
 import { HydrationLogRepository } from "src/modules/hydration/hydration-log/domain/repositories/hydration-log.repository"
 import { ProfileModule } from "src/modules/profile/profile.module"
-import { RequestContextService } from "src/shared/context/request-context.service"
-
 import { DietModule } from "../diet/diet.module"
+import { HealthProfileModule } from "../health-profile/health-profile.module"
+import { WeatherModule } from "../weather/weather.module"
 import { WorkoutModule } from "../workout/workout.module"
-import { GetHydrationDataUseCase } from "./application/use-cases/get-hydration-data.use-case"
+import { HydrationGoalService } from "./application/services/hydration-goal.service"
 import { PrismaHydrationLogRepository } from "./hydration-log/infra/repositories/prisma-hydration-log.repository"
 
 @Module({
-  imports: [DatabaseModule, ProfileModule, WorkoutModule, DietModule],
+  imports: [DatabaseModule, ProfileModule, WorkoutModule, DietModule, HealthProfileModule, WeatherModule],
   providers: [
-    RequestContextService,
-    GetHydrationDataUseCase,
-    HydrationGoalCalculator,
+    HydrationGoalService,
     {
       provide: HydrationEntryRepository,
       useClass: PrismaHydrationEntryRepository,
@@ -27,6 +24,6 @@ import { PrismaHydrationLogRepository } from "./hydration-log/infra/repositories
       useClass: PrismaHydrationLogRepository,
     },
   ],
-  exports: [HydrationEntryRepository, HydrationLogRepository, HydrationGoalCalculator, GetHydrationDataUseCase],
+  exports: [HydrationEntryRepository, HydrationLogRepository, HydrationGoalService],
 })
 export class HydrationModule {}

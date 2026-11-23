@@ -84,6 +84,8 @@ export class PrismaUserRepository extends BaseRepository implements UserReposito
           availableWeekDays: workoutPreference.availableWeekDays,
           availableTimePerDayInSeconds: workoutPreference.availableTimePerDayInSeconds,
           emphasizedMuscles: workoutPreference.emphasizedMuscles,
+          trainingStyle: workoutPreference.trainingStyle,
+          weeklyCardioMinutes: workoutPreference.weeklyCardioMinutes,
         },
         update: {},
       })

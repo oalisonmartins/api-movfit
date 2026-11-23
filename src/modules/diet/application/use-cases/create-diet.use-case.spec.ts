@@ -7,6 +7,8 @@ import { WorkoutPreferenceRepository } from "src/modules/workout/workout-prefere
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { DietPreferenceRepository } from "../../diet-preference/domain/repositories/diet-preference.repository"
 import { DietRepository } from "../../domain/repositories/diet.repository"
+import { MealPlannerService } from "../../meal-planner/application/services/meal-planner.service"
+import { MealPlannerFoodRepository } from "../../meal-planner/domain/repositories/meal-planner-food.repository"
 import { RecipeNotFoundError } from "../../recipe/application/errors/recipe-not-found.error"
 import { RecipeRepository } from "../../recipe/domain/repositories/recipe.repository"
 import { DuplicatedFoodIntoRecipeError } from "../errors/duplicated-food-into-recipe.error"
@@ -14,7 +16,7 @@ import { DuplicatedRecipeIntoMealError } from "../errors/duplicated-recipe-into-
 import { EmptyMealError } from "../errors/empty-meal.error"
 import { InvalidMealRecipeError } from "../errors/invalid-meal-recipe.error"
 import { DietMealsService } from "../services/diet-meals.service"
-import type { CreateDietMealInput } from "../types/create-diet.type"
+import type { DietMealDraftInput } from "../types/create-diet.type"
 import { CreateDietUseCase } from "./create-diet.use-case"
 
 const USER_ID = "user-1"
@@ -60,7 +62,7 @@ const EXISTING_RECIPE = {
   ],
 }
 
-const makeMeal = (overrides: Partial<CreateDietMealInput> = {}): CreateDietMealInput => ({
+const makeMeal = (overrides: Partial<DietMealDraftInput> = {}): DietMealDraftInput => ({
   name: "Almoço",
   scheduledTimeInSeconds: 43200,
   foods: [{ foodId: FOOD.id, amount: 200 }],
@@ -80,10 +82,35 @@ const makeSut = async () => {
   const profileRepository = {
     findOne: jest.fn().mockResolvedValue({ goal: "GAIN_MUSCLE", language: "pt", unitSystem: "METRIC" }),
   }
-  const dietPreferenceRepository = { findOne: jest.fn().mockResolvedValue({ mealsPerDay: 4 }) }
+  const dietPreferenceRepository = {
+    findOne: jest.fn().mockResolvedValue({ mealsPerDay: 4, dietType: "STANDARD", allergies: [], restrictions: [] }),
+  }
   const workoutPreferenceRepository = { findOne: jest.fn().mockResolvedValue({ availableDaysPerWeek: 3 }) }
   const macroTarget = {
-    getOrCalculate: jest.fn().mockResolvedValue({ macroTarget: { id: MACRO_TARGET_ID } }),
+    getOrCalculate: jest.fn().mockResolvedValue({
+      macroTarget: {
+        id: MACRO_TARGET_ID,
+        calories: 2000,
+        proteinsInGrams: 150,
+        carbohydratesInGrams: 200,
+        fatsInGrams: 60,
+        fibersInGrams: 30,
+      },
+    }),
+  }
+  const mealPlannerFoodRepository = {
+    findManyByIds: jest.fn().mockImplementation(async ({ foodIds }: { foodIds: string[] }) =>
+      foodIds.map(foodId => ({
+        ...FOOD,
+        id: foodId,
+        source: "TACO",
+        category: "CEREALS_AND_GRAINS",
+        tags: [],
+        nutriScore: null,
+        portions: [],
+      })),
+    ),
+    findSuggestionCandidates: jest.fn().mockResolvedValue([]),
   }
 
   const module = await Test.createTestingModule({
@@ -97,6 +124,8 @@ const makeSut = async () => {
       { provide: DietPreferenceRepository, useValue: dietPreferenceRepository },
       { provide: WorkoutPreferenceRepository, useValue: workoutPreferenceRepository },
       { provide: MacroTargetService, useValue: macroTarget },
+      MealPlannerService,
+      { provide: MealPlannerFoodRepository, useValue: mealPlannerFoodRepository },
       { provide: RequestContextService, useValue: { getUserId: () => USER_ID } },
     ],
   }).compile()
@@ -107,6 +136,7 @@ const makeSut = async () => {
     foodRepository,
     recipeRepository,
     profileRepository,
+    mealPlannerFoodRepository,
   }
 }
 
@@ -290,6 +320,32 @@ describe("CreateDietUseCase", () => {
     profileRepository.findOne.mockResolvedValueOnce(null)
 
     await expect(sut.execute({ meals: [makeMeal()] })).rejects.toThrow(IncompleteAccountError)
+  })
+
+  it("does not call the planner when every amount was informed", async () => {
+    const { sut, mealPlannerFoodRepository } = await makeSut()
+
+    await sut.execute({ meals: [makeMeal()] })
+
+    expect(mealPlannerFoodRepository.findManyByIds).not.toHaveBeenCalled()
+  })
+
+  it("calculates the amounts the user did not inform from the macro target", async () => {
+    const { sut, dietRepository } = await makeSut()
+
+    await sut.execute({
+      meals: [
+        makeMeal({ foods: [{ foodId: FOOD.id }, { foodId: "food-2", amount: 50 }] }),
+        makeMeal({ name: "Jantar", scheduledTimeInSeconds: 72000, foods: [{ foodId: "food-3" }] }),
+      ],
+    })
+
+    const [createInput] = dietRepository.create.mock.calls[0]
+    const [lunchFood, lockedFood] = createInput.meals[0].foods
+
+    expect(lunchFood.amountInGrams).toBeGreaterThan(0)
+    expect(lockedFood.amountInGrams).toBe(50)
+    expect(createInput.meals[1].foods[0].amountInGrams).toBeGreaterThan(0)
   })
 
   it("converts food amounts informed in ounces to grams, calculating the macros over the grams", async () => {

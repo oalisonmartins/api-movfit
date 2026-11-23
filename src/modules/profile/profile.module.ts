@@ -7,7 +7,9 @@ import { PrismaProfileRepository } from "src/modules/profile/infra/repositories/
 import { WeightLogModule } from "src/modules/weight-log/weight-log.module"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { CreateProfileUseCase } from "./application/use-cases/create-profile.use-case"
+import { DeleteProfileLocationUseCase } from "./application/use-cases/delete-profile-location.use-case"
 import { GetProfileUseCase } from "./application/use-cases/get-profile.use-case"
+import { UpdateProfileLocationUseCase } from "./application/use-cases/update-profile-location.use-case"
 
 @Module({
   imports: [DatabaseModule, forwardRef(() => WeightLogModule)],
@@ -16,6 +18,8 @@ import { GetProfileUseCase } from "./application/use-cases/get-profile.use-case"
     GetProfileUseCase,
     CreateProfileUseCase,
     UpdateProfileUseCase,
+    UpdateProfileLocationUseCase,
+    DeleteProfileLocationUseCase,
     RequestContextService,
     {
       provide: ProfileRepository,

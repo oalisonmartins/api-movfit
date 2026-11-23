@@ -48,6 +48,7 @@ export class GetFoodByBarcodeUseCase {
       fatsPer100g: product.fatsPer100g,
       fibersPer100g: product.fibersPer100g,
       totalSugarsPer100g: product.totalSugarsPer100g,
+      servingSizeInGrams: product.servingSizeInGrams,
       addedSugarsPer100g: product.addedSugarsPer100g,
     })
   }

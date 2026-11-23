@@ -7,4 +7,6 @@ export interface UpsertMacroTargetInput {
   fibersInGrams: number
   addedSugarsInGrams: number
   totalSugarsInGrams: number
+  trainingDayCalorieDelta: number
+  restDayCalorieDelta: number
 }

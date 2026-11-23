@@ -8,6 +8,7 @@ import { RequestContextService } from "src/shared/context/request-context.servic
 import { DietPreferenceRepository } from "../../diet-preference/domain/repositories/diet-preference.repository"
 import { Diet } from "../../domain/entities/diet.entity"
 import { DietRepository } from "../../domain/repositories/diet.repository"
+import { MealPlannerService } from "../../meal-planner/application/services/meal-planner.service"
 import { DietMealsService } from "../services/diet-meals.service"
 import { calculateDietTotalMacros } from "../utils/calculate-diet-total-macros.util"
 
@@ -21,6 +22,7 @@ export class CreateDietUseCase {
     private readonly workoutPreferenceRepository: WorkoutPreferenceRepository,
     private readonly dietMeals: DietMealsService,
     private readonly macroTarget: MacroTargetService,
+    private readonly mealPlanner: MealPlannerService,
   ) {}
 
   async execute(input: CreateDietInput): Promise<Diet> {
@@ -38,11 +40,19 @@ export class CreateDietUseCase {
       throw new IncompleteAccountError()
     }
 
+    const meals = await this.mealPlanner.completeMealAmounts({
+      userId,
+      profile,
+      dietPreference,
+      workoutPreference,
+      meals: input.meals,
+    })
+
     const computedMeals = await this.dietMeals.build({
       userId,
       language: profile.language,
       unitSystem: profile.unitSystem,
-      meals: input.meals,
+      meals,
     })
 
     const dietTotalMacros = calculateDietTotalMacros(computedMeals)

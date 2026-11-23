@@ -4,6 +4,7 @@ import { AvailableDaysPerWeek } from "../../application/types/available-days-per
 import { EmphasizedMuscle } from "../../domain/enums/emphasized-muscle.enum"
 import { ExperienceLevel } from "../../domain/enums/experience-level.enum"
 import { SessionsDuration } from "../../domain/enums/sessions-duration.enum"
+import { TRAINING_STYLES, type TrainingStyle } from "../../domain/enums/training-style.enum"
 import { WorkoutPreferenceHttpOutput } from "../presenters/workout-preference.presenter"
 
 export class WorkoutPreferenceDto implements WorkoutPreferenceHttpOutput {
@@ -17,4 +18,10 @@ export class WorkoutPreferenceDto implements WorkoutPreferenceHttpOutput {
   emphasizedMuscles: EmphasizedMuscle[]
   experienceLevel: ExperienceLevel
   sessionsDuration: SessionsDuration
+
+  @ApiProperty({ enum: TRAINING_STYLES, nullable: true })
+  trainingStyle: TrainingStyle | null
+
+  @ApiProperty({ type: Number, nullable: true })
+  weeklyCardioMinutes: number | null
 }

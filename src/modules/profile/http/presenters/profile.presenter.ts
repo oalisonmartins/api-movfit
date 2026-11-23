@@ -20,6 +20,11 @@ export class ProfilePresenter {
       timezone: profile.timezone,
       language: profile.language,
       locale: profile.locale,
+      bodyFatPercentage: profile.bodyFatPercentage,
+      sweatLevel: profile.sweatLevel,
+      weightChangePace: profile.weightChangePace,
+      targetDate: profile.targetDate,
+      locationUpdatedAt: profile.locationUpdatedAt,
     }
   }
 }

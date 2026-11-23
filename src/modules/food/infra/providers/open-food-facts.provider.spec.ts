@@ -11,6 +11,8 @@ const productBody = {
     brands: "Ferrero, Nutella",
     image_front_url: "https://images.openfoodfacts.org/front.jpg",
     nutriscore_grade: "E",
+    serving_quantity: "15",
+    serving_quantity_unit: "g",
     nutriments: {
       "energy-kcal_100g": 539,
       proteins_100g: "6.3",
@@ -55,11 +57,26 @@ describe("OpenFoodFactsFoodCatalog", () => {
       fibersPer100g: 3.4,
       totalSugarsPer100g: 56.3,
       addedSugarsPer100g: null,
+      servingSizeInGrams: 15,
     })
 
     const [requestedUrl, requestInit] = fetchSpy.mock.calls[0]
     expect(String(requestedUrl)).toContain("/api/v2/product/7891000100103")
     expect(requestInit?.headers).toMatchObject({ "User-Agent": "MovfitTest/1.0" })
+  })
+
+  it("ignores servings that are not measured in grams or milliliters", async () => {
+    const { sut, fetchSpy } = makeSut()
+    fetchSpy.mockResolvedValue(
+      makeResponse(200, {
+        ...productBody,
+        product: { ...productBody.product, serving_quantity: 2, serving_quantity_unit: "oz" },
+      }),
+    )
+
+    await expect(sut.findByBarcode("7891000100103")).resolves.toEqual(
+      expect.objectContaining({ servingSizeInGrams: null }),
+    )
   })
 
   it("converts kilojoules when the product has no kilocalories", async () => {

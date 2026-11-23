@@ -1,0 +1,19 @@
+export const FOOD_CATEGORIES = [
+  "CEREALS_AND_GRAINS",
+  "VEGETABLES",
+  "FRUITS",
+  "FATS_AND_OILS",
+  "FISH_AND_SEAFOOD",
+  "MEATS",
+  "PROCESSED_MEATS",
+  "DAIRY",
+  "EGGS",
+  "LEGUMES",
+  "NUTS_AND_SEEDS",
+  "SWEETS",
+  "BEVERAGES",
+  "PREPARED_DISHES",
+  "CONDIMENTS_AND_OTHERS",
+] as const
+
+export type FoodCategory = (typeof FOOD_CATEGORIES)[number]

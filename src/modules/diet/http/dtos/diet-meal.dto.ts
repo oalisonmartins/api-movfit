@@ -1,12 +1,12 @@
 import { Type } from "class-transformer"
 import { IsArray, IsInt, IsNotEmpty, IsOptional, IsString, Max, Min, MinLength, ValidateNested } from "class-validator"
-import { CreateDietMealInput } from "../../application/types/create-diet.type"
+import { DietMealDraftInput } from "../../application/types/create-diet.type"
+import { DietMealFood } from "./diet-meal-food.dto"
 import { DietMealRecipe } from "./diet-meal-recipe.dto"
-import { MealFood } from "./meal-food.dto"
 
 const ONE_DAY_IN_SECONDS = 86_399 as const
 
-export class DietMeal implements CreateDietMealInput {
+export class DietMeal implements DietMealDraftInput {
   @IsString()
   @IsNotEmpty()
   @MinLength(3)
@@ -20,8 +20,8 @@ export class DietMeal implements CreateDietMealInput {
 
   @IsArray()
   @ValidateNested({ each: true })
-  @Type(() => MealFood)
-  foods: MealFood[]
+  @Type(() => DietMealFood)
+  foods: DietMealFood[]
 
   @IsOptional()
   @IsArray()

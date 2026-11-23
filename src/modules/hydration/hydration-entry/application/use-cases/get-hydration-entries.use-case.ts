@@ -28,6 +28,7 @@ export class GetHydrationEntriesUseCase {
 
     const hydrationLogs = await this.hydrationLogService.findOrCreateMany({
       userId,
+      timezone: this.requestContext.getTimezone(),
       range: {
         from: fromDate,
         to: toDate,

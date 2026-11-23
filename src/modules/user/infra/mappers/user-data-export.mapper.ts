@@ -36,6 +36,10 @@ export const USER_DATA_EXPORT_INCLUDE = {
     orderBy: { startedAt: "asc" },
   },
   workoutSetTypes: true,
+  healthProfile: true,
+  macroTargetSettings: true,
+  macroTargetSuggestions: { orderBy: { createdAt: "asc" } },
+  dailyStepCounts: { orderBy: { date: "asc" } },
 } satisfies Prisma.UserInclude
 
 type RawUserDataExport = Prisma.UserGetPayload<{ include: typeof USER_DATA_EXPORT_INCLUDE }>
@@ -97,6 +101,20 @@ export class UserDataExportMapper {
         heightInCm: rawUser.profile.heightInCm,
         currentWeightInKg: rawUser.profile.currentWeightInKg,
         targetWeightInKg: rawUser.profile.targetWeightInKg,
+        bodyFatPercentage: rawUser.profile.bodyFatPercentage,
+        sweatLevel: rawUser.profile.sweatLevel,
+        weightChangePace: rawUser.profile.weightChangePace,
+        targetDate: rawUser.profile.targetDate,
+        approximateLocation:
+          rawUser.profile.approximateLatitude === null ||
+          rawUser.profile.approximateLongitude === null ||
+          rawUser.profile.locationUpdatedAt === null
+            ? null
+            : {
+                latitude: rawUser.profile.approximateLatitude,
+                longitude: rawUser.profile.approximateLongitude,
+                updatedAt: rawUser.profile.locationUpdatedAt,
+              },
         timezone: rawUser.profile.timezone,
         locale: rawUser.profile.locale,
         language: rawUser.profile.language,
@@ -114,7 +132,42 @@ export class UserDataExportMapper {
         availableWeekDays: rawUser.workoutPreference.availableWeekDays,
         availableTimePerDayInSeconds: rawUser.workoutPreference.availableTimePerDayInSeconds,
         emphasizedMuscles: rawUser.workoutPreference.emphasizedMuscles,
+        trainingStyle: rawUser.workoutPreference.trainingStyle,
+        weeklyCardioMinutes: rawUser.workoutPreference.weeklyCardioMinutes,
       },
+      healthProfile: rawUser.healthProfile && {
+        reproductiveStatus: rawUser.healthProfile.reproductiveStatus,
+        pregnancyDueDate: rawUser.healthProfile.pregnancyDueDate,
+        hasDiabetes: rawUser.healthProfile.hasDiabetes,
+        hasKidneyDisease: rawUser.healthProfile.hasKidneyDisease,
+        fluidRestrictionInMl: rawUser.healthProfile.fluidRestrictionInMl,
+        consentedAt: rawUser.healthProfile.consentedAt,
+      },
+      macroTargetSettings: rawUser.macroTargetSettings && {
+        allowsEvolutionSuggestions: rawUser.macroTargetSettings.allowsEvolutionSuggestions,
+        usesTrainingDayTargets: rawUser.macroTargetSettings.usesTrainingDayTargets,
+        calibrationAdjustmentInKcal: rawUser.macroTargetSettings.calibrationAdjustmentInKcal,
+        calibratedAt: rawUser.macroTargetSettings.calibratedAt,
+      },
+      macroTargetSuggestions: rawUser.macroTargetSuggestions.map(suggestion => ({
+        status: suggestion.status,
+        method: suggestion.method,
+        currentCalories: suggestion.currentCalories,
+        suggestedCalories: suggestion.suggestedCalories,
+        observedWeeklyWeightChangeInKg: suggestion.observedWeeklyWeightChangeInKg,
+        expectedWeeklyWeightChangeInKg: suggestion.expectedWeeklyWeightChangeInKg,
+        averageDailyIntakeInKcal: suggestion.averageDailyIntakeInKcal,
+        weighInCount: suggestion.weighInCount,
+        loggedDaysCount: suggestion.loggedDaysCount,
+        windowInDays: suggestion.windowInDays,
+        createdAt: suggestion.createdAt,
+        respondedAt: suggestion.respondedAt,
+      })),
+      dailyStepCounts: rawUser.dailyStepCounts.map(stepCount => ({
+        date: stepCount.date,
+        steps: stepCount.steps,
+        source: stepCount.source,
+      })),
       weightLogs: rawUser.weightLogs.map(weightLog => ({ date: weightLog.date, weightInKg: weightLog.weightInKg })),
       bodyMeasurementLogs: rawUser.bodyMeasurementLogs.map(bodyMeasurementLog => ({
         date: bodyMeasurementLog.date,

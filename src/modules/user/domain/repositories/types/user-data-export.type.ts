@@ -26,6 +26,11 @@ export interface UserDataExport {
     heightInCm: number
     currentWeightInKg: number
     targetWeightInKg: number | null
+    bodyFatPercentage: number | null
+    sweatLevel: string | null
+    weightChangePace: string | null
+    targetDate: Date | null
+    approximateLocation: { latitude: number; longitude: number; updatedAt: Date } | null
     timezone: string
     locale: string
     language: string
@@ -43,7 +48,38 @@ export interface UserDataExport {
     availableWeekDays: string[]
     availableTimePerDayInSeconds: number
     emphasizedMuscles: string[]
+    trainingStyle: string | null
+    weeklyCardioMinutes: number | null
   } | null
+  healthProfile: {
+    reproductiveStatus: string
+    pregnancyDueDate: Date | null
+    hasDiabetes: boolean
+    hasKidneyDisease: boolean
+    fluidRestrictionInMl: number | null
+    consentedAt: Date
+  } | null
+  macroTargetSettings: {
+    allowsEvolutionSuggestions: boolean
+    usesTrainingDayTargets: boolean
+    calibrationAdjustmentInKcal: number
+    calibratedAt: Date | null
+  } | null
+  macroTargetSuggestions: {
+    status: string
+    method: string
+    currentCalories: number
+    suggestedCalories: number
+    observedWeeklyWeightChangeInKg: number
+    expectedWeeklyWeightChangeInKg: number
+    averageDailyIntakeInKcal: number | null
+    weighInCount: number
+    loggedDaysCount: number
+    windowInDays: number
+    createdAt: Date
+    respondedAt: Date | null
+  }[]
+  dailyStepCounts: { date: Date; steps: number; source: string }[]
   weightLogs: { date: Date; weightInKg: number }[]
   bodyMeasurementLogs: { date: Date; measurements: { site: string; valueInCm: number }[] }[]
   hydrationLogs: {

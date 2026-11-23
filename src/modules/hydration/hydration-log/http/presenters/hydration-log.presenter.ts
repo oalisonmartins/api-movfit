@@ -1,6 +1,7 @@
 import type { UnitSystem } from "src/shared/enums/unit-system.enum"
 import { fromMilliliters } from "src/shared/utils/from-milliliters.util"
 import { HydrationLog } from "../../domain/entities/hydration-log.entity"
+import { HydrationGoalBreakdownPresenter } from "./hydration-goal-breakdown.presenter"
 
 interface HydrationLogHttpInput {
   hydrationLog: HydrationLog
@@ -18,6 +19,7 @@ export class HydrationLogPresenter {
       unitSystem: input.unitSystem,
       totalConsumed: fromMilliliters(input.hydrationLog.totalConsumedInMl, input.unitSystem),
       targetConsumption: fromMilliliters(input.hydrationLog.dailyGoalInMl, input.unitSystem),
+      goalBreakdown: HydrationGoalBreakdownPresenter.toHttp(input.hydrationLog, input.unitSystem),
     }
   }
 }
