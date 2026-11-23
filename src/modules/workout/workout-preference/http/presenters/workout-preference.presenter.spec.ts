@@ -11,6 +11,8 @@ describe("WorkoutPreferencePresenter", () => {
       availableWeekDays: ["MONDAY", "THURSDAY"],
       availableTimePerDayInSeconds: 2400,
       emphasizedMuscles: [],
+      trainingStyle: "STRENGTH",
+      weeklyCardioMinutes: null,
       createdAt: new Date(),
       updatedAt: new Date(),
     })
@@ -20,6 +22,8 @@ describe("WorkoutPreferencePresenter", () => {
       experienceLevel: "BEGINNER",
       sessionsDuration: "SHORT",
       emphasizedMuscles: [],
+      trainingStyle: "STRENGTH",
+      weeklyCardioMinutes: null,
       availableDaysPerWeek: 2,
       availableWeekDays: ["MONDAY", "THURSDAY"],
       availableTimePerDayInSeconds: 2400,

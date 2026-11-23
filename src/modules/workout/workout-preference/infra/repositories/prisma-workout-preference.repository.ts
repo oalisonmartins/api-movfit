@@ -37,6 +37,8 @@ export class PrismaWorkoutPreferenceRepository extends BaseRepository implements
         availableWeekDays: input.availableWeekDays,
         availableTimePerDayInSeconds: input.availableTimePerDayInSeconds,
         emphasizedMuscles: input.emphasizedMuscles,
+        trainingStyle: input.trainingStyle,
+        weeklyCardioMinutes: input.weeklyCardioMinutes,
       },
     })
 
@@ -53,6 +55,8 @@ export class PrismaWorkoutPreferenceRepository extends BaseRepository implements
         availableWeekDays: input.availableWeekDays,
         availableTimePerDayInSeconds: input.availableTimePerDayInSeconds,
         emphasizedMuscles: input.emphasizedMuscles,
+        trainingStyle: input.trainingStyle,
+        weeklyCardioMinutes: input.weeklyCardioMinutes,
       },
     })
 

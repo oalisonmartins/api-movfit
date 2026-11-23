@@ -34,6 +34,8 @@ export class CreateWorkoutPreferenceUseCase {
       experienceLevel: input.experienceLevel,
       sessionsDuration: input.sessionsDuration,
       emphasizedMuscles: input.emphasizedMuscles,
+      trainingStyle: input.trainingStyle,
+      weeklyCardioMinutes: input.weeklyCardioMinutes,
     })
 
     return {

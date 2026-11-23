@@ -9,6 +9,8 @@ export class WorkoutPreferencePresenter {
       experienceLevel: workoutPreference.experienceLevel,
       sessionsDuration: workoutPreference.sessionsDuration,
       emphasizedMuscles: workoutPreference.emphasizedMuscles,
+      trainingStyle: workoutPreference.trainingStyle,
+      weeklyCardioMinutes: workoutPreference.weeklyCardioMinutes,
       availableDaysPerWeek: workoutPreference.availableDaysPerWeek,
       availableWeekDays: workoutPreference.availableWeekDays,
       availableTimePerDayInSeconds: workoutPreference.availableTimePerDayInSeconds,

@@ -1,10 +1,13 @@
+import { ApiPropertyOptional } from "@nestjs/swagger"
 import { Type } from "class-transformer"
-import { IsDate, IsEnum, IsInt, IsNumber, IsOptional, IsString, IsTimeZone } from "class-validator"
+import { IsDate, IsEnum, IsInt, IsNumber, IsOptional, IsString, IsTimeZone, Max, Min } from "class-validator"
 
 import { UpdateProfileInput, UpdateProfileOutput } from "src/modules/profile/application/types/update-profile.type"
 import { ACTIVITY_LEVELS, type ActivityLevel } from "src/modules/profile/domain/enums/activity-level.enum"
 import { BIOLOGICAL_SEXES, type BiologicalSex } from "src/modules/profile/domain/enums/biological-sex.enum"
 import { GOALS, type Goal } from "src/modules/profile/domain/enums/goal.enum"
+import { SWEAT_LEVELS, type SweatLevel } from "src/modules/profile/domain/enums/sweat-level.enum"
+import { WEIGHT_CHANGE_PACES, type WeightChangePace } from "src/modules/profile/domain/enums/weight-change-pace.enum"
 import { UNIT_SYSTEMS, type UnitSystem } from "src/shared/enums/unit-system.enum"
 import { ProfileDto } from "./profile.dto"
 
@@ -57,6 +60,30 @@ export class UpdateProfileRequestDto implements UpdateProfileInput {
   @IsOptional()
   @IsString()
   locale?: string
+
+  @ApiPropertyOptional({ minimum: 3, maximum: 60, nullable: true, description: "% de gordura corporal, se souber" })
+  @IsOptional()
+  @IsNumber({ maxDecimalPlaces: 1 })
+  @Min(3)
+  @Max(60)
+  @Type(() => Number)
+  bodyFatPercentage?: number | null
+
+  @ApiPropertyOptional({ enum: SWEAT_LEVELS, nullable: true })
+  @IsOptional()
+  @IsEnum(SWEAT_LEVELS)
+  sweatLevel?: SweatLevel | null
+
+  @ApiPropertyOptional({ enum: WEIGHT_CHANGE_PACES, nullable: true })
+  @IsOptional()
+  @IsEnum(WEIGHT_CHANGE_PACES)
+  weightChangePace?: WeightChangePace | null
+
+  @ApiPropertyOptional({ type: String, format: "date", nullable: true, description: "Dia para chegar à meta de peso" })
+  @IsOptional()
+  @IsDate()
+  @Type(() => Date)
+  targetDate?: Date | null
 }
 
 export class UpdateProfileResponseDto implements UpdateProfileOutput {

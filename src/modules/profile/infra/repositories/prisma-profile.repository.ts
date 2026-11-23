@@ -6,6 +6,7 @@ import { Profile } from "../../domain/entities/profile.entity"
 import { ProfileRepository } from "../../domain/repositories/profile.repository"
 import type { CreateProfileInput } from "../../domain/repositories/types/create-profile.type"
 import type { UpdateProfileInput } from "../../domain/repositories/types/update-profile.type"
+import type { UpdateProfileLocationInput } from "../../domain/repositories/types/update-profile-location.type"
 
 @Injectable()
 export class PrismaProfileRepository extends BaseRepository implements ProfileRepository {
@@ -35,6 +36,27 @@ export class PrismaProfileRepository extends BaseRepository implements ProfileRe
     return this.db.profile.update({
       where: { userId },
       data: input,
+    })
+  }
+
+  async findManyWithRecentLocation(since: Date): Promise<Profile[]> {
+    return this.db.profile.findMany({
+      where: {
+        locationUpdatedAt: { gte: since },
+        approximateLatitude: { not: null },
+        approximateLongitude: { not: null },
+      },
+    })
+  }
+
+  async updateLocation({ userId, location }: UpdateProfileLocationInput): Promise<void> {
+    await this.db.profile.update({
+      where: { userId },
+      data: {
+        approximateLatitude: location?.approximateLatitude ?? null,
+        approximateLongitude: location?.approximateLongitude ?? null,
+        locationUpdatedAt: location?.updatedAt ?? null,
+      },
     })
   }
 }

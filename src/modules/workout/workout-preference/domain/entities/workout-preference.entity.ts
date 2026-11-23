@@ -3,6 +3,7 @@ import type { EmphasizedMuscle } from "src/modules/workout/workout-preference/do
 import { AvailableDaysPerWeek } from "../../application/types/available-days-per-week.type"
 import { ExperienceLevel } from "../enums/experience-level.enum"
 import { SessionsDuration } from "../enums/sessions-duration.enum"
+import type { TrainingStyle } from "../enums/training-style.enum"
 
 export class WorkoutPreference {
   id: string
@@ -13,6 +14,8 @@ export class WorkoutPreference {
   availableWeekDays: WeekDay[]
   availableTimePerDayInSeconds: number
   emphasizedMuscles: EmphasizedMuscle[]
+  trainingStyle: TrainingStyle | null
+  weeklyCardioMinutes: number | null
   createdAt: Date
   updatedAt: Date
 }

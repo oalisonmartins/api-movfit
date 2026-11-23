@@ -37,6 +37,8 @@ export class UpdateWorkoutPreferenceUseCase {
       availableWeekDays,
       availableDaysPerWeek: availableWeekDays?.length,
       emphasizedMuscles: input.emphasizedMuscles,
+      trainingStyle: input.trainingStyle,
+      weeklyCardioMinutes: input.weeklyCardioMinutes,
     })
   }
 }
