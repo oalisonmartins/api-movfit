@@ -32,6 +32,8 @@ export class PrismaMacroTargetRepository extends BaseRepository implements Macro
       fibersInGrams: macros.fibersInGrams,
       addedSugarsInGrams: macros.addedSugarsInGrams,
       totalSugarsInGrams: macros.totalSugarsInGrams,
+      trainingDayCalorieDelta: macros.trainingDayCalorieDelta,
+      restDayCalorieDelta: macros.restDayCalorieDelta,
     }
 
     // `userId` é único: o Postgres resolve concorrência com `ON CONFLICT DO UPDATE`.

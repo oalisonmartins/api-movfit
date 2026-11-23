@@ -1,9 +1,10 @@
-import { MacroTarget, NutritionLog } from "generated/prisma/client"
+import { NutritionLog } from "generated/prisma/client"
+import type { DailyMacroTarget } from "src/modules/macro-target/application/types/macro-target-service.type"
 import { GetProgressInput } from "./types/get-progress.type"
 
 interface NutritionProgressHttpInput {
   nutritionLog: NutritionLog
-  macroTarget: Omit<MacroTarget, "userId" | "createdAt" | "updatedAt">
+  macroTarget: DailyMacroTarget
 }
 
 export type NutritionProgressHttpOutput = ReturnType<typeof NutritionProgressPresenter.toHttp>
