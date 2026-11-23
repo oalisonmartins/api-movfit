@@ -1,6 +1,7 @@
 import { Type } from "class-transformer"
 import { IsDate, IsOptional } from "class-validator"
 import type { UnitSystem } from "src/shared/enums/unit-system.enum"
+import { HydrationGoalBreakdownDto } from "./hydration-goal-breakdown.dto"
 
 export class GetHydrationLogsRequestDto {
   @IsOptional()
@@ -22,6 +23,7 @@ export class GetHydrationLogsResponseDto {
     unitSystem: UnitSystem
     targetConsumption: number
     totalConsumed: number
+    goalBreakdown: HydrationGoalBreakdownDto | null
     hydrationEntries: {
       id: string
       userId: string

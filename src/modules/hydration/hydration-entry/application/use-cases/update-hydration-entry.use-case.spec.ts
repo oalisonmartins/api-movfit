@@ -81,6 +81,7 @@ describe("UpdateHydrationEntryUseCase", () => {
     expect(hydrationLogService.findOrCreate).toHaveBeenCalledWith({
       userId: USER_ID,
       date: new Date("2026-01-17T00:00:00.000Z"),
+      timezone: TIMEZONE,
     })
     expect(hydrationEntryRepository.update).toHaveBeenCalledWith(
       expect.objectContaining({

@@ -19,6 +19,7 @@ export class GetHydrationLogUseCase {
 
     const hydrationLog = await this.hydrationLogService.findOrCreate({
       userId,
+      timezone: this.requestContext.getTimezone(),
       date: queryDate,
     })
 

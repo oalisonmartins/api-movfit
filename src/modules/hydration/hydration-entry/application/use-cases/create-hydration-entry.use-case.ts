@@ -26,6 +26,7 @@ export class CreateHydrationEntryUseCase {
     const hydrationLog = await this.hydrationLogService.findOrCreate({
       userId,
       date,
+      timezone,
     })
 
     const hydrationEntry = await this.hydrationEntryRepository.create({

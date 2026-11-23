@@ -12,7 +12,10 @@ import {
   FindOneByIdInput,
   FindOneHydrationLogInput,
 } from "../../domain/repositories/types/find-one-hydration-log.type"
-import { UpdateHydrationLogGoalInput } from "../../domain/repositories/types/update-hydration-log-goal.type"
+import {
+  MarkHydrationClimateNotifiedInput,
+  UpdateHydrationLogGoalInput,
+} from "../../domain/repositories/types/update-hydration-log-goal.type"
 
 @Injectable()
 export class PrismaHydrationLogRepository extends BaseRepository implements HydrationLogRepository {
@@ -27,8 +30,7 @@ export class PrismaHydrationLogRepository extends BaseRepository implements Hydr
     return this.db.hydrationLog.create({
       data: {
         userId: input.userId,
-        dailyGoalInMl: input.data.dailyGoalInMl,
-        date: input.data.date,
+        ...input.data,
       },
     })
   }
@@ -95,15 +97,17 @@ export class PrismaHydrationLogRepository extends BaseRepository implements Hydr
     })
   }
 
-  async updateDailyGoal(input: UpdateHydrationLogGoalInput): Promise<HydrationLog> {
+  async updateDailyGoal({ id, userId, ...goal }: UpdateHydrationLogGoalInput): Promise<HydrationLog> {
     return this.db.hydrationLog.update({
-      where: {
-        id: input.id,
-        userId: input.userId,
-      },
-      data: {
-        dailyGoalInMl: input.dailyGoalInMl,
-      },
+      where: { id, userId },
+      data: goal,
+    })
+  }
+
+  async markClimateNotified({ id, userId, notifiedAt }: MarkHydrationClimateNotifiedInput): Promise<void> {
+    await this.db.hydrationLog.update({
+      where: { id, userId },
+      data: { climateNotifiedAt: notifiedAt },
     })
   }
 }

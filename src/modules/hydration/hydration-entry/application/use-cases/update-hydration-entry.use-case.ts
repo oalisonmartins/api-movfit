@@ -52,7 +52,11 @@ export class UpdateHydrationEntryUseCase {
         : Math.round(toMilliliters(input.amount, this.requestContext.getUnitSystem()))
 
     const targetHydrationLog = dayHasChanged
-      ? await this.hydrationLogService.findOrCreate({ userId, date: consumptionDay })
+      ? await this.hydrationLogService.findOrCreate({
+          userId,
+          date: consumptionDay,
+          timezone: this.requestContext.getTimezone(),
+        })
       : hydrationLog
 
     await this.hydrationEntryRepository.update({
