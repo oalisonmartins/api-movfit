@@ -156,6 +156,47 @@ enum DietType {
   MEDITERRANEAN
 }
 
+enum TrainingStyle {
+  STRENGTH
+  CARDIO
+  MIXED
+}
+
+enum SweatLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum WeightChangePace {
+  SLOW
+  MODERATE
+  FAST
+}
+
+enum ReproductiveStatus {
+  NONE
+  PREGNANT
+  LACTATING
+}
+
+enum MacroTargetSuggestionStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  EXPIRED
+}
+
+enum MacroTargetCalibrationMethod {
+  INTAKE_BALANCE
+  WEIGHT_TREND
+}
+
+enum StepCountSource {
+  APPLE_HEALTH
+  HEALTH_CONNECT
+}
+
 enum ActivityLevel {
   SEDENTARY
   LIGHTLY_ACTIVE
@@ -212,7 +253,12 @@ model User {
   nutritionEntries NutritionEntry[]
   nutritionLogs    NutritionLog[]
 
-  macroTarget MacroTarget?
+  macroTarget            MacroTarget?
+  macroTargetSettings    MacroTargetSettings?
+  macroTargetSuggestions MacroTargetSuggestion[]
+
+  healthProfile   HealthProfile?
+  dailyStepCounts DailyStepCount[]
 
   bodyMeasurementLogs    BodyMeasurementLog[]
   bodyMeasurementEntries BodyMeasurementEntry[]
@@ -253,6 +299,10 @@ model MacroTarget {
   totalSugarsInGrams   Float @map("total_sugars_in_grams")
   addedSugarsInGrams   Float @map("added_sugars_in_grams")
 
+  // Diferença de calorias (só carboidrato) em dia de treino e de descanso, usada quando a pessoa ativa metas por dia
+  trainingDayCalorieDelta Float @default(0) @map("training_day_calorie_delta")
+  restDayCalorieDelta     Float @default(0) @map("rest_day_calorie_delta")
+
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
 
@@ -262,6 +312,131 @@ model MacroTarget {
   diets Diet[]
 
   @@map("macro_targets")
+}
+
+model MacroTargetSettings {
+  id String @id @default(uuid())
+
+  allowsEvolutionSuggestions Boolean @default(false) @map("allows_evolution_suggestions")
+  usesTrainingDayTargets     Boolean @default(false) @map("uses_training_day_targets")
+
+  // Ajuste do gasto de manutenção aceito pela pessoa a partir das sugestões por evolução
+  calibrationAdjustmentInKcal Float     @default(0) @map("calibration_adjustment_in_kcal")
+  calibratedAt                DateTime? @map("calibrated_at") @db.Timestamptz()
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
+
+  userId String @unique @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("macro_target_settings")
+}
+
+model MacroTargetSuggestion {
+  id String @id @default(uuid())
+
+  status MacroTargetSuggestionStatus  @default(PENDING)
+  method MacroTargetCalibrationMethod
+
+  currentAdjustmentInKcal   Float @map("current_adjustment_in_kcal")
+  suggestedAdjustmentInKcal Float @map("suggested_adjustment_in_kcal")
+  currentCalories           Float @map("current_calories")
+  suggestedCalories         Float @map("suggested_calories")
+
+  observedWeeklyWeightChangeInKg Float  @map("observed_weekly_weight_change_in_kg")
+  expectedWeeklyWeightChangeInKg Float  @map("expected_weekly_weight_change_in_kg")
+  averageDailyIntakeInKcal       Float? @map("average_daily_intake_in_kcal")
+  weighInCount                   Int    @default(0) @map("weigh_in_count")
+  loggedDaysCount                Int    @default(0) @map("logged_days_count")
+  windowInDays                   Int    @default(28) @map("window_in_days")
+
+  respondedAt DateTime? @map("responded_at") @db.Timestamptz()
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz()
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId], where: { status: "PENDING" }, map: "macro_target_suggestions_user_id_pending_key")
+  @@index([userId, createdAt])
+  @@map("macro_target_suggestions")
+}
+
+model HealthProfile {
+  id String @id @default(uuid())
+
+  reproductiveStatus   ReproductiveStatus @default(NONE) @map("reproductive_status")
+  pregnancyDueDate     DateTime?          @map("pregnancy_due_date") @db.Date
+  hasDiabetes          Boolean            @default(false) @map("has_diabetes")
+  hasKidneyDisease     Boolean            @default(false) @map("has_kidney_disease")
+  fluidRestrictionInMl Int?               @map("fluid_restriction_in_ml")
+
+  consentedAt DateTime @map("consented_at") @db.Timestamptz()
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz()
+
+  userId String @unique @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("health_profiles")
+}
+
+model DailyStepCount {
+  id String @id @default(uuid())
+
+  date   DateTime        @db.Date
+  steps  Int
+  source StepCountSource
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@map("daily_step_counts")
+}
+
+model WeatherGridCell {
+  // Coordenadas arredondadas em 0,1° ("lat:lon"), compartilhadas por quem está na mesma região
+  gridKey String @id @map("grid_key")
+
+  latitude          Float
+  longitude         Float
+  elevationInMeters Float? @map("elevation_in_meters")
+
+  lastModified String?   @map("last_modified")
+  expiresAt    DateTime? @map("expires_at") @db.Timestamptz()
+  fetchedAt    DateTime? @map("fetched_at") @db.Timestamptz()
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
+
+  dailySummaries WeatherDailySummary[]
+
+  @@map("weather_grid_cells")
+}
+
+model WeatherDailySummary {
+  id String @id @default(uuid())
+
+  date     DateTime @db.Date
+  timezone String
+
+  maxTemperatureInCelsius         Float @map("max_temperature_in_celsius")
+  maxApparentTemperatureInCelsius Float @map("max_apparent_temperature_in_celsius")
+  relativeHumidityAtMax           Float @map("relative_humidity_at_max")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
+
+  gridKey  String          @map("grid_key")
+  gridCell WeatherGridCell @relation(fields: [gridKey], references: [gridKey], onDelete: Cascade)
+
+  @@unique([gridKey, timezone, date])
+  @@map("weather_daily_summaries")
 }
 
 model Profile {
@@ -278,6 +453,17 @@ model Profile {
   currentWeightInKg Float  @map("current_weight_in_kg")
   targetWeightInKg  Float? @map("target_weight_in_kg")
 
+  // Dados opcionais que deixam as metas mais precisas
+  bodyFatPercentage Float?            @map("body_fat_percentage")
+  sweatLevel        SweatLevel?       @map("sweat_level")
+  weightChangePace  WeightChangePace? @map("weight_change_pace")
+  targetDate        DateTime?         @map("target_date") @db.Date
+
+  // Localização aproximada (arredondada em 0,1°) usada só para o clima
+  approximateLatitude  Float?    @map("approximate_latitude")
+  approximateLongitude Float?    @map("approximate_longitude")
+  locationUpdatedAt    DateTime? @map("location_updated_at") @db.Timestamptz()
+
   timezone String
   locale   String
   language String
@@ -289,6 +475,7 @@ model Profile {
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId])
+  @@index([locationUpdatedAt])
   @@map("profiles")
 }
 
@@ -594,6 +781,8 @@ model WorkoutPreference {
   availableWeekDays            WeekDay[]          @default([]) @map("available_week_days")
   availableTimePerDayInSeconds Int                @map("available_time_per_day_in_seconds")
   emphasizedMuscles            EmphasizedMuscle[] @map("emphasized_muscles")
+  trainingStyle                TrainingStyle?     @map("training_style")
+  weeklyCardioMinutes          Int?               @map("weekly_cardio_minutes")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
@@ -792,6 +981,14 @@ model HydrationLog {
   date              DateTime @db.Date
   dailyGoalInMl     Int      @map("daily_goal_in_ml")
   totalConsumedInMl Int      @default(0) @map("total_consumed_in_ml")
+
+  // Composição da meta do dia; o ajuste de clima fica fixo depois de aplicado (null = ainda não aplicado)
+  baseGoalInMl                    Int?      @map("base_goal_in_ml")
+  trainingAdjustmentInMl          Int       @default(0) @map("training_adjustment_in_ml")
+  reproductiveAdjustmentInMl      Int       @default(0) @map("reproductive_adjustment_in_ml")
+  climateAdjustmentInMl           Int?      @map("climate_adjustment_in_ml")
+  maxApparentTemperatureInCelsius Float?    @map("max_apparent_temperature_in_celsius")
+  climateNotifiedAt               DateTime? @map("climate_notified_at") @db.Timestamptz()
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
