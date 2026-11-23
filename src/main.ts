@@ -1,4 +1,4 @@
-import "dotenv/config"
+import "./infra/config/load-env"
 
 import helmet from "@fastify/helmet"
 import { ValidationPipe, VersioningType } from "@nestjs/common"

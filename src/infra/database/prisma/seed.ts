@@ -1,4 +1,4 @@
-import "dotenv/config"
+import "../../config/load-env"
 import { PrismaNeon } from "@prisma/adapter-neon"
 import { type Prisma, PrismaClient } from "generated/prisma/client"
 import type { WorkoutSetTypeKey } from "generated/prisma/enums"

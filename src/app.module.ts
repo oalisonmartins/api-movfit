@@ -68,7 +68,7 @@ import { RequestContextService } from "./shared/context/request-context.service"
     ]),
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: process.env.NODE_ENV ? `.env.${process.env.NODE_ENV}` : ".env",
+      envFilePath: `.env.${process.env.NODE_ENV ?? "development"}`,
     }),
     RedisModule.forRoot({
       type: "single",
