@@ -1,7 +1,6 @@
 import { Module } from "@nestjs/common"
 import { DietModule } from "src/modules/diet/diet.module"
 import { HealthProfileModule } from "src/modules/health-profile/health-profile.module"
-import { NotificationModule } from "src/modules/notification/notification.module"
 import { ProfileModule } from "src/modules/profile/profile.module"
 import { WorkoutModule } from "src/modules/workout/workout.module"
 import { RequestContextService } from "src/shared/context/request-context.service"
@@ -15,9 +14,8 @@ import { UpdateMacroTargetSettingsUseCase } from "./application/use-cases/update
 import { MacroTargetController } from "./http/macro-target.controller"
 import { MacroTargetSuggestionCron } from "./infra/crons/macro-target-suggestion.cron"
 
-/** Rotas da meta, permissões e sugestões pela evolução (o aceite recalcula as dietas, por isso importa `DietModule`). */
 @Module({
-  imports: [MacroTargetModule, DietModule, ProfileModule, WorkoutModule, HealthProfileModule, NotificationModule],
+  imports: [MacroTargetModule, DietModule, ProfileModule, WorkoutModule, HealthProfileModule],
   controllers: [MacroTargetController],
   providers: [
     RequestContextService,

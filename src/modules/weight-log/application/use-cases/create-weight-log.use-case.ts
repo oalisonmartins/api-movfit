@@ -1,5 +1,4 @@
 import { Injectable } from "@nestjs/common"
-import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { TransactionRunner } from "src/shared/contracts/transaction.contract"
 import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
@@ -13,7 +12,6 @@ import { CreateWeightLogInput, CreateWeightLogOutput } from "../types/create-wei
 export class CreateWeightLogUseCase {
   constructor(
     private readonly weightLogRepository: WeightLogRepository,
-    private readonly profileRepository: ProfileRepository,
     private readonly requestContext: RequestContextService,
     private readonly transaction: TransactionRunner,
   ) {}
@@ -24,27 +22,19 @@ export class CreateWeightLogUseCase {
 
     const date = input.date ? toCalendarDay(input.date) : getTodayInTimezone(this.requestContext.getTimezone())
 
-    // O WeightLog é a fonte da verdade; `Profile.currentWeightInKg` espelha o registro mais recente.
-    const weightLog = await this.transaction.run(async () => {
-      const upsertedWeightLog = await this.weightLogRepository.create({
+    const weightLog = await this.transaction.run(() =>
+      this.weightLogRepository.upsert({
         userId,
-        weightInKg: toKilograms(input.weight, unitSystem),
         date,
-      })
-
-      const latestWeightLog = await this.weightLogRepository.findLatestByUserId({ userId })
-
-      if (latestWeightLog?.id === upsertedWeightLog.id) {
-        await this.profileRepository.update(userId, {
-          currentWeightInKg: upsertedWeightLog.weightInKg,
-        })
-      }
-
-      return upsertedWeightLog
-    })
+        weightInKg: toKilograms(input.weight, unitSystem),
+      }),
+    )
 
     return {
-      weightLog: WeightLogPresenter.toHttp({ weightLog, unitSystem }),
+      weightLog: WeightLogPresenter.toHttp({
+        weightLog,
+        unitSystem,
+      }),
     }
   }
 }

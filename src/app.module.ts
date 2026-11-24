@@ -26,7 +26,6 @@ import { HydrationEntryModule } from "./modules/hydration/hydration-entry/hydrat
 import { HydrationLogModule } from "./modules/hydration/hydration-log/hydration-log.module"
 import { MacroTargetCalibrationModule } from "./modules/macro-target/macro-target-calibration/macro-target-calibration.module"
 import { MailModule } from "./modules/mail/mail.module"
-import { NotificationModule } from "./modules/notification/notification.module"
 import { NutritionEntryModule } from "./modules/nutrition/nutrition-entry/nutrition-entry.module"
 import { NutritionLogModule } from "./modules/nutrition/nutrition-log/nutrition-log.module"
 import { ProfileModule } from "./modules/profile/profile.module"
@@ -100,7 +99,6 @@ import { RequestContextService } from "./shared/context/request-context.service"
     MailModule,
     UploadModule,
     WorkoutSessionModule,
-    NotificationModule,
   ],
   providers: [
     AppService,

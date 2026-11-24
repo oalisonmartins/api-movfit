@@ -8,6 +8,5 @@ export abstract class ProfileRepository {
   abstract create(userId: string, input: CreateProfileInput): Promise<Profile>
   abstract update(userId: string, input: UpdateProfileInput): Promise<Profile>
   abstract updateLocation(input: UpdateProfileLocationInput): Promise<void>
-  /** Perfis com localização enviada desde `since` (app aberto recentemente). */
   abstract findManyWithRecentLocation(since: Date): Promise<Profile[]>
 }

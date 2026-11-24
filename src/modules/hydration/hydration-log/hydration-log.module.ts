@@ -6,7 +6,6 @@ import { HydrationLogService } from "src/modules/hydration/hydration-log/applica
 import { GetHydrationLogUseCase } from "src/modules/hydration/hydration-log/application/use-cases/get-hydration-log.use-case"
 import { GetHydrationLogsUseCase } from "src/modules/hydration/hydration-log/application/use-cases/get-hydration-logs.use-case"
 import { HydrationLogController } from "src/modules/hydration/hydration-log/http/hydration-log.controller"
-import { NotificationModule } from "src/modules/notification/notification.module"
 import { ProfileModule } from "src/modules/profile/profile.module"
 import { WorkoutModule } from "src/modules/workout/workout.module"
 import { RequestContextService } from "src/shared/context/request-context.service"
@@ -15,7 +14,7 @@ import { GetHydrationProgressUseCase } from "./application/use-cases/get-hydrati
 import { HydrationClimateCron } from "./infra/crons/hydration-climate.cron"
 
 @Module({
-  imports: [DatabaseModule, ProfileModule, WorkoutModule, DietModule, HydrationModule, NotificationModule],
+  imports: [DatabaseModule, ProfileModule, WorkoutModule, DietModule, HydrationModule],
   controllers: [HydrationLogController],
   providers: [
     GetHydrationProgressUseCase,

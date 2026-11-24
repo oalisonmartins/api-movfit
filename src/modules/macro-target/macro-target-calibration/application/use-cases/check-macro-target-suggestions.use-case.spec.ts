@@ -4,7 +4,6 @@ import type { MacroTargetForUser } from "src/modules/macro-target/application/ty
 import type { EvolutionDataRepository } from "src/modules/macro-target/domain/repositories/evolution-data.repository"
 import type { MacroTargetSettingsRepository } from "src/modules/macro-target/domain/repositories/macro-target-settings.repository"
 import type { MacroTargetSuggestionRepository } from "src/modules/macro-target/domain/repositories/macro-target-suggestion.repository"
-import type { NotificationPublisher } from "src/modules/notification/domain/contracts/notification-publisher.contract"
 import type { MacroTargetSubjectService } from "../services/macro-target-subject.service"
 import { CheckMacroTargetSuggestionsUseCase } from "./check-macro-target-suggestions.use-case"
 
@@ -23,7 +22,6 @@ describe("CheckMacroTargetSuggestionsUseCase", () => {
   const healthProfileRepository = { findOne: jest.fn() }
   const macroTargetService = { calculateForUser: jest.fn() }
   const subjectService = { find: jest.fn() }
-  const notificationPublisher = { notify: jest.fn() }
 
   const sut = new CheckMacroTargetSuggestionsUseCase(
     settingsRepository as unknown as MacroTargetSettingsRepository,
@@ -32,10 +30,8 @@ describe("CheckMacroTargetSuggestionsUseCase", () => {
     healthProfileRepository as unknown as HealthProfileRepository,
     macroTargetService as unknown as MacroTargetService,
     subjectService as unknown as MacroTargetSubjectService,
-    notificationPublisher as unknown as NotificationPublisher,
   )
 
-  // Peso estável por 4 semanas, com meta de déficit: o gasto real é menor que o estimado.
   const stableWeight = Array.from({ length: 10 }, (_, index) => ({ date: day(1 + index * 3), weightInKg: 80 }))
 
   beforeEach(() => {
@@ -76,10 +72,6 @@ describe("CheckMacroTargetSuggestionsUseCase", () => {
         loggedDaysCount: 0,
         windowInDays: 28,
       }),
-    )
-    expect(notificationPublisher.notify).toHaveBeenCalledWith(
-      "user-1",
-      expect.objectContaining({ type: "macro-target-suggestion-notification" }),
     )
   })
 

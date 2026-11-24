@@ -3,12 +3,10 @@ import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
-import { WeightLogMapper } from "src/modules/weight-log/infra/mappers/weight-log.mapper"
 import { CreateUserInput } from "../../application/types/create-user.type"
 import { User } from "../../domain/entities/user.entity"
 import type { CompleteOnboardingInput } from "../../domain/repositories/types/complete-onboarding-input.type"
 import type { UserDataExport } from "../../domain/repositories/types/user-data-export.type"
-import type { UserWithLastWeightLog } from "../../domain/repositories/types/user-with-last-weight-log.type"
 import { UserMapper } from "../mappers/user.mapper"
 import { USER_DATA_EXPORT_INCLUDE, UserDataExportMapper } from "../mappers/user-data-export.mapper"
 
@@ -141,43 +139,6 @@ export class PrismaUserRepository extends BaseRepository implements UserReposito
     })
 
     return UserMapper.toDomain(rawUser)
-  }
-
-  async findManyWithLastWeightLog(): Promise<UserWithLastWeightLog[]> {
-    const users = await this.db.user.findMany({
-      where: {
-        hasCompletedOnboarding: true,
-        AND: {
-          profile: { isNot: null },
-          dietPreference: { isNot: null },
-          workoutPreference: { isNot: null },
-        },
-      },
-      include: {
-        profile: true,
-        weightLogs: {
-          orderBy: { date: "desc" },
-          take: 1,
-        },
-      },
-    })
-
-    return users.map(({ profile, weightLogs, ...rawUser }) => {
-      const [lastWeightLog] = weightLogs
-
-      return {
-        user: UserMapper.toDomain(rawUser),
-        profile,
-        weightLog: lastWeightLog ? WeightLogMapper.toDomain(lastWeightLog) : null,
-      }
-    })
-  }
-
-  async markWeightReminderSent(userId: string, sentAt: Date): Promise<void> {
-    await this.db.user.update({
-      where: { id: userId },
-      data: { lastWeightReminderSentAt: sentAt },
-    })
   }
 
   async delete(userId: string): Promise<void> {

@@ -1,12 +1,11 @@
 import { Injectable } from "@nestjs/common"
-import { WeightLog } from "generated/prisma/client"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
-import { WeightLog as WeightLogEntity } from "../../domain/entities/weight-log.entity"
-import { CreateWeightLogInput } from "../../domain/repositories/types/create-weight-log.type"
+import { WeightLog } from "../../domain/entities/weight-log.entity"
 import { FindLatestWeightLogByUserIdInput } from "../../domain/repositories/types/find-latest-weight-log-by-user-id.type"
 import { FindManyWeightLogsByUserIdInput } from "../../domain/repositories/types/find-many-weight-logs-by-user-id.type"
+import { UpsertWeightLogInput } from "../../domain/repositories/types/upsert-weight-log.type"
 import { WeightLogRepository } from "../../domain/repositories/weight-log.repository"
 import { WeightLogMapper } from "../mappers/weight-log.mapper"
 
@@ -20,7 +19,7 @@ export class PrismaWeightLogRepository extends BaseRepository implements WeightL
   }
 
   async findLatestByUserId({ userId }: FindLatestWeightLogByUserIdInput): Promise<WeightLog | null> {
-    return this.db.weightLog.findFirst({
+    const latestWeightLog = await this.db.weightLog.findFirst({
       where: {
         userId,
       },
@@ -28,9 +27,11 @@ export class PrismaWeightLogRepository extends BaseRepository implements WeightL
         date: "desc",
       },
     })
+
+    return latestWeightLog ? WeightLogMapper.toDomain(latestWeightLog) : null
   }
 
-  async findManyByUserId({ userId, range }: FindManyWeightLogsByUserIdInput): Promise<WeightLogEntity[]> {
+  async findManyByUserId({ userId, range }: FindManyWeightLogsByUserIdInput): Promise<WeightLog[]> {
     const raw = await this.db.weightLog.findMany({
       where: {
         userId,
@@ -47,8 +48,8 @@ export class PrismaWeightLogRepository extends BaseRepository implements WeightL
     return raw.map(WeightLogMapper.toDomain)
   }
 
-  async create({ userId, ...input }: CreateWeightLogInput): Promise<WeightLog> {
-    return this.db.weightLog.upsert({
+  async upsert({ userId, ...input }: UpsertWeightLogInput): Promise<WeightLog> {
+    const upsertedWeightLog = await this.db.weightLog.upsert({
       where: {
         userId_date: {
           userId,
@@ -61,9 +62,30 @@ export class PrismaWeightLogRepository extends BaseRepository implements WeightL
         weightInKg: input.weightInKg,
       },
       update: {
-        date: input.date,
         weightInKg: input.weightInKg,
       },
     })
+
+    const latestWeightLog = await this.db.weightLog.findFirst({
+      where: {
+        userId,
+      },
+      orderBy: {
+        date: "desc",
+      },
+    })
+
+    if (latestWeightLog?.id === upsertedWeightLog.id) {
+      await this.db.profile.update({
+        where: {
+          userId,
+        },
+        data: {
+          currentWeightInKg: upsertedWeightLog.weightInKg,
+        },
+      })
+    }
+
+    return WeightLogMapper.toDomain(upsertedWeightLog)
   }
 }

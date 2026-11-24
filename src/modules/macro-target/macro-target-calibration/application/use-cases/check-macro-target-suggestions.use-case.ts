@@ -10,23 +10,12 @@ import {
 import { EvolutionDataRepository } from "src/modules/macro-target/domain/repositories/evolution-data.repository"
 import { MacroTargetSettingsRepository } from "src/modules/macro-target/domain/repositories/macro-target-settings.repository"
 import { MacroTargetSuggestionRepository } from "src/modules/macro-target/domain/repositories/macro-target-suggestion.repository"
-import { NotificationPublisher } from "src/modules/notification/domain/contracts/notification-publisher.contract"
 import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
 import { toCalendarDayInTimezone } from "src/shared/utils/to-calendar-day-in-timezone.util"
-import {
-  DEFAULT_MACRO_TARGET_SUGGESTION_LANGUAGE,
-  MACRO_TARGET_SUGGESTION_MESSAGES_BY_LANGUAGE,
-  MACRO_TARGET_SUGGESTION_NOTIFICATION_TYPE,
-} from "../constants/macro-target-suggestion-notification.constant"
 import { MacroTargetSubjectService } from "../services/macro-target-subject.service"
 import { isDueForSuggestion } from "../utils/is-due-for-suggestion.util"
 import { summarizeEvolution } from "../utils/summarize-evolution.util"
 
-/**
- * Para quem permitiu, compara a evolução real (peso e, se registrada, alimentação) com o esperado e cria uma
- * sugestão de ajuste da meta. Nada muda sem a pessoa aceitar. Gestação e lactação ficam de fora, porque o peso
- * muda por outros motivos.
- */
 @Injectable()
 export class CheckMacroTargetSuggestionsUseCase {
   private readonly logger = new Logger(CheckMacroTargetSuggestionsUseCase.name)
@@ -38,7 +27,6 @@ export class CheckMacroTargetSuggestionsUseCase {
     private readonly healthProfileRepository: HealthProfileRepository,
     private readonly macroTargetService: MacroTargetService,
     private readonly macroTargetSubject: MacroTargetSubjectService,
-    private readonly notificationPublisher: NotificationPublisher,
   ) {}
 
   async execute(): Promise<void> {
@@ -83,7 +71,6 @@ export class CheckMacroTargetSuggestionsUseCase {
         ? null
         : toCalendarDayInTimezone({ date: current.settings.calibratedAt, timezone: profile.timezone })
 
-    // Depois de uma calibração aceita, só os dados posteriores a ela contam.
     const from = calibratedDay !== null && calibratedDay > windowStart ? calibratedDay : windowStart
     const data = await this.evolutionDataRepository.findEvolutionData({ userId, from, to: today })
     const evolution = summarizeEvolution({ data, today })
@@ -108,7 +95,6 @@ export class CheckMacroTargetSuggestionsUseCase {
       calibrationAdjustmentInKcal: suggestion.suggestedAdjustmentInKcal,
     })
 
-    // As travas de segurança podem anular o ajuste (ex.: meta já no piso); aí não há o que sugerir.
     if (simulated.calculation.calories === current.calculation.calories) return
 
     await this.macroTargetSuggestionRepository.create({
@@ -125,15 +111,6 @@ export class CheckMacroTargetSuggestionsUseCase {
       weighInCount: evolution.weighInCount,
       loggedDaysCount: evolution.loggedDaysCount,
       windowInDays: evolution.windowInDays,
-    })
-
-    this.notificationPublisher.notify(userId, {
-      type: MACRO_TARGET_SUGGESTION_NOTIFICATION_TYPE,
-      data: {
-        message:
-          MACRO_TARGET_SUGGESTION_MESSAGES_BY_LANGUAGE[profile.language] ??
-          MACRO_TARGET_SUGGESTION_MESSAGES_BY_LANGUAGE[DEFAULT_MACRO_TARGET_SUGGESTION_LANGUAGE],
-      },
     })
   }
 }

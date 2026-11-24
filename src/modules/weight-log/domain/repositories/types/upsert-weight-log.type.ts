@@ -1,4 +1,4 @@
-export interface CreateWeightLogInput {
+export interface UpsertWeightLogInput {
   userId: string
   weightInKg: number
   date: Date

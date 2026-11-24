@@ -1,4 +1,4 @@
-import { forwardRef, Module } from "@nestjs/common"
+import { Module } from "@nestjs/common"
 import { DatabaseModule } from "src/infra/database/database.module"
 import { ProfileModule } from "src/modules/profile/profile.module"
 import { PrismaUserRepository } from "src/modules/user/infra/repositories/prisma-user.repository"
@@ -13,7 +13,7 @@ import { UserRepository } from "./domain/repositories/user.repository"
 import { UserController } from "./http/user.controller"
 
 @Module({
-  imports: [DatabaseModule, WorkoutModule, forwardRef(() => ProfileModule), DietModule],
+  imports: [DatabaseModule, WorkoutModule, ProfileModule, DietModule],
   controllers: [UserController],
   providers: [
     GetMeUseCase,
