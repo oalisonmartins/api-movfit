@@ -10,6 +10,7 @@ import { calculateNutrientScales, evaluateMealFit } from "./evaluate-meal-fit.ut
 import {
   calculatePlannerFoodNutrients,
   getNutrientsPerGram,
+  MINIMUM_ONLY_NUTRIENTS,
   PLANNER_NUTRIENT_KEYS,
   subtractNutrients,
   sumNutrients,
@@ -45,6 +46,7 @@ const solveFreeFoods = ({ freeFoods, target, fixedNutrients, scales, weights }: 
     scales,
     weights,
     regularization: PORTION_REGULARIZATION,
+    minimumOnly: MINIMUM_ONLY_NUTRIENTS,
   })
 
 /** Erro ponderado da refeição em relação à meta, no mesmo critério do otimizador (sem a regularização). */
@@ -54,10 +56,11 @@ const calculateMealError = (
   scales: readonly number[],
   weights: readonly number[],
 ) =>
-  PLANNER_NUTRIENT_KEYS.reduce(
-    (sum, key, index) => sum + weights[index] * ((totals[key] - target[key]) / scales[index]) ** 2,
-    0,
-  )
+  PLANNER_NUTRIENT_KEYS.reduce((sum, key, index) => {
+    if (MINIMUM_ONLY_NUTRIENTS[index] && totals[key] >= target[key]) return sum
+
+    return sum + weights[index] * ((totals[key] - target[key]) / scales[index]) ** 2
+  }, 0)
 
 /** Granularidade da medida caseira em relação à quantidade: quanto maior, mais o arredondamento mexe na refeição. */
 const calculateRoundingCoarseness = (food: FreeFood, grams: number) => {

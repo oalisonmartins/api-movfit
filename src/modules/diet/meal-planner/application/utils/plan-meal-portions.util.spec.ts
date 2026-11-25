@@ -14,7 +14,12 @@ describe("planMealPortions", () => {
       weights: WEIGHTS,
     })
 
-    expect(plan.fit.status).toBe("ON_TARGET")
+    // Todos os macros perto da meta, não só calorias e proteína (que decidem o status).
+    expect(plan.fit.status).not.toBe("OFF_TARGET")
+    expect(Math.abs(plan.fit.deviation.calories)).toBeLessThanOrEqual(0.1)
+    expect(Math.abs(plan.fit.deviation.proteinsInGrams)).toBeLessThanOrEqual(0.1)
+    expect(Math.abs(plan.fit.deviation.carbohydratesInGrams)).toBeLessThanOrEqual(0.1)
+    expect(Math.abs(plan.fit.deviation.fatsInGrams)).toBeLessThanOrEqual(0.1)
     expect(plan.hints).toEqual([])
     expect(plan.foods.find(food => food.food.id === "chicken-breast")?.householdMeasure?.unit).toBe("FILLET")
     expect(plan.foods.find(food => food.food.id === "lettuce")?.householdMeasure).toBeNull()
@@ -49,6 +54,18 @@ describe("planMealPortions", () => {
 
     expect(plan.fit.status).toBe("OFF_TARGET")
     expect(plan.hints).toEqual(expect.arrayContaining(["MISSING_PROTEIN_SOURCE", "MISSING_FAT_SOURCE"]))
+  })
+
+  it("does not cut fiber-rich foods for going over the fiber target", () => {
+    const plan = planMealPortions({
+      target: LUNCH_TARGET,
+      foods: [RICE, BEANS, CHICKEN_BREAST, OLIVE_OIL, LETTUCE].map(food => ({ food, lockedGrams: null })),
+      fixedNutrients: ZERO_NUTRIENTS,
+      weights: WEIGHTS,
+    })
+
+    expect(plan.totals.fibersInGrams).toBeGreaterThan(LUNCH_TARGET.fibersInGrams)
+    expect(plan.foods.find(food => food.food.id === "beans")?.grams).toBeGreaterThan(86)
   })
 
   it("accounts for fixed items such as recipes", () => {

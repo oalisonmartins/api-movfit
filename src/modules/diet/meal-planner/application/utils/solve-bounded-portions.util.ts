@@ -15,6 +15,8 @@ export interface SolveBoundedPortionsInput {
   scales: readonly number[]
   weights: readonly number[]
   regularization: number
+  /** Nutrientes que são um mínimo (fibra): ficar acima da meta não é erro. Ausente: todos são metas. */
+  minimumOnly?: readonly boolean[]
 }
 
 const MAX_SWEEPS = 500
@@ -24,7 +26,8 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 
 /**
  * Minimiza Σ wₖ·((Σᵢ aᵢₖ·xᵢ − tₖ)/sₖ)² + λ·Σᵢ ((xᵢ − pᵢ)/pᵢ)² com minᵢ ≤ xᵢ ≤ maxᵢ, em que xᵢ são os gramas de cada
- * alimento, aᵢₖ os nutrientes por grama, tₖ a meta, sₖ a escala, wₖ o peso e pᵢ a porção habitual.
+ * alimento, aᵢₖ os nutrientes por grama, tₖ a meta, sₖ a escala, wₖ o peso e pᵢ a porção habitual. Nos nutrientes
+ * marcados em `minimumOnly`, o termo só conta abaixo da meta (continua convexo).
  *
  * É um problema quadrático convexo com limites por variável, resolvido por descida coordenada: cada passo minimiza
  * exatamente em uma variável e corta no limite. Converge para o ótimo e, com poucos alimentos por refeição, em
@@ -36,6 +39,7 @@ export const solveBoundedPortions = ({
   scales,
   weights,
   regularization,
+  minimumOnly = [],
 }: SolveBoundedPortionsInput): number[] => {
   const grams = variables.map(variable => clamp(variable.typicalGrams, variable.minGrams, variable.maxGrams))
   const totals = target.map((_, nutrientIndex) =>
@@ -50,6 +54,8 @@ export const solveBoundedPortions = ({
       let curvature = 0
 
       target.forEach((targetValue, nutrientIndex) => {
+        if (minimumOnly[nutrientIndex] && totals[nutrientIndex] >= targetValue) return
+
         const coefficient = variable.nutrientsPerGram[nutrientIndex] / scales[nutrientIndex]
         const residual = (totals[nutrientIndex] - targetValue) / scales[nutrientIndex]
 

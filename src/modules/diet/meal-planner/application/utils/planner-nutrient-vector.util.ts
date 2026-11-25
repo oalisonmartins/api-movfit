@@ -10,6 +10,12 @@ export const PLANNER_NUTRIENT_KEYS = [
   "fibersInGrams",
 ] as const satisfies ReadonlyArray<keyof PlannerNutrients>
 
+/**
+ * Nutrientes que são um mínimo, não uma meta: passar não é erro. A fibra tem ingestão adequada (IOM: 14 g/1000 kcal) e
+ * nenhum limite superior; tratá-la como meta simétrica faria o otimizador cortar feijão e verduras por "excesso".
+ */
+export const MINIMUM_ONLY_NUTRIENTS: readonly boolean[] = PLANNER_NUTRIENT_KEYS.map(key => key === "fibersInGrams")
+
 export const ZERO_NUTRIENTS: PlannerNutrients = {
   calories: 0,
   proteinsInGrams: 0,
