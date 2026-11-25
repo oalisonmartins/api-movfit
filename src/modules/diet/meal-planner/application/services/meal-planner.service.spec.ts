@@ -62,7 +62,11 @@ const makeInput = (
     {
       name: "Almoço",
       scheduledTimeInSeconds: LUNCH_AT,
-      foods: ["rice", "beans", "chicken-breast", "olive-oil", "lettuce"].map(foodId => ({ foodId, lockedGrams: null })),
+      foods: ["rice", "beans", "chicken-breast", "olive-oil", "lettuce"].map(foodId => ({
+        foodId,
+        lockedGrams: null,
+        currentGrams: null,
+      })),
       recipes: [],
     },
     { name: "Jantar", scheduledTimeInSeconds: DINNER_AT, foods: [], recipes: [] },
@@ -126,7 +130,7 @@ describe("MealPlannerService", () => {
           {
             name: "Almoço",
             scheduledTimeInSeconds: LUNCH_AT,
-            foods: [{ foodId: "rice", lockedGrams: null }],
+            foods: [{ foodId: "rice", lockedGrams: null, currentGrams: null }],
             recipes: [{ ingredientFoods: [{ foodId: "chicken-breast", amountInGrams: 200 }] }],
           },
         ],
@@ -147,7 +151,7 @@ describe("MealPlannerService", () => {
             {
               name: "Almoço",
               scheduledTimeInSeconds: LUNCH_AT,
-              foods: [{ foodId: "missing", lockedGrams: null }],
+              foods: [{ foodId: "missing", lockedGrams: null, currentGrams: null }],
               recipes: [],
             },
           ],

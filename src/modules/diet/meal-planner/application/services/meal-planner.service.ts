@@ -110,7 +110,11 @@ export class MealPlannerService {
     const plannedMeals = meals.map((meal, index): PlannedDietMeal => {
       const mealInput = {
         target: mealTargets[index],
-        foods: meal.foods.map(food => ({ food: this.getFood(foodsById, food.foodId), lockedGrams: food.lockedGrams })),
+        foods: meal.foods.map(food => ({
+          food: this.getFood(foodsById, food.foodId),
+          lockedGrams: food.lockedGrams,
+          currentGrams: food.currentGrams,
+        })),
         fixedNutrients: recipesNutrients[index],
         weights,
       }

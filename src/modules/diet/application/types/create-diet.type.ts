@@ -23,6 +23,8 @@ export interface CreateDietMealInput {
 export interface DietMealFoodDraftInput {
   foodId: string
   amount?: number
+  /** Quantidade calculada que o app está mostrando (sem `amount`), para o planejador não mudá-la à toa. */
+  currentAmount?: number
 }
 
 export interface DietMealDraftInput extends Omit<CreateDietMealInput, "foods"> {

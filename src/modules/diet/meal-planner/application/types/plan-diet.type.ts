@@ -13,6 +13,8 @@ export interface PlanDietMealFoodInput {
   foodId: string
   /** Quantidade definida pelo usuário (em gramas), mantida como está; `null` deixa o planejador calcular. */
   lockedGrams: number | null
+  /** Quantidade calculada que a pessoa está vendo (em gramas), para estabilidade; `null` sem referência. */
+  currentGrams: number | null
 }
 
 export interface PlanDietMealRecipeInput {

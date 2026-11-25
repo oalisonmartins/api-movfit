@@ -17,4 +17,14 @@ export class DietMealFood implements DietMealFoodDraftInput {
   @IsPositive()
   @Type(() => Number)
   amount?: number
+
+  /**
+   * Só para alimentos sem `amount`: a quantidade calculada que o app está mostrando (g ou oz). O planejador evita
+   * mudá-la muito quando a refeição muda (ex.: ao adicionar um ovo, o feijão não despenca). Ignorada com `amount`.
+   */
+  @IsOptional()
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @IsPositive()
+  @Type(() => Number)
+  currentAmount?: number
 }
