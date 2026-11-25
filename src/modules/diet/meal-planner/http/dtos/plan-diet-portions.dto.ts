@@ -7,9 +7,12 @@ import type { UnitSystem } from "src/shared/enums/unit-system.enum"
 import { DietMeal } from "../../../http/dtos/diet-meal.dto"
 import type { PlanDietPortionsInput } from "../../application/types/plan-diet-portions.type"
 import type { FoodSuggestionReason } from "../../domain/enums/food-suggestion-reason.enum"
+import type { MealGuidance } from "../../domain/enums/meal-guidance.enum"
+import type { MealIssue } from "../../domain/enums/meal-issue.enum"
 import type { MealFitStatus } from "../../domain/enums/meal-fit-status.enum"
 import type { MealKind } from "../../domain/enums/meal-kind.enum"
 import type { MealPlanHint } from "../../domain/enums/meal-plan-hint.enum"
+import type { NutrientStatus } from "../../domain/enums/nutrient-status.enum"
 import type { DietPortionPlanHttpOutput } from "../presenters/diet-portion-plan.presenter"
 
 export class PlanDietPortionsRequestDto implements PlanDietPortionsInput {
@@ -33,6 +36,38 @@ class MealFitHttpDto {
   status: MealFitStatus
   /** Desvio relativo em relação à meta (0,1 = 10% acima; −0,1 = 10% abaixo). */
   deviation: PlannerNutrientsHttpDto
+}
+
+class NutrientEvaluationHttpDto {
+  target: number
+  total: number
+  /** Quanto falta (positivo) ou passou (negativo). */
+  remaining: number
+  /** Já com a tolerância: 7% de calorias e 10% por macro na refeição; 10% de calorias e 1 g por macro no dia. */
+  status: NutrientStatus
+  /** Quanto da meta foi atingido, de 0 a 1. */
+  progress: number
+}
+
+class MacroEvaluationsHttpDto {
+  proteinsInGrams: NutrientEvaluationHttpDto
+  carbohydratesInGrams: NutrientEvaluationHttpDto
+  fatsInGrams: NutrientEvaluationHttpDto
+}
+
+class MealStatusHttpDto {
+  isOnTarget: boolean
+  calories: NutrientEvaluationHttpDto
+  macros: MacroEvaluationsHttpDto
+  /** Principal problema da refeição fora as calorias; `null` quando não há. */
+  issue: MealIssue | null
+  /** O que fazer para fechar a refeição; `null` quando ela está na meta. */
+  guidance: MealGuidance | null
+}
+
+class DayStatusHttpDto {
+  calories: NutrientEvaluationHttpDto
+  macros: MacroEvaluationsHttpDto
 }
 
 class HouseholdMeasureHttpDto {
@@ -77,6 +112,7 @@ class PlannedMealHttpDto {
   totals: PlannerNutrientsHttpDto
   fit: MealFitHttpDto
   hints: MealPlanHint[]
+  status: MealStatusHttpDto
   foods: PlannedMealFoodHttpDto[]
   recipesNutrients: PlannerNutrientsHttpDto
   suggestions: FoodSuggestionHttpDto[]
@@ -87,5 +123,6 @@ export class PlanDietPortionsResponseDto implements DietPortionPlanHttpOutput {
   dailyTarget: PlannerNutrientsHttpDto
   totals: PlannerNutrientsHttpDto
   fit: MealFitHttpDto
+  status: DayStatusHttpDto
   meals: PlannedMealHttpDto[]
 }

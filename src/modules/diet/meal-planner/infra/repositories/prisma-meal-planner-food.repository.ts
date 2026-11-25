@@ -23,7 +23,9 @@ const MAX_HISTORY_CANDIDATES = 100
  * Base genérica de sugestões por idioma: a TACO tem nomes em português; para os outros idiomas, os alimentos do USDA
  * (em inglês) são os únicos genéricos com nome legível, como na listagem de alimentos.
  */
-const resolveCatalogSources = (language: string): FoodSource[] => (language === "pt" ? ["TACO"] : ["USDA"])
+/** Em português, a TACO e os alimentos médios das variedades dela; nos outros idiomas, a USDA. */
+const resolveCatalogSources = (language: string): FoodSource[] =>
+  language === "pt" ? ["TACO", "GENERIC"] : ["USDA"]
 
 @Injectable()
 export class PrismaMealPlannerFoodRepository extends BaseRepository implements MealPlannerFoodRepository {
@@ -60,6 +62,7 @@ export class PrismaMealPlannerFoodRepository extends BaseRepository implements M
         where: {
           source: { in: resolveCatalogSources(language) },
           enrichmentVersion: { gte: FOOD_ENRICHMENT_VERSION },
+          isHidden: false,
           category: { in: categories },
           ...(excludedTags.length > 0 ? { NOT: { tags: { hasSome: excludedTags } } } : {}),
         },
@@ -68,7 +71,8 @@ export class PrismaMealPlannerFoodRepository extends BaseRepository implements M
         take: MAX_CATALOG_CANDIDATES,
       }),
       historyFoodIds.length > 0
-        ? this.db.food.findMany({ where: { id: { in: historyFoodIds } }, include: { portions: true } })
+        ? // Variedade oculta do histórico (ex.: maçã Fuji) não é sugerida: o alimento médio entra pelo catálogo.
+          this.db.food.findMany({ where: { id: { in: historyFoodIds }, isHidden: false }, include: { portions: true } })
         : Promise.resolve([]),
     ])
 

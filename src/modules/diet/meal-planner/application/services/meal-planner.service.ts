@@ -25,6 +25,7 @@ import { adaptTargetToDietType } from "../utils/adapt-target-to-diet-type.util"
 import { classifyMealKind } from "../utils/classify-meal-kind.util"
 import { distributeDailyTarget } from "../utils/distribute-daily-target.util"
 import { evaluateMealFit } from "../utils/evaluate-meal-fit.util"
+import { evaluateDayStatus, evaluateMealStatus } from "../utils/evaluate-meal-status.util"
 import { planMealPortions } from "../utils/plan-meal-portions.util"
 import { calculatePlannerFoodNutrients, sumNutrients, ZERO_NUTRIENTS } from "../utils/planner-nutrient-vector.util"
 import { rankFoodSuggestions } from "../utils/rank-food-suggestions.util"
@@ -110,7 +111,11 @@ export class MealPlannerService {
     const plannedMeals = meals.map((meal, index): PlannedDietMeal => {
       const mealInput = {
         target: mealTargets[index],
-        foods: meal.foods.map(food => ({ food: this.getFood(foodsById, food.foodId), lockedGrams: food.lockedGrams })),
+        foods: meal.foods.map(food => ({
+          food: this.getFood(foodsById, food.foodId),
+          lockedGrams: food.lockedGrams,
+          currentGrams: food.currentGrams,
+        })),
         fixedNutrients: recipesNutrients[index],
         weights,
       }
@@ -129,6 +134,12 @@ export class MealPlannerService {
         totals: plan.totals,
         fit: plan.fit,
         hints: plan.hints,
+        status: evaluateMealStatus({
+          target: mealTargets[index],
+          totals: plan.totals,
+          fit: plan.fit,
+          hints: plan.hints,
+        }),
         suggestions: this.suggest({
           candidates,
           mealInput,
@@ -142,7 +153,13 @@ export class MealPlannerService {
 
     const totals = sumNutrients(plannedMeals.map(meal => meal.totals))
 
-    return { dailyTarget, totals, fit: evaluateMealFit(totals, dailyTarget), meals: plannedMeals }
+    return {
+      dailyTarget,
+      totals,
+      fit: evaluateMealFit(totals, dailyTarget),
+      status: evaluateDayStatus({ dailyTarget, totals }),
+      meals: plannedMeals,
+    }
   }
 
   /**

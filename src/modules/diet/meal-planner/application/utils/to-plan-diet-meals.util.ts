@@ -11,6 +11,8 @@ export const toPlanDietMeals = (meals: readonly DietMealDraftInput[], unitSystem
     foods: meal.foods.map(food => ({
       foodId: food.foodId,
       lockedGrams: food.amount === undefined ? null : toGrams(food.amount, unitSystem),
+      currentGrams:
+        food.amount === undefined && food.currentAmount !== undefined ? toGrams(food.currentAmount, unitSystem) : null,
     })),
     recipes: (meal.recipes ?? []).map(recipe => ({
       recipeId: recipe.recipeId,

@@ -13,6 +13,16 @@ enum FoodSource {
   OPENFOODFACTS
   TACO
   USDA
+  // Alimento médio de variedades parecidas da TACO (ex.: maçã = média de Fuji e Argentina).
+  GENERIC
+}
+
+// Por que um alimento não aparece na busca nem nas sugestões (ele continua no banco para dietas e registros antigos).
+enum FoodHiddenReason {
+  RAW_INGREDIENT
+  UNCOMMON
+  NO_NUTRITION_DATA
+  MERGED_VARIETY
 }
 
 enum FoodCategory {
@@ -657,6 +667,10 @@ model Food {
   tags              FoodTag[]     @default([])
   enrichmentVersion Int           @default(0) @map("enrichment_version")
 
+  // Fora da busca e das sugestões, sem apagar: definido pelo enriquecimento.
+  isHidden     Boolean           @default(false) @map("is_hidden")
+  hiddenReason FoodHiddenReason? @map("hidden_reason")
+
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
 
@@ -668,6 +682,7 @@ model Food {
   @@unique([source, barcode])
   @@unique([source, externalId])
   @@index([enrichmentVersion])
+  @@index([isHidden])
   @@map("foods")
 }
 
