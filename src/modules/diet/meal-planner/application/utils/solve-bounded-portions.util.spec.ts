@@ -61,4 +61,18 @@ describe("solveBoundedPortions", () => {
     expect(grams[0]).toBeCloseTo(grams[1], 1)
     expect(grams[0] + grams[1]).toBeGreaterThan(290)
   })
+
+  it("does not count going over a minimum-only nutrient as an error", () => {
+    // Alimento com 1 kcal e 0,2 g de fibra por grama: a meta de 300 kcal passa dos 20 g de fibra, e tudo bem.
+    const [grams] = solveBoundedPortions({
+      variables: [{ nutrientsPerGram: [1, 0.2], minGrams: 0, maxGrams: 500, typicalGrams: 100 }],
+      target: [300, 20],
+      scales: SCALES,
+      weights: WEIGHTS,
+      regularization: 0,
+      minimumOnly: [false, true],
+    })
+
+    expect(grams).toBeCloseTo(300, 1)
+  })
 })

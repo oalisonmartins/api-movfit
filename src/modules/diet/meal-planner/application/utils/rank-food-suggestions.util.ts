@@ -2,12 +2,15 @@ import type { FoodCategory } from "src/modules/food/domain/enums/food-category.e
 import type { FoodTag } from "src/modules/food/domain/enums/food-tag.enum"
 import type { Goal } from "src/modules/profile/domain/enums/goal.enum"
 import type { FoodSuggestionReason } from "../../domain/enums/food-suggestion-reason.enum"
+import type { MealPlanHint } from "../../domain/enums/meal-plan-hint.enum"
 import type { PlannerFood, SuggestionCandidate } from "../../domain/repositories/types/planner-food.type"
 import type { FoodSuggestion, RankFoodSuggestionsInput } from "../types/food-suggestion.type"
 import type { PlannerNutrients } from "../types/planner-nutrients.type"
 import { calculateNutrientScales } from "./evaluate-meal-fit.util"
+import { isCarbohydrateSource, isFatSource, isProteinSource } from "./is-nutrient-source.util"
 import { planMealPortions } from "./plan-meal-portions.util"
 import { getNutrientsPerGram, toNutrientVector } from "./planner-nutrient-vector.util"
+import { resolveFoodBaseName } from "./resolve-food-base-name.util"
 import { resolvePortionBounds } from "./resolve-portion-bounds.util"
 import { resolveSuggestibleCategories } from "./resolve-suggestible-categories.util"
 
@@ -38,15 +41,47 @@ const REASON_BY_NUTRIENT_INDEX: readonly FoodSuggestionReason[] = [
   "ADDS_FIBER",
 ]
 
-const isSuggestible = (
-  { food, timesUsed }: SuggestionCandidate,
-  mealCategories: ReadonlySet<FoodCategory>,
-  excludedTags: ReadonlySet<FoodTag>,
-  mealFoodIds: ReadonlySet<string>,
-) => {
+interface RequiredSource {
+  isSource: (food: PlannerFood) => boolean
+  reason: FoodSuggestionReason
+}
+
+/**
+ * Quando a refeição não tem fonte de um macro, a tela diz "Falta uma fonte de proteína" (a primeira dica de fonte, na
+ * ordem das dicas): as sugestões precisam ser fontes desse macro, e o motivo é ele.
+ */
+const REQUIRED_SOURCE_BY_HINT: Partial<Record<MealPlanHint, RequiredSource>> = {
+  MISSING_PROTEIN_SOURCE: { isSource: isProteinSource, reason: "CLOSES_PROTEIN_GAP" },
+  MISSING_CARBOHYDRATE_SOURCE: { isSource: isCarbohydrateSource, reason: "CLOSES_CARBOHYDRATE_GAP" },
+  MISSING_FAT_SOURCE: { isSource: isFatSource, reason: "CLOSES_FAT_GAP" },
+}
+
+const resolveRequiredSource = (hints: readonly MealPlanHint[]): RequiredSource | null =>
+  hints.map(hint => REQUIRED_SOURCE_BY_HINT[hint]).find(source => source !== undefined) ?? null
+
+interface IsSuggestibleInput {
+  candidate: SuggestionCandidate
+  mealCategories: ReadonlySet<FoodCategory>
+  excludedTags: ReadonlySet<FoodTag>
+  mealFoodIds: ReadonlySet<string>
+  mealFoodBaseNames: ReadonlySet<string>
+  requiredSource: RequiredSource | null
+}
+
+const isSuggestible = ({
+  candidate: { food, timesUsed },
+  mealCategories,
+  excludedTags,
+  mealFoodIds,
+  mealFoodBaseNames,
+  requiredSource,
+}: IsSuggestibleInput) => {
   if (mealFoodIds.has(food.id) || food.category === null || NEVER_SUGGESTED_CATEGORIES.has(food.category)) return false
   if (food.tags.some(tag => excludedTags.has(tag) || NEVER_SUGGESTED_TAGS.includes(tag))) return false
   if (food.tags.includes("OFFAL") && timesUsed === 0) return false
+  // Variedade: outra preparação de um alimento que já está no prato (batata cozida → batata frita) não é opção nova.
+  if (mealFoodBaseNames.has(resolveFoodBaseName(food.name))) return false
+  if (requiredSource && !requiredSource.isSource(food)) return false
 
   // Fora dos grupos típicos da refeição, só entra o que a pessoa já costuma comer.
   return mealCategories.has(food.category) || timesUsed > 0
@@ -122,6 +157,7 @@ const resolveReason = (
  * Sugere os alimentos que mais aproximam a refeição da meta, para esta pessoa: respeita tipo de dieta, alergias e
  * restrições, combina com o tipo de refeição, favorece o que ela já come e o que serve ao objetivo dela. Cada
  * candidato é testado de verdade: o otimizador refaz a refeição com ele, e a quantidade sugerida vem dessa simulação.
+ * Se falta uma fonte de um macro, só fontes dele entram; outra preparação de algo que já está no prato, nunca.
  */
 export const rankFoodSuggestions = ({
   meal,
@@ -137,6 +173,8 @@ export const rankFoodSuggestions = ({
   const mealCategories = new Set(resolveSuggestibleCategories(mealKind))
   const excludedTagSet = new Set(excludedTags)
   const mealFoodIds = new Set(meal.foods.map(({ food }) => food.id))
+  const mealFoodBaseNames = new Set(meal.foods.map(({ food }) => resolveFoodBaseName(food.name)))
+  const requiredSource = resolveRequiredSource(currentPlan.hints)
   const scales = calculateNutrientScales(meal.target)
   const residual = toNutrientVector(meal.target).map(
     (targetValue, index) => (targetValue - toNutrientVector(currentPlan.totals)[index]) / scales[index],
@@ -144,7 +182,16 @@ export const rankFoodSuggestions = ({
   const maxTimesUsed = Math.max(1, ...candidates.map(candidate => candidate.timesUsed))
 
   const shortlist = candidates
-    .filter(candidate => isSuggestible(candidate, mealCategories, excludedTagSet, mealFoodIds))
+    .filter(candidate =>
+      isSuggestible({
+        candidate,
+        mealCategories,
+        excludedTags: excludedTagSet,
+        mealFoodIds,
+        mealFoodBaseNames,
+        requiredSource,
+      }),
+    )
     .map(candidate => ({ candidate, estimate: estimateImprovement(candidate.food, residual, scales, meal.weights) }))
     .filter(({ estimate }) => estimate > 0)
     .sort((first, second) => second.estimate - first.estimate)
@@ -170,7 +217,7 @@ export const rankFoodSuggestions = ({
           food: candidate.food,
           grams: suggestedFood.grams,
           householdMeasure: suggestedFood.householdMeasure,
-          reason: resolveReason(currentPlan.totals, plan.totals, meal.target, meal.weights),
+          reason: requiredSource?.reason ?? resolveReason(currentPlan.totals, plan.totals, meal.target, meal.weights),
           resultingStatus: plan.fit.status,
           isFromHistory: candidate.timesUsed > 0,
         } satisfies FoodSuggestion,

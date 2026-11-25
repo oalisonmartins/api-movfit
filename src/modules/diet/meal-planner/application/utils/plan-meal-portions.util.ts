@@ -10,12 +10,14 @@ import { calculateNutrientScales, evaluateMealFit } from "./evaluate-meal-fit.ut
 import {
   calculatePlannerFoodNutrients,
   getNutrientsPerGram,
+  MINIMUM_ONLY_NUTRIENTS,
   PLANNER_NUTRIENT_KEYS,
   subtractNutrients,
   sumNutrients,
   toNutrientVector,
 } from "./planner-nutrient-vector.util"
 import { resolvePortionBounds } from "./resolve-portion-bounds.util"
+import { resolveSolverWeights } from "./resolve-solver-weights.util"
 import { type RoundedPortion, roundToHouseholdPortion } from "./round-to-household-portion.util"
 import { solveBoundedPortions } from "./solve-bounded-portions.util"
 
@@ -45,6 +47,7 @@ const solveFreeFoods = ({ freeFoods, target, fixedNutrients, scales, weights }: 
     scales,
     weights,
     regularization: PORTION_REGULARIZATION,
+    minimumOnly: MINIMUM_ONLY_NUTRIENTS,
   })
 
 /** Erro ponderado da refeição em relação à meta, no mesmo critério do otimizador (sem a regularização). */
@@ -54,10 +57,11 @@ const calculateMealError = (
   scales: readonly number[],
   weights: readonly number[],
 ) =>
-  PLANNER_NUTRIENT_KEYS.reduce(
-    (sum, key, index) => sum + weights[index] * ((totals[key] - target[key]) / scales[index]) ** 2,
-    0,
-  )
+  PLANNER_NUTRIENT_KEYS.reduce((sum, key, index) => {
+    if (MINIMUM_ONLY_NUTRIENTS[index] && totals[key] >= target[key]) return sum
+
+    return sum + weights[index] * ((totals[key] - target[key]) / scales[index]) ** 2
+  }, 0)
 
 /** Granularidade da medida caseira em relação à quantidade: quanto maior, mais o arredondamento mexe na refeição. */
 const calculateRoundingCoarseness = (food: FreeFood, grams: number) => {
@@ -69,7 +73,8 @@ const calculateRoundingCoarseness = (food: FreeFood, grams: number) => {
 /**
  * Calcula as quantidades de uma refeição para chegar o mais perto possível da meta:
  *
- * 1. Resolve as quantidades contínuas (em gramas) de todos os alimentos não travados, dentro de porções realistas.
+ * 1. Resolve as quantidades contínuas (em gramas) de todos os alimentos não travados, dentro de porções realistas. Se
+ *    falta uma fonte de proteína ou de carboidrato, os demais não compensam (`resolveSolverWeights`).
  * 2. Arredonda para medidas caseiras um alimento por vez, do que tem a medida mais "grossa" (ovo, filé, pote) para o
  *    mais fino, e reotimiza os que faltam a cada passo para compensar o arredondamento.
  * 3. Arredonda os gramas dos alimentos sem medida caseira e avalia o resultado.
@@ -81,6 +86,7 @@ export const planMealPortions = ({
   weights,
 }: PlanMealPortionsInput): PlannedMealPortions => {
   const scales = calculateNutrientScales(target)
+  const solverWeights = resolveSolverWeights({ foods: foods.map(({ food }) => food), target, fixedNutrients, weights })
   const resolved = new Map<number, RoundedPortion>()
 
   const lockedNutrients = foods.flatMap(({ food, lockedGrams }) =>
@@ -96,7 +102,7 @@ export const planMealPortions = ({
   }
 
   while (freeFoods.length > 0) {
-    const grams = solveFreeFoods({ freeFoods, target, fixedNutrients: currentFixed, scales, weights })
+    const grams = solveFreeFoods({ freeFoods, target, fixedNutrients: currentFixed, scales, weights: solverWeights })
     const withPortions = freeFoods
       .map((food, position) => ({ food, grams: grams[position] }))
       .filter(({ food }) => food.input.food.portions.length > 0)
