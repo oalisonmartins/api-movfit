@@ -6,7 +6,7 @@ import type { MealFit } from "../../application/types/meal-portion-plan.type"
 import type { PlannedDietMeal, PlannedDietMealFood } from "../../application/types/plan-diet.type"
 import type { PlanDietPortionsOutput } from "../../application/types/plan-diet-portions.type"
 import type { PlannerNutrients } from "../../application/types/planner-nutrients.type"
-import type { HouseholdMeasure } from "../../application/utils/round-to-household-portion.util"
+import type { HouseholdMeasure } from "../../application/utils/list-household-portion-options.util"
 import type { PlannerFood } from "../../domain/repositories/types/planner-food.type"
 
 export type DietPortionPlanHttpOutput = ReturnType<typeof DietPortionPlanPresenter.toHttp>

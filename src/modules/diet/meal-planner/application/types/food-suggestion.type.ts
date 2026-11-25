@@ -4,7 +4,7 @@ import type { FoodSuggestionReason } from "../../domain/enums/food-suggestion-re
 import type { MealFitStatus } from "../../domain/enums/meal-fit-status.enum"
 import type { MealKind } from "../../domain/enums/meal-kind.enum"
 import type { PlannerFood, SuggestionCandidate } from "../../domain/repositories/types/planner-food.type"
-import type { HouseholdMeasure } from "../utils/round-to-household-portion.util"
+import type { HouseholdMeasure } from "../utils/list-household-portion-options.util"
 import type { PlanMealPortionsInput, PlannedMealPortions } from "./meal-portion-plan.type"
 
 export interface RankFoodSuggestionsInput {

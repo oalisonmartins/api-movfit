@@ -1,13 +1,15 @@
 import type { MealFitStatus } from "../../domain/enums/meal-fit-status.enum"
 import type { MealPlanHint } from "../../domain/enums/meal-plan-hint.enum"
 import type { PlannerFood } from "../../domain/repositories/types/planner-food.type"
-import type { HouseholdMeasure } from "../utils/round-to-household-portion.util"
+import type { HouseholdMeasure } from "../utils/list-household-portion-options.util"
 import type { PlannerNutrients } from "./planner-nutrients.type"
 
 export interface MealPlanFoodInput {
   food: PlannerFood
   /** Quantidade que o usuário definiu e que o planejador não altera; `null` deixa o planejador calcular. */
   lockedGrams: number | null
+  /** Quantidade calculada que a pessoa está vendo agora (alimento não travado): o planejador evita mudá-la muito. */
+  currentGrams?: number | null
 }
 
 export interface PlanMealPortionsInput {
