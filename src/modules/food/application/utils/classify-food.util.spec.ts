@@ -14,6 +14,13 @@ const makeInput = (overrides: Partial<ClassifyFoodInput>): ClassifyFoodInput => 
 })
 
 describe("classifyFood", () => {
+  it("takes the category of an average food from its group", () => {
+    expect(
+      classifyFood(makeInput({ source: "GENERIC", externalId: "feijao-cozido", names: { pt: "Feijão, cozido" } }))
+        .category,
+    ).toBe("LEGUMES")
+  })
+
   it("uses the TACO group of the external id", () => {
     expect(classifyFood(makeInput({ externalId: "3", names: { pt: "Arroz, tipo 1, cozido" } }))).toEqual({
       category: "CEREALS_AND_GRAINS",

@@ -69,6 +69,7 @@ export class PrismaFoodRepository extends BaseRepository implements FoodReposito
         END AS display_name
       ) AS display
       WHERE (foods.name ? ${language} OR (foods.source = 'USDA' AND foods.name ? ${USDA_NAME_LANGUAGE}))
+        AND foods.is_hidden = false
         ${searchCondition}
       ORDER BY
         CASE WHEN foods.name ? ${language} THEN 0 ELSE 1 END,

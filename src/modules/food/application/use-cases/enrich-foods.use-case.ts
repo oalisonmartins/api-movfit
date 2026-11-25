@@ -10,23 +10,27 @@ import type {
   SaveFoodEnrichmentInput,
 } from "../../domain/repositories/types/food-enrichment.type"
 import { classifyFood } from "../utils/classify-food.util"
+import { resolveFoodVisibility } from "../utils/resolve-food-visibility.util"
 import { resolveReferenceFoodPortions } from "../utils/resolve-reference-food-portions.util"
 
 const enrichFood = (food: FoodPendingEnrichment): SaveFoodEnrichmentInput => {
   const { category, tags } = classifyFood(food)
+  const { isHidden, hiddenReason } = resolveFoodVisibility({ ...food, tags })
 
   return {
     foodId: food.id,
     version: FOOD_ENRICHMENT_VERSION,
     category,
     tags,
+    isHidden,
+    hiddenReason,
     referencePortions: resolveReferenceFoodPortions({ names: food.names, category }),
   }
 }
 
 /**
- * Classifica (categoria e marcadores) e atribui medidas caseiras aos alimentos ainda não enriquecidos na versão atual
- * das regras. Roda em lotes; devolve quantos alimentos foram enriquecidos.
+ * Classifica (categoria e marcadores), decide se o alimento aparece na busca e atribui medidas caseiras aos alimentos
+ * ainda não enriquecidos na versão atual das regras. Roda em lotes; devolve quantos alimentos foram enriquecidos.
  */
 @Injectable()
 export class EnrichFoodsUseCase {

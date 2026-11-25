@@ -1,3 +1,4 @@
+import { findGenericGroup } from "../../domain/constants/food-curation.constant"
 import type { FoodCategory } from "../../domain/enums/food-category.enum"
 import type { FoodSource } from "../../domain/enums/food-source.enum"
 import type { FoodTag } from "../../domain/enums/food-tag.enum"
@@ -574,6 +575,13 @@ const inferCategoryFromMacros = ({ caloriesPer100g, fatsPer100g }: ClassifyFoodI
 }
 
 const resolveCategory = (input: ClassifyFoodInput, name: string): FoodCategory | null => {
+  // Alimento médio de variedades (ex.: maçã): o grupo já diz a categoria das variedades da TACO.
+  if (input.source === "GENERIC" && input.externalId) {
+    const genericGroup = findGenericGroup(input.externalId)
+
+    if (genericGroup) return genericGroup.category
+  }
+
   if (input.source === "TACO") {
     const tacoCategory = findTacoCategory(input.externalId)
 

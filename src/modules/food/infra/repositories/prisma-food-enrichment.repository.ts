@@ -58,7 +58,13 @@ export class PrismaFoodEnrichmentRepository extends BaseRepository implements Fo
       ...input.map(item =>
         this.prisma.food.update({
           where: { id: item.foodId },
-          data: { category: item.category, tags: item.tags, enrichmentVersion: item.version },
+          data: {
+            category: item.category,
+            tags: item.tags,
+            isHidden: item.isHidden,
+            hiddenReason: item.hiddenReason,
+            enrichmentVersion: item.version,
+          },
         }),
       ),
       this.prisma.foodPortion.deleteMany({ where: { foodId: { in: foodIds }, source: "REFERENCE" } }),
