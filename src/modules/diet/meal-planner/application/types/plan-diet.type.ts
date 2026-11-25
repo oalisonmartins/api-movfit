@@ -7,6 +7,7 @@ import type { MealKind } from "../../domain/enums/meal-kind.enum"
 import type { MealPlanHint } from "../../domain/enums/meal-plan-hint.enum"
 import type { FoodSuggestion } from "./food-suggestion.type"
 import type { MealFit, PlannedMealFood } from "./meal-portion-plan.type"
+import type { DayStatus, MealStatus } from "./meal-status.type"
 import type { PlannerNutrients } from "./planner-nutrients.type"
 
 export interface PlanDietMealFoodInput {
@@ -61,6 +62,8 @@ export interface PlannedDietMeal {
   totals: PlannerNutrients
   fit: MealFit
   hints: MealPlanHint[]
+  /** Situação pronta para exibir: na meta, o que falta ou passou e o que fazer. */
+  status: MealStatus
   suggestions: FoodSuggestion[]
 }
 
@@ -68,5 +71,7 @@ export interface DietPortionPlan {
   dailyTarget: PlannerNutrients
   totals: PlannerNutrients
   fit: MealFit
+  /** Situação do dia: calorias e gramas de cada macro que faltam ou passaram. */
+  status: DayStatus
   meals: PlannedDietMeal[]
 }

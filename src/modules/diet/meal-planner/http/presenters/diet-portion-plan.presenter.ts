@@ -3,6 +3,7 @@ import { fromGrams } from "src/shared/utils/from-grams.util"
 import { roundToDecimals } from "src/shared/utils/round-to-decimals.util"
 import type { FoodSuggestion } from "../../application/types/food-suggestion.type"
 import type { MealFit } from "../../application/types/meal-portion-plan.type"
+import type { DayStatus, MealStatus, NutrientEvaluation } from "../../application/types/meal-status.type"
 import type { PlannedDietMeal, PlannedDietMealFood } from "../../application/types/plan-diet.type"
 import type { PlanDietPortionsOutput } from "../../application/types/plan-diet-portions.type"
 import type { PlannerNutrients } from "../../application/types/planner-nutrients.type"
@@ -29,6 +30,34 @@ const toFitHttp = (fit: MealFit) => ({
     fatsInGrams: roundToDecimals({ value: fit.deviation.fatsInGrams, decimals: 3 }),
     fibersInGrams: roundToDecimals({ value: fit.deviation.fibersInGrams, decimals: 3 }),
   },
+})
+
+/** Calorias sem casas decimais; gramas com uma, como nos totais. */
+const toNutrientEvaluationHttp = (evaluation: NutrientEvaluation, decimals: number) => ({
+  target: roundToDecimals({ value: evaluation.target, decimals }),
+  total: roundToDecimals({ value: evaluation.total, decimals }),
+  remaining: roundToDecimals({ value: evaluation.remaining, decimals }),
+  status: evaluation.status,
+  progress: roundToDecimals({ value: evaluation.progress, decimals: 3 }),
+})
+
+const toMacroEvaluationsHttp = (macros: MealStatus["macros"]) => ({
+  proteinsInGrams: toNutrientEvaluationHttp(macros.proteinsInGrams, 1),
+  carbohydratesInGrams: toNutrientEvaluationHttp(macros.carbohydratesInGrams, 1),
+  fatsInGrams: toNutrientEvaluationHttp(macros.fatsInGrams, 1),
+})
+
+const toMealStatusHttp = (status: MealStatus) => ({
+  isOnTarget: status.isOnTarget,
+  calories: toNutrientEvaluationHttp(status.calories, 0),
+  macros: toMacroEvaluationsHttp(status.macros),
+  issue: status.issue,
+  guidance: status.guidance,
+})
+
+const toDayStatusHttp = (status: DayStatus) => ({
+  calories: toNutrientEvaluationHttp(status.calories, 0),
+  macros: toMacroEvaluationsHttp(status.macros),
 })
 
 const toHouseholdMeasureHttp = (measure: HouseholdMeasure | null, unitSystem: UnitSystem) =>
@@ -71,6 +100,7 @@ const toMealHttp = (meal: PlannedDietMeal, unitSystem: UnitSystem) => ({
   totals: toNutrientsHttp(meal.totals),
   fit: toFitHttp(meal.fit),
   hints: meal.hints,
+  status: toMealStatusHttp(meal.status),
   foods: meal.foods.map(food => toPlannedFoodHttp(food, unitSystem)),
   recipesNutrients: toNutrientsHttp(meal.recipesNutrients),
   suggestions: meal.suggestions.map(suggestion => toSuggestionHttp(suggestion, unitSystem)),
@@ -83,6 +113,7 @@ export class DietPortionPlanPresenter {
       dailyTarget: toNutrientsHttp(plan.dailyTarget),
       totals: toNutrientsHttp(plan.totals),
       fit: toFitHttp(plan.fit),
+      status: toDayStatusHttp(plan.status),
       meals: plan.meals.map(meal => toMealHttp(meal, plan.unitSystem)),
     }
   }

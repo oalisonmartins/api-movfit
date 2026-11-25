@@ -1,6 +1,7 @@
 import { type ArgumentMetadata, BadRequestException, ValidationPipe } from "@nestjs/common"
 import type { PlanDietPortionsOutput } from "../application/types/plan-diet-portions.type"
 import type { PlanDietPortionsUseCase } from "../application/use-cases/plan-diet-portions.use-case"
+import { evaluateDayStatus, evaluateMealStatus } from "../application/utils/evaluate-meal-status.util"
 import { CHICKEN_BREAST, LUNCH_TARGET } from "../application/utils/planner-test-foods.fixture-spec"
 import { PlanDietPortionsRequestDto } from "./dtos/plan-diet-portions.dto"
 import { MealPlannerController } from "./meal-planner.controller"
@@ -16,6 +17,7 @@ const PLAN: PlanDietPortionsOutput = {
   dailyTarget: { ...LUNCH_TARGET, calories: 2000.4 },
   totals: LUNCH_TARGET,
   fit: { status: "ON_TARGET", deviation: { ...ZERO, calories: 0.01234 } },
+  status: evaluateDayStatus({ dailyTarget: { ...LUNCH_TARGET, calories: 2000.4 }, totals: LUNCH_TARGET }),
   meals: [
     {
       name: "Lunch",
@@ -25,6 +27,12 @@ const PLAN: PlanDietPortionsOutput = {
       totals: LUNCH_TARGET,
       fit: { status: "ON_TARGET", deviation: ZERO },
       hints: [],
+      status: evaluateMealStatus({
+        target: LUNCH_TARGET,
+        totals: LUNCH_TARGET,
+        fit: { status: "ON_TARGET", deviation: ZERO },
+        hints: [],
+      }),
       recipesNutrients: ZERO,
       foods: [
         {
@@ -62,6 +70,10 @@ describe("MealPlannerController", () => {
     expect(food.householdMeasure).toEqual({ unit: "FILLET", quantity: 1.5, amountPerUnit: 3.53 })
     expect(food.food).toEqual({ id: "chicken-breast", name: "chicken-breast", category: "MEATS", nutriScore: null })
     expect(food.nutrients.fatsInGrams).toBe(3.8)
+    expect(response.meals[0].status).toEqual(
+      expect.objectContaining({ isOnTarget: true, issue: null, guidance: null }),
+    )
+    expect(response.status.calories).toEqual(expect.objectContaining({ target: 2000, status: "MISSING" }))
   })
 
   it("accepts foods without amount and empty meals", async () => {
