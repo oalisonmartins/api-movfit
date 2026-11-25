@@ -95,6 +95,41 @@ describe("rankFoodSuggestions", () => {
     expect(rank(makeMeal([RICE, BEANS, CHICKEN_BREAST, OLIVE_OIL, LETTUCE]))).toEqual([])
   })
 
+  it("only suggests sources of the macro the meal is missing", () => {
+    // Arroz com feijão: faltam proteína e gordura; a tela diz "Falta uma fonte de proteína", então o azeite não entra.
+    const suggestions = rank(makeMeal([RICE, BEANS]), {
+      candidates: [EGG, OLIVE_OIL, CHICKEN_BREAST].map(food => ({ food, timesUsed: 5 })),
+    })
+
+    expect(suggestions.length).toBeGreaterThan(0)
+    expect(suggestions.map(suggestion => suggestion.food.id)).not.toContain("olive-oil")
+    expect(suggestions.every(suggestion => suggestion.reason === "CLOSES_PROTEIN_GAP")).toBe(true)
+  })
+
+  it("does not suggest another preparation of a food that is already in the meal", () => {
+    const boiledEgg = { ...EGG, id: "boiled-egg", name: "Ovo, de galinha, inteiro, cozido" }
+    const friedEgg = makePlannerFood({
+      id: "fried-egg",
+      category: "EGGS",
+      per100g: [240, 15.6, 1.2, 18.6, 0],
+      portions: [{ unit: "UNIT", gramsPerUnit: 50 }],
+      overrides: { name: "Ovo, de galinha, inteiro, frito", tags: ["ANIMAL_ORIGIN"] },
+    })
+    const meal: PlanMealPortionsInput = {
+      ...makeMeal([RICE]),
+      foods: [
+        { food: RICE, lockedGrams: null },
+        { food: boiledEgg, lockedGrams: 50 },
+      ],
+    }
+    const ids = rank(meal, {
+      candidates: [friedEgg, CHICKEN_BREAST].map(food => ({ food, timesUsed: 5 })),
+    }).map(suggestion => suggestion.food.id)
+
+    expect(ids).toContain("chicken-breast")
+    expect(ids).not.toContain("fried-egg")
+  })
+
   it("builds options for an empty meal", () => {
     const suggestions = rank(makeMeal([]))
 
