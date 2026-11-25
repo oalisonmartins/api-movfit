@@ -17,6 +17,7 @@ import {
   toNutrientVector,
 } from "./planner-nutrient-vector.util"
 import { resolvePortionBounds } from "./resolve-portion-bounds.util"
+import { resolveSolverWeights } from "./resolve-solver-weights.util"
 import { type RoundedPortion, roundToHouseholdPortion } from "./round-to-household-portion.util"
 import { solveBoundedPortions } from "./solve-bounded-portions.util"
 
@@ -72,7 +73,8 @@ const calculateRoundingCoarseness = (food: FreeFood, grams: number) => {
 /**
  * Calcula as quantidades de uma refeição para chegar o mais perto possível da meta:
  *
- * 1. Resolve as quantidades contínuas (em gramas) de todos os alimentos não travados, dentro de porções realistas.
+ * 1. Resolve as quantidades contínuas (em gramas) de todos os alimentos não travados, dentro de porções realistas. Se
+ *    falta uma fonte de proteína ou de carboidrato, os demais não compensam (`resolveSolverWeights`).
  * 2. Arredonda para medidas caseiras um alimento por vez, do que tem a medida mais "grossa" (ovo, filé, pote) para o
  *    mais fino, e reotimiza os que faltam a cada passo para compensar o arredondamento.
  * 3. Arredonda os gramas dos alimentos sem medida caseira e avalia o resultado.
@@ -84,6 +86,7 @@ export const planMealPortions = ({
   weights,
 }: PlanMealPortionsInput): PlannedMealPortions => {
   const scales = calculateNutrientScales(target)
+  const solverWeights = resolveSolverWeights({ foods: foods.map(({ food }) => food), target, fixedNutrients, weights })
   const resolved = new Map<number, RoundedPortion>()
 
   const lockedNutrients = foods.flatMap(({ food, lockedGrams }) =>
@@ -99,7 +102,7 @@ export const planMealPortions = ({
   }
 
   while (freeFoods.length > 0) {
-    const grams = solveFreeFoods({ freeFoods, target, fixedNutrients: currentFixed, scales, weights })
+    const grams = solveFreeFoods({ freeFoods, target, fixedNutrients: currentFixed, scales, weights: solverWeights })
     const withPortions = freeFoods
       .map((food, position) => ({ food, grams: grams[position] }))
       .filter(({ food }) => food.input.food.portions.length > 0)

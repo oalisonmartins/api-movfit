@@ -56,6 +56,19 @@ describe("planMealPortions", () => {
     expect(plan.hints).toEqual(expect.arrayContaining(["MISSING_PROTEIN_SOURCE", "MISSING_FAT_SOURCE"]))
   })
 
+  it("does not make the other foods chase a missing protein source", () => {
+    // Arroz e feijão sem uma carne/ovo: subir o arroz para "caçar" as calorias da proteína estouraria o carboidrato.
+    const plan = planMealPortions({
+      target: LUNCH_TARGET,
+      foods: [RICE, BEANS].map(food => ({ food, lockedGrams: null })),
+      fixedNutrients: ZERO_NUTRIENTS,
+      weights: WEIGHTS,
+    })
+
+    expect(plan.hints).toContain("MISSING_PROTEIN_SOURCE")
+    expect(plan.fit.deviation.carbohydratesInGrams).toBeLessThanOrEqual(0.1)
+  })
+
   it("does not cut fiber-rich foods for going over the fiber target", () => {
     const plan = planMealPortions({
       target: LUNCH_TARGET,
