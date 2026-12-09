@@ -1,6 +1,6 @@
 import { IsString, IsUUID } from "class-validator"
 
-export class DeleteDietRequestQueryDto {
+export class DeleteDietRequestParamDto {
   @IsString()
   @IsUUID()
   dietId!: string

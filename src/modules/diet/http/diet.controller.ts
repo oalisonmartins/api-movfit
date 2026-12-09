@@ -6,7 +6,6 @@ import {
   HttpCode,
   HttpStatus,
   Param,
-  Patch,
   Post,
   Put,
   Query,
@@ -28,7 +27,7 @@ import { GetDietsUseCase } from "src/modules/diet/application/use-cases/get-diet
 import { UpdateDietUseCase } from "src/modules/diet/application/use-cases/update-diet.use-case"
 import { ActivateDietRequestParamDto } from "src/modules/diet/http/dtos/activate-diet.dto"
 import { CreateDietRequestDto, CreateDietResponseDto } from "src/modules/diet/http/dtos/create-diet.dto"
-import { DeleteDietRequestQueryDto } from "src/modules/diet/http/dtos/delete-diet.dto"
+import { DeleteDietRequestParamDto } from "src/modules/diet/http/dtos/delete-diet.dto"
 import { GetDietRequestParamDto, GetDietResponseDto } from "src/modules/diet/http/dtos/get-diet.dto"
 import { GetDietMealsRequestParamDto, GetDietMealsResponseDto } from "src/modules/diet/http/dtos/get-diet-meals.dto"
 import { GetDietsRequestQueryDto, GetDietsResponseDto } from "src/modules/diet/http/dtos/get-diets.dto"
@@ -145,24 +144,24 @@ export class DietController {
   @ApiNoContentResponse({})
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiErrorResponses({ 400: ["HTTP_ERROR"], 404: ["DIET_NOT_FOUND"] })
-  @Patch("diets/me/:dietId/activate")
+  @Put("diets/me/:dietId/activation")
   async activate(@Param() activateDietDto: ActivateDietRequestParamDto) {
     await this.activateDietUseCase.execute(activateDietDto)
   }
 
   @ApiNoContentResponse({})
   @HttpCode(HttpStatus.NO_CONTENT)
-  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 404: ["DIET_NOT_FOUND"] })
-  @Delete("diets/me")
-  async delete(@Query() deleteDietDto: DeleteDietRequestQueryDto) {
-    await this.deleteDietUseCase.execute(deleteDietDto)
+  @ApiErrorResponses({ 404: ["ACTIVE_DIET_NOT_FOUND"] })
+  @Delete("diets/me/active")
+  async deactivate() {
+    await this.deactivateDietsUseCase.execute()
   }
 
   @ApiNoContentResponse({})
   @HttpCode(HttpStatus.NO_CONTENT)
-  @ApiErrorResponses({ 404: ["ACTIVE_DIET_NOT_FOUND"] })
-  @Patch("diets/me/active")
-  async deactivate() {
-    await this.deactivateDietsUseCase.execute()
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 404: ["DIET_NOT_FOUND"] })
+  @Delete("diets/me/:dietId")
+  async delete(@Param() deleteDietDto: DeleteDietRequestParamDto) {
+    await this.deleteDietUseCase.execute(deleteDietDto)
   }
 }

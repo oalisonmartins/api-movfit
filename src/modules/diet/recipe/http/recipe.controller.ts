@@ -8,6 +8,7 @@ import {
   Param,
   Patch,
   Post,
+  Put,
   Query,
   UseInterceptors,
 } from "@nestjs/common"
@@ -123,7 +124,7 @@ export class RecipeController {
   @RequireLanguage()
   @UseInterceptors(ProfileContextInterceptor)
   @ApiErrorResponses({ 400: ["HTTP_ERROR"], 403: ["INCOMPLETE_ACCOUNT"], 404: ["RECIPE_NOT_FOUND"] })
-  @Patch("recipes/me/:recipeId/archive")
+  @Put("recipes/me/:recipeId/archival")
   async archive(@Param() archiveRecipeDto: ArchiveRecipeRequestParamDto) {
     await this.archiveRecipeUseCase.execute(archiveRecipeDto)
   }
@@ -133,7 +134,7 @@ export class RecipeController {
   @RequireLanguage()
   @UseInterceptors(ProfileContextInterceptor)
   @ApiErrorResponses({ 400: ["HTTP_ERROR"], 403: ["INCOMPLETE_ACCOUNT"], 404: ["RECIPE_NOT_FOUND"] })
-  @Patch("recipes/me/:recipeId/unarchive")
+  @Delete("recipes/me/:recipeId/archival")
   async unarchive(@Param() unarchiveRecipeDto: UnarchiveRecipeRequestParamDto) {
     await this.unarchiveRecipeUseCase.execute(unarchiveRecipeDto)
   }
