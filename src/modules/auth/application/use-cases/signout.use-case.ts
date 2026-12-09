@@ -2,6 +2,7 @@ import { Injectable } from "@nestjs/common"
 import { SignoutInput } from "src/modules/auth/application/types/signout.type"
 import { TokenBlacklist } from "src/modules/auth/domain/contracts/token-blacklist.contract"
 import { TokenVerificator } from "src/modules/auth/domain/contracts/token-verificator.contract"
+import { assertTokenType } from "../validators/assert-token-type.validator"
 
 @Injectable()
 export class SignoutUseCase {
@@ -11,11 +12,16 @@ export class SignoutUseCase {
   ) {}
 
   async execute(input: SignoutInput) {
-    const [{ jti: accessTokenJti, exp: accessTokenExp }, { jti: refreshTokenJti, exp: refreshTokenExp }] =
-      await Promise.all([
-        this.tokenVerificator.verify(input.accessToken),
-        this.tokenVerificator.verify(input.refreshToken),
-      ])
+    const [accessPayload, refreshPayload] = await Promise.all([
+      this.tokenVerificator.verify(input.accessToken),
+      this.tokenVerificator.verify(input.refreshToken),
+    ])
+
+    assertTokenType(accessPayload, "access")
+    assertTokenType(refreshPayload, "refresh")
+
+    const { jti: accessTokenJti, exp: accessTokenExp } = accessPayload
+    const { jti: refreshTokenJti, exp: refreshTokenExp } = refreshPayload
 
     const accessTokenTtl = Math.max(0, accessTokenExp - Math.floor(Date.now() / 1000))
     const refreshTokenTtl = Math.max(0, refreshTokenExp - Math.floor(Date.now() / 1000))

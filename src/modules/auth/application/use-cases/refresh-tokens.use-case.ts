@@ -9,6 +9,7 @@ import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generato
 import { TokenVerificator } from "src/modules/auth/domain/contracts/token-verificator.contract"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
 import { assertTokenIssuedAfterPasswordChange } from "../validators/assert-token-issued-after-password-change.validator"
+import { assertTokenType } from "../validators/assert-token-type.validator"
 
 @Injectable()
 export class RefreshTokensUseCase {
@@ -20,11 +21,14 @@ export class RefreshTokensUseCase {
   ) {}
 
   async execute(input: RefreshTokensInput): Promise<AuthOutput> {
-    const { sub, jti, iat, exp, purpose } = await this.tokenVerificator.verify(input.refreshToken)
+    const payload = await this.tokenVerificator.verify(input.refreshToken)
+    const { sub, jti, iat, exp, purpose } = payload
 
     if (purpose === "password_reset") {
       throw new InvalidJwtError()
     }
+
+    assertTokenType(payload, "refresh")
 
     const isRevoked = await this.tokenBlacklist.has(jti)
 

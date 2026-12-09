@@ -1,5 +1,6 @@
 import type { TestingModule } from "@nestjs/testing"
 import { Test } from "@nestjs/testing"
+import { InvalidJwtError } from "src/application/errors/invalid-jwt.error"
 import { SignoutUseCase } from "src/modules/auth/application/use-cases/signout.use-case"
 import { TokenBlacklist } from "src/modules/auth/domain/contracts/token-blacklist.contract"
 import { TokenVerificator } from "src/modules/auth/domain/contracts/token-verificator.contract"
@@ -63,6 +64,7 @@ describe("SignoutUseCase", () => {
       iat: now,
       jti: "1000",
       sub: "user-1",
+      type: "access" as const,
     }
 
     const mockRefreshTokenPayload = {
@@ -70,6 +72,7 @@ describe("SignoutUseCase", () => {
       iat: now,
       jti: "1500",
       sub: "user-1",
+      type: "refresh" as const,
     }
 
     jest
@@ -87,5 +90,19 @@ describe("SignoutUseCase", () => {
     expect(tokenBlacklist.add).toHaveBeenCalledTimes(2)
     expect(tokenBlacklist.add).toHaveBeenCalledWith(mockAccessTokenPayload.jti, 300)
     expect(tokenBlacklist.add).toHaveBeenCalledWith(mockRefreshTokenPayload.jti, 600)
+  })
+
+  it("Deve rejeitar quando os tokens estão trocados e não revogar nada", async () => {
+    const now = Math.floor(Date.now() / 1000)
+
+    jest
+      .spyOn(tokenVerificator, "verify")
+      .mockImplementation(token =>
+        Promise.resolve({ exp: now + 300, iat: now, jti: token, sub: "user-1", type: "refresh" as const }),
+      )
+
+    await expect(signoutUseCase.execute(mockedInput)).rejects.toBeInstanceOf(InvalidJwtError)
+
+    expect(tokenBlacklist.add).not.toHaveBeenCalled()
   })
 })

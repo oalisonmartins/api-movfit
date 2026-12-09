@@ -29,11 +29,11 @@ export class JwtTokenGenerator extends TokenGenerator {
   }
 
   generateAccessToken(userId: string): Promise<string> {
-    return this.sign(userId, this.configService.getOrThrow<number>("JWT_TOKEN_TTL"))
+    return this.sign(userId, this.configService.getOrThrow<number>("JWT_TOKEN_TTL"), { type: "access" })
   }
 
   generateRefreshToken(userId: string): Promise<string> {
-    return this.sign(userId, this.configService.getOrThrow<number>("JWT_REFRESH_TOKEN_TTL"))
+    return this.sign(userId, this.configService.getOrThrow<number>("JWT_REFRESH_TOKEN_TTL"), { type: "refresh" })
   }
 
   generatePasswordResetToken(payload: PasswordResetTokenPayload): Promise<string> {

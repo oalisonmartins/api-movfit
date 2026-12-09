@@ -31,6 +31,7 @@ describe("RefreshTokensUseCase", () => {
     exp: now + 600,
     iat: now,
     jti: "id-1",
+    type: "refresh",
   }
 
   const mockUser: User = {
@@ -139,6 +140,15 @@ describe("RefreshTokensUseCase", () => {
     await expect(refreshTokenUseCase.execute(mockInput)).rejects.toBeInstanceOf(InvalidJwtError)
 
     expect(tokenGenerator.generateAccessToken).not.toHaveBeenCalled()
+  })
+
+  it("Deve rejeitar access token enviado ao refresh", async () => {
+    jest.spyOn(tokenVerificator, "verify").mockResolvedValue({ ...mockPayload, type: "access" })
+
+    await expect(refreshTokenUseCase.execute(mockInput)).rejects.toBeInstanceOf(InvalidJwtError)
+
+    expect(tokenGenerator.generateAccessToken).not.toHaveBeenCalled()
+    expect(tokenBlacklist.add).not.toHaveBeenCalled()
   })
 
   it("Deve rejeitar refresh token revogado", async () => {
