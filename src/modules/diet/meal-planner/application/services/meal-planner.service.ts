@@ -26,6 +26,7 @@ import { classifyMealKind } from "../utils/classify-meal-kind.util"
 import { distributeDailyTarget } from "../utils/distribute-daily-target.util"
 import { evaluateMealFit } from "../utils/evaluate-meal-fit.util"
 import { evaluateDayStatus, evaluateMealStatus } from "../utils/evaluate-meal-status.util"
+import { findUnrecognizedDietLabels } from "../utils/find-unrecognized-diet-labels.util"
 import { planMealPortions } from "../utils/plan-meal-portions.util"
 import { calculatePlannerFoodNutrients, sumNutrients, ZERO_NUTRIENTS } from "../utils/planner-nutrient-vector.util"
 import { rankFoodSuggestions } from "../utils/rank-food-suggestions.util"
@@ -159,6 +160,7 @@ export class MealPlannerService {
       fit: evaluateMealFit(totals, dailyTarget),
       status: evaluateDayStatus({ dailyTarget, totals }),
       meals: plannedMeals,
+      unrecognizedLabels: findUnrecognizedDietLabels(dietPreference.allergies, dietPreference.restrictions),
     }
   }
 

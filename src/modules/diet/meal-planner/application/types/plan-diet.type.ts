@@ -74,4 +74,6 @@ export interface DietPortionPlan {
   /** Situação do dia: calorias e gramas de cada macro que faltam ou passaram. */
   status: DayStatus
   meals: PlannedDietMeal[]
+  /** Alergias e restrições que o planejador não reconhece e portanto não aplicou; o app deve avisar a pessoa. */
+  unrecognizedLabels: string[]
 }

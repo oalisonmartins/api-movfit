@@ -125,4 +125,6 @@ export class PlanDietPortionsResponseDto implements DietPortionPlanHttpOutput {
   fit: MealFitHttpDto
   status: DayStatusHttpDto
   meals: PlannedMealHttpDto[]
+  /** Alergias e restrições não reconhecidas, que não foram aplicadas ao planejamento; o app deve avisar a pessoa. */
+  unrecognizedLabels: string[]
 }

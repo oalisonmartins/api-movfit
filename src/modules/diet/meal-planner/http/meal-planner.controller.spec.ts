@@ -53,6 +53,7 @@ const PLAN: PlanDietPortionsOutput = {
       suggestions: [],
     },
   ],
+  unrecognizedLabels: ["Corante amarelo"],
 }
 
 describe("MealPlannerController", () => {

@@ -36,4 +36,21 @@ describe("resolveExcludedFoodTags", () => {
       [],
     )
   })
+
+  it.each([
+    ["lactose", "CONTAINS_LACTOSE"],
+    ["intolerância à lactose", "CONTAINS_LACTOSE"],
+    ["lactose intolerance", "CONTAINS_LACTOSE"],
+    ["intolerancia a la lactosa", "CONTAINS_LACTOSE"],
+    ["crustáceos", "CONTAINS_FISH_OR_SEAFOOD"],
+    ["crustaceans", "CONTAINS_FISH_OR_SEAFOOD"],
+    ["amêndoas", "CONTAINS_TREE_NUTS"],
+    ["almonds", "CONTAINS_TREE_NUTS"],
+    ["almendras", "CONTAINS_TREE_NUTS"],
+    ["avelã", "CONTAINS_TREE_NUTS"],
+    ["hazelnuts", "CONTAINS_TREE_NUTS"],
+    ["avellanas", "CONTAINS_TREE_NUTS"],
+  ])("excludes foods for the allergy %s", (label, tag) => {
+    expect(resolveExcludedFoodTags({ dietType: "STANDARD", allergies: [label], restrictions: [] })).toEqual([tag])
+  })
 })

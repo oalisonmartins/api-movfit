@@ -1,0 +1,72 @@
+import type { FoodTag } from "src/modules/food/domain/enums/food-tag.enum"
+
+/**
+ * Alergias e restrições são texto livre (o app envia rótulos como "Frutos do mar" ou "Sem lactose"). Cada regra
+ * reconhece o rótulo em português, inglês ou espanhol e o converte nos marcadores de alimento a evitar. A mesma
+ * tabela vale para alergias e restrições, pois a pessoa pode declarar "lactose" em qualquer uma.
+ */
+export const DIET_LABEL_RULES: ReadonlyArray<{ terms: string[]; tags: FoodTag[] }> = [
+  { terms: ["amendoim", "peanut*", "mani", "cacahuete*"], tags: ["CONTAINS_PEANUT"] },
+  {
+    terms: [
+      "frutos do mar",
+      "peixe*",
+      "camarao",
+      "camaroes",
+      "crustaceo*",
+      "molusco*",
+      "marisco*",
+      "seafood",
+      "fish",
+      "shellfish",
+      "crustacean*",
+      "shrimp*",
+      "prawn*",
+      "mollusc*",
+      "mollusk*",
+      "pescado*",
+      "camaron*",
+      "mariscos",
+    ],
+    tags: ["CONTAINS_FISH_OR_SEAFOOD"],
+  },
+  { terms: ["ovo*", "egg*", "huevo*"], tags: ["CONTAINS_EGG"] },
+  { terms: ["soja", "soy*"], tags: ["CONTAINS_SOY"] },
+  {
+    terms: [
+      "castanha*",
+      "nozes",
+      "noz",
+      "amendoa*",
+      "avela*",
+      "pistache*",
+      "caju",
+      "macadamia*",
+      "oleaginosa*",
+      "tree nut*",
+      "nut*",
+      "almond*",
+      "hazelnut*",
+      "walnut*",
+      "cashew*",
+      "pistachio*",
+      "pecan*",
+      "nuez",
+      "nueces",
+      "almendra*",
+      "avellana*",
+      "pistacho*",
+      "anacardo*",
+      "frutos secos",
+    ],
+    tags: ["CONTAINS_TREE_NUTS"],
+  },
+  { terms: ["leite", "lacteo*", "milk", "dairy", "leche"], tags: ["CONTAINS_MILK"] },
+  { terms: ["lactose", "lactosa"], tags: ["CONTAINS_LACTOSE"] },
+  { terms: ["gluten", "trigo", "wheat"], tags: ["CONTAINS_GLUTEN"] },
+  { terms: ["acucar", "sugar", "azucar"], tags: ["HIGH_SUGAR"] },
+  { terms: ["sodio", "sodium", "sal", "salt"], tags: ["HIGH_SODIUM"] },
+  { terms: ["carne vermelha", "red meat", "carne roja"], tags: ["CONTAINS_RED_MEAT"] },
+  { terms: ["vegano", "vegan"], tags: ["ANIMAL_ORIGIN"] },
+  { terms: ["vegetariano", "vegetarian"], tags: ["CONTAINS_MEAT", "CONTAINS_FISH_OR_SEAFOOD"] },
+]

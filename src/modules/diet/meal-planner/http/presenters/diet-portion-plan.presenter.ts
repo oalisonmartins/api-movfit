@@ -115,6 +115,7 @@ export class DietPortionPlanPresenter {
       fit: toFitHttp(plan.fit),
       status: toDayStatusHttp(plan.status),
       meals: plan.meals.map(meal => toMealHttp(meal, plan.unitSystem)),
+      unrecognizedLabels: plan.unrecognizedLabels,
     }
   }
 }
