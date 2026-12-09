@@ -1,3 +1,4 @@
+import { Logger } from "@nestjs/common"
 import type { TestingModule } from "@nestjs/testing"
 import { Test } from "@nestjs/testing"
 import { ForgotPasswordUseCase } from "src/modules/auth/application/use-cases/forgot-password.use-case"
@@ -50,7 +51,7 @@ describe("ForgotPasswordUseCase", () => {
         {
           provide: MailSender,
           useValue: {
-            sendPasswordResetEmail: jest.fn(),
+            sendPasswordResetEmail: jest.fn().mockResolvedValue(undefined),
           },
         },
       ],
@@ -101,5 +102,39 @@ describe("ForgotPasswordUseCase", () => {
 
     expect(tokenGenerator.generatePasswordResetToken).not.toHaveBeenCalled()
     expect(mailSender.sendPasswordResetEmail).not.toHaveBeenCalled()
+  })
+
+  it("Não deve aguardar o envio do e-mail, respondendo igual para e-mails existentes e desconhecidos", async () => {
+    jest.spyOn(userRepository, "findOneByEmail").mockResolvedValue(mockedUser)
+    jest.spyOn(tokenGenerator, "generatePasswordResetToken").mockResolvedValue(mockedToken)
+    jest.spyOn(mailSender, "sendPasswordResetEmail").mockReturnValue(new Promise(() => {}))
+
+    const known = await Promise.race([
+      forgotPasswordUseCase.execute(mockedInput),
+      new Promise(resolve => setTimeout(resolve, 50, "pending")),
+    ])
+
+    jest.spyOn(userRepository, "findOneByEmail").mockResolvedValue(null)
+    const unknown = await forgotPasswordUseCase.execute(mockedInput)
+
+    expect(known).toBeUndefined()
+    expect(unknown).toBeUndefined()
+  })
+
+  it("Deve registrar a falha do envio sem e-mail nem token, sem lançar erro", async () => {
+    const logError = jest.spyOn(Logger.prototype, "error").mockImplementation()
+    jest.spyOn(userRepository, "findOneByEmail").mockResolvedValue(mockedUser)
+    jest.spyOn(tokenGenerator, "generatePasswordResetToken").mockResolvedValue(mockedToken)
+    jest
+      .spyOn(mailSender, "sendPasswordResetEmail")
+      .mockRejectedValue(new Error(`smtp down for ${mockedUser.email} ${mockedToken}`))
+
+    await expect(forgotPasswordUseCase.execute(mockedInput)).resolves.toBeUndefined()
+    await new Promise(process.nextTick)
+
+    expect(logError).toHaveBeenCalledTimes(1)
+    const logged = JSON.stringify(logError.mock.calls)
+    expect(logged).not.toContain(mockedUser.email)
+    expect(logged).not.toContain(mockedToken)
   })
 })
