@@ -7,7 +7,6 @@ export interface HourlyWeather {
 export interface FetchWeatherForecastInput {
   latitude: number
   longitude: number
-  /** Valor de `Last-Modified` da última resposta, para o provedor devolver 304 quando nada mudou. */
   ifModifiedSince: string | null
 }
 

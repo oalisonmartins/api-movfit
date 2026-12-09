@@ -25,9 +25,7 @@ export class PrismaWorkoutDayRepository extends BaseRepository implements Workou
           userId,
         },
       },
-      orderBy: {
-        createdAt: "asc",
-      },
+      orderBy: [{ weekDay: "asc" }, { id: "asc" }],
       include: WORKOUT_DAY_INCLUDE,
     })
 

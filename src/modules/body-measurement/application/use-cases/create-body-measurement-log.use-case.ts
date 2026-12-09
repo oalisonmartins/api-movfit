@@ -33,7 +33,6 @@ export class CreateBodyMeasurementLogUseCase {
 
     assertLogDateNotInFuture({ date, timezone })
 
-    // Medir de novo o mesmo ponto no mesmo dia atualiza o valor registrado.
     const upsertedMeasurementLog = await this.transaction.run(() =>
       this.bodyMeasurementLogRepository.upsert({
         userId,

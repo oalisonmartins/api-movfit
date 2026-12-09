@@ -11,7 +11,6 @@ interface ResolvePregnancyTrimesterInput {
   today: Date
 }
 
-/** Trimestre a partir da data prevista do parto (dias de calendário). Depois da data prevista, devolve `null`. */
 export const resolvePregnancyTrimester = ({
   dueDate,
   today,

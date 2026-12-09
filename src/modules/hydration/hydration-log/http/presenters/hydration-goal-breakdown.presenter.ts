@@ -4,7 +4,6 @@ import type { HydrationLog } from "../../domain/entities/hydration-log.entity"
 
 export type HydrationGoalBreakdownHttpOutput = ReturnType<typeof HydrationGoalBreakdownPresenter.toHttp>
 
-/** De onde vem a meta do dia (para o app explicar, ex.: "+500 ml pelo calor"); `null` em registros antigos. */
 export class HydrationGoalBreakdownPresenter {
   static toHttp(hydrationLog: HydrationLog, unitSystem: UnitSystem) {
     if (hydrationLog.baseGoalInMl === null) return null

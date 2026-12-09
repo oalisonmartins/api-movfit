@@ -10,7 +10,6 @@ interface AssertValidWeightInput {
   unitSystem: UnitSystem
 }
 
-/** O peso, convertido para kg conforme o sistema de unidades, fica entre 20 e 500 kg. */
 export const assertValidWeight = ({ weight, unitSystem }: AssertValidWeightInput): void => {
   if (weight === null || weight === undefined) return
 

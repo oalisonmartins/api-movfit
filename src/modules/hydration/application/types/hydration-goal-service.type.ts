@@ -1,6 +1,5 @@
 import type { HydrationGoalBreakdown } from "./hydration-goal.type"
 
-/** Ajuste de clima já gravado no registro do dia: não muda mais naquele dia. */
 export interface FrozenClimate {
   climateAdjustmentInMl: number
   maxApparentTemperatureInCelsius: number | null

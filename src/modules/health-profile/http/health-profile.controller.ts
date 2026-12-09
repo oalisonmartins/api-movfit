@@ -49,7 +49,6 @@ export class HealthProfileController {
     }
   }
 
-  /** Retira o consentimento e apaga os dados de saúde. */
   @ApiNoContentResponse()
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiErrorResponses({ 403: ["INCOMPLETE_ACCOUNT"] })

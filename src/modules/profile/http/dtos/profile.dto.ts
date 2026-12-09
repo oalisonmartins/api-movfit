@@ -22,6 +22,5 @@ export class ProfileDto {
   sweatLevel!: SweatLevel | null
   weightChangePace!: WeightChangePace | null
   targetDate!: Date | null
-  /** Quando a localização aproximada (usada só para o clima) foi enviada pela última vez; `null` sem localização. */
   locationUpdatedAt!: Date | null
 }

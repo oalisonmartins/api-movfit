@@ -29,11 +29,6 @@ import { resolveClimateHydrationAdjustment } from "../utils/resolve-climate-hydr
 
 const MS_PER_MINUTE = 60_000
 
-/**
- * Calcula a meta de água de cada dia pedido. O treino entra só no dia de treino (sessão sincronizada ou dia
- * planejado), e o clima só no dia de hoje, a partir do cache da previsão; depois de gravado, o ajuste de clima do
- * dia fica fixo (`frozenClimate`).
- */
 @Injectable()
 export class HydrationGoalService {
   constructor(

@@ -17,10 +17,6 @@ interface WeatherArea {
   timezones: Set<string>
 }
 
-/**
- * Atualiza a previsão das áreas com usuários ativos. Cada área (0,1°) é buscada uma vez para todos que estão nela,
- * no máximo a cada 6 h e nunca antes do `Expires` do provedor; a leitura da meta de água só consulta este cache.
- */
 @Injectable()
 export class RefreshWeatherForecastsUseCase {
   private readonly logger = new Logger(RefreshWeatherForecastsUseCase.name)

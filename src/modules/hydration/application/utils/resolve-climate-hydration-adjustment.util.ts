@@ -14,10 +14,6 @@ interface ResolveClimateHydrationAdjustmentInput {
   elevationInMeters: number | null
 }
 
-/**
- * Acréscimo de água pelo clima do dia, em degraus (para a meta não oscilar a cada décimo de grau): sensação
- * térmica máxima, calor úmido e altitude, com teto de 1 L. Valores heurísticos, sem uma referência única.
- */
 export const resolveClimateHydrationAdjustment = ({
   maxApparentTemperatureInCelsius,
   relativeHumidityAtMax,

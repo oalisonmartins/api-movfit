@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
+import { retryOnUniqueViolation } from "src/infra/database/retry-on-unique-violation"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
 import { BodyMeasurementLog } from "../../domain/entities/body-measurement-log.entity"
 import { BodyMeasurementLogRepository } from "../../domain/repositories/body-measurement-log.repository"
@@ -88,40 +89,43 @@ export class PrismaBodyMeasurementLogRepository extends BaseRepository implement
     return raw.map(BodyMeasurementLogMapper.toDomain)
   }
 
-  /** Garante o log do dia e grava cada medida; um ponto já medido no dia tem o valor atualizado. */
   async upsert({ userId, date, measurements }: CreateBodyMeasurementLogInput): Promise<BodyMeasurementLog> {
-    const bodyMeasurementLog = await this.db.bodyMeasurementLog.upsert({
-      where: {
-        userId_date: {
-          userId,
-          date,
-        },
-      },
-      create: {
-        userId,
-        date,
-      },
-      update: {},
-    })
-
-    for (const measurement of measurements) {
-      await this.db.bodyMeasurementEntry.upsert({
+    const bodyMeasurementLog = await retryOnUniqueViolation(() =>
+      this.db.bodyMeasurementLog.upsert({
         where: {
-          bodyMeasurementLogId_site: {
-            bodyMeasurementLogId: bodyMeasurementLog.id,
-            site: measurement.site,
+          userId_date: {
+            userId,
+            date,
           },
         },
         create: {
           userId,
-          bodyMeasurementLogId: bodyMeasurementLog.id,
-          site: measurement.site,
-          valueInCm: measurement.valueInCm,
+          date,
         },
-        update: {
-          valueInCm: measurement.valueInCm,
-        },
-      })
+        update: {},
+      }),
+    )
+
+    for (const measurement of measurements) {
+      await retryOnUniqueViolation(() =>
+        this.db.bodyMeasurementEntry.upsert({
+          where: {
+            bodyMeasurementLogId_site: {
+              bodyMeasurementLogId: bodyMeasurementLog.id,
+              site: measurement.site,
+            },
+          },
+          create: {
+            userId,
+            bodyMeasurementLogId: bodyMeasurementLog.id,
+            site: measurement.site,
+            valueInCm: measurement.valueInCm,
+          },
+          update: {
+            valueInCm: measurement.valueInCm,
+          },
+        }),
+      )
     }
 
     const raw = await this.db.bodyMeasurementLog.findUniqueOrThrow({

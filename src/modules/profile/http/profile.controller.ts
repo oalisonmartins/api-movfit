@@ -71,7 +71,6 @@ export class ProfileController {
     return { profile: ProfilePresenter.toHttp(profile) }
   }
 
-  /** Localização aproximada enviada pelo app (com permissão), usada só para ajustar a meta de água ao clima. */
   @ApiNoContentResponse()
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiErrorResponses({ 400: ["HTTP_ERROR"], 404: ["PROFILE_NOT_FOUND"] })

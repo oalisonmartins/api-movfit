@@ -10,11 +10,9 @@ export interface CalculateHydrationGoalInput {
   heightInCm: number
   sweatLevel: SweatLevel | null
   trainingStyle: TrainingStyle | null
-  /** Minutos de treino do dia (0 em dia de descanso). */
   trainingMinutes: number
   reproductiveStatus: ReproductiveStatus
   fluidRestrictionInMl: number | null
-  /** Ajuste de clima já resolvido para o dia; `null` quando ainda não há clima (ou sem localização). */
   climateAdjustmentInMl: number | null
 }
 

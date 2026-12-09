@@ -6,7 +6,6 @@ interface AssertLogDateNotInFutureInput {
   timezone: string
 }
 
-/** O dia (calendário) do registro não pode ser depois de hoje no fuso do usuário. */
 export const assertLogDateNotInFuture = ({ date, timezone }: AssertLogDateNotInFutureInput): void => {
   if (date.getTime() > getTodayInTimezone(timezone).getTime()) {
     throw new LogDateInFutureError()

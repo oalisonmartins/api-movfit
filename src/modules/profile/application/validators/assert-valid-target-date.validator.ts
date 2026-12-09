@@ -8,7 +8,6 @@ interface AssertValidTargetDateInput {
   today: Date
 }
 
-/** A data da meta de peso é um dia de calendário futuro, até 2 anos à frente. */
 export const assertValidTargetDate = ({ targetDate, today }: AssertValidTargetDateInput): void => {
   if (targetDate === null || targetDate === undefined) return
 

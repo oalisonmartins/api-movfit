@@ -9,7 +9,6 @@ import type { UpsertDailyStepCountsUseCaseInput } from "../types/upsert-daily-st
 
 const MAX_DAYS_IN_THE_PAST = 60
 
-/** Recebe o total de passos por dia lido do aparelho; reenviar um dia substitui o valor. */
 @Injectable()
 export class UpsertDailyStepCountsUseCase {
   constructor(

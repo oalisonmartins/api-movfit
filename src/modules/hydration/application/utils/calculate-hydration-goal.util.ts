@@ -4,12 +4,10 @@ import type { TrainingStyle } from "src/modules/workout/workout-preference/domai
 import { calculateReferenceBodyWeight } from "src/shared/utils/calculate-reference-body-weight.util"
 import type { CalculateHydrationGoalInput, HydrationGoalBreakdown } from "../types/hydration-goal.type"
 
-/** Água total por kg; cerca de 20% vem dos alimentos, então a meta de bebidas é 80% disso. */
 const TOTAL_WATER_IN_ML_PER_KG = { adult: 35, olderAdult: 30 }
 const BEVERAGES_SHARE = 0.8
 const OLDER_ADULT_AGE = 55
 
-/** Mínimo de bebidas: referências de água total da EFSA × 80%. Adultos valem a partir dos 14 anos. */
 const MIN_BEVERAGES_IN_ML: Record<"adult" | "child", Record<BiologicalSex, number>> = {
   adult: { MALE: 2000, FEMALE: 1600 },
   child: { MALE: 1680, FEMALE: 1520 },
@@ -21,18 +19,12 @@ const SWEAT_RATE_IN_ML_PER_HOUR: Record<SweatLevel, number> = { LOW: 400, MEDIUM
 const DEFAULT_SWEAT_LEVEL: SweatLevel = "MEDIUM"
 const TRAINING_STYLE_FACTOR: Record<TrainingStyle, number> = { STRENGTH: 1, MIXED: 1.1, CARDIO: 1.25 }
 
-/** Acréscimos da EFSA na gestação e na lactação. */
 const REPRODUCTIVE_EXTRA_IN_ML = { NONE: 0, PREGNANT: 300, LACTATING: 700 }
 
 const ROUNDING_IN_ML = 10
 
 const roundMilliliters = (value: number): number => Math.round(value / ROUNDING_IN_ML) * ROUNDING_IN_ML
 
-/**
- * Meta diária de bebidas (ml): base pelo peso de referência (com mínimo da EFSA e teto), treino só no dia de treino
- * (pela duração, pelo quanto a pessoa sua e pelo estilo), gestação/lactação e clima. Com restrição de líquidos
- * prescrita, a meta é a restrição, sem nenhum acréscimo.
- */
 export const calculateHydrationGoal = (input: CalculateHydrationGoalInput): HydrationGoalBreakdown => {
   if (input.fluidRestrictionInMl !== null) {
     return {

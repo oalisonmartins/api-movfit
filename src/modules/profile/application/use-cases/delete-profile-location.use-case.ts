@@ -3,7 +3,6 @@ import { RequestContextService } from "src/shared/context/request-context.servic
 import { ProfileRepository } from "../../domain/repositories/profile.repository"
 import { ProfileNotFoundError } from "../errors/profile-not-found.error"
 
-/** Apaga a localização (permissão revogada no aparelho); a meta de água deixa de considerar o clima. */
 @Injectable()
 export class DeleteProfileLocationUseCase {
   constructor(

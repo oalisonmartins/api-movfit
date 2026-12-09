@@ -10,7 +10,6 @@ interface AssertValidHeightInput {
   unitSystem: UnitSystem
 }
 
-/** A altura, convertida para cm conforme o sistema de unidades, fica entre 50 e 280 cm. */
 export const assertValidHeight = ({ height, unitSystem }: AssertValidHeightInput): void => {
   if (height === null || height === undefined) return
 

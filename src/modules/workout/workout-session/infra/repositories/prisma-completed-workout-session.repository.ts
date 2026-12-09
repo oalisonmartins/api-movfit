@@ -109,7 +109,6 @@ export class PrismaCompletedWorkoutSessionRepository
     try {
       return await this.createSession({ sets, ...input })
     } catch (error) {
-      // Dois envios simultâneos do mesmo clientId: o perdedor devolve a sessão gravada pelo vencedor.
       if (input.clientId && mapPrismaUniqueViolation(error)) {
         const stored = await this.findOneByClientId({ userId: input.userId, clientId: input.clientId })
 

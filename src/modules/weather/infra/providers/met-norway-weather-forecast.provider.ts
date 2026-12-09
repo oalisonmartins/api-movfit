@@ -11,7 +11,6 @@ import { WeatherForecastProvider } from "../../domain/contracts/weather-forecast
 const MET_NORWAY_FORECAST_URL = "https://api.met.no/weatherapi/locationforecast/2.0/compact"
 const REQUEST_TIMEOUT_IN_MS = 8000
 const NOT_MODIFIED_STATUS = 304
-/** A MET Norway aceita no máximo 4 casas decimais nas coordenadas. */
 const COORDINATE_DECIMALS = 4
 
 type UnknownRecord = Record<string, unknown>
@@ -59,11 +58,6 @@ const readHourlyWeather = (entry: unknown): HourlyWeather | null => {
   return { time, airTemperatureInCelsius, relativeHumidity }
 }
 
-/**
- * Previsão horária da MET Norway (Locationforecast 2.0, gratuita inclusive para uso comercial, dados CC BY 4.0).
- * Os termos exigem um `User-Agent` que identifique o app (genéricos são bloqueados) e o respeito ao cache HTTP
- * (`Expires`/`If-Modified-Since`). Sem `MET_NORWAY_USER_AGENT`, o clima fica desligado.
- */
 @Injectable()
 export class MetNorwayWeatherForecastProvider extends WeatherForecastProvider {
   private readonly userAgent: string | undefined

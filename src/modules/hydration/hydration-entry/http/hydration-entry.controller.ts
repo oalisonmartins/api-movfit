@@ -38,7 +38,7 @@ export class HydrationEntryController {
     })
   }
 
-  @ApiOkResponse({})
+  @ApiOkResponse({ description: "Empty response body" })
   @ApiErrorResponses({ 400: ["HTTP_ERROR"], 404: ["HYDRATION_ENTRY_NOT_FOUND"] })
   @Delete("hydration-logs/me/:hydrationLogId/entries/:hydrationEntryId")
   deleteHydrationEntry(@Param() hydrationEntryParamDto: HydrationEntryParamDto) {
@@ -48,7 +48,7 @@ export class HydrationEntryController {
   @RequireTimezone()
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
-  @ApiOkResponse({})
+  @ApiOkResponse({ description: "Empty response body" })
   @ApiErrorResponses({
     400: ["HTTP_ERROR", "INVALID_HYDRATION_ENTRY"],
     403: ["INCOMPLETE_ACCOUNT"],

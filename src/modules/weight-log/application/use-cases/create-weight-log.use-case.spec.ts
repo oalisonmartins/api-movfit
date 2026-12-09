@@ -80,7 +80,7 @@ describe("CreateWeightLogUseCase", () => {
   })
 
   it("rejects a date after today in the user's timezone", async () => {
-    jest.useFakeTimers({ now: new Date("2026-01-17T01:30:00.000Z") }) // 16/01 em São Paulo
+    jest.useFakeTimers({ now: new Date("2026-01-17T01:30:00.000Z") })
     const { sut, weightLogRepository } = await makeSut()
 
     await expect(sut.execute({ weight: 82, date: new Date("2026-01-17T00:00:00.000Z") })).rejects.toThrow(

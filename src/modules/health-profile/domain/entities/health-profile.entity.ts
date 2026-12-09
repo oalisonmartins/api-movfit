@@ -1,6 +1,5 @@
 import type { ReproductiveStatus } from "../enums/reproductive-status.enum"
 
-/** Dados de saúde sensíveis (LGPD), guardados só com consentimento explícito. */
 export class HealthProfile {
   id!: string
   userId!: string

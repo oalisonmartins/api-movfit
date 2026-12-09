@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
+import { retryOnUniqueViolation } from "src/infra/database/retry-on-unique-violation"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
 import { WeightLog } from "../../domain/entities/weight-log.entity"
 import { FindLatestWeightLogByUserIdInput } from "../../domain/repositories/types/find-latest-weight-log-by-user-id.type"
@@ -49,22 +50,24 @@ export class PrismaWeightLogRepository extends BaseRepository implements WeightL
   }
 
   async upsert({ userId, ...input }: UpsertWeightLogInput): Promise<WeightLog> {
-    const upsertedWeightLog = await this.db.weightLog.upsert({
-      where: {
-        userId_date: {
+    const upsertedWeightLog = await retryOnUniqueViolation(() =>
+      this.db.weightLog.upsert({
+        where: {
+          userId_date: {
+            userId,
+            date: input.date,
+          },
+        },
+        create: {
           userId,
           date: input.date,
+          weightInKg: input.weightInKg,
         },
-      },
-      create: {
-        userId,
-        date: input.date,
-        weightInKg: input.weightInKg,
-      },
-      update: {
-        weightInKg: input.weightInKg,
-      },
-    })
+        update: {
+          weightInKg: input.weightInKg,
+        },
+      }),
+    )
 
     const latestWeightLog = await this.db.weightLog.findFirst({
       where: {

@@ -14,7 +14,6 @@ export class StepCountController {
     private readonly deleteDailyStepCountsUseCase: DeleteDailyStepCountsUseCase,
   ) {}
 
-  /** Total de passos por dia lido pelo app no Apple Health ou no Health Connect (com permissão). */
   @RequireTimezone()
   @UseInterceptors(ProfileContextInterceptor)
   @ApiNoContentResponse()
@@ -25,7 +24,6 @@ export class StepCountController {
     return this.upsertDailyStepCountsUseCase.execute(upsertDailyStepCountsDto)
   }
 
-  /** Apaga todos os passos recebidos (a integração com o Apple Health/Health Connect foi desligada). */
   @ApiNoContentResponse()
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiErrorResponses()

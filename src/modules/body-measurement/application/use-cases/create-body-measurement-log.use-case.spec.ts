@@ -79,7 +79,7 @@ describe("CreateBodyMeasurementLogUseCase", () => {
   })
 
   it("uses today in the user's timezone when no date is informed", async () => {
-    jest.useFakeTimers({ now: new Date("2026-01-17T01:30:00.000Z") }) // 16/01 22:30 em São Paulo
+    jest.useFakeTimers({ now: new Date("2026-01-17T01:30:00.000Z") })
     const { sut, bodyMeasurementLogRepository } = await makeSut()
 
     await sut.execute({})
@@ -145,7 +145,7 @@ describe("CreateBodyMeasurementLogUseCase", () => {
   })
 
   it("rejects a date after today in the user's timezone", async () => {
-    jest.useFakeTimers({ now: new Date("2026-01-17T01:30:00.000Z") }) // 16/01 em São Paulo
+    jest.useFakeTimers({ now: new Date("2026-01-17T01:30:00.000Z") })
     const { sut, bodyMeasurementLogRepository } = await makeSut()
 
     await expect(

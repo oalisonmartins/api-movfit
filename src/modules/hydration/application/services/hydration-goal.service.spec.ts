@@ -8,7 +8,6 @@ import type { CompletedWorkoutSessionRepository } from "src/modules/workout/work
 import { HydrationGoalService } from "./hydration-goal.service"
 
 const TIMEZONE = "America/Sao_Paulo"
-// 23/11/2026 (segunda-feira), 15h em São Paulo
 const NOW = new Date("2026-11-23T18:00:00.000Z")
 const TODAY = new Date("2026-11-23T00:00:00.000Z")
 const TOMORROW = new Date("2026-11-24T00:00:00.000Z")

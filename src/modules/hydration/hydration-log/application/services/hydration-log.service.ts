@@ -32,10 +32,6 @@ const toFrozenClimate = (hydrationLog: HydrationLog | undefined): FrozenClimate 
         maxApparentTemperatureInCelsius: hydrationLog.maxApparentTemperatureInCelsius,
       }
 
-/**
- * Registros de hidratação por dia. Dias passados ficam como foram gravados; o de hoje e os futuros têm a meta
- * recalculada a cada leitura (perfil, treino, saúde), exceto o ajuste de clima, que fica fixo depois de aplicado.
- */
 @Injectable()
 export class HydrationLogService {
   constructor(

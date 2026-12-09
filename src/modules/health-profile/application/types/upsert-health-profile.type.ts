@@ -6,6 +6,5 @@ export interface UpsertHealthProfileUseCaseInput {
   pregnancyDueDate?: Date | null
   hasDiabetes: boolean
   hasKidneyDisease: boolean
-  /** No `unitSystem` do perfil (ml ou fl oz). */
   fluidRestriction?: number | null
 }

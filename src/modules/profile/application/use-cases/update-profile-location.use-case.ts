@@ -6,7 +6,6 @@ import { ProfileRepository } from "../../domain/repositories/profile.repository"
 import { ProfileNotFoundError } from "../errors/profile-not-found.error"
 import type { UpdateProfileLocationUseCaseInput } from "../types/update-profile-location.type"
 
-/** Guarda só a localização aproximada (arredondada), usada para buscar o clima da região. */
 @Injectable()
 export class UpdateProfileLocationUseCase {
   constructor(

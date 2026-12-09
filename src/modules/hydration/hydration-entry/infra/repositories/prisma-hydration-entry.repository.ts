@@ -75,8 +75,6 @@ export class PrismaHydrationEntryRepository extends BaseRepository implements Hy
 
   async update(input: UpdateHydrationEntryInput): Promise<HydrationEntry> {
     return this.db.$transaction(async tx => {
-      // Trava os registros do dia (em ordem fixa, contra deadlock) antes de ler a quantidade anterior, para
-      // que atualizações simultâneas somem sobre o valor já gravado e o total siga igual à soma das entradas.
       for (const hydrationLogId of [...new Set([input.fromHydrationLogId, input.toHydrationLogId])].sort()) {
         await tx.hydrationLog.update({
           where: { id: hydrationLogId, userId: input.userId },

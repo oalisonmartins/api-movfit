@@ -3,10 +3,6 @@ const toCelsius = (fahrenheit: number): number => ((fahrenheit - 32) * 5) / 9
 
 const ROTHFUSZ_THRESHOLD_IN_FAHRENHEIT = 80
 
-/**
- * Sensação térmica pelo índice de calor da NOAA (temperatura do ar + umidade relativa). Abaixo de ~27 °C o índice
- * praticamente coincide com a temperatura do ar, e o vento/frio não entram porque só o calor muda a meta de água.
- */
 export const calculateApparentTemperature = (airTemperatureInCelsius: number, relativeHumidity: number): number => {
   const temperature = toFahrenheit(airTemperatureInCelsius)
   const humidity = relativeHumidity
@@ -34,5 +30,5 @@ export const calculateApparentTemperature = (airTemperatureInCelsius: number, re
     heatIndex += ((humidity - 85) / 10) * ((87 - temperature) / 5)
   }
 
-  return toCelsius(heatIndex)
+  return Math.max(airTemperatureInCelsius, toCelsius(heatIndex))
 }

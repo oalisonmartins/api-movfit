@@ -8,7 +8,6 @@ interface AssertValidBirthDateInput {
   today: Date
 }
 
-/** Datas são dias de calendário em UTC. A data de nascimento não é futura e indica idade entre 10 e 120 anos. */
 export const assertValidBirthDate = ({ birthDate, today }: AssertValidBirthDateInput): void => {
   if (birthDate === undefined) return
 

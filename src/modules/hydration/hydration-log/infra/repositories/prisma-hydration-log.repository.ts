@@ -23,14 +23,13 @@ export class PrismaHydrationLogRepository extends BaseRepository implements Hydr
   }
 
   async create(input: CreateHydrationLogInput): Promise<HydrationLog> {
-    // upsert vira INSERT ... ON CONFLICT: duas primeiras escritas do dia ao mesmo tempo devolvem o mesmo registro.
-    return this.db.hydrationLog.upsert({
-      where: { userId_date: { userId: input.userId, date: input.data.date } },
-      create: {
-        userId: input.userId,
-        ...input.data,
-      },
-      update: {},
+    await this.db.hydrationLog.createMany({
+      data: [{ userId: input.userId, ...input.data }],
+      skipDuplicates: true,
+    })
+
+    return this.db.hydrationLog.findFirstOrThrow({
+      where: { userId: input.userId, date: input.data.date },
     })
   }
 

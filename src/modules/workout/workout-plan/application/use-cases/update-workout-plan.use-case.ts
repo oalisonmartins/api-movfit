@@ -86,7 +86,6 @@ export class UpdateWorkoutPlanUseCase {
       storedDay => input.workoutDays.find(workoutDay => workoutDay.id === storedDay.id) ?? storedDay,
     )
 
-    // A plan already above availability stays editable as long as its training-day count does not grow.
     if (countTrainingDays(mergedWorkoutDays) > countTrainingDays(storedWorkoutDays)) {
       assertTrainingDaysWithinAvailability({
         workoutDays: mergedWorkoutDays,
