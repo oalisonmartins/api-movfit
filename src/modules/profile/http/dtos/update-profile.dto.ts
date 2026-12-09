@@ -20,6 +20,7 @@ import { BIOLOGICAL_SEXES, type BiologicalSex } from "src/modules/profile/domain
 import { GOALS, type Goal } from "src/modules/profile/domain/enums/goal.enum"
 import { SWEAT_LEVELS, type SweatLevel } from "src/modules/profile/domain/enums/sweat-level.enum"
 import { WEIGHT_CHANGE_PACES, type WeightChangePace } from "src/modules/profile/domain/enums/weight-change-pace.enum"
+import { IsOptionalNotNull } from "src/shared/decorators/is-optional-not-null.decorator"
 import { UNIT_SYSTEMS, type UnitSystem } from "src/shared/enums/unit-system.enum"
 import { ProfileDto } from "./profile.dto"
 
@@ -27,52 +28,52 @@ const SUPPORTED_LANGUAGES = ["pt", "en", "es"]
 const LOCALE_PATTERN = /^[a-z]{2}-[A-Z]{2}$/
 
 export class UpdateProfileRequestDto implements UpdateProfileInput {
-  @IsOptional()
+  @IsOptionalNotNull()
   @IsInt()
   @Type(() => Number)
   height?: number
 
-  @IsOptional()
+  @IsOptionalNotNull()
   @IsNumber({ maxDecimalPlaces: 2 })
   @Type(() => Number)
   currentWeight?: number
 
-  @IsOptional()
+  @IsOptionalNotNull()
   @IsNumber({ maxDecimalPlaces: 2 })
   @Type(() => Number)
   targetWeight?: number
 
-  @IsOptional()
+  @IsOptionalNotNull()
   @IsEnum(GOALS)
   goal?: Goal
 
-  @IsOptional()
+  @IsOptionalNotNull()
   @IsEnum(ACTIVITY_LEVELS)
   activityLevel?: ActivityLevel
 
-  @IsOptional()
+  @IsOptionalNotNull()
   @IsEnum(BIOLOGICAL_SEXES)
   biologicalSex?: BiologicalSex
 
-  @IsOptional()
+  @IsOptionalNotNull()
   @IsEnum(UNIT_SYSTEMS)
   unitSystem?: UnitSystem
 
-  @IsOptional()
+  @IsOptionalNotNull()
   @IsDate()
   @Type(() => Date)
   birthDate?: Date
 
-  @IsOptional()
+  @IsOptionalNotNull()
   @IsString()
   @IsTimeZone()
   timezone?: string
 
-  @IsOptional()
+  @IsOptionalNotNull()
   @IsIn(SUPPORTED_LANGUAGES)
   language?: string
 
-  @IsOptional()
+  @IsOptionalNotNull()
   @Matches(LOCALE_PATTERN)
   locale?: string
 
