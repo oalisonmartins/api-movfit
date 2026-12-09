@@ -3,6 +3,7 @@ import { Type } from "class-transformer"
 import { IsArray, IsEnum, IsNotEmpty, IsOptional, IsString, IsUUID, ValidateNested } from "class-validator"
 import { WorkoutDayDto } from "src/modules/workout/http/dtos/workout-day.dto"
 import { WorkoutExerciseDto } from "src/modules/workout/http/dtos/workout-exercise.dto"
+import { IsOptionalNotNull } from "src/shared/decorators/is-optional-not-null.decorator"
 import { WORKOUT_PLAN_MODES, type WorkoutPlanMode } from "../../domain/enums/workout-plan-mode.enum"
 import { WorkoutPlanHttpDto } from "./workout-plan-http.dto"
 
@@ -35,7 +36,7 @@ export class UpdateWorkoutPlanRequestDto {
   @IsNotEmpty()
   name: string
 
-  @IsOptional()
+  @IsOptionalNotNull()
   @IsEnum(WORKOUT_PLAN_MODES)
   mode?: WorkoutPlanMode
 
