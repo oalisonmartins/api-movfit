@@ -25,12 +25,6 @@ export class ResetPasswordUseCase {
       throw new InvalidJwtError()
     }
 
-    const isRevoked = await this.tokenBlacklist.has(jti)
-
-    if (isRevoked) {
-      throw new RevokedJwtError()
-    }
-
     const user = await this.userRepository.findOneById(sub)
 
     if (user === null) {
@@ -42,12 +36,16 @@ export class ResetPasswordUseCase {
       passwordChangedAt: user.passwordChangedAt,
     })
 
+    // Token de redefinição é de uso único: claim atômico revoga até a expiração natural.
+    const tokenTtl = Math.max(0, exp - Math.floor(Date.now() / 1000))
+    const claimed = await this.tokenBlacklist.claim(jti, tokenTtl)
+
+    if (!claimed) {
+      throw new RevokedJwtError()
+    }
+
     const newPasswordHash = await this.passwordHasher.hash(input.newPassword)
 
     await this.userRepository.changePassword(user.id, newPasswordHash)
-
-    // Token de redefinição é de uso único: revoga até a expiração natural.
-    const tokenTtl = Math.max(0, exp - Math.floor(Date.now() / 1000))
-    await this.tokenBlacklist.add(jti, tokenTtl)
   }
 }

@@ -30,12 +30,6 @@ export class RefreshTokensUseCase {
 
     assertTokenType(payload, "refresh")
 
-    const isRevoked = await this.tokenBlacklist.has(jti)
-
-    if (isRevoked) {
-      throw new RevokedJwtError()
-    }
-
     const user = await this.userRepository.findOneById(sub)
 
     if (!user) {
@@ -47,14 +41,18 @@ export class RefreshTokensUseCase {
       passwordChangedAt: user.passwordChangedAt,
     })
 
+    // Rotação: o refresh token usado não pode ser reaproveitado; claim atômico impede uso paralelo.
+    const refreshTokenTtl = Math.max(0, exp - Math.floor(Date.now() / 1000))
+    const claimed = await this.tokenBlacklist.claim(jti, refreshTokenTtl)
+
+    if (!claimed) {
+      throw new RevokedJwtError()
+    }
+
     const [accessToken, refreshToken] = await Promise.all([
       this.tokenGenerator.generateAccessToken(user.id),
       this.tokenGenerator.generateRefreshToken(user.id),
     ])
-
-    // Rotação: o refresh token usado não pode ser reaproveitado.
-    const refreshTokenTtl = Math.max(0, exp - Math.floor(Date.now() / 1000))
-    await this.tokenBlacklist.add(jti, refreshTokenTtl)
 
     return { accessToken, refreshToken }
   }

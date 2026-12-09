@@ -63,8 +63,7 @@ describe("ResetPasswordUseCase", () => {
         {
           provide: TokenBlacklist,
           useValue: {
-            has: jest.fn().mockResolvedValue(false),
-            add: jest.fn(),
+            claim: jest.fn().mockResolvedValue(true),
           },
         },
         {
@@ -100,7 +99,7 @@ describe("ResetPasswordUseCase", () => {
     expect(tokenVerificator.verify).toHaveBeenCalledWith(mockedInput.token)
     expect(passwordHasher.hash).toHaveBeenCalledWith(mockedInput.newPassword)
     expect(userRepository.changePassword).toHaveBeenCalledWith(mockedUser.id, "hash_novo")
-    expect(tokenBlacklist.add).toHaveBeenCalledWith(mockedPayload.jti, 900)
+    expect(tokenBlacklist.claim).toHaveBeenCalledWith(mockedPayload.jti, 900)
   })
 
   it.each([
@@ -115,11 +114,30 @@ describe("ResetPasswordUseCase", () => {
   })
 
   it("Deve rejeitar token já utilizado", async () => {
-    jest.spyOn(tokenBlacklist, "has").mockResolvedValue(true)
+    jest.spyOn(tokenBlacklist, "claim").mockResolvedValue(false)
 
     await expect(resetPasswordUseCase.execute(mockedInput)).rejects.toBeInstanceOf(RevokedJwtError)
 
     expect(userRepository.changePassword).not.toHaveBeenCalled()
+  })
+
+  it("Deve aceitar apenas um de dois usos simultâneos do mesmo token", async () => {
+    const claimed = new Set<string>()
+    jest.spyOn(tokenBlacklist, "claim").mockImplementation(async jti => {
+      await Promise.resolve()
+      if (claimed.has(jti)) return false
+      claimed.add(jti)
+      return true
+    })
+
+    const results = await Promise.allSettled([
+      resetPasswordUseCase.execute(mockedInput),
+      resetPasswordUseCase.execute(mockedInput),
+    ])
+
+    expect(results.filter(r => r.status === "fulfilled")).toHaveLength(1)
+    expect(results.filter(r => r.status === "rejected")).toHaveLength(1)
+    expect(userRepository.changePassword).toHaveBeenCalledTimes(1)
   })
 
   it("Deve rejeitar token emitido antes da última troca de senha", async () => {
@@ -138,6 +156,6 @@ describe("ResetPasswordUseCase", () => {
     await expect(resetPasswordUseCase.execute(mockedInput)).rejects.toBeInstanceOf(UserNotFoundError)
 
     expect(userRepository.changePassword).not.toHaveBeenCalled()
-    expect(tokenBlacklist.add).not.toHaveBeenCalled()
+    expect(tokenBlacklist.claim).not.toHaveBeenCalled()
   })
 })

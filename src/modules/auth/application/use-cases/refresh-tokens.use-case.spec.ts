@@ -72,8 +72,7 @@ describe("RefreshTokensUseCase", () => {
         {
           provide: TokenBlacklist,
           useValue: {
-            has: jest.fn().mockResolvedValue(false),
-            add: jest.fn(),
+            claim: jest.fn().mockResolvedValue(true),
           },
         },
         {
@@ -127,7 +126,7 @@ describe("RefreshTokensUseCase", () => {
     expect(userRepository.findOneById).toHaveBeenCalledWith(mockPayload.sub)
     expect(tokenGenerator.generateAccessToken).toHaveBeenCalledWith(mockPayload.sub)
     expect(tokenGenerator.generateRefreshToken).toHaveBeenCalledWith(mockPayload.sub)
-    expect(tokenBlacklist.add).toHaveBeenCalledWith(mockPayload.jti, 600)
+    expect(tokenBlacklist.claim).toHaveBeenCalledWith(mockPayload.jti, 600)
     expect(result).toEqual({
       accessToken: mockedAccessTokenResult,
       refreshToken: mockedRefreshTokenResult,
@@ -148,17 +147,40 @@ describe("RefreshTokensUseCase", () => {
     await expect(refreshTokenUseCase.execute(mockInput)).rejects.toBeInstanceOf(InvalidJwtError)
 
     expect(tokenGenerator.generateAccessToken).not.toHaveBeenCalled()
-    expect(tokenBlacklist.add).not.toHaveBeenCalled()
+    expect(tokenBlacklist.claim).not.toHaveBeenCalled()
   })
 
   it("Deve rejeitar refresh token revogado", async () => {
     jest.spyOn(tokenVerificator, "verify").mockResolvedValue(mockPayload)
-    jest.spyOn(tokenBlacklist, "has").mockResolvedValue(true)
+    jest.spyOn(userRepository, "findOneById").mockResolvedValue(mockUser)
+    jest.spyOn(tokenBlacklist, "claim").mockResolvedValue(false)
 
     await expect(refreshTokenUseCase.execute(mockInput)).rejects.toBeInstanceOf(RevokedJwtError)
 
-    expect(userRepository.findOneById).not.toHaveBeenCalled()
     expect(tokenGenerator.generateAccessToken).not.toHaveBeenCalled()
+  })
+
+  it("Deve aceitar apenas um de dois usos simultâneos do mesmo refresh token", async () => {
+    const claimed = new Set<string>()
+    jest.spyOn(tokenBlacklist, "claim").mockImplementation(async jti => {
+      await Promise.resolve()
+      if (claimed.has(jti)) return false
+      claimed.add(jti)
+      return true
+    })
+    jest.spyOn(tokenVerificator, "verify").mockResolvedValue(mockPayload)
+    jest.spyOn(userRepository, "findOneById").mockResolvedValue(mockUser)
+    jest.spyOn(tokenGenerator, "generateAccessToken").mockResolvedValue(mockedAccessTokenResult)
+    jest.spyOn(tokenGenerator, "generateRefreshToken").mockResolvedValue(mockedRefreshTokenResult)
+
+    const results = await Promise.allSettled([
+      refreshTokenUseCase.execute(mockInput),
+      refreshTokenUseCase.execute(mockInput),
+    ])
+
+    expect(results.filter(r => r.status === "fulfilled")).toHaveLength(1)
+    expect(results.filter(r => r.status === "rejected")).toHaveLength(1)
+    expect(tokenGenerator.generateAccessToken).toHaveBeenCalledTimes(1)
   })
 
   it("Deve rejeitar refresh token emitido antes da troca de senha", async () => {
@@ -170,6 +192,6 @@ describe("RefreshTokensUseCase", () => {
     await expect(refreshTokenUseCase.execute(mockInput)).rejects.toBeInstanceOf(RevokedJwtError)
 
     expect(tokenGenerator.generateAccessToken).not.toHaveBeenCalled()
-    expect(tokenBlacklist.add).not.toHaveBeenCalled()
+    expect(tokenBlacklist.claim).not.toHaveBeenCalled()
   })
 })

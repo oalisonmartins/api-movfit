@@ -11,6 +11,10 @@ export class RedisTokenBlacklist implements TokenBlacklist {
     await this.redis.set(`blacklist:${jti}`, "1", "EX", ttl)
   }
 
+  async claim(jti: string, ttl: number): Promise<boolean> {
+    return (await this.redis.set(`blacklist:${jti}`, "1", "EX", ttl, "NX")) === "OK"
+  }
+
   async has(jti: string): Promise<boolean> {
     return (await this.redis.exists(`blacklist:${jti}`)) === 1
   }

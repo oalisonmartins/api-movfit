@@ -11,7 +11,7 @@ observable changes; update this file when each one lands. New code names are fix
 | AUD-003/008 | all | `TRUST_PROXY` is an IP/CIDR list (`true` is rejected at boot); `X-Forwarded-For` from other peers no longer sets the client IP. 429 can now be returned before authentication | Handle 429 |
 | AUD-004 | `GET foods` | 400 for `limit` outside 1–50 or `offset` outside 0–10,000 | Page within bounds |
 | AUD-005 | diet plan preview (`plan-diet-portions`) | New additive field `unrecognizedLabels: string[]` (allergies/restrictions the planner does not recognise); more pt/en/es labels now exclude foods | Warn the user about the listed labels |
-| AUD-009 | `auth/refresh` | Parallel reuse → 401 on the second | Serialize refresh |
+| AUD-009 | `auth/refresh`, `auth/reset-password` | Parallel reuse of one token → 401 on the second (single atomic claim) | Serialize refresh |
 | AUD-011 | diet create/update, meal recipes | `UPLOADED_IMAGE_NOT_OWNED` for foreign URLs | Upload first |
 | AUD-013–016, 018, 020, 021 | write routes | 400 for out-of-range, `null`, future or oversized input | Respect [limits](../research.md#r6-validation-limits) |
 | AUD-014 | `POST profile`, `PATCH profile`, `POST onboarding/complete` | 400 `INVALID_WEIGHT` (20-500 kg, also target), `INVALID_HEIGHT` (50-280 cm), `INVALID_BIRTH_DATE` (future or age outside 10-120); `language` must be `pt`/`en`/`es`, `locale` like `pt-BR` | Validate before sending |
