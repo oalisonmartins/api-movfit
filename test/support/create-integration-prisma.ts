@@ -3,7 +3,20 @@ import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
 
 export function createIntegrationPrisma() {
-  const prisma = new PrismaService(new ConfigService({ DATABASE_URL: process.env.DATABASE_URL }))
+  const databaseUrl = process.env.TEST_DATABASE_URL
 
-  return { prisma, transactionContext: new TransactionContextService() }
+  if (!databaseUrl) {
+    throw new Error("Defina TEST_DATABASE_URL para rodar os testes de integração.")
+  }
+
+  const prisma = new PrismaService(
+    new ConfigService({
+      DATABASE_URL: databaseUrl,
+    }),
+  )
+
+  return {
+    prisma,
+    transactionContext: new TransactionContextService(),
+  }
 }
