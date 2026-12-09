@@ -8,12 +8,16 @@ import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger"
 
 import { AppModule } from "./app.module"
 import { parseTrustProxy } from "./infra/config/parse-trust-proxy"
+import { RequestIdLogger } from "./infra/logging/request-id-logger"
 
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
     new FastifyAdapter({ trustProxy: parseTrustProxy(process.env.TRUST_PROXY) }),
+    { logger: new RequestIdLogger() },
   )
+
+  app.enableShutdownHooks()
 
   app.enableVersioning({
     type: VersioningType.URI,

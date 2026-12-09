@@ -1,0 +1,36 @@
+import { CLS_ID, ClsServiceManager } from "nestjs-cls"
+import { RequestIdLogger } from "./request-id-logger"
+
+describe("RequestIdLogger", () => {
+  let lines: string[]
+
+  beforeEach(() => {
+    lines = []
+    jest.spyOn(process.stdout, "write").mockImplementation((chunk: string | Uint8Array) => {
+      lines.push(String(chunk))
+      return true
+    })
+  })
+
+  afterEach(() => jest.restoreAllMocks())
+
+  it("writes one JSON object per line with the request id of the current request", () => {
+    const cls = ClsServiceManager.getClsService()
+
+    cls.run(() => {
+      cls.set(CLS_ID, "req-1")
+      new RequestIdLogger().log("hello", "Ctx")
+    })
+
+    expect(JSON.parse(lines[0])).toMatchObject({ level: "log", message: "hello", context: "Ctx", requestId: "req-1" })
+  })
+
+  it("omits the request id outside a request", () => {
+    new RequestIdLogger().log("startup")
+
+    const line = JSON.parse(lines[0])
+
+    expect(line.message).toBe("startup")
+    expect(line).not.toHaveProperty("requestId")
+  })
+})

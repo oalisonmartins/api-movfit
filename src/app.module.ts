@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto"
 import { Module } from "@nestjs/common"
 import { ConfigModule } from "@nestjs/config"
 import { APP_FILTER, APP_GUARD } from "@nestjs/core"
@@ -6,6 +7,7 @@ import { ThrottlerModule } from "@nestjs/throttler"
 import { RedisModule } from "@nestjs-modules/ioredis"
 import { ClsModule } from "nestjs-cls"
 import { HttpExceptionFilter } from "src/http/filters/http-exception.filter"
+import { DatabaseModule } from "src/infra/database/database.module"
 import { AuthModule } from "src/modules/auth/auth.module"
 import { BodyMeasurementModule } from "src/modules/body-measurement/body-measurement.module"
 import { DietModule } from "src/modules/diet/diet.module"
@@ -47,8 +49,10 @@ import { RequestContextService } from "./shared/context/request-context.service"
     ScheduleModule.forRoot(),
     ClsModule.forRoot({
       global: true,
-      middleware: { mount: true },
+      // Always generated here: a client supplied id would let callers forge log fields.
+      middleware: { mount: true, generateId: true, idGenerator: () => randomUUID() },
     }),
+    DatabaseModule,
     ThrottlerModule.forRoot([
       {
         ttl: 60000,
