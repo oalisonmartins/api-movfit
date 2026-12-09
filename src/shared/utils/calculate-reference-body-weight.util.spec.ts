@@ -6,7 +6,6 @@ describe("calculateReferenceBodyWeight", () => {
   })
 
   it("adjusts the weight above a body mass index of 30", () => {
-    // Peso com IMC 25 em 1,70 m = 72,25 kg; excedente de 47,75 kg → 72,25 + 19,1
     expect(calculateReferenceBodyWeight({ weightInKg: 120, heightInCm: 170 })).toBeCloseTo(91.35, 2)
   })
 })

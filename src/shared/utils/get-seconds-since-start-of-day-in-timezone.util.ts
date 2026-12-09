@@ -8,7 +8,6 @@ interface GetSecondsSinceStartOfDayInTimezoneInput {
   timezone: string
 }
 
-/** Horário de relógio (em segundos desde 00:00) do instante `date` no fuso informado. */
 export const getSecondsSinceStartOfDayInTimezone = ({
   date,
   timezone,

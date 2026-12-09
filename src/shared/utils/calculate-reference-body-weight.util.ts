@@ -7,10 +7,6 @@ interface CalculateReferenceBodyWeightInput {
   heightInCm: number
 }
 
-/**
- * Peso usado em metas por kg (proteína, água). Com IMC acima de 30, usa o peso ajustado
- * (peso de referência com IMC 25 + 40% do excedente), para não superestimar a meta pela gordura corporal.
- */
 export const calculateReferenceBodyWeight = ({ weightInKg, heightInCm }: CalculateReferenceBodyWeightInput): number => {
   const heightInMeters = heightInCm / 100
   const bodyMassIndex = weightInKg / heightInMeters ** 2

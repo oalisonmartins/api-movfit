@@ -11,7 +11,6 @@ interface ResolveBoundedDateRangeInput {
   today: Date
 }
 
-/** Sem `to`, termina hoje; sem `from`, começa 365 dias antes do fim. Rejeita período invertido ou acima de 366 dias. */
 export const resolveBoundedDateRange = (input: ResolveBoundedDateRangeInput) => {
   const to = input.to ? toCalendarDay(input.to) : input.today
   const from = input.from ? toCalendarDay(input.from) : addCalendarDays({ day: to, amount: 1 - MAX_DATE_RANGE_IN_DAYS })
