@@ -3,6 +3,7 @@ import { ThrottlerGuard, type ThrottlerRequest } from "@nestjs/throttler"
 import { THROTTLER_LIMIT } from "@nestjs/throttler/dist/throttler.constants"
 import { RateLimitExceededError } from "src/application/errors/rate-limit-exceeded.error"
 import type { AuthUser } from "src/modules/auth/types/auth-user.type"
+import { IP_THROTTLER_NAME } from "./ip-throttler.guard"
 
 const DEFAULT_THROTTLER_NAME = "default"
 
@@ -11,6 +12,10 @@ export class AppThrottlerGuard extends ThrottlerGuard {
   protected override async handleRequest(requestProps: ThrottlerRequest): Promise<boolean> {
     const { context, throttler } = requestProps
     const name = throttler.name ?? DEFAULT_THROTTLER_NAME
+
+    if (name === IP_THROTTLER_NAME) {
+      return true
+    }
 
     if (name !== DEFAULT_THROTTLER_NAME && !this.isDeclaredOnRoute(context, name)) {
       return true

@@ -17,6 +17,7 @@ import { WeightLogModule } from "src/modules/weight-log/weight-log.module"
 import { WorkoutModule } from "src/modules/workout/workout.module"
 import { AppController } from "./app.controller"
 import { AppService } from "./app.service"
+import { IpThrottlerGuard } from "./http/guards/ip-throttler.guard"
 import { JwtAuthGuard } from "./http/guards/jwt-auth.guard"
 import { OnboardingGuard } from "./http/guards/onboarding.guard"
 import { AppThrottlerGuard } from "./http/guards/throttler.guard"
@@ -51,6 +52,11 @@ import { RequestContextService } from "./shared/context/request-context.service"
       {
         ttl: 60000,
         limit: 120,
+      },
+      {
+        name: "ip",
+        ttl: 60000,
+        limit: 300,
       },
       {
         name: "auth",
@@ -103,6 +109,10 @@ import { RequestContextService } from "./shared/context/request-context.service"
   providers: [
     AppService,
     RequestContextService,
+    {
+      provide: APP_GUARD,
+      useClass: IpThrottlerGuard,
+    },
     {
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
