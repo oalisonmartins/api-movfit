@@ -25,13 +25,13 @@ export class EnvironmentVariables {
   @IsNotEmpty()
   JWT_TOKEN_ISSUER!: string
 
-  @IsNumberString()
+  @IsString()
   JWT_TOKEN_TTL!: string
 
-  @IsNumberString()
+  @IsString()
   JWT_REFRESH_TOKEN_TTL!: string
 
-  @IsNumberString()
+  @IsString()
   JWT_PASSWORD_RESET_TOKEN_TTL!: string
 
   @IsString()

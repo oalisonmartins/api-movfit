@@ -49,8 +49,11 @@ import { RequestContextService } from "./shared/context/request-context.service"
     ScheduleModule.forRoot(),
     ClsModule.forRoot({
       global: true,
-      // Always generated here: a client supplied id would let callers forge log fields.
-      middleware: { mount: true, generateId: true, idGenerator: () => randomUUID() },
+      middleware: {
+        mount: true,
+        generateId: true,
+        idGenerator: () => randomUUID(),
+      },
     }),
     DatabaseModule,
     ThrottlerModule.forRoot([
