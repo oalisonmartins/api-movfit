@@ -1,3 +1,4 @@
+import type { ConfigService } from "@nestjs/config"
 import { InvalidJwtError } from "src/application/errors/invalid-jwt.error"
 import type { TokenBlacklist } from "src/modules/auth/domain/contracts/token-blacklist.contract"
 import type { UserRepository } from "src/modules/user/domain/repositories/user.repository"
@@ -12,8 +13,13 @@ describe("JwtStrategy", () => {
   let strategy: JwtStrategy
 
   beforeAll(() => {
-    process.env.JWT_SECRET = "secret"
-    strategy = new JwtStrategy(userRepository as unknown as UserRepository, tokenBlacklist as unknown as TokenBlacklist)
+    const configService = { getOrThrow: jest.fn().mockReturnValue("secret") }
+
+    strategy = new JwtStrategy(
+      userRepository as unknown as UserRepository,
+      tokenBlacklist as unknown as TokenBlacklist,
+      configService as unknown as ConfigService,
+    )
   })
 
   it("Deve aceitar um access token", async () => {

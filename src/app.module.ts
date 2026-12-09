@@ -21,6 +21,7 @@ import { IpThrottlerGuard } from "./http/guards/ip-throttler.guard"
 import { JwtAuthGuard } from "./http/guards/jwt-auth.guard"
 import { OnboardingGuard } from "./http/guards/onboarding.guard"
 import { AppThrottlerGuard } from "./http/guards/throttler.guard"
+import { validateEnv } from "./infra/config/validate-env"
 import { DietPreferenceModule } from "./modules/diet/diet-preference/diet-preference.module"
 import { HealthProfileModule } from "./modules/health-profile/health-profile.module"
 import { HydrationEntryModule } from "./modules/hydration/hydration-entry/hydration-entry.module"
@@ -74,6 +75,7 @@ import { RequestContextService } from "./shared/context/request-context.service"
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: `.env.${process.env.NODE_ENV ?? "development"}`,
+      validate: validateEnv,
     }),
     RedisModule.forRoot({
       type: "single",

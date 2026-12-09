@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common"
+import { ConfigService } from "@nestjs/config"
 import { PassportStrategy } from "@nestjs/passport"
 import { ExtractJwt, Strategy } from "passport-jwt"
 import { InvalidJwtError } from "src/application/errors/invalid-jwt.error"
@@ -15,12 +16,13 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor(
     private readonly userRepository: UserRepository,
     private readonly tokenBlacklist: TokenBlacklist,
+    configService: ConfigService,
   ) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
-      secretOrKey: process.env.JWT_SECRET as string,
-      issuer: process.env.JWT_TOKEN_ISSUER as string,
-      audience: process.env.JWT_TOKEN_AUDIENCE as string,
+      secretOrKey: configService.getOrThrow<string>("JWT_SECRET"),
+      issuer: configService.getOrThrow<string>("JWT_TOKEN_ISSUER"),
+      audience: configService.getOrThrow<string>("JWT_TOKEN_AUDIENCE"),
       ignoreExpiration: false,
     })
   }
