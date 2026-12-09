@@ -1,6 +1,7 @@
 import { Controller, Delete, Get, Header, HttpCode, HttpStatus } from "@nestjs/common"
 import { ApiNoContentResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler"
+import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { SkipOnboarding } from "src/http/decorators/skip-onboarding.decorator"
 
 import { DeleteAccountUseCase } from "../application/use-cases/delete-account.use-case"
@@ -19,6 +20,7 @@ export class UserController {
   ) {}
 
   @ApiOkResponse({ type: GetMeResponseDto })
+  @ApiErrorResponses({ 403: ["INCOMPLETE_ACCOUNT"], 404: ["USER_NOT_FOUND"] })
   @Get("me")
   async getMe() {
     const { user, profile } = await this.getMeUseCase.execute()
@@ -35,6 +37,7 @@ export class UserController {
   })
   @ApiNoContentResponse()
   @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiErrorResponses({ 404: ["USER_NOT_FOUND"] }, { skipOnboarding: true })
   @Delete("me")
   async deleteAccount(): Promise<void> {
     await this.deleteAccountUseCase.execute()
@@ -50,6 +53,7 @@ export class UserController {
   @ApiOkResponse({ description: "JSON com formatVersion, exportedAt e os dados do usuário" })
   @Header("Cache-Control", "no-store")
   @Header("Content-Disposition", 'attachment; filename="movfit-dados.json"')
+  @ApiErrorResponses({ 404: ["USER_NOT_FOUND"] }, { skipOnboarding: true })
   @Get("me/export")
   async exportData() {
     const userDataExport = await this.exportUserDataUseCase.execute()

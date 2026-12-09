@@ -1,15 +1,8 @@
 import { Body, Controller, Get, Header, HttpCode, HttpStatus, Patch, Post, Query, Res } from "@nestjs/common"
 import { ConfigService } from "@nestjs/config"
-import {
-  ApiCreatedResponse,
-  ApiForbiddenResponse,
-  ApiNoContentResponse,
-  ApiOkResponse,
-  ApiOperation,
-  ApiProduces,
-  ApiUnauthorizedResponse,
-} from "@nestjs/swagger"
+import { ApiCreatedResponse, ApiNoContentResponse, ApiOkResponse, ApiOperation, ApiProduces } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler/dist"
+import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { SkipOnboarding } from "src/http/decorators/skip-onboarding.decorator"
 import { RefreshTokensUseCase } from "src/modules/auth/application/use-cases/refresh-tokens.use-case"
 import { SigninUseCase } from "src/modules/auth/application/use-cases/signin.use-case"
@@ -54,6 +47,7 @@ export class AuthController {
   @IsPublic()
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 409: ["EMAIL_ALREADY_IN_USE"] }, { public: true, skipOnboarding: true })
   @Post("signup")
   @ApiCreatedResponse({ type: AuthResponseDto })
   @HttpCode(HttpStatus.CREATED)
@@ -64,6 +58,7 @@ export class AuthController {
   @IsPublic()
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
+  @ApiErrorResponses({ 400: ["HTTP_ERROR", "INVALID_EMAIL_OR_PASSWORD"] }, { public: true, skipOnboarding: true })
   @Post("signin")
   @ApiCreatedResponse({ type: AuthResponseDto })
   @HttpCode(HttpStatus.CREATED)
@@ -74,6 +69,16 @@ export class AuthController {
   @IsPublic()
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
+  @ApiErrorResponses(
+    {
+      400: ["HTTP_ERROR"],
+      401: ["INVALID_SOCIAL_TOKEN"],
+      403: ["SOCIAL_EMAIL_NOT_VERIFIED"],
+      404: ["USER_NOT_FOUND"],
+      500: ["SOCIAL_PROVIDER_NOT_CONFIGURED"],
+    },
+    { public: true, skipOnboarding: true },
+  )
   @Post("social")
   @ApiOperation({
     summary: "Entra ou cria a conta com Apple ou Google",
@@ -81,8 +86,6 @@ export class AuthController {
       "Valida o identityToken no provedor, vincula a conta pelo e-mail verificado ou cria uma conta sem senha e devolve os tokens.",
   })
   @ApiCreatedResponse({ type: AuthResponseDto })
-  @ApiUnauthorizedResponse({ description: "INVALID_SOCIAL_TOKEN" })
-  @ApiForbiddenResponse({ description: "SOCIAL_EMAIL_NOT_VERIFIED" })
   @HttpCode(HttpStatus.CREATED)
   signinWithSocialProvider(@Body() requestDto: SigninWithSocialProviderRequestDto) {
     return this.signinWithSocialProviderUseCase.execute({
@@ -95,6 +98,10 @@ export class AuthController {
   @IsPublic()
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
+  @ApiErrorResponses(
+    { 400: ["HTTP_ERROR"], 401: ["INVALID_JWT", "REVOKED_JWT"], 404: ["USER_NOT_FOUND"] },
+    { public: true, skipOnboarding: true },
+  )
   @Post("refresh")
   @ApiOkResponse({ type: AuthResponseDto })
   @HttpCode(HttpStatus.OK)
@@ -104,6 +111,7 @@ export class AuthController {
 
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 401: ["INVALID_JWT"] }, { skipOnboarding: true })
   @Post("signout")
   @ApiNoContentResponse({})
   @HttpCode(HttpStatus.NO_CONTENT)
@@ -114,6 +122,7 @@ export class AuthController {
   @IsPublic()
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"] }, { public: true, skipOnboarding: true })
   @Post("forgot-password")
   @ApiNoContentResponse({})
   @HttpCode(HttpStatus.NO_CONTENT)
@@ -128,6 +137,7 @@ export class AuthController {
   @IsPublic()
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"] }, { public: true, skipOnboarding: true })
   @Get("reset-password")
   @ApiProduces("text/html")
   @ApiOkResponse({ description: "Página que abre o app no deep link de redefinição de senha." })
@@ -148,6 +158,10 @@ export class AuthController {
   @IsPublic()
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
+  @ApiErrorResponses(
+    { 400: ["HTTP_ERROR"], 401: ["INVALID_JWT", "REVOKED_JWT"], 404: ["USER_NOT_FOUND"] },
+    { public: true, skipOnboarding: true },
+  )
   @Post("reset-password")
   @ApiNoContentResponse({})
   @HttpCode(HttpStatus.NO_CONTENT)
@@ -158,6 +172,10 @@ export class AuthController {
   /** Revoga todos os tokens emitidos antes da troca e devolve um novo par para a sessão atual. */
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
+  @ApiErrorResponses(
+    { 400: ["CURRENT_PASSWORD_REQUIRED", "HTTP_ERROR", "INCORRECT_CURRENT_PASSWORD"], 404: ["USER_NOT_FOUND"] },
+    { skipOnboarding: true },
+  )
   @Patch("change-password")
   @ApiOkResponse({ type: AuthResponseDto })
   @HttpCode(HttpStatus.OK)

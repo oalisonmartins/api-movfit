@@ -1,5 +1,6 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, Param, Patch, Post, UseInterceptors } from "@nestjs/common"
 import { ApiNoContentResponse, ApiOkResponse } from "@nestjs/swagger"
+import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
 import { ProfileContextInterceptor } from "src/http/interceptors/profile-context.interceptor"
 import { RequestContextService } from "src/shared/context/request-context.service"
@@ -29,6 +30,7 @@ export class MacroTargetController {
   ) {}
 
   @ApiOkResponse({ type: MacroTargetResponseDto })
+  @ApiErrorResponses({ 403: ["INCOMPLETE_ACCOUNT"] })
   @Get("me/macro-target")
   async getMacroTarget() {
     const output = await this.getMacroTargetUseCase.execute()
@@ -37,6 +39,7 @@ export class MacroTargetController {
   }
 
   @ApiOkResponse({ type: UpdateMacroTargetSettingsResponseDto })
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 403: ["INCOMPLETE_ACCOUNT"] })
   @Patch("me/macro-target/settings")
   async updateMacroTargetSettings(@Body() updateMacroTargetSettingsDto: UpdateMacroTargetSettingsRequestDto) {
     const settings = await this.updateMacroTargetSettingsUseCase.execute(updateMacroTargetSettingsDto)
@@ -47,6 +50,19 @@ export class MacroTargetController {
   /** Aceita a nova meta sugerida pela evolução; as porções das dietas são recalculadas. */
   @ApiOkResponse({ type: MacroTargetResponseDto })
   @HttpCode(HttpStatus.OK)
+  @ApiErrorResponses({
+    400: ["EMPTY_MEAL", "HTTP_ERROR", "INVALID_MEAL_RECIPE", "UPLOADED_IMAGE_NOT_OWNED"],
+    403: ["INCOMPLETE_ACCOUNT"],
+    404: ["FOOD_NOT_FOUND", "MACRO_TARGET_SUGGESTION_NOT_FOUND", "RECIPE_NOT_FOUND"],
+    409: [
+      "DUPLICATED_FOOD_INTO_MEAL",
+      "DUPLICATED_FOOD_INTO_RECIPE",
+      "DUPLICATED_MEAL_NAME",
+      "DUPLICATED_RECIPE_INTO_MEAL",
+      "MACRO_TARGET_SUGGESTION_NOT_PENDING",
+      "MEAL_TIME_CONFLICT",
+    ],
+  })
   @Post("me/macro-target/suggestions/:suggestionId/accept")
   async acceptMacroTargetSuggestion(@Param() params: RespondMacroTargetSuggestionParamDto) {
     const output = await this.acceptMacroTargetSuggestionUseCase.execute(params)
@@ -56,6 +72,12 @@ export class MacroTargetController {
 
   @ApiNoContentResponse()
   @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiErrorResponses({
+    400: ["HTTP_ERROR"],
+    403: ["INCOMPLETE_ACCOUNT"],
+    404: ["MACRO_TARGET_SUGGESTION_NOT_FOUND"],
+    409: ["MACRO_TARGET_SUGGESTION_NOT_PENDING"],
+  })
   @Post("me/macro-target/suggestions/:suggestionId/reject")
   rejectMacroTargetSuggestion(@Param() params: RespondMacroTargetSuggestionParamDto) {
     return this.rejectMacroTargetSuggestionUseCase.execute(params)

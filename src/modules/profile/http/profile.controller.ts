@@ -1,6 +1,7 @@
 import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Patch, Post, Put, UseInterceptors } from "@nestjs/common"
 import { ApiCreatedResponse, ApiNoContentResponse, ApiOkResponse } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler/dist"
+import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 
 import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
 import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
@@ -29,6 +30,7 @@ export class ProfileController {
 
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
   @ApiOkResponse({ type: GetProfileResponseDto })
+  @ApiErrorResponses({ 404: ["PROFILE_NOT_FOUND"] })
   @Get("profiles/me")
   async getProfile() {
     const { profile } = await this.getProfileUseCase.execute()
@@ -39,6 +41,13 @@ export class ProfileController {
   @SkipOnboarding()
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
   @ApiCreatedResponse({ type: CreateProfileResponseDto })
+  @ApiErrorResponses(
+    {
+      400: ["HTTP_ERROR", "INVALID_BIRTH_DATE", "INVALID_HEIGHT", "INVALID_TARGET_DATE", "INVALID_WEIGHT"],
+      409: ["PROFILE_ALREADY_EXISTS"],
+    },
+    { skipOnboarding: true },
+  )
   @Post("profiles")
   async createProfile(@Body() createProfileDto: CreateProfileRequestDto) {
     const { profile } = await this.createProfileUseCase.execute(createProfileDto)
@@ -51,6 +60,10 @@ export class ProfileController {
   @RequireTimezone()
   @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({ type: UpdateProfileResponseDto })
+  @ApiErrorResponses({
+    400: ["HTTP_ERROR", "INVALID_BIRTH_DATE", "INVALID_HEIGHT", "INVALID_TARGET_DATE", "INVALID_WEIGHT"],
+    403: ["INCOMPLETE_ACCOUNT"],
+  })
   @Patch("profiles/me")
   async updateProfile(@Body() updateProfileDto: UpdateProfileRequestDto) {
     const { profile } = await this.updateProfileUseCase.execute(updateProfileDto)
@@ -61,6 +74,7 @@ export class ProfileController {
   /** Localização aproximada enviada pelo app (com permissão), usada só para ajustar a meta de água ao clima. */
   @ApiNoContentResponse()
   @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 404: ["PROFILE_NOT_FOUND"] })
   @Put("profiles/me/location")
   updateProfileLocation(@Body() updateProfileLocationDto: UpdateProfileLocationRequestDto) {
     return this.updateProfileLocationUseCase.execute(updateProfileLocationDto)
@@ -68,6 +82,7 @@ export class ProfileController {
 
   @ApiNoContentResponse()
   @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiErrorResponses({ 404: ["PROFILE_NOT_FOUND"] })
   @Delete("profiles/me/location")
   deleteProfileLocation() {
     return this.deleteProfileLocationUseCase.execute()

@@ -1,6 +1,7 @@
 import { Body, Controller, HttpCode, HttpStatus, Post } from "@nestjs/common"
-import { ApiBadRequestResponse, ApiCreatedResponse, ApiOperation } from "@nestjs/swagger"
+import { ApiCreatedResponse, ApiOperation } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler"
+import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { CreateImageUploadUrlUseCase } from "../application/use-cases/create-image-upload-url.use-case"
 import { CreateImageUploadUrlRequestDto, CreateImageUploadUrlResponseDto } from "./dtos/create-image-upload-url.dto"
 import { ImageUploadPresenter } from "./presenters/image-upload.presenter"
@@ -16,8 +17,11 @@ export class UploadController {
       "O app faz PUT do arquivo em uploadUrl com os headers devolvidos, dentro de 5 minutos, e depois usa publicUrl (ex.: coverImageUrl da receita).",
   })
   @ApiCreatedResponse({ type: CreateImageUploadUrlResponseDto })
-  @ApiBadRequestResponse({ description: "UNSUPPORTED_IMAGE_TYPE ou IMAGE_TOO_LARGE" })
   @HttpCode(HttpStatus.CREATED)
+  @ApiErrorResponses({
+    400: ["HTTP_ERROR", "IMAGE_TOO_LARGE", "UNSUPPORTED_IMAGE_TYPE"],
+    500: ["IMAGE_STORAGE_NOT_CONFIGURED"],
+  })
   @Post("uploads/images")
   async createImageUploadUrl(
     @Body() requestDto: CreateImageUploadUrlRequestDto,

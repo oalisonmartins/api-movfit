@@ -12,6 +12,7 @@ import {
   UseInterceptors,
 } from "@nestjs/common"
 import { ApiCreatedResponse, ApiNoContentResponse, ApiOkResponse } from "@nestjs/swagger"
+import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { RequireLanguage } from "src/http/decorators/require-language.decorator"
 import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
 import { ProfileContextInterceptor } from "src/http/interceptors/profile-context.interceptor"
@@ -50,6 +51,12 @@ export class RecipeController {
   @RequireLanguage()
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
+  @ApiErrorResponses({
+    400: ["HTTP_ERROR", "UPLOADED_IMAGE_NOT_OWNED"],
+    403: ["INCOMPLETE_ACCOUNT"],
+    404: ["FOOD_NOT_FOUND"],
+    409: ["DUPLICATED_FOOD_INTO_RECIPE"],
+  })
   @Post("recipes")
   async create(@Body() createRecipeDto: CreateRecipeRequestDto) {
     const createdRecipe = await this.createRecipeUseCase.execute(createRecipeDto)
@@ -63,6 +70,7 @@ export class RecipeController {
   @RequireLanguage()
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 403: ["INCOMPLETE_ACCOUNT"] })
   @Get("recipes/me")
   async getAll(@Query() getRecipesDto: GetRecipesRequestQueryDto) {
     const { items, pagination } = await this.getRecipesUseCase.execute(getRecipesDto)
@@ -76,6 +84,7 @@ export class RecipeController {
   @RequireLanguage()
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 403: ["INCOMPLETE_ACCOUNT"], 404: ["RECIPE_NOT_FOUND"] })
   @Get("recipes/me/:recipeId")
   async getOne(@Param() getRecipeDto: GetRecipeRequestParamDto) {
     const recipe = await this.getRecipeUseCase.execute(getRecipeDto)
@@ -89,6 +98,12 @@ export class RecipeController {
   @RequireLanguage()
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
+  @ApiErrorResponses({
+    400: ["HTTP_ERROR", "UPLOADED_IMAGE_NOT_OWNED"],
+    403: ["INCOMPLETE_ACCOUNT"],
+    404: ["FOOD_NOT_FOUND", "RECIPE_NOT_FOUND"],
+    409: ["DUPLICATED_FOOD_INTO_RECIPE"],
+  })
   @Patch("recipes/me/:recipeId")
   async update(
     @Param() updateRecipeParamDto: UpdateRecipeRequestParamDto,
@@ -107,6 +122,7 @@ export class RecipeController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @RequireLanguage()
   @UseInterceptors(ProfileContextInterceptor)
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 403: ["INCOMPLETE_ACCOUNT"], 404: ["RECIPE_NOT_FOUND"] })
   @Patch("recipes/me/:recipeId/archive")
   async archive(@Param() archiveRecipeDto: ArchiveRecipeRequestParamDto) {
     await this.archiveRecipeUseCase.execute(archiveRecipeDto)
@@ -116,6 +132,7 @@ export class RecipeController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @RequireLanguage()
   @UseInterceptors(ProfileContextInterceptor)
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 403: ["INCOMPLETE_ACCOUNT"], 404: ["RECIPE_NOT_FOUND"] })
   @Patch("recipes/me/:recipeId/unarchive")
   async unarchive(@Param() unarchiveRecipeDto: UnarchiveRecipeRequestParamDto) {
     await this.unarchiveRecipeUseCase.execute(unarchiveRecipeDto)
@@ -125,6 +142,12 @@ export class RecipeController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @RequireLanguage()
   @UseInterceptors(ProfileContextInterceptor)
+  @ApiErrorResponses({
+    400: ["HTTP_ERROR"],
+    403: ["INCOMPLETE_ACCOUNT"],
+    404: ["RECIPE_NOT_FOUND"],
+    409: ["RECIPE_IN_USE"],
+  })
   @Delete("recipes/me/:recipeId")
   async delete(@Param() deleteRecipeDto: DeleteRecipeRequestParamDto) {
     await this.deleteRecipeUseCase.execute(deleteRecipeDto)

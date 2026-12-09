@@ -1,5 +1,6 @@
 import { Body, Controller, Delete, Get, Patch, Post, Query, UseInterceptors } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
+import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
 import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
 import { ProfileContextInterceptor } from "src/http/interceptors/profile-context.interceptor"
@@ -28,6 +29,7 @@ export class HydrationEntryController {
   @RequireTimezone()
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
+  @ApiErrorResponses({ 400: ["HTTP_ERROR", "INVALID_HYDRATION_ENTRY"], 403: ["INCOMPLETE_ACCOUNT"] })
   @Post("hydration-entries/me")
   createHydrationEntry(@Body() createHydrationEntryRequestDto: CreateHydrationEntryRequestDto) {
     return this.createHydrationEntryUseCase.execute({
@@ -37,6 +39,7 @@ export class HydrationEntryController {
   }
 
   @ApiOkResponse({})
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 404: ["HYDRATION_ENTRY_NOT_FOUND"] })
   @Delete("hydration-entries/me")
   deleteHydrationEntry(@Query() deleteHydrationEntryDto: DeleteHydrationEntryQueryDto) {
     return this.deleteHydrationEntryUseCase.execute(deleteHydrationEntryDto)
@@ -46,6 +49,11 @@ export class HydrationEntryController {
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({})
+  @ApiErrorResponses({
+    400: ["HTTP_ERROR", "INVALID_HYDRATION_ENTRY"],
+    403: ["INCOMPLETE_ACCOUNT"],
+    404: ["HYDRATION_ENTRY_NOT_FOUND", "HYDRATION_LOG_NOT_FOUND"],
+  })
   @Patch("hydration-entries/me")
   updateHydrationEntry(@Body() updateHydrationEntryDto: UpdateHydrationEntryRequestDto) {
     return this.updateHydrationEntryUseCase.execute(updateHydrationEntryDto)
@@ -55,6 +63,7 @@ export class HydrationEntryController {
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({ type: GetHydrationEntriesResponseDto })
+  @ApiErrorResponses({ 400: ["HTTP_ERROR", "INVALID_HYDRATION_RANGE"], 403: ["INCOMPLETE_ACCOUNT"] })
   @Get("hydration-entries/me")
   getHydrationEntries(@Query() getHydrationEntriesDto: GetHydrationEntriesRequestDto) {
     return this.getHydrationEntriesUseCase.execute(getHydrationEntriesDto)

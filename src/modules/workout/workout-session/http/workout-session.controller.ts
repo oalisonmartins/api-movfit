@@ -1,12 +1,7 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, Param, Post, Query, UseInterceptors } from "@nestjs/common"
-import {
-  ApiBadRequestResponse,
-  ApiCreatedResponse,
-  ApiNotFoundResponse,
-  ApiOkResponse,
-  ApiOperation,
-} from "@nestjs/swagger"
+import { ApiCreatedResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler"
+import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
 import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
 import { ProfileContextInterceptor } from "src/http/interceptors/profile-context.interceptor"
@@ -41,12 +36,18 @@ export class WorkoutSessionController {
       "Envia a sessão com as séries feitas. Com clientId, reenviar a mesma sessão devolve a já registrada em vez de duplicar. As sessões alimentam a sequência (streak) do plano.",
   })
   @ApiCreatedResponse({ type: CompletedWorkoutSessionResponseDto })
-  @ApiBadRequestResponse({
-    description:
-      "INVALID_WORKOUT_SESSION_PERIOD, EMPTY_WORKOUT_SESSION, INVALID_WORKOUT_SESSION_EXERCISE ou INVALID_WORKOUT_SET_TYPE",
-  })
-  @ApiNotFoundResponse({ description: "WORKOUT_DAY_NOT_FOUND" })
   @HttpCode(HttpStatus.CREATED)
+  @ApiErrorResponses({
+    400: [
+      "EMPTY_WORKOUT_SESSION",
+      "HTTP_ERROR",
+      "INVALID_WORKOUT_SESSION_EXERCISE",
+      "INVALID_WORKOUT_SESSION_PERIOD",
+      "INVALID_WORKOUT_SET_TYPE",
+    ],
+    403: ["INCOMPLETE_ACCOUNT"],
+    404: ["WORKOUT_DAY_NOT_FOUND"],
+  })
   @Post("workouts/sessions")
   async complete(@Body() requestDto: CompleteWorkoutSessionRequestDto): Promise<CompletedWorkoutSessionResponseDto> {
     const workoutSession = await this.completeWorkoutSessionUseCase.execute({
@@ -78,7 +79,7 @@ export class WorkoutSessionController {
   @UseInterceptors(ProfileContextInterceptor)
   @ApiOperation({ summary: "Lista as sessões de treino concluídas no período, da mais recente para a mais antiga" })
   @ApiOkResponse({ type: GetWorkoutSessionsResponseDto })
-  @ApiBadRequestResponse({ description: "INVALID_WORKOUT_SESSIONS_RANGE" })
+  @ApiErrorResponses({ 400: ["HTTP_ERROR", "INVALID_WORKOUT_SESSIONS_RANGE"], 403: ["INCOMPLETE_ACCOUNT"] })
   @Get("workouts/sessions/me")
   async getMany(@Query() queryDto: GetWorkoutSessionsRequestQueryDto): Promise<GetWorkoutSessionsResponseDto> {
     const workoutSessions = await this.getWorkoutSessionsUseCase.execute({ from: queryDto.from, to: queryDto.to })
@@ -95,7 +96,7 @@ export class WorkoutSessionController {
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({ type: CompletedWorkoutSessionResponseDto })
-  @ApiNotFoundResponse({ description: "WORKOUT_SESSION_NOT_FOUND" })
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 403: ["INCOMPLETE_ACCOUNT"], 404: ["WORKOUT_SESSION_NOT_FOUND"] })
   @Get("workouts/sessions/me/:workoutSessionId")
   async getOne(@Param() paramDto: GetWorkoutSessionRequestParamDto): Promise<CompletedWorkoutSessionResponseDto> {
     const workoutSession = await this.getWorkoutSessionUseCase.execute({ workoutSessionId: paramDto.workoutSessionId })

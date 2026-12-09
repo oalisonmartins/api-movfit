@@ -13,6 +13,7 @@ import {
 } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler"
+import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
 import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
 import { ProfileContextInterceptor } from "src/http/interceptors/profile-context.interceptor"
@@ -65,6 +66,22 @@ export class WorkoutPlanController {
   @ApiCreatedResponse({ type: CreateWorkoutPlanResponseDto })
   @HttpCode(HttpStatus.CREATED)
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
+  @ApiErrorResponses({
+    400: [
+      "DUPLICATED_WORKOUT_WEEK_DAY",
+      "HTTP_ERROR",
+      "INVALID_EXERCISE_IN_REST_DAY",
+      "INVALID_EXERCISE_REPS_RANGE",
+      "INVALID_WORKOUT_DAYS_QUANTITY",
+      "INVALID_WORKOUT_SET_TYPE",
+      "MISSING_WORKING_SET",
+      "SET_TYPES_NOT_ALLOWED_IN_BASIC_MODE",
+      "TOO_LONG_WORKOUT_DAY_DURATION",
+      "UPLOADED_IMAGE_NOT_OWNED",
+    ],
+    403: ["INCOMPLETE_ACCOUNT"],
+    404: ["SYSTEM_WORKOUT_SET_TYPE_NOT_FOUND"],
+  })
   @Post("workouts/plans")
   async create(@Body() createWorkoutPlanDto: CreateWorkoutPlanRequestDto) {
     const createdWorkoutPlan = await this.createWorkoutPlanUseCase.execute({
@@ -80,6 +97,28 @@ export class WorkoutPlanController {
   @ApiOkResponse({ type: UpdateWorkoutPlanResponseDto })
   @HttpCode(HttpStatus.OK)
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
+  @ApiErrorResponses({
+    400: [
+      "DUPLICATED_WORKOUT_WEEK_DAY",
+      "HTTP_ERROR",
+      "INVALID_EXERCISE_IN_REST_DAY",
+      "INVALID_EXERCISE_REPS_RANGE",
+      "INVALID_WORKOUT_DAYS_QUANTITY",
+      "INVALID_WORKOUT_SET_TYPE",
+      "MISSING_WORKING_SET",
+      "SET_TYPES_NOT_ALLOWED_IN_BASIC_MODE",
+      "TOO_LONG_WORKOUT_DAY_DURATION",
+      "UPLOADED_IMAGE_NOT_OWNED",
+      "WORKOUT_PLAN_MODE_CHANGE_REQUIRES_ALL_DAYS",
+    ],
+    403: ["INCOMPLETE_ACCOUNT"],
+    404: [
+      "SYSTEM_WORKOUT_SET_TYPE_NOT_FOUND",
+      "WORKOUT_DAY_NOT_FOUND",
+      "WORKOUT_EXERCISE_NOT_FOUND",
+      "WORKOUT_PLAN_NOT_FOUND",
+    ],
+  })
   @Put("workouts/plans/me/:workoutPlanId")
   async update(
     @Param() updateWorkoutPlanParamDto: UpdateWorkoutPlanRequestParamDto,
@@ -96,6 +135,7 @@ export class WorkoutPlanController {
 
   @ApiOkResponse({ type: GetActiveWorkoutPlansResponseDto })
   @HttpCode(HttpStatus.OK)
+  @ApiErrorResponses()
   @Get("workouts/plans/me/active")
   async getActive() {
     const activeWorkoutPlans = await this.getActiveWorkoutPlansUseCase.execute()
@@ -104,6 +144,7 @@ export class WorkoutPlanController {
 
   @ApiOkResponse({ type: GetWorkoutPlansResponseDto })
   @HttpCode(HttpStatus.OK)
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"] })
   @Get("workouts/plans/me")
   async getAll(@Query() getWorkoutPlansDto: GetWorkoutPlansRequestQueryDto) {
     const { items, pagination } = await this.getWorkoutPlansUseCase.execute(getWorkoutPlansDto)
@@ -112,6 +153,7 @@ export class WorkoutPlanController {
 
   @ApiOkResponse({ type: GetWorkoutPlanResponseDto })
   @HttpCode(HttpStatus.OK)
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 404: ["WORKOUT_PLAN_NOT_FOUND"] })
   @Get("workouts/plans/me/:workoutPlanId")
   async getOne(@Param() getWorkoutPlanDto: GetWorkoutPlanRequestParamDto) {
     const workoutPlan = await this.getWorkoutPlanUseCase.execute(getWorkoutPlanDto)
@@ -119,6 +161,7 @@ export class WorkoutPlanController {
   }
 
   @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 404: ["WORKOUT_PLAN_NOT_FOUND"] })
   @Patch("workouts/plans/me/:workoutPlanId/activate")
   async activate(@Param() activateWorkoutPlanDto: ActivateWorkoutPlanRequestParamDto) {
     await this.activateWorkoutPlanUseCase.execute(activateWorkoutPlanDto)
@@ -128,6 +171,7 @@ export class WorkoutPlanController {
   @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({ type: GetWorkoutPlanDaysResponseDto })
   @HttpCode(HttpStatus.OK)
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 403: ["INCOMPLETE_ACCOUNT"], 404: ["WORKOUT_PLAN_NOT_FOUND"] })
   @Get("workouts/plans/me/:workoutPlanId/days")
   async getDays(@Param() getWorkoutPlanDaysDto: GetWorkoutPlanDaysRequestParamDto) {
     const workoutDays = await this.getWorkoutPlanDaysUseCase.execute(getWorkoutPlanDaysDto)
@@ -143,6 +187,11 @@ export class WorkoutPlanController {
   @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({ type: GetWorkoutPlanStreakResponseDto })
   @HttpCode(HttpStatus.OK)
+  @ApiErrorResponses({
+    400: ["HTTP_ERROR", "INVALID_WORKOUT_STREAK_PERIOD", "WORKOUT_STREAK_PERIOD_TOO_LONG"],
+    403: ["INCOMPLETE_ACCOUNT"],
+    404: ["WORKOUT_PLAN_NOT_FOUND"],
+  })
   @Get("workouts/plans/me/:workoutPlanId/streak")
   async getStreak(
     @Param() getWorkoutPlanStreakParamDto: GetWorkoutPlanStreakRequestParamDto,

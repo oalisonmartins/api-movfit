@@ -13,6 +13,7 @@ import {
   UseInterceptors,
 } from "@nestjs/common"
 import { ApiCreatedResponse, ApiNoContentResponse, ApiOkResponse } from "@nestjs/swagger"
+import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { RequireLanguage } from "src/http/decorators/require-language.decorator"
 import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
 import { ProfileContextInterceptor } from "src/http/interceptors/profile-context.interceptor"
@@ -58,6 +59,18 @@ export class DietController {
 
   @ApiCreatedResponse({ type: CreateDietResponseDto })
   @HttpCode(HttpStatus.CREATED)
+  @ApiErrorResponses({
+    400: ["EMPTY_MEAL", "HTTP_ERROR", "INVALID_MEAL_RECIPE", "UPLOADED_IMAGE_NOT_OWNED"],
+    403: ["INCOMPLETE_ACCOUNT"],
+    404: ["FOOD_NOT_FOUND", "RECIPE_NOT_FOUND"],
+    409: [
+      "DUPLICATED_FOOD_INTO_MEAL",
+      "DUPLICATED_FOOD_INTO_RECIPE",
+      "DUPLICATED_MEAL_NAME",
+      "DUPLICATED_RECIPE_INTO_MEAL",
+      "MEAL_TIME_CONFLICT",
+    ],
+  })
   @Post("diets")
   async create(@Body() createDietDto: CreateDietRequestDto) {
     const createdDiet = await this.createDietUseCase.execute(createDietDto)
@@ -66,6 +79,7 @@ export class DietController {
 
   @ApiOkResponse({ type: GetDietsResponseDto })
   @HttpCode(HttpStatus.OK)
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"] })
   @Get("diets/me")
   async getAll(@Query() getDietsDto: GetDietsRequestQueryDto) {
     const { items, pagination } = await this.getDietsUseCase.execute(getDietsDto)
@@ -74,6 +88,7 @@ export class DietController {
 
   @ApiOkResponse({ type: GetActiveDietsResponseDto })
   @HttpCode(HttpStatus.OK)
+  @ApiErrorResponses()
   @Get("diets/me/active")
   async getActive() {
     const activeDiets = await this.getActiveDietsUseCase.execute()
@@ -82,6 +97,7 @@ export class DietController {
 
   @ApiOkResponse({ type: GetDietResponseDto })
   @HttpCode(HttpStatus.OK)
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 404: ["DIET_NOT_FOUND"] })
   @Get("diets/me/:dietId")
   async getOne(@Param() getDietDto: GetDietRequestParamDto) {
     const diet = await this.getDietUseCase.execute(getDietDto)
@@ -93,6 +109,7 @@ export class DietController {
   @RequireLanguage()
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 403: ["INCOMPLETE_ACCOUNT"], 404: ["DIET_NOT_FOUND"] })
   @Get("diets/me/:dietId/meals")
   async getMeals(@Param() getDietMealsDto: GetDietMealsRequestParamDto) {
     const meals = await this.getDietMealsUseCase.execute(getDietMealsDto)
@@ -103,6 +120,18 @@ export class DietController {
 
   @ApiOkResponse({ type: UpdateDietResponseDto })
   @HttpCode(HttpStatus.OK)
+  @ApiErrorResponses({
+    400: ["EMPTY_MEAL", "HTTP_ERROR", "INVALID_MEAL_RECIPE", "UPLOADED_IMAGE_NOT_OWNED"],
+    403: ["INCOMPLETE_ACCOUNT"],
+    404: ["DIET_NOT_FOUND", "FOOD_NOT_FOUND", "RECIPE_NOT_FOUND"],
+    409: [
+      "DUPLICATED_FOOD_INTO_MEAL",
+      "DUPLICATED_FOOD_INTO_RECIPE",
+      "DUPLICATED_MEAL_NAME",
+      "DUPLICATED_RECIPE_INTO_MEAL",
+      "MEAL_TIME_CONFLICT",
+    ],
+  })
   @Put("diets/me/:dietId")
   async update(@Param() updateDietParamDto: UpdateDietRequestParamDto, @Body() updateDietDto: UpdateDietRequestDto) {
     const updatedDiet = await this.updateDietUseCase.execute({
@@ -115,6 +144,7 @@ export class DietController {
 
   @ApiNoContentResponse({})
   @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 404: ["DIET_NOT_FOUND"] })
   @Patch("diets/me/:dietId/activate")
   async activate(@Param() activateDietDto: ActivateDietRequestParamDto) {
     await this.activateDietUseCase.execute(activateDietDto)
@@ -122,6 +152,7 @@ export class DietController {
 
   @ApiNoContentResponse({})
   @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 404: ["DIET_NOT_FOUND"] })
   @Delete("diets/me")
   async delete(@Query() deleteDietDto: DeleteDietRequestQueryDto) {
     await this.deleteDietUseCase.execute(deleteDietDto)
@@ -129,6 +160,7 @@ export class DietController {
 
   @ApiNoContentResponse({})
   @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiErrorResponses({ 404: ["ACTIVE_DIET_NOT_FOUND"] })
   @Patch("diets/me/active")
   async deactivate() {
     await this.deactivateDietsUseCase.execute()

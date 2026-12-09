@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Patch, Post } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler"
+import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { SkipOnboarding } from "src/http/decorators/skip-onboarding.decorator"
 import { GetDietPreferenceUseCase } from "src/modules/diet/diet-preference/application/use-cases/get-diet-preference.use-case"
 import { UpdateDietPreferenceUseCase } from "src/modules/diet/diet-preference/application/use-cases/update-diet-preference.use-case"
@@ -24,6 +25,7 @@ export class DietPreferencesController {
   @SkipOnboarding()
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
   @ApiCreatedResponse({ type: CreateDietPreferenceResponseDto })
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 409: ["DIET_PREFERENCE_ALREADY_EXISTS"] }, { skipOnboarding: true })
   @Post("diet-preferences")
   async createDietPreference(@Body() createDietPreferenceDto: CreateDietPreferenceRequestDto) {
     const { dietPreference } = await this.createDietPreferenceUseCase.execute({
@@ -37,6 +39,7 @@ export class DietPreferencesController {
   }
 
   @ApiOkResponse({ type: GetDietPreferenceResponseDto })
+  @ApiErrorResponses({ 403: ["INCOMPLETE_ACCOUNT"] })
   @Get("diet-preferences/me")
   async getDietPreference() {
     const { dietPreference } = await this.getDietPreferenceUseCase.execute()
@@ -46,6 +49,7 @@ export class DietPreferencesController {
 
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
   @ApiCreatedResponse({ type: UpdateDietPreferenceResponseDto })
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 403: ["INCOMPLETE_ACCOUNT"] })
   @Patch("diet-preferences/me")
   async updateDietsPreference(@Body() updateDietPreferenceDto: UpdateDietPreferenceRequestDto) {
     const { dietPreference } = await this.updateDietPreferenceUseCase.execute({

@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Patch, Post } from "@nestjs/common"
-import { ApiBadRequestResponse, ApiCreatedResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
+import { ApiCreatedResponse, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler"
+import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { SkipOnboarding } from "src/http/decorators/skip-onboarding.decorator"
 import { CreateWorkoutPreferenceUseCase } from "src/modules/workout/workout-preference/application/use-cases/create-workout-preference.use-case"
 import { GetWorkoutPreferenceUseCase } from "src/modules/workout/workout-preference/application/use-cases/get-workout-preference.use-case"
@@ -27,6 +28,13 @@ export class WorkoutPreferenceController {
   @SkipOnboarding()
   @Throttle({ heavy: { ttl: 60000, limit: 10 } })
   @ApiCreatedResponse({ type: CreateWorkoutPreferenceResponseDto })
+  @ApiErrorResponses(
+    {
+      400: ["HTTP_ERROR", "INCONSISTENT_AVAILABLE_DAYS_PER_WEEK", "INVALID_AVAILABLE_WEEK_DAYS"],
+      409: ["WORKOUT_PREFERENCE_ALREADY_EXISTS"],
+    },
+    { skipOnboarding: true },
+  )
   @Post("workouts/preferences")
   createWorkoutPreference(@Body() createWorkoutPreferenceDto: CreateWorkoutPreferenceRequestDto) {
     return this.createWorkoutPreferenceUseCase.execute(createWorkoutPreferenceDto)
@@ -34,6 +42,7 @@ export class WorkoutPreferenceController {
 
   @Throttle({ heavy: { ttl: 60000, limit: 10 } })
   @ApiOkResponse({ type: GetWorkoutPreferenceResponseDto })
+  @ApiErrorResponses({ 403: ["INCOMPLETE_ACCOUNT"] })
   @Get("workouts/preferences/me")
   getWorkoutPreference() {
     return this.getWorkoutPreferenceUseCase.execute()
@@ -46,7 +55,10 @@ export class WorkoutPreferenceController {
       "Campos omitidos não mudam. `sessionsDuration` recalcula `availableTimePerDayInSeconds` e `availableWeekDays` recalcula `availableDaysPerWeek`.",
   })
   @ApiOkResponse({ type: UpdateWorkoutPreferenceResponseDto })
-  @ApiBadRequestResponse({ description: "INVALID_AVAILABLE_WEEK_DAYS ou erro de validação do corpo" })
+  @ApiErrorResponses({
+    400: ["HTTP_ERROR", "INCONSISTENT_AVAILABLE_DAYS_PER_WEEK", "INVALID_AVAILABLE_WEEK_DAYS"],
+    403: ["INCOMPLETE_ACCOUNT"],
+  })
   @Patch("workouts/preferences/me")
   async updateWorkoutPreference(
     @Body() updateWorkoutPreferenceDto: UpdateWorkoutPreferenceRequestDto,

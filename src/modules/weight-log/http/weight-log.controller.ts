@@ -1,5 +1,6 @@
 import { Body, Controller, Get, Post, Query, UseInterceptors } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
+import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
 import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
 import { ProfileContextInterceptor } from "src/http/interceptors/profile-context.interceptor"
@@ -21,6 +22,7 @@ export class WeightLogController {
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
   @ApiCreatedResponse({ type: CreateWeightLogResponseDto })
+  @ApiErrorResponses({ 400: ["HTTP_ERROR", "INVALID_WEIGHT", "LOG_DATE_IN_FUTURE"], 403: ["INCOMPLETE_ACCOUNT"] })
   @Post("weight-log")
   async create(@Body() createWeightLogRequestDto: CreateWeightLogRequestDto) {
     const { weightLog, unitSystem } = await this.createWeightLogUseCase.execute({
@@ -34,6 +36,7 @@ export class WeightLogController {
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({ type: GetWeightEvolutionResponseDto })
+  @ApiErrorResponses({ 400: ["HTTP_ERROR", "INVALID_DATE_RANGE"], 403: ["INCOMPLETE_ACCOUNT"] })
   @Get("weight-logs/me/evolution")
   async getWeightEvolution(@Query() getWeightEvolutionRequestDto: GetWeightEvolutionRequestDto) {
     const { weightLogs, summary, unitSystem } = await this.getWeightEvolutionUseCase.execute({

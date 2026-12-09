@@ -1,4 +1,5 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, Post, Query, UseInterceptors } from "@nestjs/common"
+import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { RequireLanguage } from "src/http/decorators/require-language.decorator"
 import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
 import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
@@ -22,6 +23,11 @@ export class NutritionEntryController {
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
   @HttpCode(HttpStatus.CREATED)
+  @ApiErrorResponses({
+    400: ["HTTP_ERROR"],
+    403: ["INCOMPLETE_ACCOUNT"],
+    404: ["DIET_MEAL_NOT_FOUND", "DIET_NOT_FOUND", "FOOD_NOT_FOUND"],
+  })
   @Post("nutrition-entries/me")
   async addNutritionEntry(@Body() addNutritionEntryRequestDto: AddNutritionEntryRequestDto) {
     const { nutritionEntry } = await this.addNutritionEntryUseCase.execute(addNutritionEntryRequestDto)
@@ -39,6 +45,7 @@ export class NutritionEntryController {
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
   @HttpCode(HttpStatus.OK)
+  @ApiErrorResponses({ 400: ["HTTP_ERROR", "INVALID_DATE_RANGE"], 403: ["INCOMPLETE_ACCOUNT"] })
   @Get("nutrition-entries/me")
   getNutritionEntries(@Query() getNutritionEntriesRequestDto: GetNutritionEntriesRequestDto) {
     return this.getNutritionEntriesUseCase.execute({

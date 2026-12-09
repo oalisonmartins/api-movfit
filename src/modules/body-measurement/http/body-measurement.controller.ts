@@ -1,5 +1,6 @@
 import { Body, Controller, Get, Post, Query, UseInterceptors } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
+import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
 import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
 import { SkipOnboarding } from "src/http/decorators/skip-onboarding.decorator"
@@ -36,6 +37,13 @@ export class BodyMeasurementController {
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
   @ApiCreatedResponse({ type: CreateBodyMeasurementLogResponseDto })
+  @ApiErrorResponses(
+    {
+      400: ["DUPLICATED_MEASURED_MUSCLE", "HTTP_ERROR", "LOG_DATE_IN_FUTURE", "MEASUREMENT_VALUE_OUT_OF_RANGE"],
+      403: ["INCOMPLETE_ACCOUNT"],
+    },
+    { skipOnboarding: true },
+  )
   @Post("body-measurements/logs")
   async createBodyMeasurementLog(@Body() createBodyMeasurementLogDto: CreateBodyMeasurementLogRequestDto) {
     const { bodyMeasurementLog, unitSystem } =
@@ -46,6 +54,7 @@ export class BodyMeasurementController {
 
   @SkipOnboarding()
   @ApiOkResponse({ type: GetSuggestedMeasurementMusclesResponseDto })
+  @ApiErrorResponses({}, { skipOnboarding: true })
   @Get("body-measurements/me/suggested-muscles")
   async getSuggestedMeasurementMuscles() {
     const { emphasizedMuscles } = await this.getSuggestedMeasurementMusclesUseCase.execute()
@@ -56,6 +65,7 @@ export class BodyMeasurementController {
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({ type: GetLatestBodyMeasurementLogResponseDto })
+  @ApiErrorResponses({ 403: ["INCOMPLETE_ACCOUNT"], 404: ["BODY_MEASUREMENT_LOG_NOT_FOUND"] })
   @Get("body-measurements/logs/me/latest")
   async getLatestBodyMeasurementLog() {
     const { bodyMeasurementLog, unitSystem } = await this.getLatestBodyMeasurementLogUseCase.execute()
@@ -66,6 +76,7 @@ export class BodyMeasurementController {
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({ type: GetBodyMeasurementEvolutionResponseDto })
+  @ApiErrorResponses({ 400: ["HTTP_ERROR", "INVALID_DATE_RANGE"], 403: ["INCOMPLETE_ACCOUNT"] })
   @Get("body-measurements/me/evolution")
   async getBodyMeasurementsEvolution(
     @Query() getBodyMeasurementsEvolutionsDto: GetBodyMeasurementsEvolutionRequestQueryDto,

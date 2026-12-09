@@ -1,5 +1,6 @@
 import { Controller, Get, Param, Query, UseInterceptors } from "@nestjs/common"
 import { ApiOkResponse } from "@nestjs/swagger"
+import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
 import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
 import { ProfileContextInterceptor } from "src/http/interceptors/profile-context.interceptor"
@@ -28,18 +29,21 @@ export class HydrationLogController {
   ) {}
 
   @ApiOkResponse({ type: GetHydrationLogResponseDto })
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 403: ["INCOMPLETE_ACCOUNT"] })
   @Get("hydration-logs/me/:date")
   getHydrationLog(@Param() getHydrationLogDto: GetHydrationLogParamDto) {
     return this.getHydrationLogUseCase.execute(getHydrationLogDto)
   }
 
   @ApiOkResponse({ type: GetHydrationProgressResponseDto })
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 403: ["INCOMPLETE_ACCOUNT"] })
   @Get("hydration-logs/me/progress")
   getHydrationProgress(@Query() getHydrationProgressDto: GetHydrationProgressRequestDto) {
     return this.getHydrationProgressUseCase.execute(getHydrationProgressDto)
   }
 
   @ApiOkResponse({ type: GetHydrationLogsResponseDto })
+  @ApiErrorResponses({ 400: ["HTTP_ERROR", "INVALID_HYDRATION_RANGE"], 403: ["INCOMPLETE_ACCOUNT"] })
   @Get("hydration-logs/me")
   getHydrationLogs(@Query() getHydrationLogsDto: GetHydrationLogsRequestDto) {
     return this.getHydrationLogsUseCase.execute(getHydrationLogsDto)
