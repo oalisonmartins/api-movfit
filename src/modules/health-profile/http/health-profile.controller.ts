@@ -26,7 +26,7 @@ export class HealthProfileController {
 
   @ApiOkResponse({ type: HealthProfileResponseDto })
   @ApiErrorResponses({ 403: ["INCOMPLETE_ACCOUNT"], 404: ["HEALTH_PROFILE_NOT_FOUND"] })
-  @Get("me/health-profile")
+  @Get("health-profiles/me")
   async getHealthProfile() {
     const healthProfile = await this.getHealthProfileUseCase.execute()
 
@@ -40,7 +40,7 @@ export class HealthProfileController {
     400: ["FLUID_RESTRICTION_OUT_OF_RANGE", "HEALTH_DATA_CONSENT_REQUIRED", "HTTP_ERROR", "INVALID_PREGNANCY_DUE_DATE"],
     403: ["INCOMPLETE_ACCOUNT"],
   })
-  @Put("me/health-profile")
+  @Put("health-profiles/me")
   async upsertHealthProfile(@Body() upsertHealthProfileDto: UpsertHealthProfileRequestDto) {
     const healthProfile = await this.upsertHealthProfileUseCase.execute(upsertHealthProfileDto)
 
@@ -53,7 +53,7 @@ export class HealthProfileController {
   @ApiNoContentResponse()
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiErrorResponses({ 403: ["INCOMPLETE_ACCOUNT"] })
-  @Delete("me/health-profile")
+  @Delete("health-profiles/me")
   deleteHealthProfile() {
     return this.deleteHealthProfileUseCase.execute()
   }
