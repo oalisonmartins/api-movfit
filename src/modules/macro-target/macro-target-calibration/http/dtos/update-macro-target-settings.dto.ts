@@ -1,13 +1,14 @@
-import { IsBoolean, IsOptional } from "class-validator"
+import { IsBoolean } from "class-validator"
+import { IsOptionalNotNull } from "src/shared/decorators/is-optional-not-null.decorator"
 import type { UpdateMacroTargetSettingsUseCaseInput } from "../../application/types/update-macro-target-settings.type"
 import { MacroTargetSettingsDto } from "./macro-target.dto"
 
 export class UpdateMacroTargetSettingsRequestDto implements UpdateMacroTargetSettingsUseCaseInput {
-  @IsOptional()
+  @IsOptionalNotNull()
   @IsBoolean()
   allowsEvolutionSuggestions?: boolean
 
-  @IsOptional()
+  @IsOptionalNotNull()
   @IsBoolean()
   usesTrainingDayTargets?: boolean
 }
