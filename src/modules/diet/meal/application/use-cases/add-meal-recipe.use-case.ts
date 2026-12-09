@@ -7,6 +7,8 @@ import { ArchivedRecipeError } from "src/modules/diet/recipe/application/errors/
 import { RecipeNotFoundError } from "src/modules/diet/recipe/application/errors/recipe-not-found.error"
 import { RecipeIngredientFoodsService } from "src/modules/diet/recipe/application/services/recipe-ingredient-foods.service"
 import { RecipeRepository } from "src/modules/diet/recipe/domain/repositories/recipe.repository"
+import { assertUploadedImageBelongsToUser } from "src/modules/upload/application/validators/assert-uploaded-image-belongs-to-user.validator"
+import { ImageStorage } from "src/modules/upload/domain/contracts/image-storage.contract"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { MealRecipe } from "../../domain/entities/meal-recipe.entity"
 import { MealRepository } from "../../domain/repositories/meal.repository"
@@ -20,6 +22,7 @@ export class AddMealRecipeUseCase {
     private readonly recipeRepository: RecipeRepository,
     private readonly requestContext: RequestContextService,
     private readonly recipeIngredientFoods: RecipeIngredientFoodsService,
+    private readonly imageStorage: ImageStorage,
   ) {}
 
   async execute({ mealId, ...recipe }: AddMealRecipeInput): Promise<MealRecipe> {
@@ -70,6 +73,8 @@ export class AddMealRecipeUseCase {
     if (!recipe.name || !recipe.ingredientFoods) {
       throw new InvalidMealRecipeError()
     }
+
+    assertUploadedImageBelongsToUser({ imageUrl: recipe.coverImageUrl, userId, imageStorage: this.imageStorage })
 
     const ingredientFoods = await this.recipeIngredientFoods.build({
       language,

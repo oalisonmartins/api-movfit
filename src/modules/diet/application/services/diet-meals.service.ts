@@ -1,6 +1,8 @@
 import { Injectable } from "@nestjs/common"
 import { FoodNotFoundError } from "src/modules/food/application/errors/food-not-found.error"
 import { FoodRepository } from "src/modules/food/domain/repositories/food.repository"
+import { assertUploadedImageBelongsToUser } from "src/modules/upload/application/validators/assert-uploaded-image-belongs-to-user.validator"
+import { ImageStorage } from "src/modules/upload/domain/contracts/image-storage.contract"
 import type { UnitSystem } from "src/shared/enums/unit-system.enum"
 import { toGrams } from "src/shared/utils/to-grams.util"
 import { RecipeNotFoundError } from "../../recipe/application/errors/recipe-not-found.error"
@@ -31,6 +33,7 @@ export class DietMealsService {
   constructor(
     private readonly foodRepository: FoodRepository,
     private readonly recipeRepository: RecipeRepository,
+    private readonly imageStorage: ImageStorage,
   ) {}
 
   async build({ userId, language, unitSystem, meals }: BuildDietMealsInput) {
@@ -80,6 +83,12 @@ export class DietMealsService {
                 if (!recipe.name || !recipe.ingredientFoods) {
                   throw new InvalidMealRecipeError()
                 }
+
+                assertUploadedImageBelongsToUser({
+                  imageUrl: recipe.coverImageUrl,
+                  userId,
+                  imageStorage: this.imageStorage,
+                })
 
                 return {
                   name: recipe.name,

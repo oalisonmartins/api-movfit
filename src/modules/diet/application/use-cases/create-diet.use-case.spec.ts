@@ -3,6 +3,7 @@ import { IncompleteAccountError } from "src/application/errors/incomplete-accoun
 import { FoodRepository } from "src/modules/food/domain/repositories/food.repository"
 import { MacroTargetService } from "src/modules/macro-target/application/services/macro-target.service"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
+import { ImageStorage } from "src/modules/upload/domain/contracts/image-storage.contract"
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { DietPreferenceRepository } from "../../diet-preference/domain/repositories/diet-preference.repository"
@@ -120,6 +121,7 @@ const makeSut = async () => {
       { provide: DietRepository, useValue: dietRepository },
       { provide: FoodRepository, useValue: foodRepository },
       { provide: RecipeRepository, useValue: recipeRepository },
+      { provide: ImageStorage, useValue: { extractKeyFromPublicUrl: jest.fn().mockReturnValue(null) } },
       { provide: ProfileRepository, useValue: profileRepository },
       { provide: DietPreferenceRepository, useValue: dietPreferenceRepository },
       { provide: WorkoutPreferenceRepository, useValue: workoutPreferenceRepository },

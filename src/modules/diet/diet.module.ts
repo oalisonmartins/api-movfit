@@ -18,6 +18,7 @@ import { MealModule } from "src/modules/diet/meal/meal.module"
 import { RecipeModule } from "src/modules/diet/recipe/recipe.module"
 import { FoodModule } from "src/modules/food/food.module"
 import { ProfileModule } from "src/modules/profile/profile.module"
+import { UploadModule } from "src/modules/upload/upload.module"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { MacroTargetModule } from "../macro-target/macro-target.module"
 import { WorkoutModule } from "../workout/workout.module"
@@ -30,7 +31,16 @@ import { MealPlannerController } from "./meal-planner/http/meal-planner.controll
 import { PrismaMealPlannerFoodRepository } from "./meal-planner/infra/repositories/prisma-meal-planner-food.repository"
 
 @Module({
-  imports: [DatabaseModule, MacroTargetModule, ProfileModule, WorkoutModule, MealModule, RecipeModule, FoodModule],
+  imports: [
+    DatabaseModule,
+    MacroTargetModule,
+    ProfileModule,
+    WorkoutModule,
+    MealModule,
+    RecipeModule,
+    FoodModule,
+    UploadModule,
+  ],
   controllers: [DietController, MealPlannerController],
   providers: [
     RequestContextService,
