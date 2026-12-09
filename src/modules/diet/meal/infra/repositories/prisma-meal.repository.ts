@@ -10,7 +10,6 @@ import { Meal } from "../../domain/entities/meal.entity"
 import { MealRecipe } from "../../domain/entities/meal-recipe.entity"
 import { MealRepository } from "../../domain/repositories/meal.repository"
 import { AddMealRecipeRepositoryInput } from "../../domain/repositories/types/add-meal-recipe.type"
-import { CreateMealInput } from "../../domain/repositories/types/create-meal.type"
 import { FindDetailedMealInput } from "../../domain/repositories/types/find-detailed-meal.type"
 import { FindMealByIdInput } from "../../domain/repositories/types/find-meal-by-id.type"
 import { FindMealsByDietIdInput } from "../../domain/repositories/types/find-meals-by-diet-id.type"
@@ -62,32 +61,6 @@ export class PrismaMealRepository extends BaseRepository implements MealReposito
     })
 
     return meal ? MealMapper.toDomain(meal, language) : null
-  }
-
-  async create(input: CreateMealInput): Promise<PrismaMeal> {
-    return this.db.meal.create({
-      data: {
-        userId: input.userId,
-        dietId: input.dietId,
-        name: input.name,
-        scheduledTimeInSeconds: input.scheduledTimeInSeconds,
-        foods: {
-          createMany: {
-            data: input.foods.map(food => ({
-              foodId: food.foodId,
-              amountInGrams: food.amountInGrams,
-              calories: food.calories,
-              carbohydratesInGrams: food.carbohydratesInGrams,
-              fatsInGrams: food.fatsInGrams,
-              proteinsInGrams: food.proteinsInGrams,
-              addedSugarsInGrams: food.addedSugarsInGrams,
-              fibersInGrams: food.fibersInGrams,
-              totalSugarsInGrams: food.totalSugarsInGrams,
-            })),
-          },
-        },
-      },
-    })
   }
 
   async findManyByDietId({ language, userId, dietId }: FindMealsByDietIdInput): Promise<Meal[]> {

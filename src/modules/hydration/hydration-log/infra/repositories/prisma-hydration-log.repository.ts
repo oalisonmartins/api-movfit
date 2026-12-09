@@ -10,7 +10,6 @@ import {
   FindOneByDateInput,
   FindOneByEntryInput,
   FindOneByIdInput,
-  FindOneHydrationLogInput,
 } from "../../domain/repositories/types/find-one-hydration-log.type"
 import { UpdateHydrationLogGoalInput } from "../../domain/repositories/types/update-hydration-log-goal.type"
 
@@ -32,14 +31,6 @@ export class PrismaHydrationLogRepository extends BaseRepository implements Hydr
         ...input.data,
       },
       update: {},
-    })
-  }
-
-  async findOne(input: FindOneHydrationLogInput): Promise<HydrationLog | null> {
-    return this.db.hydrationLog.findFirst({
-      where: {
-        userId: input.userId,
-      },
     })
   }
 

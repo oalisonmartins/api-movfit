@@ -11,15 +11,7 @@ export class TransactionContextService {
     return this.storage.run(tx, callback)
   }
 
-  set(tx: TransactionClient) {
-    this.storage.enterWith(tx)
-  }
-
   get(): TransactionClient | null {
     return this.storage.getStore() ?? null
-  }
-
-  clear() {
-    this.storage.disable()
   }
 }
