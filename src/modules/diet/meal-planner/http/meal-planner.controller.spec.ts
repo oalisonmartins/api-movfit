@@ -70,9 +70,7 @@ describe("MealPlannerController", () => {
     expect(food.householdMeasure).toEqual({ unit: "FILLET", quantity: 1.5, amountPerUnit: 3.53 })
     expect(food.food).toEqual({ id: "chicken-breast", name: "chicken-breast", category: "MEATS", nutriScore: null })
     expect(food.nutrients.fatsInGrams).toBe(3.8)
-    expect(response.meals[0].status).toEqual(
-      expect.objectContaining({ isOnTarget: true, issue: null, guidance: null }),
-    )
+    expect(response.meals[0].status).toEqual(expect.objectContaining({ isOnTarget: true, issue: null, guidance: null }))
     expect(response.status.calories).toEqual(expect.objectContaining({ target: 2000, status: "MISSING" }))
   })
 

@@ -24,8 +24,7 @@ const MAX_HISTORY_CANDIDATES = 100
  * (em inglês) são os únicos genéricos com nome legível, como na listagem de alimentos.
  */
 /** Em português, a TACO e os alimentos médios das variedades dela; nos outros idiomas, a USDA. */
-const resolveCatalogSources = (language: string): FoodSource[] =>
-  language === "pt" ? ["TACO", "GENERIC"] : ["USDA"]
+const resolveCatalogSources = (language: string): FoodSource[] => (language === "pt" ? ["TACO", "GENERIC"] : ["USDA"])
 
 @Injectable()
 export class PrismaMealPlannerFoodRepository extends BaseRepository implements MealPlannerFoodRepository {
