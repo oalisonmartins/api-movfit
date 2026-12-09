@@ -1,5 +1,6 @@
 import { Test } from "@nestjs/testing"
 import { HydrationEntryNotFoundError } from "src/modules/hydration/application/errors/hydration-entry-not-found.error"
+import { InvalidHydrationEntryError } from "src/modules/hydration/application/errors/invalid-hydration-entry.error"
 import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service"
 import { HydrationLogRepository } from "src/modules/hydration/hydration-log/domain/repositories/hydration-log.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
@@ -55,7 +56,7 @@ const makeSut = async (unitSystem: UnitSystem = "METRIC") => {
 }
 
 describe("UpdateHydrationEntryUseCase", () => {
-  it("keeps the entry in the same log, informing the previous amount to adjust the total", async () => {
+  it("keeps the entry in the same log, leaving the total adjustment to the repository", async () => {
     const { sut, hydrationEntryRepository, hydrationLogService } = await makeSut()
 
     await sut.execute({ hydrationEntryId: "entry-1", hydrationLogId: "log-16", amount: 500 })
@@ -66,7 +67,6 @@ describe("UpdateHydrationEntryUseCase", () => {
       hydrationEntryId: "entry-1",
       fromHydrationLogId: "log-16",
       toHydrationLogId: "log-16",
-      previousAmountInMl: 300,
       amountInMl: 500,
       consumedAt: new Date("2026-01-16T15:00:00.000Z"),
     })
@@ -87,7 +87,6 @@ describe("UpdateHydrationEntryUseCase", () => {
       expect.objectContaining({
         fromHydrationLogId: "log-16",
         toHydrationLogId: "log-17",
-        previousAmountInMl: 300,
         amountInMl: 450,
         consumedAt,
       }),
@@ -104,7 +103,7 @@ describe("UpdateHydrationEntryUseCase", () => {
     })
 
     expect(hydrationEntryRepository.update).toHaveBeenCalledWith(
-      expect.objectContaining({ toHydrationLogId: "log-16", previousAmountInMl: 300, amountInMl: 300 }),
+      expect.objectContaining({ toHydrationLogId: "log-16", amountInMl: undefined }),
     )
   })
 
@@ -114,6 +113,18 @@ describe("UpdateHydrationEntryUseCase", () => {
     await sut.execute({ hydrationEntryId: "entry-1", hydrationLogId: "log-16", amount: 16 })
 
     expect(hydrationEntryRepository.update).toHaveBeenCalledWith(expect.objectContaining({ amountInMl: 473 }))
+  })
+
+  it.each([
+    ["an amount over 5000 ml", { amount: 5001 }],
+    ["a consumption time over 5 minutes ahead", { consumedAt: new Date(Date.now() + 10 * 60 * 1000) }],
+  ])("rejects %s without updating", async (_label, change) => {
+    const { sut, hydrationEntryRepository } = await makeSut()
+
+    await expect(
+      sut.execute({ hydrationEntryId: "entry-1", hydrationLogId: "log-16", ...change }),
+    ).rejects.toBeInstanceOf(InvalidHydrationEntryError)
+    expect(hydrationEntryRepository.update).not.toHaveBeenCalled()
   })
 
   it("throws when the entry does not belong to the user", async () => {

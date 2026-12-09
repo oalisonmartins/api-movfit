@@ -75,23 +75,30 @@ export class PrismaHydrationEntryRepository extends BaseRepository implements Hy
 
   async update(input: UpdateHydrationEntryInput): Promise<HydrationEntry> {
     return this.db.$transaction(async tx => {
+      // Trava os registros do dia (em ordem fixa, contra deadlock) antes de ler a quantidade anterior, para
+      // que atualizações simultâneas somem sobre o valor já gravado e o total siga igual à soma das entradas.
+      for (const hydrationLogId of [...new Set([input.fromHydrationLogId, input.toHydrationLogId])].sort()) {
+        await tx.hydrationLog.update({
+          where: { id: hydrationLogId, userId: input.userId },
+          data: { totalConsumedInMl: { increment: 0 } },
+        })
+      }
+
+      const currentHydrationEntry = await tx.hydrationEntry.findFirstOrThrow({
+        where: { id: input.hydrationEntryId, hydrationLogId: input.fromHydrationLogId, userId: input.userId },
+      })
+
+      const amountInMl = input.amountInMl ?? currentHydrationEntry.amountInMl
+
       const updatedHydrationEntry = await tx.hydrationEntry.update({
-        where: {
-          id: input.hydrationEntryId,
-          hydrationLogId: input.fromHydrationLogId,
-          userId: input.userId,
-        },
-        data: {
-          hydrationLogId: input.toHydrationLogId,
-          amountInMl: input.amountInMl,
-          consumedAt: input.consumedAt,
-        },
+        where: { id: input.hydrationEntryId },
+        data: { hydrationLogId: input.toHydrationLogId, amountInMl, consumedAt: input.consumedAt },
       })
 
       if (input.fromHydrationLogId === input.toHydrationLogId) {
         await tx.hydrationLog.update({
           where: { id: input.toHydrationLogId, userId: input.userId },
-          data: { totalConsumedInMl: { increment: input.amountInMl - input.previousAmountInMl } },
+          data: { totalConsumedInMl: { increment: amountInMl - currentHydrationEntry.amountInMl } },
         })
 
         return updatedHydrationEntry
@@ -99,12 +106,12 @@ export class PrismaHydrationEntryRepository extends BaseRepository implements Hy
 
       await tx.hydrationLog.update({
         where: { id: input.fromHydrationLogId, userId: input.userId },
-        data: { totalConsumedInMl: { decrement: input.previousAmountInMl } },
+        data: { totalConsumedInMl: { decrement: currentHydrationEntry.amountInMl } },
       })
 
       await tx.hydrationLog.update({
         where: { id: input.toHydrationLogId, userId: input.userId },
-        data: { totalConsumedInMl: { increment: input.amountInMl } },
+        data: { totalConsumedInMl: { increment: amountInMl } },
       })
 
       return updatedHydrationEntry

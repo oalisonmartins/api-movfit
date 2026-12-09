@@ -3,7 +3,7 @@ export interface UpdateHydrationEntryInput {
   hydrationEntryId: string
   fromHydrationLogId: string
   toHydrationLogId: string
-  previousAmountInMl: number
-  amountInMl: number
+  /** Sem valor, a quantidade gravada é mantida. */
+  amountInMl?: number
   consumedAt: Date
 }

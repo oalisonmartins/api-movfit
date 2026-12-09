@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common"
+import { assertValidHydrationEntry } from "src/modules/hydration/application/validators/assert-valid-hydration-entry.validator"
 import { HydrationEntryRepository } from "src/modules/hydration/hydration-entry/domain/repositories/hydration-entry.repository"
 import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service"
 import { RequestContextService } from "src/shared/context/request-context.service"
@@ -20,6 +21,10 @@ export class CreateHydrationEntryUseCase {
     const timezone = this.requestContext.getTimezone()
     const unitSystem = this.requestContext.getUnitSystem()
 
+    const amountInMl = Math.round(toMilliliters(input.amount, unitSystem))
+
+    assertValidHydrationEntry({ amountInMl, consumedAt: input.consumedAt })
+
     const consumedAt = input.consumedAt ?? new Date()
     const date = toCalendarDayInTimezone({ date: consumedAt, timezone })
 
@@ -32,7 +37,7 @@ export class CreateHydrationEntryUseCase {
     const hydrationEntry = await this.hydrationEntryRepository.create({
       userId,
       hydrationLogId: hydrationLog.id,
-      amountInMl: Math.round(toMilliliters(input.amount, unitSystem)),
+      amountInMl,
       consumedAt,
     })
 

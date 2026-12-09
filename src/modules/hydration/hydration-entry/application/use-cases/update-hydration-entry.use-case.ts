@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common"
 import { HydrationEntryNotFoundError } from "src/modules/hydration/application/errors/hydration-entry-not-found.error"
 import { HydrationLogNotFoundError } from "src/modules/hydration/application/errors/hydration-log-not-found.error"
+import { assertValidHydrationEntry } from "src/modules/hydration/application/validators/assert-valid-hydration-entry.validator"
 import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service"
 import { HydrationLogRepository } from "src/modules/hydration/hydration-log/domain/repositories/hydration-log.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
@@ -20,6 +21,13 @@ export class UpdateHydrationEntryUseCase {
 
   async execute(input: UpdateHydrationEntryInput): Promise<void> {
     const userId = this.requestContext.getUserId()
+
+    const requestedAmountInMl =
+      input.amount === undefined
+        ? undefined
+        : Math.round(toMilliliters(input.amount, this.requestContext.getUnitSystem()))
+
+    assertValidHydrationEntry({ amountInMl: requestedAmountInMl, consumedAt: input.consumedAt })
 
     const [hydrationEntry, hydrationLog] = await Promise.all([
       this.hydrationEntryRepository.findOne({
@@ -46,11 +54,6 @@ export class UpdateHydrationEntryUseCase {
     const consumptionDay = toCalendarDayInTimezone({ date: consumedAt, timezone: this.requestContext.getTimezone() })
     const dayHasChanged = input.consumedAt !== undefined && consumptionDay.getTime() !== hydrationLog.date.getTime()
 
-    const amountInMl =
-      input.amount === undefined
-        ? hydrationEntry.amountInMl
-        : Math.round(toMilliliters(input.amount, this.requestContext.getUnitSystem()))
-
     const targetHydrationLog = dayHasChanged
       ? await this.hydrationLogService.findOrCreate({
           userId,
@@ -64,8 +67,7 @@ export class UpdateHydrationEntryUseCase {
       hydrationEntryId: hydrationEntry.id,
       fromHydrationLogId: hydrationLog.id,
       toHydrationLogId: targetHydrationLog.id,
-      previousAmountInMl: hydrationEntry.amountInMl,
-      amountInMl,
+      amountInMl: requestedAmountInMl,
       consumedAt,
     })
   }
