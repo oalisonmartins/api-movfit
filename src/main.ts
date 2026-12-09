@@ -7,11 +7,12 @@ import { FastifyAdapter, NestFastifyApplication } from "@nestjs/platform-fastify
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger"
 
 import { AppModule } from "./app.module"
+import { parseTrustProxy } from "./infra/config/parse-trust-proxy"
 
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
-    new FastifyAdapter({ trustProxy: process.env.TRUST_PROXY === "true" }),
+    new FastifyAdapter({ trustProxy: parseTrustProxy(process.env.TRUST_PROXY) }),
   )
 
   app.enableVersioning({
