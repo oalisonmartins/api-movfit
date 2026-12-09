@@ -1,5 +1,6 @@
 import { Type } from "class-transformer"
 import {
+  ArrayMaxSize,
   IsArray,
   IsBoolean,
   IsEnum,
@@ -7,6 +8,7 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
+  MaxLength,
   Min,
   ValidateNested,
 } from "class-validator"
@@ -17,6 +19,7 @@ import { WorkoutExerciseDto } from "./workout-exercise.dto"
 export class WorkoutDayDto {
   @IsString()
   @IsNotEmpty()
+  @MaxLength(100)
   name: string
 
   @IsBoolean()
@@ -34,6 +37,7 @@ export class WorkoutDayDto {
   weekDay: WeekDay
 
   @IsArray()
+  @ArrayMaxSize(30)
   @ValidateNested({ each: true })
   @Type(() => WorkoutExerciseDto)
   exercises: WorkoutExerciseDto[]

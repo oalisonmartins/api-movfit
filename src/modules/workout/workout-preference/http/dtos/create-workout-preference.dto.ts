@@ -32,6 +32,7 @@ export class CreateWorkoutPreferenceRequestDto implements CreateWorkoutPreferenc
 
   @IsInt()
   @Type(() => Number)
+  @Min(0)
   @Max(ONE_DAY_IN_SECONDS)
   availableTimePerDayInSeconds: number
 

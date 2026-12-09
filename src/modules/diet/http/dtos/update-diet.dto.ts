@@ -1,5 +1,5 @@
 import { Type } from "class-transformer"
-import { ArrayMinSize, IsArray, IsString, IsUUID, ValidateNested } from "class-validator"
+import { ArrayMaxSize, ArrayMinSize, IsArray, IsString, IsUUID, MaxLength, ValidateNested } from "class-validator"
 import { IsOptionalNotNull } from "src/shared/decorators/is-optional-not-null.decorator"
 import { UpdateDietInput } from "../../application/types/update-diet.type"
 import { DietHttpDto } from "./diet-http.dto"
@@ -14,10 +14,12 @@ export class UpdateDietRequestParamDto {
 export class UpdateDietRequestDto implements Omit<UpdateDietInput, "dietId"> {
   @IsOptionalNotNull()
   @IsString()
+  @MaxLength(100)
   name?: string
 
   @IsArray()
   @ArrayMinSize(1)
+  @ArrayMaxSize(12)
   @ValidateNested({ each: true })
   @Type(() => DietMeal)
   meals: DietMeal[]

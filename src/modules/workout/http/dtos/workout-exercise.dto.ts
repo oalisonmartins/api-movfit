@@ -12,6 +12,7 @@ import {
   IsPositive,
   IsString,
   Max,
+  MaxLength,
   Min,
   ValidateIf,
   ValidateNested,
@@ -28,6 +29,7 @@ export class WorkoutPlannedSetDto {
 export class WorkoutExerciseDto {
   @IsString()
   @IsNotEmpty()
+  @MaxLength(100)
   name: string
 
   @IsInt()

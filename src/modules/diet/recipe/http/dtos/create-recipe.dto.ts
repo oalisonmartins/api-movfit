@@ -1,11 +1,13 @@
 import { Type } from "class-transformer"
 import {
+  ArrayMaxSize,
   ArrayMinSize,
   IsArray,
   IsNotEmpty,
   IsOptional,
   IsString,
   IsUrl,
+  MaxLength,
   MinLength,
   ValidateNested,
 } from "class-validator"
@@ -18,11 +20,13 @@ export class CreateRecipeRequestDto implements CreateRecipeInput {
   @IsString()
   @IsNotEmpty()
   @MinLength(3)
+  @MaxLength(100)
   name: string
 
   @IsOptional()
   @IsString()
   @IsNotEmpty()
+  @MaxLength(1000)
   description?: string
 
   @IsOptional()
@@ -32,10 +36,12 @@ export class CreateRecipeRequestDto implements CreateRecipeInput {
   @IsOptional()
   @IsString()
   @IsNotEmpty()
+  @MaxLength(100)
   category?: string
 
   @IsArray()
   @ArrayMinSize(1)
+  @ArrayMaxSize(50)
   @ValidateNested({ each: true })
   @Type(() => MealFood)
   ingredientFoods: MealFood[]

@@ -1,5 +1,6 @@
 import { Type } from "class-transformer"
 import {
+  ArrayMaxSize,
   ArrayMinSize,
   IsArray,
   IsNotEmpty,
@@ -7,6 +8,7 @@ import {
   IsString,
   IsUrl,
   IsUUID,
+  MaxLength,
   MinLength,
   ValidateIf,
   ValidateNested,
@@ -26,11 +28,13 @@ export class DietMealRecipe implements CreateDietMealRecipeInput {
   @IsString()
   @IsNotEmpty()
   @MinLength(3)
+  @MaxLength(100)
   name?: string
 
   @IsOptional()
   @IsString()
   @IsNotEmpty()
+  @MaxLength(1000)
   description?: string
 
   @IsOptional()
@@ -40,11 +44,13 @@ export class DietMealRecipe implements CreateDietMealRecipeInput {
   @IsOptional()
   @IsString()
   @IsNotEmpty()
+  @MaxLength(100)
   category?: string
 
   @ValidateIf(recipe => !recipe.recipeId)
   @IsArray()
   @ArrayMinSize(1)
+  @ArrayMaxSize(50)
   @ValidateNested({ each: true })
   @Type(() => MealFood)
   ingredientFoods?: MealFood[]

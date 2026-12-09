@@ -1,6 +1,16 @@
 import { OmitType } from "@nestjs/swagger"
 import { Type } from "class-transformer"
-import { IsArray, IsEnum, IsNotEmpty, IsOptional, IsString, IsUUID, ValidateNested } from "class-validator"
+import {
+  ArrayMaxSize,
+  IsArray,
+  IsEnum,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  IsUUID,
+  MaxLength,
+  ValidateNested,
+} from "class-validator"
 import { WorkoutDayDto } from "src/modules/workout/http/dtos/workout-day.dto"
 import { WorkoutExerciseDto } from "src/modules/workout/http/dtos/workout-exercise.dto"
 import { IsOptionalNotNull } from "src/shared/decorators/is-optional-not-null.decorator"
@@ -20,6 +30,7 @@ class UpdateWorkoutDayDto extends OmitType(WorkoutDayDto, ["exercises"] as const
   id: string
 
   @IsArray()
+  @ArrayMaxSize(30)
   @ValidateNested({ each: true })
   @Type(() => UpdateWorkoutExerciseDto)
   exercises: UpdateWorkoutExerciseDto[]
@@ -34,6 +45,7 @@ export class UpdateWorkoutPlanRequestParamDto {
 export class UpdateWorkoutPlanRequestDto {
   @IsString()
   @IsNotEmpty()
+  @MaxLength(100)
   name: string
 
   @IsOptionalNotNull()
@@ -41,6 +53,7 @@ export class UpdateWorkoutPlanRequestDto {
   mode?: WorkoutPlanMode
 
   @IsArray()
+  @ArrayMaxSize(7)
   @ValidateNested({ each: true })
   @Type(() => UpdateWorkoutDayDto)
   workoutDays: UpdateWorkoutDayDto[]

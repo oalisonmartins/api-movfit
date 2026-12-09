@@ -1,5 +1,5 @@
 import { Type } from "class-transformer"
-import { ArrayMinSize, IsArray, ValidateNested } from "class-validator"
+import { ArrayMaxSize, ArrayMinSize, IsArray, ValidateNested } from "class-validator"
 import type { FoodCategory } from "src/modules/food/domain/enums/food-category.enum"
 import type { FoodTag } from "src/modules/food/domain/enums/food-tag.enum"
 import type { HouseholdUnit } from "src/modules/food/domain/enums/household-unit.enum"
@@ -19,6 +19,7 @@ export class PlanDietPortionsRequestDto implements PlanDietPortionsInput {
   /** Refeições do editor. Alimentos sem `amount` recebem a quantidade calculada; refeições vazias recebem sugestões. */
   @IsArray()
   @ArrayMinSize(1)
+  @ArrayMaxSize(12)
   @ValidateNested({ each: true })
   @Type(() => DietMeal)
   meals: DietMeal[]

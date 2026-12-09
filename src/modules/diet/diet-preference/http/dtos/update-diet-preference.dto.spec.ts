@@ -16,3 +16,19 @@ describe("UpdateDietPreferenceRequestDto null handling", () => {
     expect(invalidProperties({ [field]: null })).toContain(field)
   })
 })
+
+describe("UpdateDietPreferenceRequestDto limits", () => {
+  it.each([
+    ["mealsPerDay", { mealsPerDay: 13 }],
+    ["allergies", { allergies: Array.from({ length: 31 }, () => "x") }],
+    ["restrictions", { restrictions: ["x".repeat(61)] }],
+  ])("rejects %s over the limit", (field, body) => {
+    expect(invalidProperties(body)).toContain(field)
+  })
+
+  it("accepts the boundaries", () => {
+    expect(invalidProperties({ mealsPerDay: 12, allergies: Array.from({ length: 30 }, () => "x".repeat(60)) })).toEqual(
+      [],
+    )
+  })
+})

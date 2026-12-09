@@ -1,4 +1,4 @@
-import { IsArray, IsEnum, IsInt, IsString, Min } from "class-validator"
+import { ArrayMaxSize, IsArray, IsEnum, IsInt, IsString, Max, MaxLength, Min } from "class-validator"
 import { IsOptionalNotNull } from "src/shared/decorators/is-optional-not-null.decorator"
 import {
   UpdateDietPreferenceInput,
@@ -10,7 +10,9 @@ import { DietPreferenceDto } from "./diet-preference.dto"
 export class UpdateDietPreferenceRequestDto implements UpdateDietPreferenceInput {
   @IsOptionalNotNull()
   @IsArray()
+  @ArrayMaxSize(30)
   @IsString({ each: true })
+  @MaxLength(60, { each: true })
   allergies?: string[]
 
   @IsOptionalNotNull()
@@ -20,11 +22,14 @@ export class UpdateDietPreferenceRequestDto implements UpdateDietPreferenceInput
   @IsOptionalNotNull()
   @IsInt()
   @Min(1)
+  @Max(12)
   mealsPerDay?: number
 
   @IsOptionalNotNull()
   @IsArray()
+  @ArrayMaxSize(30)
   @IsString({ each: true })
+  @MaxLength(60, { each: true })
   restrictions?: string[]
 }
 

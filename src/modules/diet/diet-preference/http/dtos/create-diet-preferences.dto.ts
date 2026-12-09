@@ -1,5 +1,5 @@
 import { Type } from "class-transformer"
-import { IsArray, IsEnum, IsInt, IsOptional, IsString } from "class-validator"
+import { ArrayMaxSize, IsArray, IsEnum, IsInt, IsOptional, IsString, Max, MaxLength, Min } from "class-validator"
 import {
   CreateDietPreferenceInput,
   CreateDietPreferenceOutput,
@@ -13,16 +13,22 @@ export class CreateDietPreferenceRequestDto implements CreateDietPreferenceInput
 
   @IsInt()
   @Type(() => Number)
+  @Min(1)
+  @Max(12)
   mealsPerDay: number
 
   @IsOptional()
   @IsArray()
+  @ArrayMaxSize(30)
   @IsString({ each: true })
+  @MaxLength(60, { each: true })
   restrictions?: string[]
 
   @IsOptional()
   @IsArray()
+  @ArrayMaxSize(30)
   @IsString({ each: true })
+  @MaxLength(60, { each: true })
   allergies?: string[]
 }
 
