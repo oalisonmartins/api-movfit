@@ -59,6 +59,3 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 # REST Client
 *.rest
 *.http
-
-# Serena
-.serena/
