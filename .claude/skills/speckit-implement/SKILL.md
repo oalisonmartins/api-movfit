@@ -153,12 +153,42 @@ You **MUST** consider the user input before proceeding (if not empty).
    - **Task details**: ID, description, file paths, parallel markers [P]
    - **Execution flow**: Order and dependency requirements
 
-6. Execute implementation following the task plan:
+6. Execute implementation following the task plan, **delegating to subagents per phase**:
    - **Phase-by-phase execution**: Complete each phase before moving to the next
-   - **Respect dependencies**: Run sequential tasks in order, parallel tasks [P] can run together
    - **Follow TDD approach**: Execute test tasks before their corresponding implementation tasks
-   - **File-based coordination**: Tasks affecting the same files must run sequentially
    - **Validation checkpoints**: Verify each phase completion before proceeding
+
+   For **each phase**, before running anything, do the following planning step and show the result briefly to the user:
+
+   a. **Classify each task** by scope, using file paths and description:
+      - **backend**: API, services, database, migrations, backend tests (this repo's `src/`, `prisma/`, `test/`)
+      - **frontend**: mobile/web UI, screens, components, client state, API-client calls (any frontend path or app named in plan.md)
+      - **shared/other**: setup, config, docs, ignore files, cross-cutting work with no backend/frontend owner. The orchestrator (you) runs these directly, in order, before delegating the phase's backend/frontend tasks.
+
+   b. **Define what is parallelizable** inside the phase:
+      - Tasks marked `[P]` AND touching different files may run in parallel.
+      - Tasks without `[P]`, or touching the same file, run sequentially, in tasks.md order.
+      - Never put two tasks that edit the same file in concurrent subagents.
+
+   c. **Define the backend → frontend dependency** for the phase. Frontend tasks **depend on backend** when any of these is true:
+      - They consume an endpoint, DTO, response shape, event or contract that is created or changed by a backend task in the same phase (check `contracts/`, `data-model.md`, and the task descriptions).
+      - tasks.md explicitly orders them after a backend task (same story, explicit "depends on", or lower task ID with a shared contract).
+      - They cannot be verified without the backend behavior existing.
+
+      Frontend tasks are **independent** when they only use already-existing endpoints, mocks/fixtures agreed in `contracts/`, or purely visual/local-state work.
+
+   d. **Dispatch with the Agent tool** (`subagent_type`):
+      - Backend tasks → `backend-engineer`
+      - Frontend tasks → `frontend-engineer`
+      - If the phase has **only one side**, call only that agent.
+      - **Frontend depends on backend** → call `backend-engineer` first; **wait for it to finish and verify the result** (tasks done, tests/build pass); only then call `frontend-engineer`, passing the actual contract produced (routes, DTOs, response examples). If the backend fails, halt: do not start the frontend tasks that depend on it.
+      - **Frontend independent of backend** → call both agents **in the same message** (parallel tool calls).
+      - Within a single agent, if a phase has several parallelizable tasks, the agent may handle them together; sequential tasks must be done in order.
+      - If a phase mixes dependent and independent frontend tasks, split them: run independent frontend tasks in parallel with the backend, then run the dependent ones after the backend finishes.
+
+   e. **Each subagent prompt MUST include**: the exact task IDs and descriptions it owns, relevant file paths, the paths to spec.md/plan.md/data-model.md/contracts/ it must read, the project constraints from `.specify/memory/constitution.md` and CLAUDE.md, instructions to not touch tasks owned by the other agent, and a request to report: tasks completed, files changed, tests run with results, and any blocker. Subagents do **not** mark tasks in tasks.md; the orchestrator does (step 8).
+
+   f. **Verify before moving on**: read the agents' reports, confirm files exist and tests/build pass, mark completed tasks `[X]`, and only then start the next phase. Never assume a subagent succeeded without evidence; if an agent type is unavailable, say so and execute those tasks directly instead.
 
 7. Implementation execution rules:
    - **Setup first**: Initialize project structure, dependencies, configuration
@@ -173,7 +203,8 @@ You **MUST** consider the user input before proceeding (if not empty).
    - For parallel tasks [P], continue with successful tasks, report failed ones
    - Provide clear error messages with context for debugging
    - Suggest next steps if implementation cannot proceed
-   - **IMPORTANT** For completed tasks, make sure to mark the task off as [X] in the tasks file.
+   - **IMPORTANT** For completed tasks, make sure to mark the task off as [X] in the tasks file. The orchestrator does this after verifying each subagent's report.
+   - If a backend subagent fails, do not start dependent frontend tasks; independent frontend work already running in parallel is kept and its result reported.
 
 9. Completion validation:
    - Verify all required tasks are completed
