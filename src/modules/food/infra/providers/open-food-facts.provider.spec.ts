@@ -119,4 +119,11 @@ describe("OpenFoodFactsFoodCatalog", () => {
     await expect(sut.findByBarcode("7891000100103")).rejects.toBeInstanceOf(FoodCatalogUnavailableError)
     await expect(sut.findByBarcode("7891000100103")).rejects.toBeInstanceOf(FoodCatalogUnavailableError)
   })
+
+  it("throws FoodCatalogUnavailableError when the response is not valid JSON", async () => {
+    const { sut, fetchSpy } = makeSut()
+    fetchSpy.mockResolvedValue(new Response("<html>bad gateway</html>", { status: 200 }))
+
+    await expect(sut.findByBarcode("7891000100103")).rejects.toBeInstanceOf(FoodCatalogUnavailableError)
+  })
 })

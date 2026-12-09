@@ -150,9 +150,17 @@ export class OpenFoodFactsFoodCatalog extends FoodCatalog {
       throw new FoodCatalogUnavailableError()
     }
 
-    const body: unknown = await response.json()
+    const body = await this.readBody(response)
 
     return mapOpenFoodFactsProduct(barcode, body)
+  }
+
+  private async readBody(response: Response): Promise<unknown> {
+    try {
+      return await response.json()
+    } catch (error) {
+      throw new FoodCatalogUnavailableError({ cause: error })
+    }
   }
 
   private async request(url: URL): Promise<Response> {
