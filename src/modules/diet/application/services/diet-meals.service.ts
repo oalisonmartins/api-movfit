@@ -19,6 +19,7 @@ import { calculateMealTotalMacros } from "../utils/calculate-meal-total-macros.u
 import { sortMealsByScheduleTime } from "../utils/sort-meals-by-schedule-time.util"
 import { assertExclusiveMealRecipeSource } from "../validators/assert-exclusive-meal-recipe-source.validator"
 import { assertMealIsNotEmpty } from "../validators/assert-meal-is-not-empty.validator"
+import { assertUniqueMealNames } from "../validators/assert-unique-meal-names.validator"
 import { assertUniqueMealRecipes } from "../validators/assert-unique-meal-recipes.validator"
 import { assertUniqueRecipeIngredientFoods } from "../validators/assert-unique-recipe-ingredient-foods.validator"
 
@@ -42,6 +43,8 @@ export class DietMealsService {
     if (new Set(mealsScheduleTime).size !== mealsScheduleTime.length) {
       throw new MealTimeConflictError()
     }
+
+    assertUniqueMealNames(meals)
 
     const mealsSortedByScheduleTime = sortMealsByScheduleTime(meals)
 

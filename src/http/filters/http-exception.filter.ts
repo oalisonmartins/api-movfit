@@ -1,4 +1,5 @@
 import { ArgumentsHost, Catch, ExceptionFilter, HttpException, Logger } from "@nestjs/common"
+import { mapPrismaUniqueViolation } from "../../infra/database/map-prisma-unique-violation"
 import { AppError } from "../../shared/errors/app.error"
 import { AuthorizationError } from "../errors/authorization.error"
 import { BadRequestError } from "../errors/bad-request.error"
@@ -142,6 +143,14 @@ export class HttpExceptionFilter implements ExceptionFilter {
 
     if (exception instanceof HttpException) {
       return this.resolveHttpException(exception)
+    }
+
+    const uniqueViolation = mapPrismaUniqueViolation(exception)
+
+    if (uniqueViolation) {
+      this.logger.warn(`Unique constraint violated: ${uniqueViolation.constraint}`)
+
+      return this.resolveAppError(uniqueViolation)
     }
 
     this.logger.error(exception instanceof Error ? exception.stack : exception)

@@ -3,6 +3,7 @@ import { FoodRepository } from "src/modules/food/domain/repositories/food.reposi
 import { UploadedImageNotOwnedError } from "src/modules/upload/application/errors/uploaded-image-not-owned.error"
 import { ImageStorage } from "src/modules/upload/domain/contracts/image-storage.contract"
 import { RecipeRepository } from "../../recipe/domain/repositories/recipe.repository"
+import { DuplicatedMealNameError } from "../errors/duplicated-meal-name.error"
 import { DietMealsService } from "./diet-meals.service"
 
 const PUBLIC_BASE_URL = "https://images.example.com/"
@@ -56,6 +57,23 @@ const buildWithCover = (sut: DietMealsService, coverImageUrl: string) =>
   })
 
 describe("DietMealsService", () => {
+  it("rejects two meals with the same name at different times", async () => {
+    const sut = await makeSut()
+    const meal = { foods: [{ foodId: "food-1", amount: 100 }] }
+
+    await expect(
+      sut.build({
+        userId: "user-1",
+        language: "pt",
+        unitSystem: "METRIC",
+        meals: [
+          { ...meal, name: "Almoço", scheduledTimeInSeconds: 43200 },
+          { ...meal, name: "Almoço", scheduledTimeInSeconds: 50400 },
+        ],
+      }),
+    ).rejects.toThrow(DuplicatedMealNameError)
+  })
+
   it("accepts an inline recipe cover uploaded by the user", async () => {
     const sut = await makeSut()
 

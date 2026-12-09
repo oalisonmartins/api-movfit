@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common"
+import { mapPrismaUniqueViolation } from "src/infra/database/map-prisma-unique-violation"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
@@ -105,6 +106,24 @@ export class PrismaCompletedWorkoutSessionRepository
   }
 
   async create({ sets, ...input }: CreateCompletedWorkoutSessionInput): Promise<CompletedWorkoutSession> {
+    try {
+      return await this.createSession({ sets, ...input })
+    } catch (error) {
+      // Dois envios simultâneos do mesmo clientId: o perdedor devolve a sessão gravada pelo vencedor.
+      if (input.clientId && mapPrismaUniqueViolation(error)) {
+        const stored = await this.findOneByClientId({ userId: input.userId, clientId: input.clientId })
+
+        if (stored) return stored
+      }
+
+      throw error
+    }
+  }
+
+  private async createSession({
+    sets,
+    ...input
+  }: CreateCompletedWorkoutSessionInput): Promise<CompletedWorkoutSession> {
     const rawWorkoutSession = await this.db.workoutSession.create({
       data: {
         userId: input.userId,

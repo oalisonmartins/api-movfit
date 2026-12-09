@@ -2,6 +2,7 @@ import { DuplicatedFoodIntoMealError } from "../../../application/errors/duplica
 import { MealTimeConflictError } from "../../../application/errors/meal-time-conflict.error"
 import type { DietMealDraftInput } from "../../../application/types/create-diet.type"
 import { assertExclusiveMealRecipeSource } from "../../../application/validators/assert-exclusive-meal-recipe-source.validator"
+import { assertUniqueMealNames } from "../../../application/validators/assert-unique-meal-names.validator"
 import { assertUniqueMealRecipes } from "../../../application/validators/assert-unique-meal-recipes.validator"
 import { assertUniqueRecipeIngredientFoods } from "../../../application/validators/assert-unique-recipe-ingredient-foods.validator"
 
@@ -13,6 +14,8 @@ export const assertValidMealDrafts = (meals: readonly DietMealDraftInput[]): voi
   const scheduledTimes = meals.map(meal => meal.scheduledTimeInSeconds)
 
   if (new Set(scheduledTimes).size !== scheduledTimes.length) throw new MealTimeConflictError()
+
+  assertUniqueMealNames(meals)
 
   for (const meal of meals) {
     const foodIds = meal.foods.map(food => food.foodId)
