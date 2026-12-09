@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common"
-import { NutritionLog } from "generated/prisma/client"
 import { NutritionMacros } from "src/modules/nutrition/application/types/nutrition-macros.type"
+import { NutritionLog } from "../entities/nutrition-log.entity"
 
 @Injectable()
 export abstract class NutritionLogRepository {

@@ -1,5 +1,5 @@
-import { NutritionLog } from "generated/prisma/client"
 import type { DailyMacroTarget } from "src/modules/macro-target/application/types/macro-target-service.type"
+import type { NutritionLog } from "../../domain/entities/nutrition-log.entity"
 import { GetProgressInput } from "./types/get-progress.type"
 
 interface NutritionProgressHttpInput {

@@ -4,7 +4,6 @@ import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
 import { Food } from "src/modules/food/domain/entities/food.entity"
-import { FoodPresenter } from "src/modules/food/http/presenters/food.presenter"
 import { NutritionEntryRepository } from "src/modules/nutrition/nutrition-entry/domain/repositories/nutrition-entry.repository"
 import { NutritionEntryWithFood } from "../../domain/entities/nutrition-entry.entity"
 import {
@@ -99,9 +98,7 @@ export class PrismaNutritionEntryRepository extends BaseRepository implements Nu
 
       return {
         ...newEntry,
-        food: FoodPresenter.toHttp({
-          food: this.resolveName(newEntry.food, input.language),
-        }),
+        food: this.resolveName(newEntry.food, input.language),
       }
     })
   }

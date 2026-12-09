@@ -1,4 +1,4 @@
-import { WeekDay } from "generated/prisma/enums"
+import type { WeekDay } from "../../workout-plan/domain/enums/week-day.enum"
 import { WorkoutExercise } from "./workout-exercise.entity"
 
 export class WorkoutDay {

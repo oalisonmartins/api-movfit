@@ -3,10 +3,12 @@ import { RequireLanguage } from "src/http/decorators/require-language.decorator"
 import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
 import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
 import { ProfileContextInterceptor } from "src/http/interceptors/profile-context.interceptor"
+import { FoodPresenter } from "src/modules/food/http/presenters/food.presenter"
 import { AddNutritionEntryUseCase } from "src/modules/nutrition/nutrition-entry/application/use-cases/add-nutrition-entry.use-case"
 import { AddNutritionEntryRequestDto } from "src/modules/nutrition/nutrition-entry/http/dtos/add-nutrition-entry.dto"
 import { GetNutritionEntriesUseCase } from "../application/use-cases/get-nutrition-entries.use-case"
 import { GetNutritionEntriesRequestDto } from "./dtos/get-nutrition-entries.dto"
+import { NutritionEntryPresenter } from "./presenters/nutrition-entry.presenter"
 
 @Controller()
 export class NutritionEntryController {
@@ -21,8 +23,15 @@ export class NutritionEntryController {
   @UseInterceptors(ProfileContextInterceptor)
   @HttpCode(HttpStatus.CREATED)
   @Post("nutrition-entries/me")
-  addNutritionEntry(@Body() addNutritionEntryRequestDto: AddNutritionEntryRequestDto) {
-    return this.addNutritionEntryUseCase.execute(addNutritionEntryRequestDto)
+  async addNutritionEntry(@Body() addNutritionEntryRequestDto: AddNutritionEntryRequestDto) {
+    const { nutritionEntry } = await this.addNutritionEntryUseCase.execute(addNutritionEntryRequestDto)
+
+    return {
+      nutritionEntry: NutritionEntryPresenter.toHttp({
+        nutritionEntry,
+        nutritionEntryFood: FoodPresenter.toHttp({ food: nutritionEntry.food }),
+      }),
+    }
   }
 
   @RequireTimezone()

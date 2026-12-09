@@ -1,7 +1,7 @@
 import { Type } from "class-transformer"
 import { IsDate, IsNumber, IsOptional, IsPositive, IsString, IsUUID } from "class-validator"
 
-import { AddNutritionEntryInput, AddNutritionEntryOutput } from "../../application/types/add-nutrition-entry.type"
+import { AddNutritionEntryInput } from "../../application/types/add-nutrition-entry.type"
 import { NutritionEntryDto } from "./nutrition-entry.dto"
 
 export class AddNutritionEntryRequestDto implements AddNutritionEntryInput {
@@ -29,6 +29,6 @@ export class AddNutritionEntryRequestDto implements AddNutritionEntryInput {
   dietId?: string
 }
 
-export class AddNutritionEntryResponseDto implements AddNutritionEntryOutput {
+export class AddNutritionEntryResponseDto {
   nutritionEntry: NutritionEntryDto
 }

@@ -1,4 +1,4 @@
-import { NutritionEntryHttpOutput } from "../../http/presenters/nutrition-entry.presenter"
+import type { CreateNutritionEntryOutput } from "../../domain/repositories/types/create-nutrition-entry.type"
 
 export interface AddNutritionEntryInput {
   consumedAt: Date
@@ -9,5 +9,5 @@ export interface AddNutritionEntryInput {
 }
 
 export interface AddNutritionEntryOutput {
-  nutritionEntry: NutritionEntryHttpOutput
+  nutritionEntry: CreateNutritionEntryOutput
 }

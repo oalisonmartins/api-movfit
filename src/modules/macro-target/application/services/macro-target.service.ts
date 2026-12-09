@@ -1,6 +1,5 @@
 import { Injectable } from "@nestjs/common"
 import { subDays } from "date-fns"
-import type { MacroTarget } from "generated/prisma/client"
 import { ageCalculator } from "src/shared/utils/age-calculator.util"
 import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
 import { DEFAULT_MACRO_TARGET_SETTINGS } from "../../domain/constants/default-macro-target-settings.constant"
@@ -8,6 +7,7 @@ import {
   BODY_MEASUREMENTS_WINDOW_IN_DAYS,
   STEPS_WINDOW_IN_DAYS,
 } from "../../domain/constants/macro-target-context.constant"
+import type { MacroTarget } from "../../domain/entities/macro-target.entity"
 import { MacroTargetRepository } from "../../domain/repositories/macro-target.repository"
 import { MacroTargetContextRepository } from "../../domain/repositories/macro-target-context.repository"
 import type { MacroTargetCalculation } from "../types/macro-target-calculation.type"

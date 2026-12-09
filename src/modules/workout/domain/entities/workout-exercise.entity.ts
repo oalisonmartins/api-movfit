@@ -1,4 +1,4 @@
-import { EmphasizedMuscle } from "generated/prisma/enums"
+import type { EmphasizedMuscle } from "../../workout-preference/domain/enums/emphasized-muscle.enum"
 import { WorkoutPlannedSet } from "./workout-planned-set.entity"
 
 export class WorkoutExercise {

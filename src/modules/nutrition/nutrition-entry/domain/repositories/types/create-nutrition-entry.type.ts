@@ -1,4 +1,4 @@
-import { FoodHttpOutput } from "src/modules/food/http/presenters/food.presenter"
+import type { Food } from "src/modules/food/domain/entities/food.entity"
 import { NutritionEntry } from "../../entities/nutrition-entry.entity"
 
 export interface CreateNutritionEntryInput {
@@ -20,5 +20,5 @@ export interface CreateNutritionEntryInput {
 }
 
 export interface CreateNutritionEntryOutput extends NutritionEntry {
-  food: FoodHttpOutput
+  food: Food
 }

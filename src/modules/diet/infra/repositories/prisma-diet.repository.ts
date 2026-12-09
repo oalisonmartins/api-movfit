@@ -1,12 +1,12 @@
 import { Injectable } from "@nestjs/common"
 import { TransactionClient } from "generated/prisma/internal/prismaNamespace"
-import { DietWhereInput } from "generated/prisma/models"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
 import { CreateDietInput } from "src/modules/diet/domain/repositories/types/create-diet.type"
 import { CreateDietMealsInput } from "src/modules/diet/domain/repositories/types/create-diet-meals.type"
+import { FindOneDietWhere } from "src/modules/diet/domain/repositories/types/find-one-diet.type"
 import { UpdateDietInput } from "src/modules/diet/domain/repositories/types/update-diet.type"
 import { UpdateDietPortionsInput } from "src/modules/diet/domain/repositories/types/update-diet-portions.type"
 import type { Pagination } from "src/shared/types/page.type"
@@ -68,7 +68,7 @@ export class PrismaDietRepository extends BaseRepository implements DietReposito
     })
   }
 
-  async findOne(userId: string, where: Omit<DietWhereInput, "userId">): Promise<Diet | null> {
+  async findOne(userId: string, where: FindOneDietWhere): Promise<Diet | null> {
     const diet = await this.db.diet.findFirst({
       where: {
         userId,

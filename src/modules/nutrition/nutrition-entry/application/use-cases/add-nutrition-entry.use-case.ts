@@ -1,8 +1,8 @@
 import { Injectable } from "@nestjs/common"
-import { Meal } from "generated/prisma/client"
 import { DietNotFoundError } from "src/modules/diet/application/errors/diet-not-found.error"
 import { calculateFoodPortionMacros } from "src/modules/diet/application/utils/calculate-food-portion-macros.util"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
+import type { MealSummary } from "src/modules/diet/meal/domain/entities/meal-summary.entity"
 import { MealRepository } from "src/modules/diet/meal/domain/repositories/meal.repository"
 import { FoodNotFoundError } from "src/modules/food/application/errors/food-not-found.error"
 import { FoodRepository } from "src/modules/food/domain/repositories/food.repository"
@@ -15,7 +15,6 @@ import { RequestContextService } from "src/shared/context/request-context.servic
 import { getSecondsSinceStartOfDayInTimezone } from "src/shared/utils/get-seconds-since-start-of-day-in-timezone.util"
 import { toCalendarDayInTimezone } from "src/shared/utils/to-calendar-day-in-timezone.util"
 import { toGrams } from "src/shared/utils/to-grams.util"
-import { NutritionEntryPresenter } from "../../http/presenters/nutrition-entry.presenter"
 import { DietMealNotFoundError } from "../errors/diet-meal-not-found.error"
 
 interface ResolveMealInput {
@@ -60,15 +59,10 @@ export class AddNutritionEntryUseCase {
       ...calculateFoodPortionMacros({ food: nutritionEntryFood, amountInGrams: amountConsumedInGrams }),
     })
 
-    return {
-      nutritionEntry: NutritionEntryPresenter.toHttp({
-        nutritionEntry,
-        nutritionEntryFood: nutritionEntry.food,
-      }),
-    }
+    return { nutritionEntry }
   }
 
-  private async resolveMeal({ input, userId, timezone }: ResolveMealInput): Promise<Meal> {
+  private async resolveMeal({ input, userId, timezone }: ResolveMealInput): Promise<MealSummary> {
     if (input.mealId) {
       const meal = await this.mealRepository.findById({ userId, mealId: input.mealId })
 

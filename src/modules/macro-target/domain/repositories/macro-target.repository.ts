@@ -1,4 +1,4 @@
-import type { MacroTarget } from "generated/prisma/client"
+import type { MacroTarget } from "../entities/macro-target.entity"
 import { FindOneMacroTargetInput } from "./types/find-one-macro-target.type"
 import { UpsertMacroTargetInput } from "./types/upsert-macro-target.type"
 
