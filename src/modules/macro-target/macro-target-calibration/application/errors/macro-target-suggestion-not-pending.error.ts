@@ -1,4 +1,4 @@
-import { ConflictError } from "src/http/errors/conflict.error"
+import { ConflictError } from "src/shared/errors/conflict.error"
 
 export class MacroTargetSuggestionNotPendingError extends ConflictError {
   readonly code = "MACRO_TARGET_SUGGESTION_NOT_PENDING"

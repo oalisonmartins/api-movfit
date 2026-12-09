@@ -1,4 +1,4 @@
-import { InternalServerError } from "src/http/errors/internal-server.error"
+import { InternalServerError } from "src/shared/errors/internal-server.error"
 
 export class WeatherForecastUnavailableError extends InternalServerError {
   readonly code = "WEATHER_FORECAST_UNAVAILABLE"

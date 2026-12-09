@@ -1,4 +1,4 @@
-import { BadRequestError } from "src/http/errors/bad-request.error"
+import { BadRequestError } from "src/shared/errors/bad-request.error"
 
 export class MeasurementValueOutOfRangeError extends BadRequestError {
   readonly code = "MEASUREMENT_VALUE_OUT_OF_RANGE"

@@ -1,5 +1,5 @@
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/client"
-import { ConflictError } from "src/http/errors/conflict.error"
+import { ConflictError } from "src/shared/errors/conflict.error"
 import { mapPrismaUniqueViolation } from "./map-prisma-unique-violation"
 
 const makePrismaError = (code: string, meta?: Record<string, unknown>) =>

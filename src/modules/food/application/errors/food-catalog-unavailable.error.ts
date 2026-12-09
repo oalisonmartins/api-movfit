@@ -1,4 +1,4 @@
-import { InternalServerError } from "src/http/errors/internal-server.error"
+import { InternalServerError } from "src/shared/errors/internal-server.error"
 
 export class FoodCatalogUnavailableError extends InternalServerError {
   readonly code = "FOOD_CATALOG_UNAVAILABLE"

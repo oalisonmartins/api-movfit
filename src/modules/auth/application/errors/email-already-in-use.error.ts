@@ -1,4 +1,4 @@
-import { ConflictError } from "src/http/errors/conflict.error"
+import { ConflictError } from "src/shared/errors/conflict.error"
 
 export class EmailAlreadyInUseError extends ConflictError {
   readonly code = "EMAIL_ALREADY_IN_USE"

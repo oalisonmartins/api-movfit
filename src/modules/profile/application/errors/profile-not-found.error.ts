@@ -1,4 +1,4 @@
-import { NotFoundError } from "src/http/errors/not-found.error"
+import { NotFoundError } from "src/shared/errors/not-found.error"
 
 export class ProfileNotFoundError extends NotFoundError {
   readonly code = "PROFILE_NOT_FOUND"

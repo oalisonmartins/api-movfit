@@ -1,4 +1,4 @@
-import { BadRequestError } from "src/http/errors/bad-request.error"
+import { BadRequestError } from "src/shared/errors/bad-request.error"
 
 export class WorkoutStreakPeriodTooLongError extends BadRequestError {
   readonly code = "WORKOUT_STREAK_PERIOD_TOO_LONG"

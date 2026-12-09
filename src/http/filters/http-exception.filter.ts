@@ -1,12 +1,12 @@
 import { ArgumentsHost, Catch, ExceptionFilter, HttpException, Logger } from "@nestjs/common"
+import { AuthorizationError } from "src/shared/errors/authorization.error"
+import { BadRequestError } from "src/shared/errors/bad-request.error"
+import { ConflictError } from "src/shared/errors/conflict.error"
+import { NotFoundError } from "src/shared/errors/not-found.error"
+import { TooManyRequestsError } from "src/shared/errors/too-many-requests.error"
+import { UnauthorizedError } from "src/shared/errors/unauthorized.error"
 import { mapPrismaUniqueViolation } from "../../infra/database/map-prisma-unique-violation"
 import { AppError } from "../../shared/errors/app.error"
-import { AuthorizationError } from "../errors/authorization.error"
-import { BadRequestError } from "../errors/bad-request.error"
-import { ConflictError } from "../errors/conflict.error"
-import { NotFoundError } from "../errors/not-found.error"
-import { TooManyRequestsError } from "../errors/too-many-requests.error"
-import { UnauthorizedError } from "../errors/unauthorized.error"
 import { ErrorResponse } from "../types/error-response.types"
 
 const ERROR_TYPES_BY_STATUS: Record<number, string> = {

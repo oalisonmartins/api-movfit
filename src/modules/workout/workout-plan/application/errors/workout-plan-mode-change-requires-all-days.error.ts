@@ -1,4 +1,4 @@
-import { BadRequestError } from "src/http/errors/bad-request.error"
+import { BadRequestError } from "src/shared/errors/bad-request.error"
 
 export class WorkoutPlanModeChangeRequiresAllDaysError extends BadRequestError {
   readonly code = "WORKOUT_PLAN_MODE_CHANGE_REQUIRES_ALL_DAYS"

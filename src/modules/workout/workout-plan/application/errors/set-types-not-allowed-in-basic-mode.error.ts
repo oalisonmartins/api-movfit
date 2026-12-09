@@ -1,4 +1,4 @@
-import { BadRequestError } from "src/http/errors/bad-request.error"
+import { BadRequestError } from "src/shared/errors/bad-request.error"
 
 export class SetTypesNotAllowedInBasicModeError extends BadRequestError {
   readonly code = "SET_TYPES_NOT_ALLOWED_IN_BASIC_MODE"

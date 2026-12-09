@@ -1,4 +1,4 @@
-import { AuthorizationError } from "src/http/errors/authorization.error"
+import { AuthorizationError } from "src/shared/errors/authorization.error"
 
 export class SocialEmailNotVerifiedError extends AuthorizationError {
   readonly code = "SOCIAL_EMAIL_NOT_VERIFIED"

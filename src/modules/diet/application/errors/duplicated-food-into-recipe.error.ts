@@ -1,4 +1,4 @@
-import { ConflictError } from "src/http/errors/conflict.error"
+import { ConflictError } from "src/shared/errors/conflict.error"
 
 export class DuplicatedFoodIntoRecipeError extends ConflictError {
   readonly code = "DUPLICATED_FOOD_INTO_RECIPE"

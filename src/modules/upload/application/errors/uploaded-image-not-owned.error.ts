@@ -1,4 +1,4 @@
-import { BadRequestError } from "src/http/errors/bad-request.error"
+import { BadRequestError } from "src/shared/errors/bad-request.error"
 
 export class UploadedImageNotOwnedError extends BadRequestError {
   readonly code = "UPLOADED_IMAGE_NOT_OWNED"

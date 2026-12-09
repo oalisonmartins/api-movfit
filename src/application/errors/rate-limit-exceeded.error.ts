@@ -1,4 +1,4 @@
-import { TooManyRequestsError } from "src/http/errors/too-many-requests.error"
+import { TooManyRequestsError } from "src/shared/errors/too-many-requests.error"
 
 export class RateLimitExceededError extends TooManyRequestsError {
   readonly code = "RATE_LIMIT_EXCEEDED"

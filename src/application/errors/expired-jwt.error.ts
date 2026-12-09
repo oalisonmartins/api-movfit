@@ -1,4 +1,4 @@
-import { UnauthorizedError } from "src/http/errors/unauthorized.error"
+import { UnauthorizedError } from "src/shared/errors/unauthorized.error"
 
 export class ExpiredJwtError extends UnauthorizedError {
   readonly code = "EXPIRED_JWT"

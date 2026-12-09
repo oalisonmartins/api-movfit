@@ -1,4 +1,4 @@
-import { ConflictError } from "src/http/errors/conflict.error"
+import { ConflictError } from "src/shared/errors/conflict.error"
 
 export class ProfileAlreadyExistsError extends ConflictError {
   readonly code = "PROFILE_ALREADY_EXISTS"

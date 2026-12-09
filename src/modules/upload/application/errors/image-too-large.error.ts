@@ -1,4 +1,4 @@
-import { BadRequestError } from "src/http/errors/bad-request.error"
+import { BadRequestError } from "src/shared/errors/bad-request.error"
 
 export class ImageTooLargeError extends BadRequestError {
   readonly code = "IMAGE_TOO_LARGE"

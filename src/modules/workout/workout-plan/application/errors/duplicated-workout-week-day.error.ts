@@ -1,4 +1,4 @@
-import { BadRequestError } from "src/http/errors/bad-request.error"
+import { BadRequestError } from "src/shared/errors/bad-request.error"
 
 export class DuplicatedWorkoutWeekDayError extends BadRequestError {
   readonly code = "DUPLICATED_WORKOUT_WEEK_DAY"

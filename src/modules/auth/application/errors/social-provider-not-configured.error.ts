@@ -1,4 +1,4 @@
-import { InternalServerError } from "src/http/errors/internal-server.error"
+import { InternalServerError } from "src/shared/errors/internal-server.error"
 
 export class SocialProviderNotConfiguredError extends InternalServerError {
   readonly code = "SOCIAL_PROVIDER_NOT_CONFIGURED"

@@ -1,4 +1,4 @@
-import { ConflictError } from "src/http/errors/conflict.error"
+import { ConflictError } from "src/shared/errors/conflict.error"
 
 export class WorkoutPreferenceAlreadyExistsError extends ConflictError {
   readonly code = "WORKOUT_PREFERENCE_ALREADY_EXISTS"

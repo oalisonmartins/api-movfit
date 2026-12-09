@@ -1,4 +1,4 @@
-import { NotFoundError } from "src/http/errors/not-found.error"
+import { NotFoundError } from "src/shared/errors/not-found.error"
 
 export class WorkoutSetTypeNotFoundError extends NotFoundError {
   readonly code = "WORKOUT_SET_TYPE_NOT_FOUND"
