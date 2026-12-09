@@ -11,6 +11,7 @@ import {
   ValidateNested,
 } from "class-validator"
 import { MealFood } from "src/modules/diet/http/dtos/meal-food.dto"
+import { IsOptionalNotNull } from "src/shared/decorators/is-optional-not-null.decorator"
 import type { UnitSystem } from "src/shared/enums/unit-system.enum"
 import { UpdateRecipeInput } from "../../application/types/update-recipe.type"
 import { RecipeHttpDto } from "./recipe-http.dto"
@@ -23,7 +24,7 @@ export class UpdateRecipeRequestParamDto {
 
 /** Campos opcionais: os ausentes não mudam; `null` limpa os campos anuláveis. */
 export class UpdateRecipeRequestDto implements Omit<UpdateRecipeInput, "recipeId"> {
-  @IsOptional()
+  @IsOptionalNotNull()
   @IsString()
   @IsNotEmpty()
   @MinLength(3)
@@ -43,7 +44,7 @@ export class UpdateRecipeRequestDto implements Omit<UpdateRecipeInput, "recipeId
   @IsNotEmpty()
   category?: string | null
 
-  @IsOptional()
+  @IsOptionalNotNull()
   @IsArray()
   @ArrayMinSize(1)
   @ValidateNested({ each: true })

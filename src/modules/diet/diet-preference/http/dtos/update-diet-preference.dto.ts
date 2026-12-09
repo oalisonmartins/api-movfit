@@ -1,4 +1,5 @@
-import { IsArray, IsEnum, IsInt, IsOptional, IsString, Min } from "class-validator"
+import { IsArray, IsEnum, IsInt, IsString, Min } from "class-validator"
+import { IsOptionalNotNull } from "src/shared/decorators/is-optional-not-null.decorator"
 import {
   UpdateDietPreferenceInput,
   UpdateDietPreferenceOutput,
@@ -7,21 +8,21 @@ import { DIET_TYPES, type DietType } from "../../domain/enums/diet-type.enum"
 import { DietPreferenceDto } from "./diet-preference.dto"
 
 export class UpdateDietPreferenceRequestDto implements UpdateDietPreferenceInput {
-  @IsOptional()
+  @IsOptionalNotNull()
   @IsArray()
   @IsString({ each: true })
   allergies?: string[]
 
-  @IsOptional()
+  @IsOptionalNotNull()
   @IsEnum(DIET_TYPES)
   dietType?: DietType
 
-  @IsOptional()
+  @IsOptionalNotNull()
   @IsInt()
   @Min(1)
   mealsPerDay?: number
 
-  @IsOptional()
+  @IsOptionalNotNull()
   @IsArray()
   @IsString({ each: true })
   restrictions?: string[]
