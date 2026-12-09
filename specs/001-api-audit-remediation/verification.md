@@ -244,3 +244,47 @@ AUD-043 to AUD-050 and RSK-12 to RSK-21 (see `findings.md`). No new Critical. Hi
 - T084 (AUD-036): new `@ApiErrorResponses(errorsByStatus, { public, skipOnboarding, skipThrottle })` in `src/http/decorators/api-error-responses.decorator.ts`; it adds the global guard/filter errors (401 JWT codes, 404 USER_NOT_FOUND, 403 INCOMPLETE_ONBOARDING, 429 RATE_LIMIT_EXCEEDED, 500 UNKNOWN_SERVER_ERROR unless the flags opt out) and renders one response per status with a `code` enum. Each of the 87 routes got one call; route-specific codes came from a static scan of use case -> service/validator imports (`new XError`, status from the error base class), plus manual additions for errors thrown only in infra providers (social token, food catalog, image storage). Ad hoc `@Api*Response({ description })` error decorators were folded into it. Static scan is an over/under-approximation (transitive imports, unique-violation 409 from Prisma not listed).
 - Check: scratchpad spec `/tmp/claude-1000/s/450952027231/scratchpad/oas/openapi.e2e-spec.ts` builds the OpenAPI document from `AppModule` (Redis provider stubbed) and `oas/count.py` counts 4xx/5xx responses: before 7 of 87 routes had one (10 responses total), after 87 of 87 (491 responses), none without. `pnpm build` ok (Swagger setup in `main.ts` unchanged). No HTTP behavior change (decorators only); `contracts/api-changes.md` untouched. No unit test for the decorator itself; the OpenAPI count is its check.
 - Gates: typecheck, lint ok; `pnpm test` 197 suites / 838 tests; `pnpm build` ok. e2e not run.
+
+## Phase 5.5 evidence (T085-T089)
+
+- T085 (reference check, `grep -rn` over `src/ prisma/ test/`, plus typecheck after removal):
+  - `TransactionContextService.set` / `.clear`: no caller anywhere (only `run`/`get` are used, via `BaseRepository` and `TransactionService`). Unreferenced.
+  - `MealRepository.create` (+ `PrismaMealRepository.create`, type `CreateMealInput`): no caller; the only meal `create` users are the diet repository (`tx.meal.create`) and a diet-repository mock in `create-diet.use-case.spec.ts`, not the meal repository. Unreferenced.
+  - `HydrationLogRepository.findOne` (+ Prisma impl): no caller; `findOneByDate/ByEntry/ById` are used. `FindOneHydrationLogInput` is kept (base of the other inputs). Unreferenced.
+  - `users.last_weight_reminder_sent_at` / `hydration_logs.climate_notified_at`: referenced only by the generated schema field, the `User`/`HydrationLog` entities, `UserMapper` and test fixtures (`lastWeightReminderSentAt: null`, `climateNotifiedAt: null`); no query, filter or service reads or writes them. Unreferenced (owner Q-10: drop).
+- T086: removed the three methods, the `CreateMealInput` type file and the entity/mapper/fixture lines. No dedicated mock or spec existed for them (use-case specs never stubbed them). Commit 4005a5d. typecheck, lint, 197 suites / 838 tests ok.
+- T087: `prisma/migrations/20261209130000_drop_unused_notification_columns/migration.sql` (two `DROP COLUMN`), fields removed from `schema.prisma`, entities/mapper/fixtures updated. `prisma validate` ok; `prisma generate` ok. `prisma migrate deploy` applied it on the disposable development database (env loaded by `prisma.config.ts`; output filtered, no URL printed); it also applied the pending `20261209120000_add_nutrition_entries_user_consumed_at_index`. Other configured databases (production env file) NOT touched here. Commit 7890e8c. No repository integration test added (columns were never read).
+- T088: Deferred. `PrismaWorkoutSessionRepository` (workout-plan) and `PrismaCompletedWorkoutSessionRepository` (workout-session) have no repository spec and no e2e test (the only references are `workout.module.ts` and the files themselves); use-case specs mock the abstract repositories, so merging would be unprotected by tests. Revisit once repository integration tests for both exist.
+- T089: `prisma.config.ts` seed is now `ts-node -r tsconfig-paths/register src/infra/database/prisma/seed.ts`. Needed `"ts-node": { "experimentalResolver": true }` in `tsconfig.json` (the generated Prisma client imports `./internal/class.js`, which ts-node cannot resolve to `.ts` in CommonJS otherwise; first run failed with `Cannot find module './internal/class.js'`). `pnpm exec prisma db seed` against the disposable development database: exit 0, "0 alimentos importados / 0 da TACO / 5 tipos de série garantidos" (already seeded, idempotent), no network download of tsx. Commit 821fa4d.
+- Gates: typecheck, lint, `pnpm test` 197 suites / 838 tests, `pnpm build` ok. e2e not run.
+
+## Phase 5.5 evidence (T090, T091 weight-log and hydration)
+
+- T090: inventory table, conventions, exemptions and the Q-11 decision (fix all, no alias) are in `contracts/api-changes.md`, section "Route naming (AUD-041)"; the AUD-041 row points to it. Modules still `pending` there (diet, recipe, workout-plan, macro-target, step-count, health-profile, nutrition-log) are for the next batch.
+- T091 weight-log (commit 306a454): RED `WeightLogController` route-metadata test failed with `Expected: "weight-logs"  Received: "weight-log"`. GREEN `@Post("weight-logs")`. No alias.
+- T091 hydration (commit c496e46): RED specs failed with `Expected: "hydration-entries"  Received: "hydration-entries/me"` (create), `Expected: "hydration-logs/me/:hydrationLogId/entries/:hydrationEntryId"  Received: "hydration-entries/me"` (update, delete), ids not taken from the path in update, and `hydration-logs/me/progress` declared after `hydration-logs/me/:date` (`Expected: < 0  Received: 1`; a real shadowing bug, `progress` was captured by `:date`). GREEN: new `HydrationEntryParamDto`, `DeleteHydrationEntryQueryDto` removed, update body no longer carries ids, progress handler moved before `:date`. Swagger follows the DTOs/decorators.
+- Tests are controller route-metadata specs (no e2e: the e2e harness needs Redis, pending). Repositories untouched, so no new integration tests.
+- Gates: typecheck, lint, `pnpm test` 199 suites / 846 tests; `pnpm build` ok.
+
+## Phase 5.5 evidence (T091 diet, recipe, workout-plan and the remaining modules)
+
+- Each module: RED controller route-metadata spec (`Reflect.getMetadata(PATH_METADATA|METHOD_METADATA)`), then GREEN controller edit. No alias, Swagger follows the decorators.
+  - diet + recipe (b624f01): RED `Expected: "diets/me/:dietId"  Received: "diets/me"` (delete), method `Expected: 2 (PUT)  Received: 4 (PATCH)` for activate/deactivate/archive, plus the order check (`DELETE diets/me/active` must be declared before `DELETE diets/me/:dietId`). GREEN: routes moved, `deactivate` declared before `delete`, `DeleteDietRequestQueryDto` -> `DeleteDietRequestParamDto` (`@Param`).
+  - workout-plan (c7e897e): RED `Expected: 2 (PUT)  Received: 4 (PATCH)`. GREEN `@Put(".../activation")`.
+  - macro-target (2a61f63): RED `Expected: "macro-targets/me"  Received: "me/macro-target"` (and the three sub-routes). GREEN prefix swap.
+  - step-count (b5c4ac2): RED `Expected: "step-counts/me"  Received: "me/step-counts"`. health-profile (5a365c7): RED `Expected: "health-profiles/me"  Received: "me/health-profile"`. nutrition-log (0e97606): RED `Expected: "nutrition-logs/me/progress"  Received: "me/nutrition-logs/progress"`.
+- No path collisions: grep of all controllers shows no other route under `macro-targets`, `step-counts`, `health-profiles`, `nutrition-logs`; `PUT .../activation` and `PUT|DELETE .../archival` do not clash with the existing `:id` handlers (different segment count/method).
+- Not changed (question for owner): `GET me/export` (user controller), not listed in T090.
+- No e2e (Redis pending); repositories untouched, so no integration tests. Gates: typecheck, lint, `pnpm test` 205 suites / 862 tests.
+
+## Phase 5.5 dispositions (T094)
+
+- **RSK-04**: Accepted risk. Single instance; the owner answered Q-03 (in-memory throttler and crons are accepted until a second instance exists). Revisit before scaling out.
+- **RSK-08** (social token nonce not verified): proposed Accepted risk, **awaiting owner approval**. Needs support from the app to send a nonce.
+- **RSK-09** (reset token with the e-mail in the URL query): proposed Accepted risk, **awaiting owner approval**. Mitigation: review access-log retention for that URL.
+- No code changed for these three.
+
+## Phase 5 (end) status (2026-12-09)
+
+- Not done and blocked/deferred: T073 (blocked, no repository integration harness), T088 (Deferred, no repository tests), T092 and T093 (blocked, need a reachable disposable database and Redis harness; autocannon not added), T037/T052c/T054/T070 partial (integration or EXPLAIN pending).
+- Open question for the owner: `GET me/export` (user controller) was left as is; rename to `users/me/export`?
