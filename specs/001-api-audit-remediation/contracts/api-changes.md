@@ -17,7 +17,11 @@ observable changes; update this file when each one lands. New code names are fix
 | AUD-012 | `auth/signout` | Tokens whose subject differs from the authenticated user → 401 `INVALID_JWT`, nothing revoked | Send the signed-in user's own tokens |
 | AUD-013–016, 018, 020, 021 | write routes | 400 for out-of-range, `null`, future or oversized input | Respect [limits](../research.md#r6-validation-limits) |
 | AUD-014 | `POST profile`, `PATCH profile`, `POST onboarding/complete` | 400 `INVALID_WEIGHT` (20-500 kg, also target), `INVALID_HEIGHT` (50-280 cm), `INVALID_BIRTH_DATE` (future or age outside 10-120); `language` must be `pt`/`en`/`es`, `locale` like `pt-BR` | Validate before sending |
-| AUD-017 | create routes, diets, sessions | 400/409 instead of 500 | Handle conflict codes |
+| AUD-016 | `POST weight-log`, `POST body-measurement-log` | 400 `LOG_DATE_IN_FUTURE` (date after today in the user time zone); weight log also 400 `INVALID_WEIGHT` (20-500 kg) | Do not send future dates |
+| AUD-020 | workout session complete/sync | 400 `INVALID_WORKOUT_SESSION_PERIOD` also for completion more than 5 min in the future or duration above 24 h | Send real timestamps |
+| AUD-017 | diet create/update, diet plan preview, any create route | 409 `DUPLICATED_MEAL_NAME` for two meals of one diet with the same name (ignoring case and spaces); a race on any unique constraint is 409 `UNIQUE_CONSTRAINT_VIOLATION` instead of 500; concurrent sync of one workout session `clientId` returns the stored session | Handle the conflict codes |
+| AUD-018 | `POST hydration-entries`, `PATCH hydration-entries/:id` | 400 `INVALID_HYDRATION_ENTRY` for an amount outside 1-5,000 ml (after unit conversion) or `consumedAt` more than 5 min in the future; concurrent first writes of a day no longer fail | Send amounts and times within the limits |
+| AUD-021 | diet, recipe, diet-preference, workout plan and workout-preference writes | 400 for more than 12 meals, 30 foods per meal, 10 recipes per meal, 50 ingredients, 7 workout days, 30 exercises per day, 30 allergies/restrictions (60 characters each), names over 100 or free text over 1,000 characters, `mealsPerDay` outside 1-12, negative `availableTimePerDayInSeconds` | Respect the limits |
 | AUD-022 | `PATCH workouts/preferences/me` | `trainingStyle`, `weeklyCardioMinutes` now saved | None |
 | AUD-023 | workout plan update | 400 when training days exceed availability | Handle code |
 | AUD-026 | evolutions, nutrition entries, diets, recipes, plans | Bounded range or pagination | Defined per route after Q-06 |
