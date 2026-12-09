@@ -5,6 +5,7 @@ import { SignoutUseCase } from "src/modules/auth/application/use-cases/signout.u
 import { TokenBlacklist } from "src/modules/auth/domain/contracts/token-blacklist.contract"
 import { TokenVerificator } from "src/modules/auth/domain/contracts/token-verificator.contract"
 
+import { RequestContextService } from "src/shared/context/request-context.service"
 import type { SignoutInput } from "../types/signout.type"
 
 describe("SignoutUseCase", () => {
@@ -30,6 +31,12 @@ describe("SignoutUseCase", () => {
           provide: TokenBlacklist,
           useValue: {
             add: jest.fn(),
+          },
+        },
+        {
+          provide: RequestContextService,
+          useValue: {
+            getUserId: jest.fn().mockReturnValue("user-1"),
           },
         },
         {
@@ -99,6 +106,24 @@ describe("SignoutUseCase", () => {
       .spyOn(tokenVerificator, "verify")
       .mockImplementation(token =>
         Promise.resolve({ exp: now + 300, iat: now, jti: token, sub: "user-1", type: "refresh" as const }),
+      )
+
+    await expect(signoutUseCase.execute(mockedInput)).rejects.toBeInstanceOf(InvalidJwtError)
+
+    expect(tokenBlacklist.add).not.toHaveBeenCalled()
+  })
+
+  it("Deve rejeitar tokens de outro usuário e não revogar nada", async () => {
+    const now = Math.floor(Date.now() / 1000)
+
+    jest
+      .spyOn(tokenVerificator, "verify")
+      .mockImplementation(token =>
+        Promise.resolve(
+          token === mockedInput.accessToken
+            ? { exp: now + 300, iat: now, jti: "a", sub: "user-2", type: "access" as const }
+            : { exp: now + 600, iat: now, jti: "r", sub: "user-2", type: "refresh" as const },
+        ),
       )
 
     await expect(signoutUseCase.execute(mockedInput)).rejects.toBeInstanceOf(InvalidJwtError)
