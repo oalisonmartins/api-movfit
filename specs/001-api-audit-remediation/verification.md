@@ -37,12 +37,12 @@ Evidence for every task. Values of secrets are never recorded (FR-007).
 | AUD-005 | 13 `it.each` cases: empty tag array for lactose, crustáceos, amêndoas, avelã (pt/en/es) | `pnpm jest src/modules/diet` 131 passed; new additive field `unrecognizedLabels` | Fixed `18a1dc1` |
 | AUD-006 | 38 advisories: 1 critical, 22 high, 13 moderate, 2 low | 7 advisories: 0 critical, 1 high, 6 moderate; e2e 8 passed; boot smoke HTTP 200 on /docs | Fixed `0696794`; 1 high + 6 moderate remain, see below |
 | AUD-007 | | | |
-| AUD-008 | | | |
-| AUD-009 | | | |
-| AUD-010 | | | |
-| AUD-011 | | | |
-| AUD-012 | | | |
-| AUD-013 | | | |
+| AUD-008 | expected [401,401,401,401,401,429,429], received 401 at the end (no IP throttling before auth) | `test/throttler-order.e2e-spec.ts` 2 passed; e2e 3 suites / 10 tests passed | Fixed `34064bd`; limit 300/min per IP needs owner sign-off |
+| AUD-009 | claim tests failed (provider had no `claim`); concurrency tests expected 1 success, got 0 (mock-level RED: the mocked `claim` was missing) | `pnpm jest src/modules/auth` 77 passed; Redis integration test NOT done (see below) | Fixed `77b2ed6`; integration proof pending |
+| AUD-010 | mail awaited (promise pending); mailer failure thrown | `pnpm jest forgot-password.use-case` 5 passed | Fixed `e50e41c` |
+| AUD-011 | 4 tests: foreign/external image URL accepted in diet and add-meal-recipe | `pnpm jest src/modules/diet` 147 passed | Fixed `f739d10` |
+| AUD-012 | signout with another user's token: promise resolved instead of rejected | auth specs 78 passed | Fixed `9a74b15` |
+| AUD-013 | 3 of 4: 73-byte password, 40×'é' (84 bytes) and 101-char name produced no validation error | auth specs 82 passed | Fixed `2f442d5` |
 | AUD-014 | use-case tests accepted weight -50 / 1200 lb; create-profile spec showed value accepted | `pnpm jest src/modules/profile src/modules/onboarding` 31 passed; validator specs written with the validators (no separate RED); DTO-level language/locale not covered over HTTP | Fixed `1800e14` |
 | AUD-015 | 12 profile + 16 other DTO tests: no error for null on non-nullable field | full suite green after each commit | Fixed `3b2f9c2`, `5728ec4`, `c4280b3`, `b859e13`, `324cfa8` |
 | AUD-016 | | | |
@@ -73,7 +73,7 @@ Evidence for every task. Values of secrets are never recorded (FR-007).
 | AUD-041 | | | |
 | AUD-042 | | | |
 | RSK-01 | `clearPassword` never called on social link of a password user | `pnpm jest src/modules/auth src/modules/user` 77 passed; revocation through `passwordChangedAt` | Confirmed, fixed `094b053` |
-| RSK-02 | | | |
+| RSK-02 | 4 tests: foreign cover URL accepted by workout plan create/update | `pnpm jest src/modules/workout` 107 passed; new orphan-cron SQL NOT executed against a database | Confirmed, fixed `8d03c1d`; SQL unverified |
 | RSK-03 | | | |
 | RSK-04 | | | |
 | RSK-05 | | | |
@@ -129,6 +129,19 @@ Gates after the last commit (`177ea88`): typecheck, lint clean; 166 suites / 664
 - The boot smoke logged 4 ioredis "wrong version number" TLS errors: the development `REDIS_URL` has scheme `rediss://` but the dev Redis does not seem to speak TLS. It predates these changes and the app still boots. To check with the owner together with T004 (RSK-03).
 - With `TRUST_PROXY=10.0.1.6` the proxy must reach the app from exactly that address, or every client shares one IP. `TRUST_PROXY=true` now fails the boot. `.env.development` has the literal `false`, which is accepted as `false`.
 - Token-type check: tokens issued before the change have no `type` and now get 401.
+
+## Phase 5.1 evidence (T036–T049)
+
+Gates after `8d03c1d`: typecheck, lint clean; 170 suites / 688 tests; e2e 3 suites / 10 tests.
+
+**Open items**
+- **T037 partial**: no integration test of `claim` against the disposable Redis. The development `REDIS_URL` has scheme `rediss://` but the server does not speak TLS (`ERR_SSL_WRONG_VERSION_NUMBER`). This also blocks T073 and T092 parts that need Redis. Needs the owner to fix the URL or scheme (related to T004/RSK-03).
+- **AUD-008**: the IP limit of 300 requests per minute is the implementer's choice, not from the spec; NAT and shared networks may hit it. Needs owner sign-off. `@SkipThrottle()` on `app.controller.ts` skips only the default throttler, so that route is now counted by the IP limit.
+- **RSK-02**: the changed orphan-image SQL (`workout_days.cover_image_url`) has not been run; no persistence-test harness exists yet (AUD-030, T073).
+- **AUD-009 behavior change**: a revoked refresh token of a deleted user now returns `UserNotFound` instead of `Revoked`. Low: `claim` with a TTL of 0 would make Redis reject `EX 0` (same as `add`).
+- **Clients** that send external image URLs in inline recipes or workout-day covers now get 400 (documented in contracts).
+
+**Incident**: during batch F an agent ran `. ./.env.development` and the shell echoed `DATABASE_URL` and `TEST_DATABASE_URL`, with credentials, into the session transcript. Nothing was written to a file, commit or log. Recommendation: rotate both credentials (the owner says the databases are disposable, which limits the impact).
 
 ## Phase 2 review results (T005–T009)
 
