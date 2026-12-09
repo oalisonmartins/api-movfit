@@ -539,6 +539,7 @@ model NutritionEntry {
   meal   Meal?   @relation(fields: [mealId], references: [id], onDelete: SetNull)
 
   @@index([userId, dietId])
+  @@index([userId, consumedAt])
   @@index([mealId, foodId])
   @@map("nutrition_entries")
 }
