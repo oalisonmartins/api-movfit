@@ -1,16 +1,4 @@
-import {
-  Body,
-  Controller,
-  Get,
-  HttpCode,
-  HttpStatus,
-  Param,
-  Patch,
-  Post,
-  Put,
-  Query,
-  UseInterceptors,
-} from "@nestjs/common"
+import { Body, Controller, Get, HttpCode, HttpStatus, Param, Post, Put, Query, UseInterceptors } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
 import { Throttle } from "@nestjs/throttler"
 import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
@@ -162,7 +150,7 @@ export class WorkoutPlanController {
 
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiErrorResponses({ 400: ["HTTP_ERROR"], 404: ["WORKOUT_PLAN_NOT_FOUND"] })
-  @Patch("workouts/plans/me/:workoutPlanId/activate")
+  @Put("workouts/plans/me/:workoutPlanId/activation")
   async activate(@Param() activateWorkoutPlanDto: ActivateWorkoutPlanRequestParamDto) {
     await this.activateWorkoutPlanUseCase.execute(activateWorkoutPlanDto)
   }
