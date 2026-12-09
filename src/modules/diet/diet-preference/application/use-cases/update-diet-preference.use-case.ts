@@ -6,7 +6,6 @@ import {
 } from "src/modules/diet/diet-preference/application/types/update-diet-preference.types"
 import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import { DietPreferencePresenter } from "../../http/presenters/diet-preference.presenter"
 
 @Injectable()
 export class UpdateDietPreferenceUseCase {
@@ -32,7 +31,7 @@ export class UpdateDietPreferenceUseCase {
     })
 
     return {
-      dietPreference: DietPreferencePresenter.toHttp(updatedDietPreference),
+      dietPreference: updatedDietPreference,
     }
   }
 }

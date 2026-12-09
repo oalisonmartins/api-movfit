@@ -1,5 +1,5 @@
-import { DietPreferenceHttpOutput } from "../../http/presenters/diet-preference.presenter"
+import { DietPreference } from "../../domain/entities/diet-preference.entity"
 
 export interface GetDietPreferenceResponse {
-  dietPreference: DietPreferenceHttpOutput
+  dietPreference: DietPreference
 }

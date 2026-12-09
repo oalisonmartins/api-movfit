@@ -1,7 +1,6 @@
 import { Injectable } from "@nestjs/common"
 import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import { DietPreferencePresenter } from "../../http/presenters/diet-preference.presenter"
 import { DietPreferenceAlreadyExistsError } from "../errors/diet-preference-already-exists.error"
 import { CreateDietPreferenceInput, CreateDietPreferenceOutput } from "../types/create-diet-preference.type"
 
@@ -29,7 +28,7 @@ export class CreateDietPreferenceUseCase {
     })
 
     return {
-      dietPreference: DietPreferencePresenter.toHttp(dietPreference),
+      dietPreference: dietPreference,
     }
   }
 }

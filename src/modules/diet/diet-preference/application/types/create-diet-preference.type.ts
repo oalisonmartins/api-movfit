@@ -1,5 +1,5 @@
 import type { DietType } from "src/modules/diet/diet-preference/domain/enums/diet-type.enum"
-import { DietPreferenceHttpOutput } from "../../http/presenters/diet-preference.presenter"
+import { DietPreference } from "../../domain/entities/diet-preference.entity"
 
 export interface CreateDietPreferenceInput {
   dietType: DietType
@@ -9,5 +9,5 @@ export interface CreateDietPreferenceInput {
 }
 
 export interface CreateDietPreferenceOutput {
-  dietPreference: DietPreferenceHttpOutput
+  dietPreference: DietPreference
 }

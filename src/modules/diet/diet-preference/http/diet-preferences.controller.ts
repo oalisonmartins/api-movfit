@@ -11,6 +11,7 @@ import {
 import { CreateDietPreferenceUseCase } from "../application/use-cases/create-diet-preference.use-case"
 import { CreateDietPreferenceRequestDto, CreateDietPreferenceResponseDto } from "./dtos/create-diet-preferences.dto"
 import { GetDietPreferenceResponseDto } from "./dtos/get-diet-preference.dto"
+import { DietPreferencePresenter } from "./presenters/diet-preference.presenter"
 
 @Controller()
 export class DietPreferencesController {
@@ -24,30 +25,36 @@ export class DietPreferencesController {
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
   @ApiCreatedResponse({ type: CreateDietPreferenceResponseDto })
   @Post("diet-preferences")
-  createDietPreference(@Body() createDietPreferenceDto: CreateDietPreferenceRequestDto) {
-    return this.createDietPreferenceUseCase.execute({
+  async createDietPreference(@Body() createDietPreferenceDto: CreateDietPreferenceRequestDto) {
+    const { dietPreference } = await this.createDietPreferenceUseCase.execute({
       dietType: createDietPreferenceDto.dietType,
       allergies: createDietPreferenceDto.allergies,
       mealsPerDay: createDietPreferenceDto.mealsPerDay,
       restrictions: createDietPreferenceDto.restrictions,
     })
+
+    return { dietPreference: DietPreferencePresenter.toHttp(dietPreference) }
   }
 
   @ApiOkResponse({ type: GetDietPreferenceResponseDto })
   @Get("diet-preferences/me")
-  getDietPreference() {
-    return this.getDietPreferenceUseCase.execute()
+  async getDietPreference() {
+    const { dietPreference } = await this.getDietPreferenceUseCase.execute()
+
+    return { dietPreference: DietPreferencePresenter.toHttp(dietPreference) }
   }
 
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
   @ApiCreatedResponse({ type: UpdateDietPreferenceResponseDto })
   @Patch("diet-preferences/me")
-  updateDietsPreference(@Body() updateDietPreferenceDto: UpdateDietPreferenceRequestDto) {
-    return this.updateDietPreferenceUseCase.execute({
+  async updateDietsPreference(@Body() updateDietPreferenceDto: UpdateDietPreferenceRequestDto) {
+    const { dietPreference } = await this.updateDietPreferenceUseCase.execute({
       dietType: updateDietPreferenceDto.dietType,
       allergies: updateDietPreferenceDto.allergies,
       mealsPerDay: updateDietPreferenceDto.mealsPerDay,
       restrictions: updateDietPreferenceDto.restrictions,
     })
+
+    return { dietPreference: DietPreferencePresenter.toHttp(dietPreference) }
   }
 }

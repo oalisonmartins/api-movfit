@@ -3,7 +3,6 @@ import { IncompleteAccountError } from "src/application/errors/incomplete-accoun
 import { GetDietPreferenceResponse } from "src/modules/diet/diet-preference/application/types/get-diet-preference.type"
 import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import { DietPreferencePresenter } from "../../http/presenters/diet-preference.presenter"
 
 @Injectable()
 export class GetDietPreferenceUseCase {
@@ -22,7 +21,7 @@ export class GetDietPreferenceUseCase {
     }
 
     return {
-      dietPreference: DietPreferencePresenter.toHttp(dietPreference),
+      dietPreference: dietPreference,
     }
   }
 }
