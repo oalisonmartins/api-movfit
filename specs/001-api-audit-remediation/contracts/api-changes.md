@@ -13,6 +13,7 @@ observable changes; update this file when each one lands. New code names are fix
 | AUD-009 | `auth/refresh` | Parallel reuse → 401 on the second | Serialize refresh |
 | AUD-011 | diet create/update, meal recipes | `UPLOADED_IMAGE_NOT_OWNED` for foreign URLs | Upload first |
 | AUD-013–016, 018, 020, 021 | write routes | 400 for out-of-range, `null`, future or oversized input | Respect [limits](../research.md#r6-validation-limits) |
+| AUD-014 | `POST profile`, `PATCH profile`, `POST onboarding/complete` | 400 `INVALID_WEIGHT` (20-500 kg, also target), `INVALID_HEIGHT` (50-280 cm), `INVALID_BIRTH_DATE` (future or age outside 10-120); `language` must be `pt`/`en`/`es`, `locale` like `pt-BR` | Validate before sending |
 | AUD-017 | create routes, diets, sessions | 400/409 instead of 500 | Handle conflict codes |
 | AUD-022 | `PATCH workouts/preferences/me` | `trainingStyle`, `weeklyCardioMinutes` now saved | None |
 | AUD-023 | workout plan update | 400 when training days exceed availability | Handle code |

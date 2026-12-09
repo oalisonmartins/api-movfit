@@ -4,7 +4,10 @@ import { toMetricBodyMeasurements } from "src/modules/body-measurement/applicati
 import { assertMeasurementValuesWithinRange } from "src/modules/body-measurement/application/validators/assert-measurement-values-within-range.validator"
 import { assertUniqueMeasurementSites } from "src/modules/body-measurement/application/validators/assert-unique-measurement-sites.validator"
 import { toMetricProfile } from "src/modules/profile/application/utils/to-metric-profile.util"
+import { assertValidBirthDate } from "src/modules/profile/application/validators/assert-valid-birth-date.validator"
+import { assertValidHeight } from "src/modules/profile/application/validators/assert-valid-height.validator"
 import { assertValidTargetDate } from "src/modules/profile/application/validators/assert-valid-target-date.validator"
+import { assertValidWeight } from "src/modules/profile/application/validators/assert-valid-weight.validator"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
 import { resolveAvailableWeekDays } from "src/modules/workout/workout-preference/application/utils/resolve-available-week-days.util"
 import { RequestContextService } from "src/shared/context/request-context.service"
@@ -37,7 +40,13 @@ export class CompleteOnboardingUseCase {
       throw new OnboardingAlreadyCompletedError()
     }
 
-    assertValidTargetDate({ targetDate: profile.targetDate, today: getTodayInTimezone(profile.timezone) })
+    const today = getTodayInTimezone(profile.timezone)
+
+    assertValidWeight({ weight: profile.currentWeight, unitSystem: profile.unitSystem })
+    assertValidWeight({ weight: profile.targetWeight, unitSystem: profile.unitSystem })
+    assertValidHeight({ height: profile.height, unitSystem: profile.unitSystem })
+    assertValidBirthDate({ birthDate: profile.birthDate, today })
+    assertValidTargetDate({ targetDate: profile.targetDate, today })
 
     const metricMeasurements = toMetricBodyMeasurements(measurements, profile.unitSystem)
 

@@ -6,7 +6,10 @@ import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
 import { toCentimeters } from "src/shared/utils/to-centimeters.util"
 import { toKilograms } from "src/shared/utils/to-kilograms.util"
 import { ProfilePresenter } from "../../http/presenters/profile.presenter"
+import { assertValidBirthDate } from "../validators/assert-valid-birth-date.validator"
+import { assertValidHeight } from "../validators/assert-valid-height.validator"
 import { assertValidTargetDate } from "../validators/assert-valid-target-date.validator"
+import { assertValidWeight } from "../validators/assert-valid-weight.validator"
 
 @Injectable()
 export class UpdateProfileUseCase {
@@ -21,11 +24,15 @@ export class UpdateProfileUseCase {
     const currentWeightInKg =
       input.currentWeight === undefined ? undefined : toKilograms(input.currentWeight, unitSystem)
 
+    const today = getTodayInTimezone(input.timezone ?? this.requestContext.getTimezone())
+
+    assertValidWeight({ weight: input.currentWeight, unitSystem })
+    assertValidWeight({ weight: input.targetWeight, unitSystem })
+    assertValidHeight({ height: input.height, unitSystem })
+    assertValidBirthDate({ birthDate: input.birthDate, today })
+
     if (input.targetDate) {
-      assertValidTargetDate({
-        targetDate: input.targetDate,
-        today: getTodayInTimezone(input.timezone ?? this.requestContext.getTimezone()),
-      })
+      assertValidTargetDate({ targetDate: input.targetDate, today })
     }
 
     const updatedProfile = await this.profileRepository.update(userId, {

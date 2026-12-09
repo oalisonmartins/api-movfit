@@ -1,6 +1,18 @@
 import { ApiPropertyOptional } from "@nestjs/swagger"
 import { Type } from "class-transformer"
-import { IsDate, IsEnum, IsInt, IsNumber, IsOptional, IsString, IsTimeZone, Max, Min } from "class-validator"
+import {
+  IsDate,
+  IsEnum,
+  IsIn,
+  IsInt,
+  IsNumber,
+  IsOptional,
+  IsString,
+  IsTimeZone,
+  Matches,
+  Max,
+  Min,
+} from "class-validator"
 
 import { CreateProfileInput, CreateProfileOutput } from "src/modules/profile/application/types/create-profile.type"
 import { ACTIVITY_LEVELS, type ActivityLevel } from "src/modules/profile/domain/enums/activity-level.enum"
@@ -10,6 +22,9 @@ import { SWEAT_LEVELS, type SweatLevel } from "src/modules/profile/domain/enums/
 import { WEIGHT_CHANGE_PACES, type WeightChangePace } from "src/modules/profile/domain/enums/weight-change-pace.enum"
 import { UNIT_SYSTEMS, type UnitSystem } from "src/shared/enums/unit-system.enum"
 import { ProfileDto } from "./profile.dto"
+
+const SUPPORTED_LANGUAGES = ["pt", "en", "es"]
+const LOCALE_PATTERN = /^[a-z]{2}-[A-Z]{2}$/
 
 export class CreateProfileRequestDto implements CreateProfileInput {
   @IsEnum(GOALS)
@@ -42,10 +57,10 @@ export class CreateProfileRequestDto implements CreateProfileInput {
   @IsTimeZone()
   timezone: string
 
-  @IsString()
+  @IsIn(SUPPORTED_LANGUAGES)
   language: string
 
-  @IsString()
+  @Matches(LOCALE_PATTERN)
   locale: string
 
   @IsEnum(UNIT_SYSTEMS)

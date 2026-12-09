@@ -2,6 +2,9 @@ import { Test } from "@nestjs/testing"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import type { UnitSystem } from "src/shared/enums/unit-system.enum"
+import { InvalidBirthDateError } from "../errors/invalid-birth-date.error"
+import { InvalidHeightError } from "../errors/invalid-height.error"
+import { InvalidWeightError } from "../errors/invalid-weight.error"
 import { UpdateProfileUseCase } from "./update-profile.use-case"
 
 const USER_ID = "user-1"
@@ -31,7 +34,10 @@ const makeSut = async (unitSystem: UnitSystem = "METRIC") => {
     providers: [
       UpdateProfileUseCase,
       { provide: ProfileRepository, useValue: profileRepository },
-      { provide: RequestContextService, useValue: { getUserId: () => USER_ID, getUnitSystem: () => unitSystem } },
+      {
+        provide: RequestContextService,
+        useValue: { getUserId: () => USER_ID, getUnitSystem: () => unitSystem, getTimezone: () => "America/Sao_Paulo" },
+      },
     ],
   }).compile()
 
@@ -90,5 +96,23 @@ describe("UpdateProfileUseCase", () => {
     const { profile } = await sut.execute({ goal: "MAINTENANCE" })
 
     expect(profile).toMatchObject({ unitSystem: "IMPERIAL", height: 70, currentWeight: 180, targetWeight: null })
+  })
+
+  it("rejects metric values outside the allowed ranges without persisting", async () => {
+    const { sut, profileRepository } = await makeSut()
+
+    await expect(sut.execute({ currentWeight: -50 })).rejects.toThrow(InvalidWeightError)
+    await expect(sut.execute({ targetWeight: 501 })).rejects.toThrow(InvalidWeightError)
+    await expect(sut.execute({ height: 300 })).rejects.toThrow(InvalidHeightError)
+    await expect(sut.execute({ birthDate: new Date("2090-01-01T00:00:00.000Z") })).rejects.toThrow(
+      InvalidBirthDateError,
+    )
+    expect(profileRepository.update).not.toHaveBeenCalled()
+  })
+
+  it("converts pounds before checking the weight range", async () => {
+    const { sut } = await makeSut("IMPERIAL")
+
+    await expect(sut.execute({ currentWeight: 1200 })).rejects.toThrow(InvalidWeightError)
   })
 })

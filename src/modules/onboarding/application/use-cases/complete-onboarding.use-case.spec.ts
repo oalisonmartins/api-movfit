@@ -3,6 +3,9 @@ import { Test } from "@nestjs/testing"
 import { UserNotFoundError } from "src/application/errors/user-not-found.error"
 import { DuplicatedMeasuredMuscleError } from "src/modules/body-measurement/application/errors/duplicated-measured-muscle.error"
 import { MeasurementValueOutOfRangeError } from "src/modules/body-measurement/application/errors/measurement-value-out-of-range.error"
+import { InvalidBirthDateError } from "src/modules/profile/application/errors/invalid-birth-date.error"
+import { InvalidHeightError } from "src/modules/profile/application/errors/invalid-height.error"
+import { InvalidWeightError } from "src/modules/profile/application/errors/invalid-weight.error"
 import type { User } from "src/modules/user/domain/entities/user.entity"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
 import { InconsistentAvailableDaysPerWeekError } from "src/modules/workout/application/errors/inconsistent-available-days-per-week.error"
@@ -123,6 +126,23 @@ describe("CompleteOnboardingUseCase", () => {
     })
   })
 
+  it("Deve rejeitar peso, altura e data de nascimento fora dos limites", async () => {
+    const withProfile = (overrides: Partial<CompleteOnboardingInput["profile"]>) => {
+      const input = makeInput()
+
+      return { ...input, profile: { ...input.profile, ...overrides } }
+    }
+
+    await expect(completeOnboardingUseCase.execute(withProfile({ currentWeight: -50 }))).rejects.toThrow(
+      InvalidWeightError,
+    )
+    await expect(completeOnboardingUseCase.execute(withProfile({ height: 20 }))).rejects.toThrow(InvalidHeightError)
+    await expect(
+      completeOnboardingUseCase.execute(withProfile({ birthDate: new Date("2090-01-01T00:00:00.000Z") })),
+    ).rejects.toThrow(InvalidBirthDateError)
+    expect(userRepository.completeOnboarding).not.toHaveBeenCalled()
+  })
+
   it("Deve persistir os dias da semana escolhidos e derivar a quantidade de dias", async () => {
     const input = makeInput()
     input.workoutPreference = {
@@ -173,7 +193,7 @@ describe("CompleteOnboardingUseCase", () => {
 
   it("Deve rejeitar medidas fora da faixa válida após a conversão", async () => {
     const input = makeInput({ measurements: [{ site: "WAIST", value: 200 }] })
-    input.profile = { ...input.profile, unitSystem: "IMPERIAL" }
+    input.profile = { ...input.profile, unitSystem: "IMPERIAL", height: 70 }
 
     await expect(completeOnboardingUseCase.execute(input)).rejects.toBeInstanceOf(MeasurementValueOutOfRangeError)
 
