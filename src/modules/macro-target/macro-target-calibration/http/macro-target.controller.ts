@@ -31,7 +31,7 @@ export class MacroTargetController {
 
   @ApiOkResponse({ type: MacroTargetResponseDto })
   @ApiErrorResponses({ 403: ["INCOMPLETE_ACCOUNT"] })
-  @Get("me/macro-target")
+  @Get("macro-targets/me")
   async getMacroTarget() {
     const output = await this.getMacroTargetUseCase.execute()
 
@@ -40,7 +40,7 @@ export class MacroTargetController {
 
   @ApiOkResponse({ type: UpdateMacroTargetSettingsResponseDto })
   @ApiErrorResponses({ 400: ["HTTP_ERROR"], 403: ["INCOMPLETE_ACCOUNT"] })
-  @Patch("me/macro-target/settings")
+  @Patch("macro-targets/me/settings")
   async updateMacroTargetSettings(@Body() updateMacroTargetSettingsDto: UpdateMacroTargetSettingsRequestDto) {
     const settings = await this.updateMacroTargetSettingsUseCase.execute(updateMacroTargetSettingsDto)
 
@@ -63,7 +63,7 @@ export class MacroTargetController {
       "MEAL_TIME_CONFLICT",
     ],
   })
-  @Post("me/macro-target/suggestions/:suggestionId/accept")
+  @Post("macro-targets/me/suggestions/:suggestionId/accept")
   async acceptMacroTargetSuggestion(@Param() params: RespondMacroTargetSuggestionParamDto) {
     const output = await this.acceptMacroTargetSuggestionUseCase.execute(params)
 
@@ -78,7 +78,7 @@ export class MacroTargetController {
     404: ["MACRO_TARGET_SUGGESTION_NOT_FOUND"],
     409: ["MACRO_TARGET_SUGGESTION_NOT_PENDING"],
   })
-  @Post("me/macro-target/suggestions/:suggestionId/reject")
+  @Post("macro-targets/me/suggestions/:suggestionId/reject")
   rejectMacroTargetSuggestion(@Param() params: RespondMacroTargetSuggestionParamDto) {
     return this.rejectMacroTargetSuggestionUseCase.execute(params)
   }
