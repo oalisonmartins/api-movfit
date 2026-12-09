@@ -56,6 +56,8 @@ export class WorkoutPreferenceController {
       sessionsDuration: updateWorkoutPreferenceDto.sessionsDuration,
       availableWeekDays: updateWorkoutPreferenceDto.availableWeekDays,
       emphasizedMuscles: updateWorkoutPreferenceDto.emphasizedMuscles,
+      trainingStyle: updateWorkoutPreferenceDto.trainingStyle,
+      weeklyCardioMinutes: updateWorkoutPreferenceDto.weeklyCardioMinutes,
     })
 
     return { workoutPreference: WorkoutPreferencePresenter.toHttp(workoutPreference) }
