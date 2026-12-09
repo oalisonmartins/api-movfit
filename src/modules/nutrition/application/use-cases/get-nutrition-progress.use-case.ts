@@ -18,7 +18,6 @@ import { addCalendarDays } from "src/shared/utils/add-calendar-days.util"
 import { getDayStartInTimezone } from "src/shared/utils/get-day-start-in-timezone.util"
 import { toCalendarDay } from "src/shared/utils/to-calendar-day.util"
 import { NutritionLogService } from "../../nutrition-log/application/services/nutrition-log.service"
-import { NutritionProgressPresenter } from "../../nutrition-log/http/presenters/nutrition-progress.presenter"
 
 @Injectable()
 export class GetNutritionProgressUseCase {
@@ -73,13 +72,11 @@ export class GetNutritionProgressUseCase {
       : null
 
     return {
-      nutritionProgress: NutritionProgressPresenter.toHttp({
-        nutritionLog,
-        macroTarget: resolveDailyMacroTarget({
-          macroTarget,
-          usesTrainingDayTargets: settings.usesTrainingDayTargets,
-          isTrainingDay,
-        }),
+      nutritionLog,
+      macroTarget: resolveDailyMacroTarget({
+        macroTarget,
+        usesTrainingDayTargets: settings.usesTrainingDayTargets,
+        isTrainingDay,
       }),
       dayType,
     }

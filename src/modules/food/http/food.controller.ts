@@ -25,12 +25,14 @@ export class FoodController {
   })
   @ApiOkResponse({ type: ListFoodsResponseDto })
   @Get("foods")
-  listFoods(@Query() listFoods: ListFoodsRequestDto) {
-    return this.listFoodsUseCase.execute({
+  async listFoods(@Query() listFoods: ListFoodsRequestDto) {
+    const { foods } = await this.listFoodsUseCase.execute({
       name: listFoods.name,
       limit: listFoods.limit ?? 10,
       offset: listFoods.offset ?? 0,
     })
+
+    return { foods: foods.map(food => FoodPresenter.toHttp({ food })) }
   }
 
   @RequireLanguage()

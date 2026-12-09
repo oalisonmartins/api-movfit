@@ -4,7 +4,6 @@ import { FoodRepository } from "src/modules/food/domain/repositories/food.reposi
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { FoodSearchCatalog } from "../../domain/contracts/food-search-catalog.contract"
 import { Food } from "../../domain/entities/food.entity"
-import { FoodPresenter } from "../../http/presenters/food.presenter"
 import { FoodCatalogUnavailableError } from "../errors/food-catalog-unavailable.error"
 
 const MIN_CATALOG_QUERY_LENGTH = 3
@@ -36,9 +35,7 @@ export class ListFoodsUseCase {
     })
     const catalogFoods = await this.searchCatalog({ language, input, localFoods })
 
-    return {
-      foods: [...localFoods, ...catalogFoods].map(food => FoodPresenter.toHttp({ food })),
-    }
+    return { foods: [...localFoods, ...catalogFoods] }
   }
 
   private async searchCatalog({ language, input, localFoods }: SearchCatalogInput): Promise<Food[]> {

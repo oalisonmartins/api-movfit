@@ -55,8 +55,7 @@ describe("GetNutritionProgressUseCase", () => {
   const mockSettings = (usesTrainingDayTargets: boolean) =>
     macroTargetService.getOrCalculate.mockResolvedValue({ macroTarget, settings: { usesTrainingDayTargets } })
 
-  const findCaloriesTarget = (output: Awaited<ReturnType<typeof sut.execute>>) =>
-    output.nutritionProgress.find(item => item.key === "calories")?.target
+  const findCaloriesTarget = (output: Awaited<ReturnType<typeof sut.execute>>) => output.macroTarget.calories
 
   beforeEach(() => {
     jest.clearAllMocks()

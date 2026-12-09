@@ -1,4 +1,4 @@
-import { FoodHttpOutput } from "../../http/presenters/food.presenter"
+import type { Food } from "../../domain/entities/food.entity"
 
 export interface ListFoodsInput {
   name?: string
@@ -7,5 +7,5 @@ export interface ListFoodsInput {
 }
 
 export interface ListFoodsOutput {
-  foods: FoodHttpOutput[]
+  foods: Food[]
 }

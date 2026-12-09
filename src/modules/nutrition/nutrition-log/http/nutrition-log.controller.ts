@@ -5,6 +5,7 @@ import {
   GetNutritionProgressRequestDto,
   GetNutritionProgressResponseDto,
 } from "src/modules/nutrition/nutrition-log/http/dtos/get-nutrition-progress.dto"
+import { NutritionProgressPresenter } from "./presenters/nutrition-progress.presenter"
 
 @Controller()
 export class NutritionLogController {
@@ -12,9 +13,11 @@ export class NutritionLogController {
 
   @ApiOkResponse({ type: GetNutritionProgressResponseDto })
   @Get("me/nutrition-logs/progress")
-  getNutritionProgress(@Query() getNutritionProgressRequestDto: GetNutritionProgressRequestDto) {
-    return this.getNutritionProgressUseCase.execute({
+  async getNutritionProgress(@Query() getNutritionProgressRequestDto: GetNutritionProgressRequestDto) {
+    const { nutritionLog, macroTarget, dayType } = await this.getNutritionProgressUseCase.execute({
       date: getNutritionProgressRequestDto.date,
     })
+
+    return { nutritionProgress: NutritionProgressPresenter.toHttp({ nutritionLog, macroTarget }), dayType }
   }
 }

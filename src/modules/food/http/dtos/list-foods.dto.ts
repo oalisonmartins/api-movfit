@@ -1,6 +1,6 @@
 import { Type } from "class-transformer"
 import { IsInt, IsNotEmpty, IsOptional, IsString, Max, Min } from "class-validator"
-import type { ListFoodsInput, ListFoodsOutput } from "src/modules/food/application/types/list-foods.type"
+import type { ListFoodsInput } from "src/modules/food/application/types/list-foods.type"
 import { FoodDto } from "./food.dto"
 
 export class ListFoodsRequestDto implements Partial<ListFoodsInput> {
@@ -24,6 +24,6 @@ export class ListFoodsRequestDto implements Partial<ListFoodsInput> {
   offset?: number
 }
 
-export class ListFoodsResponseDto implements ListFoodsOutput {
+export class ListFoodsResponseDto {
   foods: FoodDto[]
 }
