@@ -27,6 +27,7 @@ const makeSut = async () => {
     findOneById: jest.fn().mockResolvedValue({ id: "linked-user" }),
     findOneByEmail: jest.fn().mockResolvedValue(null),
     create: jest.fn().mockResolvedValue({ id: "new-user" }),
+    clearPassword: jest.fn().mockResolvedValue(undefined),
   }
   const tokenGenerator = {
     generateAccessToken: jest.fn().mockResolvedValue("access-token"),
@@ -80,6 +81,27 @@ describe("SigninWithSocialProviderUseCase", () => {
       providerUserId: "google-user-1",
     })
     expect(tokenGenerator.generateAccessToken).toHaveBeenCalledWith("existing-user")
+  })
+
+  it("clears the password of an existing user registered by password, revoking its tokens", async () => {
+    const { sut, userRepository, tokenGenerator } = await makeSut()
+    userRepository.findOneByEmail.mockResolvedValue({ id: "existing-user", passwordHash: "hash" })
+
+    await sut.execute({ provider: "GOOGLE", identityToken: "token" })
+
+    expect(userRepository.clearPassword).toHaveBeenCalledWith("existing-user")
+    expect(userRepository.clearPassword.mock.invocationCallOrder[0]).toBeLessThan(
+      tokenGenerator.generateAccessToken.mock.invocationCallOrder[0],
+    )
+  })
+
+  it("does not touch the password of a user that has none", async () => {
+    const { sut, userRepository } = await makeSut()
+    userRepository.findOneByEmail.mockResolvedValue({ id: "existing-user", passwordHash: null })
+
+    await sut.execute({ provider: "GOOGLE", identityToken: "token" })
+
+    expect(userRepository.clearPassword).not.toHaveBeenCalled()
   })
 
   it("creates a user without password using the informed name", async () => {

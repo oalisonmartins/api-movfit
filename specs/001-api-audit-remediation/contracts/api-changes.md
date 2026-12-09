@@ -7,6 +7,7 @@ observable changes; update this file when each one lands. New code names are fix
 |---|---|---|---|
 | AUD-001 | `GET hydration-logs/me`, `hydration-entries/me` | 400 `INVALID_HYDRATION_RANGE` for inverted ranges, ranges above 366 days, or `to` beyond today + 31 days | Request ≤ 366 days ending ≤ today + 31 |
 | AUD-002 | all authenticated, `auth/refresh`, `auth/signout` | Tokens carry a `type` claim: refresh token as access, access token on `auth/refresh`, or swapped signout tokens → 401 `INVALID_JWT`; tokens issued before the change (no `type`) are invalid | Sign in again |
+| RSK-01 | `auth/social` | Social sign-in with an e-mail already registered by password links the provider, clears the password hash and revokes the user's tokens (other sessions get 401); e-mail/password sign-in then fails with 401 `INVALID_EMAIL_OR_PASSWORD` | Tell the user to reset the password (forgot password) to use e-mail login again |
 | AUD-003/008 | all | 429 can now be returned before authentication | Handle 429 |
 | AUD-004 | `GET foods` | 400 for `limit` outside 1–50 or `offset` outside 0–10,000 | Page within bounds |
 | AUD-005 | diet plan preview (`plan-diet-portions`) | New additive field `unrecognizedLabels: string[]` (allergies/restrictions the planner does not recognise); more pt/en/es labels now exclude foods | Warn the user about the listed labels |

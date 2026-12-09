@@ -79,6 +79,14 @@ class InMemoryUserRepository {
     return this.users.find(user => user.id === userId) ?? null
   }
 
+  async clearPassword(userId: string): Promise<void> {
+    const user = this.users.find(item => item.id === userId)
+
+    if (user) {
+      user.passwordHash = null
+    }
+  }
+
   async findOneByEmail(email: string): Promise<User | null> {
     return this.users.find(user => user.email === email) ?? null
   }

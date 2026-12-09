@@ -141,6 +141,11 @@ export class PrismaUserRepository extends BaseRepository implements UserReposito
     return UserMapper.toDomain(rawUser)
   }
 
+  /** Setting `passwordChangedAt` revokes every token issued before now. */
+  async clearPassword(userId: string): Promise<void> {
+    await this.db.user.update({ where: { id: userId }, data: { passwordHash: null, passwordChangedAt: new Date() } })
+  }
+
   async delete(userId: string): Promise<void> {
     await this.db.$transaction(async tx => {
       await tx.workoutSession.deleteMany({ where: { userId } })

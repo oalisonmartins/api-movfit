@@ -10,6 +10,7 @@ export abstract class UserRepository {
   abstract completeOnboarding(input: CompleteOnboardingInput): Promise<void>
   abstract markOnboardingAsCompleted(userId: string): Promise<void>
   abstract changePassword(userId: string, newPassword: string): Promise<User>
+  abstract clearPassword(userId: string): Promise<void>
   abstract delete(userId: string): Promise<void>
   abstract findDataExport(userId: string): Promise<UserDataExport | null>
 }
