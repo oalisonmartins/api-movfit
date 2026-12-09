@@ -20,25 +20,25 @@ export class WorkoutDayDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
-  name: string
+  name!: string
 
   @IsBoolean()
-  isRest: boolean
+  isRest!: boolean
 
   @IsInt()
   @Min(0)
-  estimatedDurationInSeconds: number
+  estimatedDurationInSeconds!: number
 
   @IsOptional()
   @IsString()
   coverImageUrl?: string
 
   @IsEnum(WEEK_DAYS)
-  weekDay: WeekDay
+  weekDay!: WeekDay
 
   @IsArray()
   @ArrayMaxSize(30)
   @ValidateNested({ each: true })
   @Type(() => WorkoutExerciseDto)
-  exercises: WorkoutExerciseDto[]
+  exercises!: WorkoutExerciseDto[]
 }

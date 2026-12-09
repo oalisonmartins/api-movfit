@@ -16,7 +16,7 @@ export class GetHydrationLogsRequestDto {
 }
 
 export class GetHydrationLogsResponseDto {
-  hydrationLogs: {
+  hydrationLogs!: {
     id: string
     userId: string
     date: Date

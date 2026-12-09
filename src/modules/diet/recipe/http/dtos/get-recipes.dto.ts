@@ -14,7 +14,7 @@ export class GetRecipesRequestQueryDto extends PaginationRequestDto implements G
 }
 
 export class GetRecipesResponseDto {
-  unitSystem: UnitSystem
-  recipes: RecipeHttpDto[]
-  pagination: PaginationResponseDto
+  unitSystem!: UnitSystem
+  recipes!: RecipeHttpDto[]
+  pagination!: PaginationResponseDto
 }

@@ -23,18 +23,18 @@ import { EMPHASIZED_MUSCLES } from "../../workout-preference/domain/enums/emphas
 export class WorkoutPlannedSetDto {
   @IsString()
   @IsNotEmpty()
-  typeId: string
+  typeId!: string
 }
 
 export class WorkoutExerciseDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
-  name: string
+  name!: string
 
   @IsInt()
   @Min(0)
-  order: number
+  order!: number
 
   @IsOptional()
   @IsEnum(EMPHASIZED_MUSCLES)
@@ -59,11 +59,11 @@ export class WorkoutExerciseDto {
 
   @IsInt()
   @Min(1)
-  minReps: number
+  minReps!: number
 
   @IsInt()
   @Min(1)
-  maxReps: number
+  maxReps!: number
 
   @IsOptional()
   @IsInt()
@@ -73,7 +73,7 @@ export class WorkoutExerciseDto {
 
   @IsInt()
   @Min(0)
-  restTimeInSeconds: number
+  restTimeInSeconds!: number
 
   @IsOptional()
   @IsNumber({ maxDecimalPlaces: 2 })

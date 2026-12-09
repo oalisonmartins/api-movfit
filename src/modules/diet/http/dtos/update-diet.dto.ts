@@ -8,7 +8,7 @@ import { DietMeal } from "./diet-meal.dto"
 export class UpdateDietRequestParamDto {
   @IsString()
   @IsUUID()
-  dietId: string
+  dietId!: string
 }
 
 export class UpdateDietRequestDto implements Omit<UpdateDietInput, "dietId"> {
@@ -22,9 +22,9 @@ export class UpdateDietRequestDto implements Omit<UpdateDietInput, "dietId"> {
   @ArrayMaxSize(12)
   @ValidateNested({ each: true })
   @Type(() => DietMeal)
-  meals: DietMeal[]
+  meals!: DietMeal[]
 }
 
 export class UpdateDietResponseDto {
-  diet: DietHttpDto
+  diet!: DietHttpDto
 }

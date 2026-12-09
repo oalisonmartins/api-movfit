@@ -23,19 +23,19 @@ export class DietMeal implements DietMealDraftInput {
   @IsNotEmpty()
   @MinLength(3)
   @MaxLength(100)
-  name: string
+  name!: string
 
   @IsInt()
   @Type(() => Number)
   @Min(0)
   @Max(ONE_DAY_IN_SECONDS)
-  scheduledTimeInSeconds: number
+  scheduledTimeInSeconds!: number
 
   @IsArray()
   @ArrayMaxSize(30)
   @ValidateNested({ each: true })
   @Type(() => DietMealFood)
-  foods: DietMealFood[]
+  foods!: DietMealFood[]
 
   @IsOptional()
   @IsArray()

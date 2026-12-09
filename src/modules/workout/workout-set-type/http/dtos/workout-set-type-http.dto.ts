@@ -3,12 +3,12 @@ import { WORKOUT_SET_TYPE_KEYS, type WorkoutSetTypeKey } from "../../domain/enum
 import type { WorkoutSetTypeHttpOutput } from "../presenters/workout-set-type.presenter"
 
 export class WorkoutSetTypeHttpDto implements WorkoutSetTypeHttpOutput {
-  id: string
+  id!: string
 
   @ApiProperty({ enum: WORKOUT_SET_TYPE_KEYS, nullable: true })
-  key: WorkoutSetTypeKey | null
+  key!: WorkoutSetTypeKey | null
 
-  name: string
-  isWorkingSet: boolean
-  isCustom: boolean
+  name!: string
+  isWorkingSet!: boolean
+  isCustom!: boolean
 }

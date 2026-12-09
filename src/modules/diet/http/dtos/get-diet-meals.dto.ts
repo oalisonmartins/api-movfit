@@ -5,10 +5,10 @@ import { MealHttpDto } from "../../meal/http/dtos/meal-http.dto"
 export class GetDietMealsRequestParamDto {
   @IsString()
   @IsUUID()
-  dietId: string
+  dietId!: string
 }
 
 export class GetDietMealsResponseDto {
-  unitSystem: UnitSystem
-  meals: MealHttpDto[]
+  unitSystem!: UnitSystem
+  meals!: MealHttpDto[]
 }

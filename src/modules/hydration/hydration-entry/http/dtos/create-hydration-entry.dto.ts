@@ -8,7 +8,7 @@ export class CreateHydrationEntryRequestDto {
   @IsNumber({ maxDecimalPlaces: 2 })
   @IsPositive()
   @Type(() => Number)
-  amount: number
+  amount!: number
 
   @IsOptional()
   @IsDate()
@@ -17,5 +17,5 @@ export class CreateHydrationEntryRequestDto {
 }
 
 export class CreateHydrationEntryResponseDto implements CreateHydrationEntryOutput {
-  hydrationEntry: HydrationEntryDto
+  hydrationEntry!: HydrationEntryDto
 }

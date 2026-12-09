@@ -4,6 +4,6 @@ import { DietHttpDto } from "./diet-http.dto"
 export class GetDietsRequestQueryDto extends PaginationRequestDto {}
 
 export class GetDietsResponseDto {
-  diets: DietHttpDto[]
-  pagination: PaginationResponseDto
+  diets!: DietHttpDto[]
+  pagination!: PaginationResponseDto
 }

@@ -20,12 +20,12 @@ export class GetWorkoutSessionsRequestQueryDto {
 
 export class GetWorkoutSessionsResponseDto {
   @ApiProperty({ enum: UNIT_SYSTEMS })
-  unitSystem: UnitSystem
+  unitSystem!: UnitSystem
 
-  workoutSessions: CompletedWorkoutSessionHttpDto[]
+  workoutSessions!: CompletedWorkoutSessionHttpDto[]
 }
 
 export class GetWorkoutSessionRequestParamDto {
   @IsUUID()
-  workoutSessionId: string
+  workoutSessionId!: string
 }

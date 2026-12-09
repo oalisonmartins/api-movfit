@@ -7,7 +7,7 @@ export class CreateWeightLogRequestDto implements CreateWeightLogInput {
   @IsNumber({ maxDecimalPlaces: 2 })
   @Type(() => Number)
   @IsPositive()
-  weight: number
+  weight!: number
 
   @IsOptional()
   @IsDate()
@@ -16,11 +16,11 @@ export class CreateWeightLogRequestDto implements CreateWeightLogInput {
 }
 
 export class WeightLogDto implements WeightLogHttpOutput {
-  id: string
-  date: Date
-  weight: number
+  id!: string
+  date!: Date
+  weight!: number
 }
 
 export class CreateWeightLogResponseDto {
-  weightLog: WeightLogDto
+  weightLog!: WeightLogDto
 }

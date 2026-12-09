@@ -21,7 +21,7 @@ export class CreateRecipeRequestDto implements CreateRecipeInput {
   @IsNotEmpty()
   @MinLength(3)
   @MaxLength(100)
-  name: string
+  name!: string
 
   @IsOptional()
   @IsString()
@@ -44,10 +44,10 @@ export class CreateRecipeRequestDto implements CreateRecipeInput {
   @ArrayMaxSize(50)
   @ValidateNested({ each: true })
   @Type(() => MealFood)
-  ingredientFoods: MealFood[]
+  ingredientFoods!: MealFood[]
 }
 
 export class CreateRecipeResponseDto {
-  unitSystem: UnitSystem
-  recipe: RecipeHttpDto
+  unitSystem!: UnitSystem
+  recipe!: RecipeHttpDto
 }

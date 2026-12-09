@@ -4,6 +4,6 @@ import { WorkoutPlanHttpDto } from "./workout-plan-http.dto"
 export class GetWorkoutPlansRequestQueryDto extends PaginationRequestDto {}
 
 export class GetWorkoutPlansResponseDto {
-  workoutPlans: WorkoutPlanHttpDto[]
-  pagination: PaginationResponseDto
+  workoutPlans!: WorkoutPlanHttpDto[]
+  pagination!: PaginationResponseDto
 }

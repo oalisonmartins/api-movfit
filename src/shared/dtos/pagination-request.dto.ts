@@ -19,7 +19,7 @@ export class PaginationRequestDto {
 }
 
 export class PaginationResponseDto {
-  limit: number
-  offset: number
-  hasMore: boolean
+  limit!: number
+  offset!: number
+  hasMore!: boolean
 }

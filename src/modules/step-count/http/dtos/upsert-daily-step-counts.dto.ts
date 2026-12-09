@@ -8,17 +8,17 @@ export class DailyStepCountRequestDto {
   @ApiProperty({ type: String, format: "date" })
   @IsDate()
   @Type(() => Date)
-  date: Date
+  date!: Date
 
   @IsInt()
   @Min(0)
   @Max(100000)
   @Type(() => Number)
-  steps: number
+  steps!: number
 
   @ApiProperty({ enum: STEP_COUNT_SOURCES })
   @IsEnum(STEP_COUNT_SOURCES)
-  source: StepCountSource
+  source!: StepCountSource
 }
 
 export class UpsertDailyStepCountsRequestDto implements UpsertDailyStepCountsUseCaseInput {
@@ -28,5 +28,5 @@ export class UpsertDailyStepCountsRequestDto implements UpsertDailyStepCountsUse
   @ArrayMaxSize(31)
   @ValidateNested({ each: true })
   @Type(() => DailyStepCountRequestDto)
-  days: DailyStepCountRequestDto[]
+  days!: DailyStepCountRequestDto[]
 }

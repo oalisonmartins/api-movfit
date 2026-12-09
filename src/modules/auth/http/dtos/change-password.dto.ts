@@ -10,5 +10,5 @@ export class ChangePasswordRequestDto {
   currentPassword?: string
 
   @IsValidStrongPassword()
-  newPassword: string
+  newPassword!: string
 }

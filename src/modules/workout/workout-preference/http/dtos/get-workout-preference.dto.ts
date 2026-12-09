@@ -2,5 +2,5 @@ import type { GetWorkoutPreferenceOutput } from "../../application/types/get-wor
 import { WorkoutPreferenceDto } from "./workout-preference.dto"
 
 export class GetWorkoutPreferenceResponseDto implements GetWorkoutPreferenceOutput {
-  workoutPreference: WorkoutPreferenceDto
+  workoutPreference!: WorkoutPreferenceDto
 }

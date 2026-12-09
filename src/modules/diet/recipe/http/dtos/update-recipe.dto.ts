@@ -21,7 +21,7 @@ import { RecipeHttpDto } from "./recipe-http.dto"
 export class UpdateRecipeRequestParamDto {
   @IsString()
   @IsUUID()
-  recipeId: string
+  recipeId!: string
 }
 
 /** Campos opcionais: os ausentes não mudam; `null` limpa os campos anuláveis. */
@@ -59,6 +59,6 @@ export class UpdateRecipeRequestDto implements Omit<UpdateRecipeInput, "recipeId
 }
 
 export class UpdateRecipeResponseDto {
-  unitSystem: UnitSystem
-  recipe: RecipeHttpDto
+  unitSystem!: UnitSystem
+  recipe!: RecipeHttpDto
 }

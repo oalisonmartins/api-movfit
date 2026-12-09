@@ -1,9 +1,9 @@
 import { NutritionEntryHttpOutput } from "../presenters/nutrition-entry.presenter"
 
 export class NutritionEntryDto implements NutritionEntryHttpOutput {
-  id: string
-  date: Date
-  macros: {
+  id!: string
+  date!: Date
+  macros!: {
     calories: number
     carbohydratesInGrams: number | null
     fatsInGrams: number | null
@@ -12,7 +12,7 @@ export class NutritionEntryDto implements NutritionEntryHttpOutput {
     addedSugarsInGrams: number | null
     totalSugarsInGrams: number | null
   }
-  food: {
+  food!: {
     name: string
     barcode: string
     coverImageUrl: string

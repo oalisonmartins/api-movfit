@@ -5,27 +5,27 @@ import type { HealthProfileHttpOutput } from "../presenters/health-profile.prese
 
 export class HealthProfileDto implements HealthProfileHttpOutput {
   @ApiProperty({ enum: UNIT_SYSTEMS })
-  unitSystem: UnitSystem
+  unitSystem!: UnitSystem
 
   @ApiProperty({ enum: REPRODUCTIVE_STATUSES })
-  reproductiveStatus: ReproductiveStatus
+  reproductiveStatus!: ReproductiveStatus
 
   @ApiProperty({ type: String, format: "date", nullable: true })
-  pregnancyDueDate: Date | null
+  pregnancyDueDate!: Date | null
 
-  hasDiabetes: boolean
-  hasKidneyDisease: boolean
+  hasDiabetes!: boolean
+  hasKidneyDisease!: boolean
 
   @ApiProperty({
     type: Number,
     nullable: true,
     description: "Restrição de líquidos prescrita, no unitSystem do perfil",
   })
-  fluidRestriction: number | null
+  fluidRestriction!: number | null
 
-  consentedAt: Date
+  consentedAt!: Date
 }
 
 export class HealthProfileResponseDto {
-  healthProfile: HealthProfileDto
+  healthProfile!: HealthProfileDto
 }

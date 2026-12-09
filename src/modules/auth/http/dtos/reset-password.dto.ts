@@ -4,8 +4,8 @@ import { IsValidStrongPassword } from "../decorators/is-valid-strong-password.de
 export class ResetPasswordRequestDto {
   @IsString()
   @IsNotEmpty()
-  token: string
+  token!: string
 
   @IsValidStrongPassword()
-  newPassword: string
+  newPassword!: string
 }

@@ -31,5 +31,5 @@ export class UpdateDietPreferenceRequestDto implements UpdateDietPreferenceInput
 }
 
 export class UpdateDietPreferenceResponseDto {
-  dietPreference: DietPreferenceDto
+  dietPreference!: DietPreferenceDto
 }

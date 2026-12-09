@@ -48,5 +48,5 @@ export class UpdateWorkoutPreferenceRequestDto {
 }
 
 export class UpdateWorkoutPreferenceResponseDto {
-  workoutPreference: WorkoutPreferenceDto
+  workoutPreference!: WorkoutPreferenceDto
 }

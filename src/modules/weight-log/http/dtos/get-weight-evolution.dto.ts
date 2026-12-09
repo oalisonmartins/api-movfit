@@ -18,25 +18,25 @@ export class GetWeightEvolutionRequestDto implements GetWeightEvolutionInput {
 }
 
 export class WeightLogDto implements WeightLogHttpOutput {
-  id: string
-  date: Date
-  weight: number
+  id!: string
+  date!: Date
+  weight!: number
 }
 
 export class WeightEvolutionSummaryDto {
-  initialWeight: number
-  currentWeight: number
-  difference: number
-  differenceInPercentage: number
+  initialWeight!: number
+  currentWeight!: number
+  difference!: number
+  differenceInPercentage!: number
 }
 
 export class WeightEvolutionDto implements WeightEvolutionHttpOutput {
-  unitSystem: UnitSystem
-  totalLogs: number
-  summary: WeightEvolutionSummaryDto | null
-  history: WeightLogDto[]
+  unitSystem!: UnitSystem
+  totalLogs!: number
+  summary!: WeightEvolutionSummaryDto | null
+  history!: WeightLogDto[]
 }
 
 export class GetWeightEvolutionResponseDto {
-  weightEvolution: WeightEvolutionDto
+  weightEvolution!: WeightEvolutionDto
 }

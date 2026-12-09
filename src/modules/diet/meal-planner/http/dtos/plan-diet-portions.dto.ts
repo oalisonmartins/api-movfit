@@ -22,110 +22,110 @@ export class PlanDietPortionsRequestDto implements PlanDietPortionsInput {
   @ArrayMaxSize(12)
   @ValidateNested({ each: true })
   @Type(() => DietMeal)
-  meals: DietMeal[]
+  meals!: DietMeal[]
 }
 
 class PlannerNutrientsHttpDto {
-  calories: number
-  proteinsInGrams: number
-  carbohydratesInGrams: number
-  fatsInGrams: number
-  fibersInGrams: number
+  calories!: number
+  proteinsInGrams!: number
+  carbohydratesInGrams!: number
+  fatsInGrams!: number
+  fibersInGrams!: number
 }
 
 class MealFitHttpDto {
-  status: MealFitStatus
+  status!: MealFitStatus
   /** Desvio relativo em relação à meta (0,1 = 10% acima; −0,1 = 10% abaixo). */
-  deviation: PlannerNutrientsHttpDto
+  deviation!: PlannerNutrientsHttpDto
 }
 
 class NutrientEvaluationHttpDto {
-  target: number
-  total: number
+  target!: number
+  total!: number
   /** Quanto falta (positivo) ou passou (negativo). */
-  remaining: number
+  remaining!: number
   /** Já com a tolerância: 7% de calorias e 10% por macro na refeição; 10% de calorias e 1 g por macro no dia. */
-  status: NutrientStatus
+  status!: NutrientStatus
   /** Quanto da meta foi atingido, de 0 a 1. */
-  progress: number
+  progress!: number
 }
 
 class MacroEvaluationsHttpDto {
-  proteinsInGrams: NutrientEvaluationHttpDto
-  carbohydratesInGrams: NutrientEvaluationHttpDto
-  fatsInGrams: NutrientEvaluationHttpDto
+  proteinsInGrams!: NutrientEvaluationHttpDto
+  carbohydratesInGrams!: NutrientEvaluationHttpDto
+  fatsInGrams!: NutrientEvaluationHttpDto
 }
 
 class MealStatusHttpDto {
-  isOnTarget: boolean
-  calories: NutrientEvaluationHttpDto
-  macros: MacroEvaluationsHttpDto
+  isOnTarget!: boolean
+  calories!: NutrientEvaluationHttpDto
+  macros!: MacroEvaluationsHttpDto
   /** Principal problema da refeição fora as calorias; `null` quando não há. */
-  issue: MealIssue | null
+  issue!: MealIssue | null
   /** O que fazer para fechar a refeição; `null` quando ela está na meta. */
-  guidance: MealGuidance | null
+  guidance!: MealGuidance | null
 }
 
 class DayStatusHttpDto {
-  calories: NutrientEvaluationHttpDto
-  macros: MacroEvaluationsHttpDto
+  calories!: NutrientEvaluationHttpDto
+  macros!: MacroEvaluationsHttpDto
 }
 
 class HouseholdMeasureHttpDto {
-  unit: HouseholdUnit
-  quantity: number
+  unit!: HouseholdUnit
+  quantity!: number
   /** Quanto vale uma medida, no sistema de unidades do perfil (g ou oz). */
-  amountPerUnit: number
+  amountPerUnit!: number
 }
 
 class PlannedFoodSummaryHttpDto {
-  id: string
-  name: string
-  category: FoodCategory | null
-  nutriScore: string | null
+  id!: string
+  name!: string
+  category!: FoodCategory | null
+  nutriScore!: string | null
 }
 
 class PlannedMealFoodHttpDto {
-  food: PlannedFoodSummaryHttpDto
+  food!: PlannedFoodSummaryHttpDto
   /** Quantidade no sistema de unidades do perfil (g ou oz). */
-  amount: number
-  isLocked: boolean
-  householdMeasure: HouseholdMeasureHttpDto | null
-  nutrients: PlannerNutrientsHttpDto
+  amount!: number
+  isLocked!: boolean
+  householdMeasure!: HouseholdMeasureHttpDto | null
+  nutrients!: PlannerNutrientsHttpDto
   /** Marcadores do alimento que conflitam com a dieta, alergias ou restrições da pessoa. */
-  conflictingTags: FoodTag[]
+  conflictingTags!: FoodTag[]
 }
 
 class FoodSuggestionHttpDto {
-  food: PlannedFoodSummaryHttpDto
-  amount: number
-  householdMeasure: HouseholdMeasureHttpDto | null
-  reason: FoodSuggestionReason
-  resultingStatus: MealFitStatus
-  isFromHistory: boolean
+  food!: PlannedFoodSummaryHttpDto
+  amount!: number
+  householdMeasure!: HouseholdMeasureHttpDto | null
+  reason!: FoodSuggestionReason
+  resultingStatus!: MealFitStatus
+  isFromHistory!: boolean
 }
 
 class PlannedMealHttpDto {
-  name: string
-  scheduledTimeInSeconds: number
-  kind: MealKind
-  target: PlannerNutrientsHttpDto
-  totals: PlannerNutrientsHttpDto
-  fit: MealFitHttpDto
-  hints: MealPlanHint[]
-  status: MealStatusHttpDto
-  foods: PlannedMealFoodHttpDto[]
-  recipesNutrients: PlannerNutrientsHttpDto
-  suggestions: FoodSuggestionHttpDto[]
+  name!: string
+  scheduledTimeInSeconds!: number
+  kind!: MealKind
+  target!: PlannerNutrientsHttpDto
+  totals!: PlannerNutrientsHttpDto
+  fit!: MealFitHttpDto
+  hints!: MealPlanHint[]
+  status!: MealStatusHttpDto
+  foods!: PlannedMealFoodHttpDto[]
+  recipesNutrients!: PlannerNutrientsHttpDto
+  suggestions!: FoodSuggestionHttpDto[]
 }
 
 export class PlanDietPortionsResponseDto implements DietPortionPlanHttpOutput {
-  unitSystem: UnitSystem
-  dailyTarget: PlannerNutrientsHttpDto
-  totals: PlannerNutrientsHttpDto
-  fit: MealFitHttpDto
-  status: DayStatusHttpDto
-  meals: PlannedMealHttpDto[]
+  unitSystem!: UnitSystem
+  dailyTarget!: PlannerNutrientsHttpDto
+  totals!: PlannerNutrientsHttpDto
+  fit!: MealFitHttpDto
+  status!: DayStatusHttpDto
+  meals!: PlannedMealHttpDto[]
   /** Alergias e restrições não reconhecidas, que não foram aplicadas ao planejamento; o app deve avisar a pessoa. */
-  unrecognizedLabels: string[]
+  unrecognizedLabels!: string[]
 }

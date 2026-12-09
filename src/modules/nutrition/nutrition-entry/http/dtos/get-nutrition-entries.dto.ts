@@ -7,41 +7,41 @@ import { NutritionEntriesHttpOutput } from "../presenters/nutrition-entries.pres
 export class GetNutritionEntriesRequestDto implements GetNutritionEntriesInput {
   @IsDate()
   @Type(() => Date)
-  from: Date
+  from!: Date
 
   @IsDate()
   @Type(() => Date)
-  to: Date
+  to!: Date
 }
 
 type NutritionEntryListItem = NutritionEntriesHttpOutput[number]
 
 class NutritionEntryMacrosDto {
-  calories: number
-  carbohydratesInGrams: number | null
-  fatsInGrams: number | null
-  proteinsInGrams: number | null
-  fibersInGrams: number | null
-  addedSugarsInGrams: number | null
-  totalSugarsInGrams: number | null
+  calories!: number
+  carbohydratesInGrams!: number | null
+  fatsInGrams!: number | null
+  proteinsInGrams!: number | null
+  fibersInGrams!: number | null
+  addedSugarsInGrams!: number | null
+  totalSugarsInGrams!: number | null
 }
 
 class NutritionEntryFoodDto {
-  id: string
-  name: string
+  id!: string
+  name!: string
 }
 
 class NutritionEntryListItemDto implements NutritionEntryListItem {
-  id: string
-  date: Date
-  dietId: string
-  mealId: string
-  amountConsumed: number
-  macros: NutritionEntryMacrosDto
-  food: NutritionEntryFoodDto
+  id!: string
+  date!: Date
+  dietId!: string
+  mealId!: string
+  amountConsumed!: number
+  macros!: NutritionEntryMacrosDto
+  food!: NutritionEntryFoodDto
 }
 
 export class GetNutritionEntriesResponseDto implements GetNutritionEntriesOutput {
-  unitSystem: UnitSystem
-  nutritionEntries: NutritionEntryListItemDto[]
+  unitSystem!: UnitSystem
+  nutritionEntries!: NutritionEntryListItemDto[]
 }

@@ -5,10 +5,10 @@ export class MealFood {
   @IsString()
   @IsNotEmpty()
   @IsUUID()
-  foodId: string
+  foodId!: string
 
   @IsNumber({ maxDecimalPlaces: 2 })
   @IsPositive()
   @Type(() => Number)
-  amount: number
+  amount!: number
 }

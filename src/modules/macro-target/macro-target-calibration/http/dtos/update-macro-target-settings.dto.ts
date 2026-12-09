@@ -14,5 +14,5 @@ export class UpdateMacroTargetSettingsRequestDto implements UpdateMacroTargetSet
 }
 
 export class UpdateMacroTargetSettingsResponseDto {
-  settings: MacroTargetSettingsDto
+  settings!: MacroTargetSettingsDto
 }

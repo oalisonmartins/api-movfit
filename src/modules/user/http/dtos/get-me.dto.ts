@@ -1,5 +1,5 @@
 export class GetMeResponseDto {
-  user: {
+  user!: {
     id: string
     name: string
     email: string

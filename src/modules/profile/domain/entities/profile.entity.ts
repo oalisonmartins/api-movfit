@@ -6,26 +6,26 @@ import { SweatLevel } from "../enums/sweat-level.enum"
 import { WeightChangePace } from "../enums/weight-change-pace.enum"
 
 export class Profile {
-  id: string
-  userId: string
-  birthDate: Date
-  goal: Goal
-  activityLevel: ActivityLevel
-  unitSystem: UnitSystem
-  currentWeightInKg: number
-  targetWeightInKg: number | null
-  heightInCm: number
-  biologicalSex: BiologicalSex
-  bodyFatPercentage: number | null
-  sweatLevel: SweatLevel | null
-  weightChangePace: WeightChangePace | null
-  targetDate: Date | null
-  approximateLatitude: number | null
-  approximateLongitude: number | null
-  locationUpdatedAt: Date | null
-  timezone: string
-  locale: string
-  language: string
-  createdAt: Date
-  updatedAt: Date
+  id!: string
+  userId!: string
+  birthDate!: Date
+  goal!: Goal
+  activityLevel!: ActivityLevel
+  unitSystem!: UnitSystem
+  currentWeightInKg!: number
+  targetWeightInKg!: number | null
+  heightInCm!: number
+  biologicalSex!: BiologicalSex
+  bodyFatPercentage!: number | null
+  sweatLevel!: SweatLevel | null
+  weightChangePace!: WeightChangePace | null
+  targetDate!: Date | null
+  approximateLatitude!: number | null
+  approximateLongitude!: number | null
+  locationUpdatedAt!: Date | null
+  timezone!: string
+  locale!: string
+  language!: string
+  createdAt!: Date
+  updatedAt!: Date
 }

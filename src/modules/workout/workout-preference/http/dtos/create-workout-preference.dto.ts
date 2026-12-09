@@ -34,7 +34,7 @@ export class CreateWorkoutPreferenceRequestDto implements CreateWorkoutPreferenc
   @Type(() => Number)
   @Min(0)
   @Max(ONE_DAY_IN_SECONDS)
-  availableTimePerDayInSeconds: number
+  availableTimePerDayInSeconds!: number
 
   @IsOptional()
   @IsArray()
@@ -43,10 +43,10 @@ export class CreateWorkoutPreferenceRequestDto implements CreateWorkoutPreferenc
   emphasizedMuscles?: EmphasizedMuscle[]
 
   @IsEnum(EXPERIENCE_LEVELS)
-  experienceLevel: ExperienceLevel
+  experienceLevel!: ExperienceLevel
 
   @IsEnum(SESSIONS_DURATIONS)
-  sessionsDuration: SessionsDuration
+  sessionsDuration!: SessionsDuration
 
   @ApiPropertyOptional({ enum: TRAINING_STYLES, nullable: true })
   @IsOptional()
@@ -63,5 +63,5 @@ export class CreateWorkoutPreferenceRequestDto implements CreateWorkoutPreferenc
 }
 
 export class CreateWorkoutPreferenceResponseDto implements CreateWorkoutPreferenceOutput {
-  workoutPreference: WorkoutPreferenceDto
+  workoutPreference!: WorkoutPreferenceDto
 }

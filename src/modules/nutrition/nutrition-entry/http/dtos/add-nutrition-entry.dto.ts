@@ -7,16 +7,16 @@ import { NutritionEntryDto } from "./nutrition-entry.dto"
 export class AddNutritionEntryRequestDto implements AddNutritionEntryInput {
   @IsDate()
   @Type(() => Date)
-  consumedAt: Date
+  consumedAt!: Date
 
   @IsNumber({ maxDecimalPlaces: 2 })
   @IsPositive()
   @Type(() => Number)
-  amountConsumed: number
+  amountConsumed!: number
 
   @IsString()
   @IsUUID()
-  foodId: string
+  foodId!: string
 
   @IsOptional()
   @IsString()
@@ -30,5 +30,5 @@ export class AddNutritionEntryRequestDto implements AddNutritionEntryInput {
 }
 
 export class AddNutritionEntryResponseDto {
-  nutritionEntry: NutritionEntryDto
+  nutritionEntry!: NutritionEntryDto
 }

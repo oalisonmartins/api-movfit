@@ -4,9 +4,9 @@ import { WorkoutPlanHttpDto } from "./workout-plan-http.dto"
 export class GetWorkoutPlanRequestParamDto {
   @IsString()
   @IsUUID()
-  workoutPlanId: string
+  workoutPlanId!: string
 }
 
 export class GetWorkoutPlanResponseDto {
-  workoutPlan: WorkoutPlanHttpDto
+  workoutPlan!: WorkoutPlanHttpDto
 }

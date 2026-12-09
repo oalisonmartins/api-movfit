@@ -25,5 +25,5 @@ export class ListFoodsRequestDto implements Partial<ListFoodsInput> {
 }
 
 export class ListFoodsResponseDto {
-  foods: FoodDto[]
+  foods!: FoodDto[]
 }

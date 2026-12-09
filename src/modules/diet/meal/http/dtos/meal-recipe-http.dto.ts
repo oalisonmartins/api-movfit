@@ -1,4 +1,4 @@
 export class MealRecipeHttpDto {
-  recipeId: string
-  name: string
+  recipeId!: string
+  name!: string
 }

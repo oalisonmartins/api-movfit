@@ -4,16 +4,16 @@ import { BodyMeasurementEntryHttpOutput } from "../presenters/body-measurement-e
 import { BodyMeasurementLogHttpOutput } from "../presenters/body-measurement-log.presenter"
 
 export class BodyMeasurementDto implements BodyMeasurementEntryHttpOutput {
-  id: string
-  site: BodyMeasurementSite
-  value: number
+  id!: string
+  site!: BodyMeasurementSite
+  value!: number
 }
 
 export class BodyMeasurementLogDto implements BodyMeasurementLogHttpOutput {
-  id: string
-  userId: string
-  date: Date
-  unitSystem: UnitSystem
-  totalMeasurements: number
-  measurements: BodyMeasurementDto[]
+  id!: string
+  userId!: string
+  date!: Date
+  unitSystem!: UnitSystem
+  totalMeasurements!: number
+  measurements!: BodyMeasurementDto[]
 }

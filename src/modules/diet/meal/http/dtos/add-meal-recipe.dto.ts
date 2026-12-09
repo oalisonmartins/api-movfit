@@ -5,12 +5,12 @@ import { MealRecipeHttpDto } from "./meal-recipe-http.dto"
 export class AddMealRecipeRequestParamDto {
   @IsString()
   @IsUUID()
-  mealId: string
+  mealId!: string
 }
 
 /** Envie `recipeId` (receita já salva) ou `name` + `ingredientFoods` (receita nova), nunca os dois. */
 export class AddMealRecipeRequestDto extends DietMealRecipe {}
 
 export class AddMealRecipeResponseDto {
-  mealRecipe: MealRecipeHttpDto
+  mealRecipe!: MealRecipeHttpDto
 }

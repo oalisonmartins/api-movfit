@@ -27,26 +27,26 @@ class UpdateWorkoutExerciseDto extends WorkoutExerciseDto {
 class UpdateWorkoutDayDto extends OmitType(WorkoutDayDto, ["exercises"] as const) {
   @IsString()
   @IsNotEmpty()
-  id: string
+  id!: string
 
   @IsArray()
   @ArrayMaxSize(30)
   @ValidateNested({ each: true })
   @Type(() => UpdateWorkoutExerciseDto)
-  exercises: UpdateWorkoutExerciseDto[]
+  exercises!: UpdateWorkoutExerciseDto[]
 }
 
 export class UpdateWorkoutPlanRequestParamDto {
   @IsString()
   @IsUUID()
-  workoutPlanId: string
+  workoutPlanId!: string
 }
 
 export class UpdateWorkoutPlanRequestDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
-  name: string
+  name!: string
 
   @IsOptionalNotNull()
   @IsEnum(WORKOUT_PLAN_MODES)
@@ -56,9 +56,9 @@ export class UpdateWorkoutPlanRequestDto {
   @ArrayMaxSize(7)
   @ValidateNested({ each: true })
   @Type(() => UpdateWorkoutDayDto)
-  workoutDays: UpdateWorkoutDayDto[]
+  workoutDays!: UpdateWorkoutDayDto[]
 }
 
 export class UpdateWorkoutPlanResponseDto {
-  workoutPlan: WorkoutPlanHttpDto
+  workoutPlan!: WorkoutPlanHttpDto
 }

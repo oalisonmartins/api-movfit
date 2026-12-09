@@ -14,17 +14,17 @@ export class CompleteOnboardingRequestDto {
   @IsDefined()
   @ValidateNested()
   @Type(() => CreateProfileRequestDto)
-  profile: CreateProfileRequestDto
+  profile!: CreateProfileRequestDto
 
   @IsDefined()
   @ValidateNested()
   @Type(() => CreateDietPreferenceRequestDto)
-  dietPreference: CreateDietPreferenceRequestDto
+  dietPreference!: CreateDietPreferenceRequestDto
 
   @IsDefined()
   @ValidateNested()
   @Type(() => CreateWorkoutPreferenceRequestDto)
-  workoutPreference: CreateWorkoutPreferenceRequestDto
+  workoutPreference!: CreateWorkoutPreferenceRequestDto
 
   @IsOptional()
   @ValidateNested()

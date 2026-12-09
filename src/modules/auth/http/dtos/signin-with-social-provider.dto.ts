@@ -6,12 +6,12 @@ import { AUTH_PROVIDERS, type AuthProvider } from "../../domain/enums/auth-provi
 export class SigninWithSocialProviderRequestDto implements SigninWithSocialProviderInput {
   @ApiProperty({ enum: AUTH_PROVIDERS })
   @IsEnum(AUTH_PROVIDERS)
-  provider: AuthProvider
+  provider!: AuthProvider
 
   @ApiProperty({ description: "identityToken da Apple ou idToken do Google" })
   @IsString()
   @IsNotEmpty()
-  identityToken: string
+  identityToken!: string
 
   @ApiPropertyOptional({ description: "Nome enviado pela Apple só no primeiro login" })
   @IsOptional()

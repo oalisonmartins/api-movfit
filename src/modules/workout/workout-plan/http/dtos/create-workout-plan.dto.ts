@@ -17,7 +17,7 @@ export class CreateWorkoutPlanRequestDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
-  name: string
+  name!: string
 
   @IsOptional()
   @IsEnum(WORKOUT_PLAN_MODES)
@@ -27,9 +27,9 @@ export class CreateWorkoutPlanRequestDto {
   @ArrayMaxSize(7)
   @ValidateNested({ each: true })
   @Type(() => WorkoutDayDto)
-  workoutDays: WorkoutDayDto[]
+  workoutDays!: WorkoutDayDto[]
 }
 
 export class CreateWorkoutPlanResponseDto {
-  workoutPlan: WorkoutPlanHttpDto
+  workoutPlan!: WorkoutPlanHttpDto
 }

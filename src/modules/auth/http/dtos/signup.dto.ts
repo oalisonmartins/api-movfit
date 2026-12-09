@@ -6,15 +6,15 @@ export class SignupRequestDto implements SignupInput {
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
-  name: string
+  name!: string
 
   @IsEmail({
     allow_underscores: true,
     domain_specific_validation: true,
   })
   @IsNotEmpty()
-  email: string
+  email!: string
 
   @IsValidStrongPassword()
-  password: string
+  password!: string
 }

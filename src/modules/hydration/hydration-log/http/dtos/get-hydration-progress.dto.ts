@@ -12,19 +12,19 @@ export class GetHydrationProgressRequestDto {
 }
 
 export class GetHydrationProgressResponseDto {
-  id: string
-  date: Date
-  unitSystem: UnitSystem
-  targetConsumption: number
+  id!: string
+  date!: Date
+  unitSystem!: UnitSystem
+  targetConsumption!: number
 
   @ApiProperty({ type: HydrationGoalBreakdownDto, nullable: true })
-  goalBreakdown: HydrationGoalBreakdownDto | null
+  goalBreakdown!: HydrationGoalBreakdownDto | null
 
-  totalRemaining: {
+  totalRemaining!: {
     amount: number
     inPercentage: number
   }
-  totalConsumed: {
+  totalConsumed!: {
     amount: number
     inPercentage: number
   }

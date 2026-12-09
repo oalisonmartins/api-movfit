@@ -17,9 +17,9 @@ export class UpdateHydrationEntryRequestDto implements Pick<UpdateHydrationEntry
 
   @IsString()
   @IsNotEmpty()
-  hydrationEntryId: string
+  hydrationEntryId!: string
 
   @IsString()
   @IsNotEmpty()
-  hydrationLogId: string
+  hydrationLogId!: string
 }

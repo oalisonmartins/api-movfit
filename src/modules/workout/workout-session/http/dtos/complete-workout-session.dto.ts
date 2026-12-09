@@ -27,7 +27,7 @@ export class CompleteWorkoutSessionSetRequestDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(64)
-  typeId: string
+  typeId!: string
 
   @IsOptional()
   @IsBoolean()
@@ -65,13 +65,13 @@ export class CompleteWorkoutSessionSetRequestDto {
 
 export class CompleteWorkoutSessionExerciseRequestDto {
   @IsUUID()
-  workoutExerciseId: string
+  workoutExerciseId!: string
 
   @IsArray()
   @ArrayMaxSize(MAX_SETS_PER_EXERCISE)
   @ValidateNested({ each: true })
   @Type(() => CompleteWorkoutSessionSetRequestDto)
-  sets: CompleteWorkoutSessionSetRequestDto[]
+  sets!: CompleteWorkoutSessionSetRequestDto[]
 }
 
 export class CompleteWorkoutSessionRequestDto {
@@ -83,15 +83,15 @@ export class CompleteWorkoutSessionRequestDto {
   clientId?: string
 
   @IsUUID()
-  workoutDayId: string
+  workoutDayId!: string
 
   @IsDate()
   @Type(() => Date)
-  startedAt: Date
+  startedAt!: Date
 
   @IsDate()
   @Type(() => Date)
-  completedAt: Date
+  completedAt!: Date
 
   @IsOptional()
   @IsInt()
@@ -104,5 +104,5 @@ export class CompleteWorkoutSessionRequestDto {
   @ArrayMaxSize(MAX_EXERCISES_PER_SESSION)
   @ValidateNested({ each: true })
   @Type(() => CompleteWorkoutSessionExerciseRequestDto)
-  exercises: CompleteWorkoutSessionExerciseRequestDto[]
+  exercises!: CompleteWorkoutSessionExerciseRequestDto[]
 }

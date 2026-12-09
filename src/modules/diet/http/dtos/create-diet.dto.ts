@@ -15,9 +15,9 @@ export class CreateDietRequestDto implements CreateDietInput {
   @ArrayMaxSize(12)
   @ValidateNested({ each: true })
   @Type(() => DietMeal)
-  meals: DietMeal[]
+  meals!: DietMeal[]
 }
 
 export class CreateDietResponseDto {
-  diet: DietHttpDto
+  diet!: DietHttpDto
 }

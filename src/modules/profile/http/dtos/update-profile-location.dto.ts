@@ -7,11 +7,11 @@ export class UpdateProfileLocationRequestDto implements UpdateProfileLocationUse
   @Min(-90)
   @Max(90)
   @Type(() => Number)
-  latitude: number
+  latitude!: number
 
   @IsNumber()
   @Min(-180)
   @Max(180)
   @Type(() => Number)
-  longitude: number
+  longitude!: number
 }

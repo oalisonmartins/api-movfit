@@ -21,12 +21,12 @@ import { BodyMeasurementLogDto } from "./body-measurement-log.dto"
 
 export class BodyMeasurementRequestDto implements BodyMeasurementInput {
   @IsEnum(BODY_MEASUREMENT_SITES)
-  site: BodyMeasurementSite
+  site!: BodyMeasurementSite
 
   @IsNumber({ maxDecimalPlaces: 2 })
   @Type(() => Number)
   @IsPositive()
-  value: number
+  value!: number
 }
 
 export class CreateBodyMeasurementLogRequestDto implements CreateBodyMeasurementLogInput {
@@ -44,5 +44,5 @@ export class CreateBodyMeasurementLogRequestDto implements CreateBodyMeasurement
 }
 
 export class CreateBodyMeasurementLogResponseDto {
-  bodyMeasurementLog: BodyMeasurementLogDto
+  bodyMeasurementLog!: BodyMeasurementLogDto
 }

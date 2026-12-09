@@ -14,7 +14,7 @@ export class GetHydrationEntriesRequestDto {
 }
 
 export class GetHydrationEntriesResponseDto {
-  hydrationEntries: {
+  hydrationEntries!: {
     hydrationLogId: string
     id: string
     userId: string

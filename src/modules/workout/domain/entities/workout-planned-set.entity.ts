@@ -1,5 +1,5 @@
 export class WorkoutPlannedSet {
-  id: string
-  order: number
-  typeId: string
+  id!: string
+  order!: number
+  typeId!: string
 }

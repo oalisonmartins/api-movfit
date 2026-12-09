@@ -1,4 +1,4 @@
 export class WorkoutPlannedSetHttpDto {
-  order: number
-  typeId: string
+  order!: number
+  typeId!: string
 }

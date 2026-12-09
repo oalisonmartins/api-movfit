@@ -9,11 +9,11 @@ import {
 export class GetNutritionProgressRequestDto implements GetNutritionProgressInput {
   @IsDate()
   @Type(() => Date)
-  date: Date
+  date!: Date
 }
 
 export class GetNutritionProgressResponseDto {
-  nutritionProgress: {
+  nutritionProgress!: {
     key: string
     label: string
     unit: string
@@ -27,5 +27,5 @@ export class GetNutritionProgressResponseDto {
     nullable: true,
     description: "Tipo do dia usado na meta; null quando as metas por dia de treino/descanso estão desativadas",
   })
-  dayType: NutritionDayType | null
+  dayType!: NutritionDayType | null
 }

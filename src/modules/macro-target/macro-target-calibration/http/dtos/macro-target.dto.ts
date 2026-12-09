@@ -14,87 +14,87 @@ import {
 import { UNIT_SYSTEMS, type UnitSystem } from "src/shared/enums/unit-system.enum"
 
 export class DailyCaloriesDto {
-  calories: number
-  carbohydratesInGrams: number
+  calories!: number
+  carbohydratesInGrams!: number
 }
 
 export class MacroTargetValuesDto {
-  id: string
-  calories: number
-  proteinsInGrams: number
-  carbohydratesInGrams: number
-  fatsInGrams: number
-  fibersInGrams: number
-  addedSugarsInGrams: number
-  totalSugarsInGrams: number
+  id!: string
+  calories!: number
+  proteinsInGrams!: number
+  carbohydratesInGrams!: number
+  fatsInGrams!: number
+  fibersInGrams!: number
+  addedSugarsInGrams!: number
+  totalSugarsInGrams!: number
 
   @ApiProperty({ type: DailyCaloriesDto, nullable: true, description: "Só com metas por dia ativadas" })
-  trainingDay: DailyCaloriesDto | null
+  trainingDay!: DailyCaloriesDto | null
 
   @ApiProperty({ type: DailyCaloriesDto, nullable: true, description: "Só com metas por dia ativadas" })
-  restDay: DailyCaloriesDto | null
+  restDay!: DailyCaloriesDto | null
 }
 
 export class MacroTargetCalculationDto {
-  basalMetabolicRateInKcal: number
-  maintenanceInKcal: number
+  basalMetabolicRateInKcal!: number
+  maintenanceInKcal!: number
 
   @ApiProperty({ description: "Variação de peso esperada por semana, no unitSystem do perfil (negativa = perda)" })
-  expectedWeeklyWeightChange: number
+  expectedWeeklyWeightChange!: number
 }
 
 export class MacroTargetConfidenceDto {
   @ApiProperty({ enum: MACRO_TARGET_CONFIDENCE_LEVELS })
-  level: MacroTargetConfidenceLevel
+  level!: MacroTargetConfidenceLevel
 
   @ApiProperty({ enum: MACRO_TARGET_MISSING_DATA, isArray: true, description: "O que informar para subir a confiança" })
-  missingData: MacroTargetMissingData[]
+  missingData!: MacroTargetMissingData[]
 }
 
 export class MacroTargetSettingsDto {
-  allowsEvolutionSuggestions: boolean
-  usesTrainingDayTargets: boolean
-  isCalibrated: boolean
+  allowsEvolutionSuggestions!: boolean
+  usesTrainingDayTargets!: boolean
+  isCalibrated!: boolean
 
   @ApiProperty({ type: Date, nullable: true })
-  calibratedAt: Date | null
+  calibratedAt!: Date | null
 }
 
 export class MacroTargetSuggestionDto {
-  id: string
+  id!: string
 
   @ApiProperty({ enum: MACRO_TARGET_CALIBRATION_METHODS })
-  method: MacroTargetCalibrationMethod
+  method!: MacroTargetCalibrationMethod
 
-  currentCalories: number
-  suggestedCalories: number
-  observedWeeklyWeightChange: number
-  expectedWeeklyWeightChange: number
+  currentCalories!: number
+  suggestedCalories!: number
+  observedWeeklyWeightChange!: number
+  expectedWeeklyWeightChange!: number
 
   @ApiProperty({ type: Number, nullable: true })
-  averageDailyIntakeInKcal: number | null
+  averageDailyIntakeInKcal!: number | null
 
   @ApiProperty({ description: "Pesagens usadas na tendência do peso" })
-  weighInCount: number
+  weighInCount!: number
 
   @ApiProperty({ description: "Dias com alimentação registrada no período analisado" })
-  loggedDaysCount: number
+  loggedDaysCount!: number
 
   @ApiProperty({ description: "Dias analisados, da primeira pesagem da janela até o dia da sugestão" })
-  windowInDays: number
+  windowInDays!: number
 
-  createdAt: Date
+  createdAt!: Date
 }
 
 export class MacroTargetResponseDto {
   @ApiProperty({ enum: UNIT_SYSTEMS })
-  unitSystem: UnitSystem
+  unitSystem!: UnitSystem
 
-  macroTarget: MacroTargetValuesDto
-  calculation: MacroTargetCalculationDto
-  confidence: MacroTargetConfidenceDto
-  settings: MacroTargetSettingsDto
+  macroTarget!: MacroTargetValuesDto
+  calculation!: MacroTargetCalculationDto
+  confidence!: MacroTargetConfidenceDto
+  settings!: MacroTargetSettingsDto
 
   @ApiProperty({ type: MacroTargetSuggestionDto, nullable: true })
-  pendingSuggestion: MacroTargetSuggestionDto | null
+  pendingSuggestion!: MacroTargetSuggestionDto | null
 }

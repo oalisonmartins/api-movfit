@@ -6,5 +6,5 @@ export class ForgotPasswordRequestDto {
     domain_specific_validation: true,
   })
   @IsNotEmpty()
-  email: string
+  email!: string
 }

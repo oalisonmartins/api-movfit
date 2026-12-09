@@ -7,7 +7,7 @@ import { WorkoutPlanStreakHttpOutput } from "../presenters/workout-plan-streak.p
 export class GetWorkoutPlanStreakRequestParamDto {
   @IsString()
   @IsUUID()
-  workoutPlanId: string
+  workoutPlanId!: string
 }
 
 export class GetWorkoutPlanStreakRequestQueryDto {
@@ -23,22 +23,22 @@ export class GetWorkoutPlanStreakRequestQueryDto {
 }
 
 export class WorkoutStreakDayDto {
-  date: Date
-  weekDay: WeekDay
-  status: WorkoutStreakDayStatus
+  date!: Date
+  weekDay!: WeekDay
+  status!: WorkoutStreakDayStatus
 }
 
 export class WorkoutPlanStreakDto implements WorkoutPlanStreakHttpOutput {
-  from: Date
-  to: Date
-  currentStreakInDays: number
-  bestStreakInDays: number
-  completedDaysCount: number
-  missedDaysCount: number
-  consistencyPercentage: number | null
-  days: WorkoutStreakDayDto[]
+  from!: Date
+  to!: Date
+  currentStreakInDays!: number
+  bestStreakInDays!: number
+  completedDaysCount!: number
+  missedDaysCount!: number
+  consistencyPercentage!: number | null
+  days!: WorkoutStreakDayDto[]
 }
 
 export class GetWorkoutPlanStreakResponseDto {
-  streak: WorkoutPlanStreakDto
+  streak!: WorkoutPlanStreakDto
 }

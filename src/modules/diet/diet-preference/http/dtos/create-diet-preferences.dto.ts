@@ -6,13 +6,13 @@ import { DietPreferenceDto } from "./diet-preference.dto"
 
 export class CreateDietPreferenceRequestDto implements CreateDietPreferenceInput {
   @IsEnum(DIET_TYPES)
-  dietType: DietType
+  dietType!: DietType
 
   @IsInt()
   @Type(() => Number)
   @Min(1)
   @Max(12)
-  mealsPerDay: number
+  mealsPerDay!: number
 
   @IsOptional()
   @IsArray()
@@ -30,5 +30,5 @@ export class CreateDietPreferenceRequestDto implements CreateDietPreferenceInput
 }
 
 export class CreateDietPreferenceResponseDto {
-  dietPreference: DietPreferenceDto
+  dietPreference!: DietPreferenceDto
 }

@@ -6,7 +6,7 @@ export class CreateWorkoutSetTypeRequestDto {
   @IsNotEmpty()
   @MinLength(2)
   @MaxLength(24)
-  name: string
+  name!: string
 
   @IsOptional()
   @IsBoolean()
@@ -14,5 +14,5 @@ export class CreateWorkoutSetTypeRequestDto {
 }
 
 export class CreateWorkoutSetTypeResponseDto {
-  workoutSetType: WorkoutSetTypeHttpDto
+  workoutSetType!: WorkoutSetTypeHttpDto
 }

@@ -3,5 +3,5 @@ import type { RespondMacroTargetSuggestionUseCaseInput } from "../../application
 
 export class RespondMacroTargetSuggestionParamDto implements RespondMacroTargetSuggestionUseCaseInput {
   @IsUUID()
-  suggestionId: string
+  suggestionId!: string
 }

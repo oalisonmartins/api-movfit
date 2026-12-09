@@ -64,7 +64,7 @@ describe("RecalculateDietPortionsService", () => {
         recipes: [{ recipeId: "recipe-1" }],
       },
     ])
-    mealPlanner.completeMealAmounts.mockImplementation(({ meals }) =>
+    mealPlanner.completeMealAmounts.mockImplementation(({ meals }: { meals: { foods: unknown[] }[] }) =>
       Promise.resolve(meals.map(meal => ({ ...meal, foods: [{ foodId: "rice", amount: 180 }] }))),
     )
     dietMeals.build.mockResolvedValue([
@@ -110,7 +110,7 @@ describe("RecalculateDietPortionsService", () => {
     ])
     mealPlanner.completeMealAmounts
       .mockRejectedValueOnce(new Error("planner failure"))
-      .mockImplementation(({ meals }) => Promise.resolve(meals))
+      .mockImplementation(({ meals }: { meals: { foods: unknown[] }[] }) => Promise.resolve(meals))
     dietMeals.build.mockResolvedValue([
       { name: "Almoço", scheduledTimeInSeconds: 43200, foods: [portion("rice", 180)], ...mealTotals },
     ])

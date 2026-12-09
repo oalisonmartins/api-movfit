@@ -3,9 +3,9 @@ import { IsString, IsUUID } from "class-validator"
 export class RemoveMealRecipeRequestParamDto {
   @IsString()
   @IsUUID()
-  mealId: string
+  mealId!: string
 
   @IsString()
   @IsUUID()
-  recipeId: string
+  recipeId!: string
 }

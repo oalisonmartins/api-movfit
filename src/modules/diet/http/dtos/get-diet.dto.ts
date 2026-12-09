@@ -4,9 +4,9 @@ import { DietHttpDto } from "./diet-http.dto"
 export class GetDietRequestParamDto {
   @IsString()
   @IsUUID()
-  dietId: string
+  dietId!: string
 }
 
 export class GetDietResponseDto {
-  diet: DietHttpDto
+  diet!: DietHttpDto
 }

@@ -8,20 +8,20 @@ import { TRAINING_STYLES, type TrainingStyle } from "../../domain/enums/training
 import { WorkoutPreferenceHttpOutput } from "../presenters/workout-preference.presenter"
 
 export class WorkoutPreferenceDto implements WorkoutPreferenceHttpOutput {
-  id: string
-  availableTimePerDayInSeconds: number
-  availableDaysPerWeek: AvailableDaysPerWeek
+  id!: string
+  availableTimePerDayInSeconds!: number
+  availableDaysPerWeek!: AvailableDaysPerWeek
 
   @ApiProperty({ enum: WEEK_DAYS, isArray: true })
-  availableWeekDays: WeekDay[]
+  availableWeekDays!: WeekDay[]
 
-  emphasizedMuscles: EmphasizedMuscle[]
-  experienceLevel: ExperienceLevel
-  sessionsDuration: SessionsDuration
+  emphasizedMuscles!: EmphasizedMuscle[]
+  experienceLevel!: ExperienceLevel
+  sessionsDuration!: SessionsDuration
 
   @ApiProperty({ enum: TRAINING_STYLES, nullable: true })
-  trainingStyle: TrainingStyle | null
+  trainingStyle!: TrainingStyle | null
 
   @ApiProperty({ type: Number, nullable: true })
-  weeklyCardioMinutes: number | null
+  weeklyCardioMinutes!: number | null
 }

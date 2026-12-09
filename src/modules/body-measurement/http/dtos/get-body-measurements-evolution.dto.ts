@@ -29,31 +29,31 @@ export class GetBodyMeasurementsEvolutionRequestQueryDto implements GetBodyMeasu
 }
 
 export class SiteMeasurementRecordDto {
-  id: string
-  date: Date
-  value: number
+  id!: string
+  date!: Date
+  value!: number
 }
 
 export class SiteEvolutionSummaryDto {
-  initialValue: number
-  currentValue: number
-  difference: number
-  differenceInPercentage: number
+  initialValue!: number
+  currentValue!: number
+  difference!: number
+  differenceInPercentage!: number
 }
 
 export class SiteEvolutionDto {
-  site: BodyMeasurementSite
-  totalMeasurements: number
-  summary: SiteEvolutionSummaryDto
-  history: SiteMeasurementRecordDto[]
+  site!: BodyMeasurementSite
+  totalMeasurements!: number
+  summary!: SiteEvolutionSummaryDto
+  history!: SiteMeasurementRecordDto[]
 }
 
 export class BodyMeasurementEvolutionDto implements BodyMeasurementEvolutionHttpOutput {
-  unitSystem: UnitSystem
-  totalSites: number
-  sites: SiteEvolutionDto[]
+  unitSystem!: UnitSystem
+  totalSites!: number
+  sites!: SiteEvolutionDto[]
 }
 
 export class GetBodyMeasurementEvolutionResponseDto {
-  bodyMeasurementEvolution: BodyMeasurementEvolutionDto
+  bodyMeasurementEvolution!: BodyMeasurementEvolutionDto
 }

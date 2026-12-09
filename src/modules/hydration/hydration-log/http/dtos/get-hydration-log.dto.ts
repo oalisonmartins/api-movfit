@@ -11,5 +11,5 @@ export class GetHydrationLogParamDto {
 }
 
 export class GetHydrationLogResponseDto implements GetHydrationLogOutput {
-  hydrationLog: HydrationLogDto
+  hydrationLog!: HydrationLogDto
 }

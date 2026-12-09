@@ -28,25 +28,25 @@ const LOCALE_PATTERN = /^[a-z]{2}-[A-Z]{2}$/
 
 export class CreateProfileRequestDto implements CreateProfileInput {
   @IsEnum(GOALS)
-  goal: Goal
+  goal!: Goal
 
   @IsEnum(ACTIVITY_LEVELS)
-  activityLevel: ActivityLevel
+  activityLevel!: ActivityLevel
 
   @IsEnum(BIOLOGICAL_SEXES)
-  biologicalSex: BiologicalSex
+  biologicalSex!: BiologicalSex
 
   @IsDate()
   @Type(() => Date)
-  birthDate: Date
+  birthDate!: Date
 
   @IsNumber()
   @Type(() => Number)
-  currentWeight: number
+  currentWeight!: number
 
   @IsInt()
   @Type(() => Number)
-  height: number
+  height!: number
 
   @IsOptional()
   @IsNumber()
@@ -55,16 +55,16 @@ export class CreateProfileRequestDto implements CreateProfileInput {
 
   @IsString()
   @IsTimeZone()
-  timezone: string
+  timezone!: string
 
   @IsIn(SUPPORTED_LANGUAGES)
-  language: string
+  language!: string
 
   @Matches(LOCALE_PATTERN)
-  locale: string
+  locale!: string
 
   @IsEnum(UNIT_SYSTEMS)
-  unitSystem: UnitSystem
+  unitSystem!: UnitSystem
 
   @ApiPropertyOptional({ minimum: 3, maximum: 60, nullable: true, description: "% de gordura corporal, se souber" })
   @IsOptional()
@@ -92,5 +92,5 @@ export class CreateProfileRequestDto implements CreateProfileInput {
 }
 
 export class CreateProfileResponseDto {
-  profile: ProfileDto
+  profile!: ProfileDto
 }

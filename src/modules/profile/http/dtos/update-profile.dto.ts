@@ -103,5 +103,5 @@ export class UpdateProfileRequestDto implements UpdateProfileInput {
 }
 
 export class UpdateProfileResponseDto {
-  profile: ProfileDto
+  profile!: ProfileDto
 }

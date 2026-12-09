@@ -7,11 +7,11 @@ import { REPRODUCTIVE_STATUSES, type ReproductiveStatus } from "../../domain/enu
 export class UpsertHealthProfileRequestDto implements UpsertHealthProfileUseCaseInput {
   @ApiProperty({ description: "Consentimento explícito para o uso de dados de saúde (LGPD); precisa ser true" })
   @IsBoolean()
-  hasConsented: boolean
+  hasConsented!: boolean
 
   @ApiProperty({ enum: REPRODUCTIVE_STATUSES })
   @IsEnum(REPRODUCTIVE_STATUSES)
-  reproductiveStatus: ReproductiveStatus
+  reproductiveStatus!: ReproductiveStatus
 
   @ApiPropertyOptional({ type: String, format: "date", nullable: true, description: "Obrigatória na gestação" })
   @IsOptional()
@@ -20,10 +20,10 @@ export class UpsertHealthProfileRequestDto implements UpsertHealthProfileUseCase
   pregnancyDueDate?: Date | null
 
   @IsBoolean()
-  hasDiabetes: boolean
+  hasDiabetes!: boolean
 
   @IsBoolean()
-  hasKidneyDisease: boolean
+  hasKidneyDisease!: boolean
 
   @ApiPropertyOptional({ nullable: true, description: "Restrição de líquidos prescrita, no unitSystem do perfil" })
   @IsOptional()

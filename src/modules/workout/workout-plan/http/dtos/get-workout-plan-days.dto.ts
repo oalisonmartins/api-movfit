@@ -5,10 +5,10 @@ import { WorkoutDayHttpDto } from "./workout-day-http.dto"
 export class GetWorkoutPlanDaysRequestParamDto {
   @IsString()
   @IsUUID()
-  workoutPlanId: string
+  workoutPlanId!: string
 }
 
 export class GetWorkoutPlanDaysResponseDto {
-  unitSystem: UnitSystem
-  workoutDays: WorkoutDayHttpDto[]
+  unitSystem!: UnitSystem
+  workoutDays!: WorkoutDayHttpDto[]
 }

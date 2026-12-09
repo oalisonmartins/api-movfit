@@ -5,9 +5,9 @@ export class SigninRequestDto {
     allow_underscores: true,
     domain_specific_validation: true,
   })
-  email: string
+  email!: string
 
   @IsString()
   @IsNotEmpty()
-  password: string
+  password!: string
 }

@@ -2,6 +2,6 @@ import type { BodyMeasurementSite } from "src/modules/body-measurement/domain/en
 import type { EmphasizedMuscle } from "src/modules/workout/workout-preference/domain/enums/emphasized-muscle.enum"
 
 export class GetSuggestedMeasurementMusclesResponseDto {
-  suggestedMuscles: EmphasizedMuscle[]
-  availableSites: BodyMeasurementSite[]
+  suggestedMuscles!: EmphasizedMuscle[]
+  availableSites!: BodyMeasurementSite[]
 }

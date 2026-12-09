@@ -5,10 +5,10 @@ export class DeleteHydrationEntryQueryDto {
   @IsString()
   @IsNotEmpty()
   @Type(() => String)
-  hydrationEntryId: string
+  hydrationEntryId!: string
 
   @IsString()
   @IsNotEmpty()
   @Type(() => String)
-  hydrationLogId: string
+  hydrationLogId!: string
 }

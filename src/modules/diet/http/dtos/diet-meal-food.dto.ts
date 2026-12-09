@@ -6,7 +6,7 @@ export class DietMealFood implements DietMealFoodDraftInput {
   @IsString()
   @IsNotEmpty()
   @IsUUID()
-  foodId: string
+  foodId!: string
 
   /**
    * Quantidade no sistema de unidades do perfil (g ou oz). Opcional: sem ela, a quantidade é calculada pela meta e pelo
