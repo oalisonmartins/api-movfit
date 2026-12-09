@@ -20,20 +20,31 @@ const makeSut = async () => {
 }
 
 describe("GetWorkoutPlansUseCase", () => {
-  it("returns every plan of the current user, without filtering by status", async () => {
+  it("returns the plans of the current user, without filtering by status", async () => {
     const { sut, workoutPlanRepository } = await makeSut()
     const workoutPlan = { id: "workout-plan-1", isActive: false, workoutDays: [] }
     workoutPlanRepository.findMany.mockResolvedValueOnce([workoutPlan])
 
-    const workoutPlans = await sut.execute()
+    const result = await sut.execute({})
 
-    expect(workoutPlanRepository.findMany).toHaveBeenCalledWith(USER_ID)
-    expect(workoutPlans).toEqual([workoutPlan])
+    expect(workoutPlanRepository.findMany).toHaveBeenCalledWith(USER_ID, undefined, { limit: 21, offset: 0 })
+    expect(result).toEqual({ items: [workoutPlan], pagination: { limit: 20, offset: 0, hasMore: false } })
   })
 
   it("returns an empty list when the user has no plan", async () => {
     const { sut } = await makeSut()
 
-    await expect(sut.execute()).resolves.toEqual([])
+    await expect(sut.execute({})).resolves.toMatchObject({ items: [] })
+  })
+
+  it("returns only the requested page and flags that more items exist", async () => {
+    const { sut, workoutPlanRepository } = await makeSut()
+    workoutPlanRepository.findMany.mockResolvedValue(Array.from({ length: 6 }, (_, index) => ({ id: `plan-${index}` })))
+
+    const result = await sut.execute({ limit: 5, offset: 5 })
+
+    expect(workoutPlanRepository.findMany).toHaveBeenCalledWith(USER_ID, undefined, { limit: 6, offset: 5 })
+    expect(result.items).toHaveLength(5)
+    expect(result.pagination).toEqual({ limit: 5, offset: 5, hasMore: true })
   })
 })

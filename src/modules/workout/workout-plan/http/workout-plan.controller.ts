@@ -38,7 +38,7 @@ import {
   GetWorkoutPlanStreakRequestQueryDto,
   GetWorkoutPlanStreakResponseDto,
 } from "./dtos/get-workout-plan-streak.dto"
-import { GetWorkoutPlansResponseDto } from "./dtos/get-workout-plans.dto"
+import { GetWorkoutPlansRequestQueryDto, GetWorkoutPlansResponseDto } from "./dtos/get-workout-plans.dto"
 import {
   UpdateWorkoutPlanRequestDto,
   UpdateWorkoutPlanRequestParamDto,
@@ -105,9 +105,9 @@ export class WorkoutPlanController {
   @ApiOkResponse({ type: GetWorkoutPlansResponseDto })
   @HttpCode(HttpStatus.OK)
   @Get("workouts/plans/me")
-  async getAll() {
-    const workoutPlans = await this.getWorkoutPlansUseCase.execute()
-    return { workoutPlans: workoutPlans.map(WorkoutPlanPresenter.toHttp) }
+  async getAll(@Query() getWorkoutPlansDto: GetWorkoutPlansRequestQueryDto) {
+    const { items, pagination } = await this.getWorkoutPlansUseCase.execute(getWorkoutPlansDto)
+    return { workoutPlans: items.map(WorkoutPlanPresenter.toHttp), pagination }
   }
 
   @ApiOkResponse({ type: GetWorkoutPlanResponseDto })

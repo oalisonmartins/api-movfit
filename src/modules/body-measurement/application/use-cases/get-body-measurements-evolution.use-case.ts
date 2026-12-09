@@ -2,6 +2,8 @@ import { Injectable } from "@nestjs/common"
 import type { BodyMeasurementSite } from "src/modules/body-measurement/domain/enums/body-measurement-site.enum"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { calculateEvolution } from "src/shared/utils/evolution-calculator.util"
+import { resolveBoundedDateRange } from "src/shared/utils/resolve-bounded-date-range.util"
+import { toCalendarDay } from "src/shared/utils/to-calendar-day.util"
 import { BodyMeasurementLog } from "../../domain/entities/body-measurement-log.entity"
 import { BodyMeasurementLogRepository } from "../../domain/repositories/body-measurement-log.repository"
 import { BodyMeasurementEvolutionPresenter } from "../../http/presenters/body-measurement-evolution.presenter"
@@ -25,10 +27,7 @@ export class GetBodyMeasurementsEvolutionUseCase {
     const bodyMeasurementLogs = await this.bodyMeasurementLogRepository.findManyByUserId({
       userId,
       sites: input.sites,
-      range: {
-        from: input.from,
-        to: input.to,
-      },
+      range: resolveBoundedDateRange({ from: input.from, to: input.to, today: toCalendarDay(new Date()) }),
     })
 
     const historyBySite = this.groupHistoryBySite(bodyMeasurementLogs)

@@ -2,7 +2,8 @@ import { Injectable } from "@nestjs/common"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { addCalendarDays } from "src/shared/utils/add-calendar-days.util"
 import { getDayStartInTimezone } from "src/shared/utils/get-day-start-in-timezone.util"
-import { toCalendarDay } from "src/shared/utils/to-calendar-day.util"
+import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
+import { resolveBoundedDateRange } from "src/shared/utils/resolve-bounded-date-range.util"
 
 import { NutritionEntryRepository } from "../../domain/repositories/nutrition-entry.repository"
 import { NutritionEntriesPresenter } from "../../http/presenters/nutrition-entries.presenter"
@@ -22,11 +23,13 @@ export class GetNutritionEntriesUseCase {
     const timezone = this.requestContext.getTimezone()
     const unitSystem = this.requestContext.getUnitSystem()
 
+    const range = resolveBoundedDateRange({ from, to, today: getTodayInTimezone(timezone) })
+
     const nutritionEntries = await this.nutritionEntryRepository.findMany({
       userId,
       consumedAt: {
-        gte: getDayStartInTimezone({ day: toCalendarDay(from), timezone }),
-        lt: getDayStartInTimezone({ day: addCalendarDays({ day: toCalendarDay(to), amount: 1 }), timezone }),
+        gte: getDayStartInTimezone({ day: range.from, timezone }),
+        lt: getDayStartInTimezone({ day: addCalendarDays({ day: range.to, amount: 1 }), timezone }),
       },
     })
 

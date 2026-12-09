@@ -1,3 +1,6 @@
+import { Test } from "@nestjs/testing"
+import { RequestContextService } from "src/shared/context/request-context.service"
+import { BodyMeasurementLogRepository } from "../../domain/repositories/body-measurement-log.repository"
 import { GetBodyMeasurementsEvolutionUseCase } from "./get-body-measurements-evolution.use-case"
 
 const makeEntry = (id: string, site: string, valueInCm: number, bodyMeasurementLogId: string) => ({
@@ -85,11 +88,66 @@ describe("GetBodyMeasurementsEvolutionUseCase", () => {
 
     const result = await useCase.execute({})
 
-    expect(bodyMeasurementLogRepository.findManyByUserId).toHaveBeenCalledWith({
-      userId: "user-1",
-      sites: undefined,
-      range: { from: undefined, to: undefined },
-    })
+    expect(bodyMeasurementLogRepository.findManyByUserId).toHaveBeenCalledWith(
+      expect.objectContaining({ userId: "user-1", sites: undefined }),
+    )
     expect(result.bodyMeasurementEvolution).toEqual({ unitSystem: "METRIC", totalSites: 0, sites: [] })
+  })
+})
+
+describe("GetBodyMeasurementsEvolutionUseCase range", () => {
+  const makeBoundedSut = async () => {
+    const repository = { findManyByUserId: jest.fn().mockResolvedValue([]) }
+    const module = await Test.createTestingModule({
+      providers: [
+        GetBodyMeasurementsEvolutionUseCase,
+        { provide: BodyMeasurementLogRepository, useValue: repository },
+        { provide: RequestContextService, useValue: { getUserId: () => "user-1", getUnitSystem: () => "METRIC" } },
+      ],
+    }).compile()
+
+    return { sut: module.get(GetBodyMeasurementsEvolutionUseCase), repository }
+  }
+
+  beforeEach(() => {
+    jest.useFakeTimers()
+    jest.setSystemTime(new Date("2026-11-20T15:00:00.000Z"))
+  })
+
+  afterEach(() => {
+    jest.useRealTimers()
+  })
+
+  it.each([
+    ["a range of 367 days", "2025-11-19", "2026-11-20"],
+    ["an inverted range", "2026-11-20", "2026-11-10"],
+    ["a start older than 366 days without an end", "2025-01-01", undefined],
+  ])("rejects %s without querying", async (_label, from, to) => {
+    const { sut, repository } = await makeBoundedSut()
+
+    await expect(sut.execute({ from: new Date(from), to: to ? new Date(to) : undefined })).rejects.toMatchObject({
+      code: "INVALID_DATE_RANGE",
+    })
+    expect(repository.findManyByUserId).not.toHaveBeenCalled()
+  })
+
+  it("limits an unbounded request to the last 366 days ending today", async () => {
+    const { sut, repository } = await makeBoundedSut()
+
+    await sut.execute({})
+
+    expect(repository.findManyByUserId).toHaveBeenCalledWith(
+      expect.objectContaining({
+        range: { from: new Date("2025-11-20T00:00:00.000Z"), to: new Date("2026-11-20T00:00:00.000Z") },
+      }),
+    )
+  })
+
+  it("accepts a range of 366 days", async () => {
+    const { sut, repository } = await makeBoundedSut()
+
+    await sut.execute({ from: new Date("2025-11-20"), to: new Date("2026-11-20") })
+
+    expect(repository.findManyByUserId).toHaveBeenCalledTimes(1)
   })
 })

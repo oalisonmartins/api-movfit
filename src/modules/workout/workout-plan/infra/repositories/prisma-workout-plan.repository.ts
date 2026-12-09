@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto"
-
 import { Injectable } from "@nestjs/common"
 import { PrismaService } from "src/infra/database/prisma/prisma.service"
 import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
+import type { Pagination } from "src/shared/types/page.type"
 
 import { WorkoutPlan } from "../../domain/entities/workout-plan.entity"
 import {
@@ -286,15 +286,14 @@ export class PrismaWorkoutPlanRepository extends BaseRepository implements Worko
     })
   }
 
-  async findMany(userId: string, isActive?: boolean): Promise<WorkoutPlan[]> {
+  async findMany(userId: string, isActive?: boolean, page?: Pagination): Promise<WorkoutPlan[]> {
     const workoutPlans = await this.db.workoutPlan.findMany({
       where: {
         userId,
         ...(isActive !== undefined && { isActive }),
       },
-      orderBy: {
-        createdAt: "desc",
-      },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      ...(page && { take: page.limit, skip: page.offset }),
     })
 
     return workoutPlans.map(WorkoutPlanMapper.toDomain)

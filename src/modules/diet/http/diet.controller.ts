@@ -30,7 +30,7 @@ import { CreateDietRequestDto, CreateDietResponseDto } from "src/modules/diet/ht
 import { DeleteDietRequestQueryDto } from "src/modules/diet/http/dtos/delete-diet.dto"
 import { GetDietRequestParamDto, GetDietResponseDto } from "src/modules/diet/http/dtos/get-diet.dto"
 import { GetDietMealsRequestParamDto, GetDietMealsResponseDto } from "src/modules/diet/http/dtos/get-diet-meals.dto"
-import { GetDietsResponseDto } from "src/modules/diet/http/dtos/get-diets.dto"
+import { GetDietsRequestQueryDto, GetDietsResponseDto } from "src/modules/diet/http/dtos/get-diets.dto"
 import {
   UpdateDietRequestDto,
   UpdateDietRequestParamDto,
@@ -67,9 +67,9 @@ export class DietController {
   @ApiOkResponse({ type: GetDietsResponseDto })
   @HttpCode(HttpStatus.OK)
   @Get("diets/me")
-  async getAll() {
-    const diets = await this.getDietsUseCase.execute()
-    return { diets: diets.map(DietPresenter.toHttp) }
+  async getAll(@Query() getDietsDto: GetDietsRequestQueryDto) {
+    const { items, pagination } = await this.getDietsUseCase.execute(getDietsDto)
+    return { diets: items.map(DietPresenter.toHttp), pagination }
   }
 
   @ApiOkResponse({ type: GetActiveDietsResponseDto })

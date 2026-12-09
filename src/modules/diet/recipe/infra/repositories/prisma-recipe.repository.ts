@@ -66,15 +66,14 @@ export class PrismaRecipeRepository extends BaseRepository implements RecipeRepo
     return recipe ? RecipeMapper.toDomain(recipe, language) : null
   }
 
-  async findMany({ language, userId, isArchived }: FindRecipesRepositoryInput): Promise<Recipe[]> {
+  async findMany({ language, userId, isArchived, page }: FindRecipesRepositoryInput): Promise<Recipe[]> {
     const recipes = await this.db.recipe.findMany({
       where: {
         userId,
         archivedAt: isArchived ? { not: null } : null,
       },
-      orderBy: {
-        createdAt: "desc",
-      },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      ...(page && { take: page.limit, skip: page.offset }),
       include: INGREDIENT_FOODS_INCLUDE,
     })
 

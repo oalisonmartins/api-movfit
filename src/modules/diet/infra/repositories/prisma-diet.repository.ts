@@ -9,6 +9,7 @@ import { CreateDietInput } from "src/modules/diet/domain/repositories/types/crea
 import { CreateDietMealsInput } from "src/modules/diet/domain/repositories/types/create-diet-meals.type"
 import { UpdateDietInput } from "src/modules/diet/domain/repositories/types/update-diet.type"
 import { UpdateDietPortionsInput } from "src/modules/diet/domain/repositories/types/update-diet-portions.type"
+import type { Pagination } from "src/shared/types/page.type"
 import { Diet } from "../../domain/entities/diet.entity"
 import { DietMapper } from "../mappers/diet.mapper"
 
@@ -78,17 +79,14 @@ export class PrismaDietRepository extends BaseRepository implements DietReposito
     return diet ? DietMapper.toDomain(diet) : null
   }
 
-  async findMany(userId: string, isActive?: boolean): Promise<Diet[]> {
+  async findMany(userId: string, isActive?: boolean, page?: Pagination): Promise<Diet[]> {
     const diets = await this.db.diet.findMany({
       where: {
         userId,
         ...(isActive !== undefined && { isActive }),
       },
-      orderBy: [
-        {
-          createdAt: "desc",
-        },
-      ],
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      ...(page && { take: page.limit, skip: page.offset }),
     })
 
     return diets.map(DietMapper.toDomain)

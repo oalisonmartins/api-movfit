@@ -65,10 +65,10 @@ export class RecipeController {
   @UseInterceptors(ProfileContextInterceptor)
   @Get("recipes/me")
   async getAll(@Query() getRecipesDto: GetRecipesRequestQueryDto) {
-    const recipes = await this.getRecipesUseCase.execute(getRecipesDto)
+    const { items, pagination } = await this.getRecipesUseCase.execute(getRecipesDto)
     const unitSystem = this.requestContext.getUnitSystem()
 
-    return { unitSystem, recipes: recipes.map(recipe => RecipePresenter.toHttp(recipe, unitSystem)) }
+    return { unitSystem, recipes: items.map(recipe => RecipePresenter.toHttp(recipe, unitSystem)), pagination }
   }
 
   @ApiOkResponse({ type: GetRecipeResponseDto })
