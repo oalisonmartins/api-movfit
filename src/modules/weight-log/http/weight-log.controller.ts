@@ -23,7 +23,7 @@ export class WeightLogController {
   @UseInterceptors(ProfileContextInterceptor)
   @ApiCreatedResponse({ type: CreateWeightLogResponseDto })
   @ApiErrorResponses({ 400: ["HTTP_ERROR", "INVALID_WEIGHT", "LOG_DATE_IN_FUTURE"], 403: ["INCOMPLETE_ACCOUNT"] })
-  @Post("weight-log")
+  @Post("weight-logs")
   async create(@Body() createWeightLogRequestDto: CreateWeightLogRequestDto) {
     const { weightLog, unitSystem } = await this.createWeightLogUseCase.execute({
       weight: createWeightLogRequestDto.weight,

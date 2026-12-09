@@ -1,3 +1,5 @@
+import { RequestMethod } from "@nestjs/common"
+import { METHOD_METADATA, PATH_METADATA } from "@nestjs/common/constants"
 import { CreateWeightLogUseCase } from "../application/use-cases/create-weight-log.use-case"
 import { GetWeightEvolutionUseCase } from "../application/use-cases/get-weight-evolution.use-case"
 import { WeightLogController } from "./weight-log.controller"
@@ -9,6 +11,16 @@ const makeSut = (createOutput: unknown, evolutionOutput: unknown) =>
   )
 
 describe("WeightLogController", () => {
+  it.each([
+    ["create", RequestMethod.POST, "weight-logs"],
+    ["getWeightEvolution", RequestMethod.GET, "weight-logs/me/evolution"],
+  ] as const)("routes %s to %s %s", (handler, method, path) => {
+    const route = WeightLogController.prototype[handler]
+
+    expect(Reflect.getMetadata(METHOD_METADATA, route)).toBe(method)
+    expect(Reflect.getMetadata(PATH_METADATA, route)).toBe(path)
+  })
+
   it("presents the created weight log in pounds for imperial users", async () => {
     const sut = makeSut(
       {
