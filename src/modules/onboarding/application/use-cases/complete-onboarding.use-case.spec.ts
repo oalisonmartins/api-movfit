@@ -27,7 +27,6 @@ describe("CompleteOnboardingUseCase", () => {
     email: "user@email.test",
     passwordHash: "hash_da_senha",
     hasCompletedOnboarding: false,
-    lastWeightReminderSentAt: null,
     passwordChangedAt: null,
     createdAt: new Date(),
     updatedAt: new Date(),

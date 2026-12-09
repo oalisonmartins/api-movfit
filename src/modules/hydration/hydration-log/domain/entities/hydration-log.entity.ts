@@ -11,7 +11,6 @@ export class HydrationLog {
   /** Fica fixo depois de aplicado no dia; `null` enquanto o clima não foi aplicado (ou sem localização). */
   climateAdjustmentInMl!: number | null
   maxApparentTemperatureInCelsius!: number | null
-  climateNotifiedAt!: Date | null
   createdAt!: Date
   updatedAt!: Date
 }

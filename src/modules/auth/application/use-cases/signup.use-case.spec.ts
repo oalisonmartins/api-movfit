@@ -26,7 +26,6 @@ describe("SignupUseCase", () => {
     email: mockInput.email,
     hasCompletedOnboarding: true,
     passwordHash: mockInput.password,
-    lastWeightReminderSentAt: null,
     passwordChangedAt: null,
     createdAt: new Date(),
     updatedAt: new Date(),

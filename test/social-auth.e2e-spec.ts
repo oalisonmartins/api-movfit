@@ -66,7 +66,6 @@ class InMemoryUserRepository {
       email: input.email,
       passwordHash: input.password ?? null,
       hasCompletedOnboarding: false,
-      lastWeightReminderSentAt: null,
       passwordChangedAt: null,
       createdAt: new Date(),
       updatedAt: new Date(),

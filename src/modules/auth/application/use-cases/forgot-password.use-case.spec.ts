@@ -24,7 +24,6 @@ describe("ForgotPasswordUseCase", () => {
     email: mockedInput.email,
     passwordHash: "hash_da_senha",
     hasCompletedOnboarding: true,
-    lastWeightReminderSentAt: null,
     passwordChangedAt: null,
     createdAt: new Date(),
     updatedAt: new Date(),

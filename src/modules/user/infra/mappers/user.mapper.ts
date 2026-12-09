@@ -9,7 +9,6 @@ export class UserMapper {
       email: rawUser.email,
       passwordHash: rawUser.passwordHash,
       hasCompletedOnboarding: rawUser.hasCompletedOnboarding,
-      lastWeightReminderSentAt: rawUser.lastWeightReminderSentAt,
       passwordChangedAt: rawUser.passwordChangedAt,
       createdAt: rawUser.createdAt,
       updatedAt: rawUser.updatedAt,

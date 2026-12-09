@@ -41,7 +41,6 @@ describe("ResetPasswordUseCase", () => {
     email: "user@email.test",
     passwordHash: "hash_antigo",
     hasCompletedOnboarding: true,
-    lastWeightReminderSentAt: null,
     passwordChangedAt: null,
     createdAt: new Date(),
     updatedAt: new Date(),

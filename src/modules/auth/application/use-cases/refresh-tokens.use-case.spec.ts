@@ -40,7 +40,6 @@ describe("RefreshTokensUseCase", () => {
     email: "teste@teste.com",
     passwordHash: "12345678aA@",
     hasCompletedOnboarding: true,
-    lastWeightReminderSentAt: null,
     passwordChangedAt: null,
     createdAt: new Date(),
     updatedAt: new Date(),

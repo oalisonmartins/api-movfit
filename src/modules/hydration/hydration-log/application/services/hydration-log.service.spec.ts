@@ -16,7 +16,6 @@ const makeLog = (overrides: Partial<HydrationLog>): HydrationLog => ({
   reproductiveAdjustmentInMl: 0,
   climateAdjustmentInMl: null,
   maxApparentTemperatureInCelsius: null,
-  climateNotifiedAt: null,
   createdAt: new Date(),
   updatedAt: new Date(),
   ...overrides,

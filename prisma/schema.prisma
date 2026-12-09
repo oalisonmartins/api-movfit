@@ -238,7 +238,6 @@ model User {
   passwordHash String? @map("password_hash")
 
   hasCompletedOnboarding   Boolean   @default(false) @map("has_completed_onboarding")
-  lastWeightReminderSentAt DateTime? @map("last_weight_reminder_sent_at") @db.Timestamptz()
   passwordChangedAt        DateTime? @map("password_changed_at") @db.Timestamptz()
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
@@ -1004,7 +1003,6 @@ model HydrationLog {
   reproductiveAdjustmentInMl      Int       @default(0) @map("reproductive_adjustment_in_ml")
   climateAdjustmentInMl           Int?      @map("climate_adjustment_in_ml")
   maxApparentTemperatureInCelsius Float?    @map("max_apparent_temperature_in_celsius")
-  climateNotifiedAt               DateTime? @map("climate_notified_at") @db.Timestamptz()
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
