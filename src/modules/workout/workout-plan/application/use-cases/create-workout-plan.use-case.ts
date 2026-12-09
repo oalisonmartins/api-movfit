@@ -1,6 +1,8 @@
 import { Injectable } from "@nestjs/common"
 import { IncompleteAccountError } from "src/application/errors/incomplete-account.error"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
+import { assertUploadedImageBelongsToUser } from "src/modules/upload/application/validators/assert-uploaded-image-belongs-to-user.validator"
+import { ImageStorage } from "src/modules/upload/domain/contracts/image-storage.contract"
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
 import { SystemWorkoutSetTypeNotFoundError } from "src/modules/workout/workout-set-type/application/errors/system-workout-set-type-not-found.error"
 import { DEFAULT_WORKOUT_SET_TYPE_KEY } from "src/modules/workout/workout-set-type/domain/enums/workout-set-type-key.enum"
@@ -27,6 +29,7 @@ export class CreateWorkoutPlanUseCase {
     private readonly profileRepository: ProfileRepository,
     private readonly workoutSetTypeRepository: WorkoutSetTypeRepository,
     private readonly requestContext: RequestContextService,
+    private readonly imageStorage: ImageStorage,
   ) {}
 
   async execute(input: CreateWorkoutPlanInput): Promise<WorkoutPlan> {
@@ -64,6 +67,10 @@ export class CreateWorkoutPlanUseCase {
     })
     assertNoExercisesOnRestDay(input.workoutDays)
     assertValidRepsRange(input.workoutDays)
+
+    for (const workoutDay of input.workoutDays) {
+      assertUploadedImageBelongsToUser({ imageUrl: workoutDay.coverImageUrl, userId, imageStorage: this.imageStorage })
+    }
 
     const workoutDays = input.workoutDays.map(workoutDay => ({
       ...workoutDay,

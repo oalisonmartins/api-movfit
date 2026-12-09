@@ -23,6 +23,10 @@ export class PrismaUploadedImageReferenceRepository extends BaseRepository imple
         SELECT 1
         FROM "recipes"
         WHERE cover_image_url LIKE '%/' || candidate.key
+      ) OR EXISTS (
+        SELECT 1
+        FROM "workout_days"
+        WHERE cover_image_url LIKE '%/' || candidate.key
       )
     `
 

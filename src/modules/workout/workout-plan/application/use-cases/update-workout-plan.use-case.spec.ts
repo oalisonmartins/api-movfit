@@ -1,4 +1,6 @@
 import { Test } from "@nestjs/testing"
+import { UploadedImageNotOwnedError } from "src/modules/upload/application/errors/uploaded-image-not-owned.error"
+import { ImageStorage } from "src/modules/upload/domain/contracts/image-storage.contract"
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
 import { WorkoutSetTypeRepository } from "src/modules/workout/workout-set-type/domain/repositories/workout-set-type.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
@@ -15,6 +17,7 @@ import { UpdateWorkoutPlanUseCase } from "./update-workout-plan.use-case"
 
 const USER_ID = "user-1"
 const WORKOUT_PLAN_ID = "workout-plan-1"
+const PUBLIC_BASE_URL = "https://images.example.com/"
 
 const NORMAL_SET_TYPE = { id: "set-type-normal", key: "NORMAL", name: "Válida", isWorkingSet: true, userId: null }
 
@@ -92,6 +95,13 @@ const makeSut = async (unitSystem: UnitSystem = "METRIC") => {
       { provide: WorkoutDayRepository, useValue: workoutDayRepository },
       { provide: WorkoutPreferenceRepository, useValue: workoutPreferenceRepository },
       { provide: WorkoutSetTypeRepository, useValue: workoutSetTypeRepository },
+      {
+        provide: ImageStorage,
+        useValue: {
+          extractKeyFromPublicUrl: (publicUrl: string) =>
+            publicUrl.startsWith(PUBLIC_BASE_URL) ? publicUrl.slice(PUBLIC_BASE_URL.length) : null,
+        },
+      },
       { provide: RequestContextService, useValue: { getUserId: () => USER_ID, getUnitSystem: () => unitSystem } },
     ],
   }).compile()
@@ -265,6 +275,38 @@ describe("UpdateWorkoutPlanUseCase", () => {
       expectedError,
     )
 
+    expect(workoutPlanRepository.update).not.toHaveBeenCalled()
+  })
+
+  it("accepts a day cover uploaded by the user", async () => {
+    const { sut, workoutPlanRepository } = await makeSut()
+    const coverImageUrl = `${PUBLIC_BASE_URL}users/${USER_ID}/workouts/cover.jpg`
+
+    await sut.execute({ workoutPlanId: WORKOUT_PLAN_ID, name: "ABC", workoutDays: [makeWorkoutDay({ coverImageUrl })] })
+
+    expect(workoutPlanRepository.update).toHaveBeenCalled()
+  })
+
+  it("keeps a day cover that is already stored on the day", async () => {
+    const { sut, workoutPlanRepository, workoutDayRepository } = await makeSut()
+    const coverImageUrl = "https://legacy.example.com/cover.jpg"
+    const [monday, tuesday] = makeStoredWorkoutDays()
+    workoutDayRepository.findManyByWorkoutPlanId.mockResolvedValue([{ ...monday, coverImageUrl }, tuesday])
+
+    await sut.execute({ workoutPlanId: WORKOUT_PLAN_ID, name: "ABC", workoutDays: [makeWorkoutDay({ coverImageUrl })] })
+
+    expect(workoutPlanRepository.update).toHaveBeenCalled()
+  })
+
+  it.each([
+    ["another user's image", `${PUBLIC_BASE_URL}users/user-2/workouts/cover.jpg`],
+    ["an external url", "https://evil.example.com/cover.jpg"],
+  ])("rejects a day cover that is %s", async (_label, coverImageUrl) => {
+    const { sut, workoutPlanRepository } = await makeSut()
+
+    await expect(
+      sut.execute({ workoutPlanId: WORKOUT_PLAN_ID, name: "ABC", workoutDays: [makeWorkoutDay({ coverImageUrl })] }),
+    ).rejects.toBeInstanceOf(UploadedImageNotOwnedError)
     expect(workoutPlanRepository.update).not.toHaveBeenCalled()
   })
 })

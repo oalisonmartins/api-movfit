@@ -13,6 +13,7 @@ observable changes; update this file when each one lands. New code names are fix
 | AUD-005 | diet plan preview (`plan-diet-portions`) | New additive field `unrecognizedLabels: string[]` (allergies/restrictions the planner does not recognise); more pt/en/es labels now exclude foods | Warn the user about the listed labels |
 | AUD-009 | `auth/refresh`, `auth/reset-password` | Parallel reuse of one token → 401 on the second (single atomic claim) | Serialize refresh |
 | AUD-011 | diet create/update, meal recipes | 400 `UPLOADED_IMAGE_NOT_OWNED` for another user's or external image URLs in inline recipe covers | Upload first |
+| RSK-02 | workout plan create/update | 400 `UPLOADED_IMAGE_NOT_OWNED` for a day `coverImageUrl` that is another user's or external (an unchanged stored cover is still accepted); uploaded day covers are no longer deleted by the orphan-image cleanup | Upload first |
 | AUD-012 | `auth/signout` | Tokens whose subject differs from the authenticated user → 401 `INVALID_JWT`, nothing revoked | Send the signed-in user's own tokens |
 | AUD-013–016, 018, 020, 021 | write routes | 400 for out-of-range, `null`, future or oversized input | Respect [limits](../research.md#r6-validation-limits) |
 | AUD-014 | `POST profile`, `PATCH profile`, `POST onboarding/complete` | 400 `INVALID_WEIGHT` (20-500 kg, also target), `INVALID_HEIGHT` (50-280 cm), `INVALID_BIRTH_DATE` (future or age outside 10-120); `language` must be `pt`/`en`/`es`, `locale` like `pt-BR` | Validate before sending |

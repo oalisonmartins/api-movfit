@@ -1,6 +1,8 @@
 import { Test } from "@nestjs/testing"
 import { IncompleteAccountError } from "src/application/errors/incomplete-account.error"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
+import { UploadedImageNotOwnedError } from "src/modules/upload/application/errors/uploaded-image-not-owned.error"
+import { ImageStorage } from "src/modules/upload/domain/contracts/image-storage.contract"
 import { InvalidExerciseInRestDayError } from "src/modules/workout/application/errors/invalid-exercise-in-rest-day.error"
 import { InvalidWorkoutDaysQuantityError } from "src/modules/workout/application/errors/invalid-workout-days-quantity.error"
 import { TooLongWorkoutDayDurationError } from "src/modules/workout/application/errors/too-long-workout-day-duration.error"
@@ -17,6 +19,7 @@ import type { WorkoutDayInput, WorkoutExerciseInput } from "../types/workout-day
 import { CreateWorkoutPlanUseCase } from "./create-workout-plan.use-case"
 
 const USER_ID = "user-1"
+const PUBLIC_BASE_URL = "https://images.example.com/"
 
 const NORMAL_SET_TYPE = { id: "set-type-normal", key: "NORMAL", name: "Válida", isWorkingSet: true, userId: null }
 const WARM_UP_SET_TYPE = {
@@ -78,6 +81,13 @@ const makeSut = async () => {
       { provide: WorkoutPreferenceRepository, useValue: workoutPreferenceRepository },
       { provide: ProfileRepository, useValue: profileRepository },
       { provide: WorkoutSetTypeRepository, useValue: workoutSetTypeRepository },
+      {
+        provide: ImageStorage,
+        useValue: {
+          extractKeyFromPublicUrl: (publicUrl: string) =>
+            publicUrl.startsWith(PUBLIC_BASE_URL) ? publicUrl.slice(PUBLIC_BASE_URL.length) : null,
+        },
+      },
       { provide: RequestContextService, useValue: { getUserId: () => USER_ID } },
     ],
   }).compile()
@@ -271,6 +281,27 @@ describe("CreateWorkoutPlanUseCase", () => {
       }),
     ).rejects.toBeInstanceOf(SetTypesNotAllowedInBasicModeError)
 
+    expect(workoutPlanRepository.create).not.toHaveBeenCalled()
+  })
+
+  it("accepts a day cover uploaded by the user", async () => {
+    const { sut, workoutPlanRepository } = await makeSut()
+    const coverImageUrl = `${PUBLIC_BASE_URL}users/${USER_ID}/workouts/cover.jpg`
+
+    await sut.execute({ name: "ABC", workoutDays: [makeWorkoutDay({ coverImageUrl })] })
+
+    expect(workoutPlanRepository.create).toHaveBeenCalled()
+  })
+
+  it.each([
+    ["another user's image", `${PUBLIC_BASE_URL}users/user-2/workouts/cover.jpg`],
+    ["an external url", "https://evil.example.com/cover.jpg"],
+  ])("rejects a day cover that is %s", async (_label, coverImageUrl) => {
+    const { sut, workoutPlanRepository } = await makeSut()
+
+    await expect(sut.execute({ name: "ABC", workoutDays: [makeWorkoutDay({ coverImageUrl })] })).rejects.toBeInstanceOf(
+      UploadedImageNotOwnedError,
+    )
     expect(workoutPlanRepository.create).not.toHaveBeenCalled()
   })
 })
