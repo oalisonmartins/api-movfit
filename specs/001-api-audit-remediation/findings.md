@@ -467,3 +467,22 @@ All open questions are answered.
 | Q-10 | Drop the two dead columns (destructive migration)? | Keep | AUD-038 |
 | Q-11 | Which REST naming changes are worth breaking the app for? | None for now | AUD-041 |
 | Q-12 | Does the app upload images for workout days? | — | RSK-02 |
+
+## Found during execution (2026-12-09, T098)
+
+#### AUD-051 · Medium · dim 5, 7 · `R`
+**`upsert` on a composite unique key is not an atomic `ON CONFLICT` in Prisma, so concurrent first writes fail with P2002**
+- **Where**: `hydration-log`, `nutrition-log`, `weight-log` and `body-measurement-log` repositories.
+- **Evidence**: integration specs on the disposable database failed intermittently ("Unique constraint failed on the fields: (`user_id`, `date`)"); AUD-018 had declared the hydration case fixed.
+- **Correction**: hydration log uses `createMany({ skipDuplicates })` then a read; the other three retry once through `retryOnUniqueViolation` (`src/infra/database/`).
+- **Status**: Fixed, with integration specs for each repository.
+
+#### AUD-052 · Low · dim 10 · `R`
+**`test/auth.e2e-spec.ts` stopped compiling its module after T077 (`AppService` needs `PrismaService`) and `pnpm test:e2e` hung on `--detectOpenHandles`**
+- **Status**: Fixed (`DatabaseModule` imported in the test); the integration script uses `--forceExit`.
+
+#### AUD-053 · Low · dim 11 · `I`
+**`prisma migrate` held a session advisory lock through pgbouncer after an interrupted or finished run, so later `migrate deploy` calls timed out (P1002)**
+- **Status**: Accepted risk for the disposable database (the stale session was terminated by hand); no code change. Relevant if a migration runs against a pooled URL in production.
+
+Unresolved after this run: see the Open and Deferred rows of the table in `verification.md` (RSK-03, 05, 08, 09, 14–19, 21; AUD-007, 030, 040, 048 in part).

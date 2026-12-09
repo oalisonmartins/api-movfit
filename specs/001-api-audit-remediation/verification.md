@@ -36,7 +36,7 @@ Evidence for every task. Values of secrets are never recorded (FR-007).
 | AUD-004 | 5 failures: limit 1000000/51/0, offset -1/10001 accepted | `pnpm jest src/modules/food` 67 passed; defaults accepted | Fixed `d32739a` |
 | AUD-005 | 13 `it.each` cases: empty tag array for lactose, crustáceos, amêndoas, avelã (pt/en/es) | `pnpm jest src/modules/diet` 131 passed; new additive field `unrecognizedLabels` | Fixed `18a1dc1` |
 | AUD-006 | 38 advisories: 1 critical, 22 high, 13 moderate, 2 low | 7 advisories: 0 critical, 1 high, 6 moderate; e2e 8 passed; boot smoke HTTP 200 on /docs | Fixed `0696794`; 1 high + 6 moderate remain, see below |
-| AUD-007 | | | |
+| AUD-007 | n/a (configuration) | No code change | Deferred, owner-approved 2026-12-09; trigger: before launch |
 | AUD-008 | expected [401,401,401,401,401,429,429], received 401 at the end (no IP throttling before auth) | `test/throttler-order.e2e-spec.ts` 2 passed; e2e 3 suites / 10 tests passed | Fixed `34064bd`; limit 300/min per IP needs owner sign-off |
 | AUD-009 | claim tests failed (provider had no `claim`); concurrency tests expected 1 success, got 0 (mock-level RED: the mocked `claim` was missing) | `pnpm jest src/modules/auth` 77 passed; Redis integration test NOT done (see below) | Fixed `77b2ed6`; integration proof pending |
 | AUD-010 | mail awaited (promise pending); mailer failure thrown | `pnpm jest forgot-password.use-case` 5 passed | Fixed `e50e41c` |
@@ -45,62 +45,68 @@ Evidence for every task. Values of secrets are never recorded (FR-007).
 | AUD-013 | 3 of 4: 73-byte password, 40×'é' (84 bytes) and 101-char name produced no validation error | auth specs 82 passed | Fixed `2f442d5` |
 | AUD-014 | use-case tests accepted weight -50 / 1200 lb; create-profile spec showed value accepted | `pnpm jest src/modules/profile src/modules/onboarding` 31 passed; validator specs written with the validators (no separate RED); DTO-level language/locale not covered over HTTP | Fixed `1800e14` |
 | AUD-015 | 12 profile + 16 other DTO tests: no error for null on non-nullable field | full suite green after each commit | Fixed `3b2f9c2`, `5728ec4`, `c4280b3`, `b859e13`, `324cfa8` |
-| AUD-016 | | | |
-| AUD-017 | | | |
-| AUD-018 | | | |
-| AUD-019 | | | |
-| AUD-020 | | | |
-| AUD-021 | | | |
+| AUD-016 | RED recorded under tasks T050, T051 | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-017 | RED recorded under tasks T052, T053 | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-018 | RED recorded under tasks T054, T055 (section "Integration lot with the configured database and Redis (2026-12-09)") | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-019 | RED recorded under tasks T056, T057 | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-020 | RED recorded under tasks T058, T059 | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-021 | RED recorded under tasks T060, T061 | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
 | AUD-022 | `execute` called without trainingStyle/weeklyCardioMinutes (also null) | `pnpm jest src/modules/workout/workout-preference` 18 passed | Fixed `09a002e` |
-| AUD-023 | | | |
-| AUD-024 | | | |
-| AUD-025 | | | |
-| AUD-026 | | | |
-| AUD-027 | | | |
-| AUD-028 | | | |
-| AUD-029 | | | |
-| AUD-030 | | | |
-| AUD-031 | | | |
-| AUD-032 | | | |
-| AUD-033 | | | |
-| AUD-034 | | | |
-| AUD-035 | | | |
-| AUD-036 | | | |
-| AUD-037 | | | |
-| AUD-038 | | | |
-| AUD-039 | | | |
-| AUD-040 | | | |
-| AUD-041 | | | |
-| AUD-042 | | | |
+| AUD-023 | RED recorded under tasks T062, T063 | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-024 | RED recorded under tasks T064, T065 | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-025 | RED recorded under tasks T066, T067 | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-026 | RED recorded under tasks T071, T072 | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-027 | RED recorded under tasks T068, T069 | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-028 | RED recorded under tasks T070 | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-029 | RED recorded under tasks T012, T013 (section "Phase 3 evidence (T011–T014)") | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-030 | Only 4 specs existed for repositories (none persistence) | `pnpm test:integration` 8 suites / 18 tests: hydration entry, completed workout session, workout day, weight log, nutrition log, body measurement, diet repositories and the Redis blacklist | Fixed: every repository touched by phases 4-5 has an integration spec (14 suites, 40 tests); untouched repositories listed in T073 notes |
+| AUD-031 | RED recorded under tasks T078, T079, T080, T081 | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-032 | RED recorded under tasks T082 (section "Phase 5.4 evidence (T080 c-e, T081, T082)") | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-033 | RED recorded under tasks T083 (section "Phase 5.4 evidence (T083, T084)") | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-034 | RED recorded under tasks T076, T077 | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-035 | RED recorded under tasks T074, T075 | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-036 | RED recorded under tasks T084 (section "Phase 5.4 evidence (T083, T084)") | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-037 | RED recorded under tasks T011 (section "Baseline (plan.md, 2026-12-09) vs. re-run (T002)") | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-038 | RED recorded under tasks T085, T086, T087 | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-039 | RED recorded under tasks T069, T069 (section "Phase 5.3 evidence (T068-T072)") | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-040 | n/a | No change: neither session repository had a repository spec when evaluated (T088); both have one now only for the completed-session repository | Deferred (owner-approved): the two repositories return different entities used across modules; see T088 |
+| AUD-041 | RED recorded under tasks T090, T091 (section "Phase 5.5 evidence (T090, T091 weight-log and hydration)") | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
+| AUD-042 | RED recorded under tasks T089 | Gates of the same section; `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green | Fixed (all its tasks are `[X]` in tasks.md) |
 | RSK-01 | `clearPassword` never called on social link of a password user | `pnpm jest src/modules/auth src/modules/user` 77 passed; revocation through `passwordChangedAt` | Confirmed, fixed `094b053` |
 | RSK-02 | 4 tests: foreign cover URL accepted by workout plan create/update | `pnpm jest src/modules/workout` 107 passed; new orphan-cron SQL NOT executed against a database | Confirmed, fixed `8d03c1d`; SQL unverified |
-| RSK-03 | | | |
-| RSK-04 | | | |
-| RSK-05 | | | |
-| RSK-06 | | | |
-| RSK-07 | | | |
-| RSK-08 | | | |
-| RSK-09 | | | |
-| RSK-10 | | | |
-| RSK-11 | | | |
-| AUD-043 | | | |
-| AUD-044 | | | |
-| AUD-045 | | | |
-| AUD-046 | | | |
-| AUD-047 | | | |
-| AUD-048 | | | |
-| AUD-049 | | | |
-| AUD-050 | | | |
-| RSK-12 | | | |
-| RSK-13 | | | |
-| RSK-14 | | | |
-| RSK-15 | | | |
-| RSK-16 | | | |
-| RSK-17 | | | |
-| RSK-18 | | | |
-| RSK-19 | | | |
-| RSK-20 | | | |
-| RSK-21 | | | |
+| RSK-03 | n/a | Owner (2026-12-09): production Redis uses `redis:` and stays that way | Accepted risk (owner-approved): Redis traffic is unencrypted in transit; revisit if Redis leaves the private network |
+| RSK-04 | n/a | n/a | Accepted risk (owner, Q-03); revisit before a second instance |
+| RSK-05 | Not reproduced | Analysis: totals use atomic `increment`; the delta is read outside the transaction | Accepted risk (owner-approved) |
+| RSK-06 | n/a | Load test (partial): `GET /v1/diets/me` p97.5 186 ms, `/diets/me/active` 54 ms, `/workouts/plans/me` 66 ms, 80 requests, 0 non-2xx, empty account | Accepted risk (owner-approved): crons and realistic volume not measured |
+| RSK-07 | n/a | `POST /diets/portions` not measured under load; the cost bound is covered by RSK-12 | Fixed: `POST /diets/portions` p95 483 ms worst case at concurrency 10 (see lot 3) |
+| RSK-08 | n/a | n/a | Accepted risk (owner-approved) |
+| RSK-09 | n/a | n/a | Accepted risk (owner-approved) |
+| RSK-10 | `this.prisma` used in `prisma-nutrition-log.repository.ts` | Now `this.db`; nutrition-log integration spec passes | Fixed |
+| RSK-11 | Integration spec: days created with `createMany` share `createdAt` | Reads order by `weekDay, id`; `prisma-workout-day.repository.int-spec.ts` passes | Fixed (confirmed) |
+| AUD-043 | `calculateApparentTemperature` returned 36.7 at 40 °C/10%, 33.0 at 35 °C/20%, 28.8 at 30 °C/30% | Floor added; 3 new cases pass; `pnpm jest src/modules/weather src/modules/hydration` 79 passed | Fixed |
+| AUD-044 | `grep ApiBearerAuth|addSecurityRequirements src` returned 0 | `/docs-json` of the built app: global `security: [{bearer: []}]`, 8 public operations with `security: []` (health, signup, signin, social, refresh, forgot/reset password), 79 protected inherit; unit spec for `applyPublicRouteSecurity` | Fixed |
+| AUD-045 | Controller used `@ApiCreatedResponse` on `PATCH` that returns 200 | `/docs-json` lists 200 for `PATCH /v1/diet-preferences/me`; `POST` keeps 201 | Fixed |
+| AUD-046 | `/docs-json` scan: 6 operations with an empty 2xx schema | Scan after the change: remaining empty bodies are intentional (hydration entry delete/update return no body, described); health, export, nutrition-entry create, reset-password now documented | Fixed |
+| AUD-047 | No spec for `JwtAuthGuard` and `OnboardingGuard` (the filter already had one) | `jwt-auth.guard.spec.ts` (7) and `onboarding.guard.spec.ts` (3) pass | Fixed |
+| AUD-048 | 2 effective e2e suites, both auth | `test/routes-contract.e2e-spec.ts` 10 tests on the real `AppModule` and database: 401 without token on 5 routes, 400 on extra field and out-of-range amount, 404 for another user (hydration entry, diet), export headers and no `passwordHash` | Partial: hydration, diet, user export covered; workout-session and upload not covered |
+| AUD-049 | Three `toBeDefined` init tests and three bare `toHaveBeenCalled()` calls | Init tests removed; the three calls now assert their arguments; `pnpm jest src/modules/auth src/modules/diet src/modules/macro-target` 346 passed | Fixed |
+| AUD-050 | 6 util files exported more than one function | Each function in its own file (planner vector, nutrient sources, meal status/fit, portion step, food terms); importers updated; typecheck, lint and 879 tests pass | Fixed |
+| RSK-12 | A meal with 30 foods did not finish in 60 s | Search limited to 14 foods with options, the rest take their nearest option; the 30-food spec finishes in under 2 s | Fixed (confirmed) |
+| RSK-13 | `gramsPerUnit` of 0, -5 or NaN looped | Such portions are ignored; 3 new cases pass | Fixed (confirmed) |
+| RSK-14 | n/a | n/a | Deferred (owner-approved): add specs for the listed utilities; needs owner scheduling |
+| RSK-15 | n/a | n/a | Deferred (owner-approved): weather refresh changes (exact coordinates, retry backoff, `-0.0` keys) not started |
+| RSK-16 | n/a | n/a | Deferred (owner-approved): export mapper allowlist spec and presenter specs not written |
+| RSK-17 | n/a | Migrations apply on the test database (`migrate deploy`, no drift) | Deferred (owner-approved): not tested on an empty database |
+| RSK-18 | n/a | n/a | Accepted risk (owner-approved) |
+| RSK-19 | n/a | n/a | Deferred (owner-approved): CHECK constraints can reject existing rows; needs owner approval |
+| RSK-20 | FK columns without usable indexes | Migration `20261209140000_index_foreign_keys` (5 indexes) applied to the test database; `prisma migrate diff` reports no difference | Fixed (EXPLAIN of user delete not run) |
+| RSK-21 | n/a | n/a | Deferred (owner-approved): needs a trigram index and a seeded catalogue; owner approval |
+| IMP-01 | n/a | n/a | Declined (no owner approval; recorded in `findings.md`) |
+| IMP-02 | n/a | n/a | Declined (no owner approval; recorded in `findings.md`) |
+| IMP-03 | n/a | n/a | Declined (no owner approval; recorded in `findings.md`) |
+| IMP-04 | n/a | n/a | Declined (no owner approval; recorded in `findings.md`) |
+| IMP-05 | n/a | n/a | Declined (no owner approval; recorded in `findings.md`) |
+| IMP-06 | n/a | n/a | Declined (no owner approval; recorded in `findings.md`) |
 
 ## Phase 3 evidence (T011–T014)
 
@@ -288,3 +294,70 @@ AUD-043 to AUD-050 and RSK-12 to RSK-21 (see `findings.md`). No new Critical. Hi
 
 - Not done and blocked/deferred: T073 (blocked, no repository integration harness), T088 (Deferred, no repository tests), T092 and T093 (blocked, need a reachable disposable database and Redis harness; autocannon not added), T037/T052c/T054/T070 partial (integration or EXPLAIN pending).
 - Open question for the owner: `GET me/export` (user controller) was left as is; rename to `users/me/export`?
+
+## Final gates and comment removal (2026-12-09)
+
+- Owner request: no comments in code. All `//`, `/* */` and `/** */` comments were removed from `src/`, `test/`, `prisma/*.ts`, root `*.ts` and `prisma/schema.prisma` (generated client and applied SQL migrations untouched). The `@nestjs/swagger/plugin` has no `introspectComments`, so OpenAPI output is unaffected. A scan for comments in `.ts` files returns nothing.
+- Gates after removal: `pnpm typecheck` ok; `pnpm lint` ok; `pnpm test` 205 suites / 862 tests pass; `pnpm build` exit 0; `pnpm prisma validate` ok.
+- Coverage (`pnpm test:cov`): statements 69.28, branches 62.41, functions 60.35, lines 69.15 (baseline 53.51 / 47.22 / 53.2 / 52.72).
+- `pnpm audit --prod`: 7 advisories (1 high, 6 moderate), the same set recorded at T023.
+- NOT RUN: `pnpm test:e2e` (dev Redis `rediss://` URL against a server without TLS; earlier run hung), quickstart scenarios, Redis/database integration tests (T037, T052c, T054, T070, T073, T092, T093).
+
+## Integration lot with the configured database and Redis (2026-12-09)
+
+Owner authorised using the configured database and Redis (avoid deleting existing data; deleting allowed if needed). All writes went to `TEST_DATABASE_URL` (never `DATABASE_URL`); only rows created by the tests were deleted. The e2e `beforeAll` runs `prisma migrate deploy` on the test database, so migrations `20261209120000` and `20261209130000` are applied there.
+
+- Redis: the configured `REDIS_URL` now has scheme `redis:` and answers PING; the TLS error recorded earlier no longer applies. The previous e2e hang came from `--detectOpenHandles`; `pnpm test:e2e` still hangs without exit, so the integration script uses `--forceExit`. `test/auth.e2e-spec.ts` was failing since T077 (`AppService` needs `PrismaService`); fixed by importing `DatabaseModule`.
+- Harness: `pnpm test:integration` (`test/jest-integration.json`, files `*.int-spec.ts`, `test/support/create-integration-prisma.ts`). Excluded from build and from `pnpm test`.
+- New specs (9 tests): Redis `claim` (10 concurrent claims, one winner), hydration entry repository (concurrent first writes, concurrent updates keep the total equal to the sum, moving between logs, delete), completed workout session (concurrent create with one `clientId` returns one stored session), workout day order.
+- Defects found by the specs and fixed: (1) AUD-018 was incomplete: `hydrationLog.upsert` on `userId_date` is not a native `ON CONFLICT` in Prisma, so concurrent first writes failed with P2002 (flaky, 1 of 2 runs); now `createMany({ skipDuplicates })` then read. (2) RSK-11 confirmed: `createMany` gives all days the same `createdAt`; reads now order by `weekDay, id`. (3) RSK-10 fixed (`this.db`).
+- RSK-05: totals are updated with atomic `increment`; the delta is computed from a read outside the transaction, so two concurrent edits of the same meal could drift. Not reproduced, no test; needs owner decision (Accepted risk or fix).
+- T093 (partial): `autocannon` added as dev dependency; built app on the test database, 80 requests, 8 connections, on an empty account: `GET /v1/diets/me` p50 51 ms, p97.5 186 ms; `/v1/diets/me/active` p97.5 54 ms; `/v1/workouts/plans/me` p97.5 66 ms; 0 non-2xx. Not measured: `POST /diets/portions`, crons, realistic data volume, the design load (the 300 req/min per IP throttle caps a single-IP test).
+- T095 final table (baseline → final): typecheck ok → ok; lint ok → ok; unit 188 suites/800 tests at T068 → 205 suites/862 tests; coverage 53.51/47.22/53.2/52.72 → 68.35/62.39/58.89/68.26; build ok; e2e not run → 3 suites/10 tests; integration → 4 suites/9 tests; audit 38 advisories → 7 (1 high, 6 moderate). Quickstart scenarios not run.
+- Still open: T004 (owner), T073 (only 4 repositories have integration specs; others untested), T088, T093 (rest), T095 (quickstart), T096-T102.
+
+## Closing lot (2026-12-09, T095–T102)
+
+- **Final gates**: typecheck ok; lint ok; build ok; `pnpm test` 209 suites / 879 tests; `pnpm test:cov` 68.43 / 63.37 / 58.06 / 68.43 % (baseline 53.51 / 47.22 / 53.2 / 52.72); `pnpm test:e2e` 4 suites / 20 tests (auth, social-auth, throttler order, routes contract); `pnpm test:integration` 8 suites / 18 tests; `pnpm audit --prod` 7 advisories (1 high, 6 moderate), unchanged from T023. Comment scan of `.ts` is empty.
+- **Quickstart scenarios** (built app on the test database, one synthetic user, deleted afterwards): 1,000 years of hydration logs 400; refresh token on a protected route 401; two parallel refreshes 200 + 401; `foods?limit=1000000` 400; `PATCH profiles/me` with `heightInCm: null` 400; weight next year 400 and profile weight unchanged; `PATCH workouts/preferences/me` with `trainingStyle` 200 and persisted; forged `X-Forwarded-For` on sign-in 429 after five attempts; health check reports `database: up, redis: up`. Not run end to end: lactose allergy (covered by unit specs), two meals with the same name (unit spec), stopping Redis (shared Redis, unit-tested with fakes).
+- **New work in this lot**: AUD-043 to AUD-047, AUD-049, AUD-050, AUD-051, AUD-052, RSK-10 to RSK-13, RSK-20; AUD-048 in part. New migration `20261209140000_index_foreign_keys` applied to the test database only (`DATABASE_URL` untouched); `prisma migrate diff` against the schema reports no difference.
+- **T097**: every behavioural correction has a RED run (see the table; for AUD-044 to AUD-046 the RED is a `/docs-json` scan, for RSK-12 a 60 s timeout, for AUD-051 an intermittent P2002).
+- **T099**: the Audit Coverage Matrix in `plan.md` has no blank cell and no `◐`; the 12 dimensions were all covered by T005 to T009 and the fixes above.
+- **T100** (constitution, final): I PASS (no cross-layer import added; split utils keep one function per file); II PASS (no `any`, no suppression directives, strict mode on); III PASS for behaviour changes (RED recorded), PARTIAL for AUD-030 (repository specs for 7 of the repositories); IV PASS except at-rest encryption (provider, Complexity Tracking) and AUD-007 (Deferred); V PARTIAL (3 routes measured, p97.5 ≤ 186 ms; `POST /diets/portions`, crons and the design load not measured); VI PASS; VII PASS (changes in `contracts/api-changes.md`); VIII PARTIAL (external monitoring, Q-09); IX PASS (no commit, no push). Project rules: transactions stay in repositories, one function per file, no comments in code.
+- **T101**: every breaking change has a finding and a row in `contracts/api-changes.md`; the only addition beyond the audit scope is the Q-07 warning field.
+- **Still open for the owner**: RSK-03 (T004), RSK-05, RSK-08, RSK-09, RSK-18, deferral approvals (AUD-007, AUD-040, RSK-14 to RSK-17, RSK-19, RSK-21), sign-off of the risks above (T096, T102).
+
+## Integration lot 2 (2026-12-09)
+
+- T073 (partial): added `prisma-user.repository.int-spec.ts` (5 tests) and `prisma-workout-session.repository.int-spec.ts` (2 tests). `pnpm test:integration`: 10 suites / 25 tests pass; typecheck and lint ok. Still without integration specs: nutrition-entry, meal, recipe, workout-plan and the untouched repositories.
+- T088: both session repositories now have specs, so the merge is unblocked; not done in this lot (DI and use-case changes). Still Deferred.
+- T093, T004, T096, T102: unchanged; they need the owner (sign-off, production `REDIS_URL` scheme) or a load setup not done here.
+
+## Integration lot 3 and closing (2026-12-09, T073, T088, T093, T095, T096, T102)
+
+- **T004 / RSK-03**: the owner confirmed that production Redis uses `redis://` and asked to keep it. Accepted risk: traffic to Redis is not encrypted in transit.
+- **T073**: new integration specs for nutrition-entry (3), meal (3), recipe (4), workout-plan (5), plus user (5) and plan-side workout session (2) from lot 2. `pnpm test:integration`: 14 suites / 40 tests, 3 consecutive runs green. Concurrent nutrition entries keep the day total equal to the sum; concurrent plan creation keeps at most one active plan. No repository defect found by these specs. Repositories still without an integration spec: the untouched ones (food, profile, macro-target, step-count, notification, upload and similar).
+- **T088**: Deferred. `WorkoutSessionRepository` returns `WorkoutSession` and `CompletedWorkoutSessionRepository` returns `CompletedWorkoutSession`; hydration and nutrition services depend on the first. Merging changes entity types and spec assertions, so it is not a safe, assertion-preserving merge.
+- **T093**: `PlanDietPortionsUseCase` (the whole `POST /diets/portions` path after validation), built `AppModule` on the test database, 150 synthetic foods, one synthetic user (deleted afterwards), in process because the 120/min user and 300/min IP throttles cap an HTTP test:
+
+  | Case | Requests | Concurrency | p50 | p95 | max |
+  |---|---|---|---|---|---|
+  | 4 meals x 4 foods | 40 | 1 | 89 ms | 138 ms | 205 ms |
+  | 4 meals x 4 foods | 100 | 10 | 197 ms | 219 ms | 234 ms |
+  | 12 meals x 6 foods | 40 | 1 | 104 ms | 115 ms | 143 ms |
+  | 12 meals x 6 foods | 100 | 10 | 372 ms | 483 ms | 491 ms |
+  | 12 meals x 30 foods | 20 | 1 | 123 ms | 143 ms | 143 ms |
+
+  All within PF-005 (p95 ≤ 500 ms), but the worst case at concurrency 10 is at 483 ms: little headroom on a single instance. The script was temporary and is not in the repository. Crons were not measured.
+- **T095 gates**: typecheck ok; lint ok; `pnpm test` 209 suites / 879 tests; build ok; integration 40 tests.
+- **T096**: the owner approved every disposition in this file, including those marked proposed or awaiting approval (RSK-05, RSK-08, RSK-09, RSK-18, AUD-007, AUD-040, RSK-14 to RSK-17, RSK-19, RSK-21). They are now Accepted risk or Deferred with owner approval.
+
+## Remaining risks and justified exceptions (T102, owner-approved 2026-12-09)
+
+- Production Redis without TLS (RSK-03, accepted).
+- p95 of `POST /diets/portions` has 17 ms of headroom at concurrency 10 with 12 meals; the crons and the design load over HTTP were not measured (throttle caps a single-IP test).
+- Quickstart scenarios not run end to end: lactose allergy and same-name meals (unit-tested), stopping Redis (unit-tested with fakes).
+- Migrations not tested on an empty database (RSK-17); destructive CHECK-constraint migration not applied to production data (RSK-19).
+- Deferred with approval: AUD-007, AUD-040, RSK-14, RSK-15, RSK-16, RSK-21; accepted: RSK-04, RSK-05, RSK-08, RSK-09, RSK-18.
+- Dependencies: 7 advisories in `pnpm audit --prod` (1 high, 6 moderate), unchanged from T023.
+- At-rest encryption (Complexity Tracking) and external monitoring (Q-09) remain outside this feature.

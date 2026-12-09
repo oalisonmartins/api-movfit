@@ -84,3 +84,12 @@ changes are sub-resources of the entity (`activation`, `archival`) instead of ve
 - nutrition-log: `GET nutrition-logs/me/progress` (was `me/nutrition-logs/progress`).
 - Open question (not changed): `GET me/export` in the user controller also leads with `me`, but is not in the table;
   left as is, owner to decide (`users/me/export`?).
+
+## Execution additions (2026-12-09)
+
+| Change | Finding | Migration note |
+|---|---|---|
+| Workout days of a plan are listed in week-day order (Monday to Sunday) instead of creation order | RSK-11 | Clients that relied on the order the days were sent in must sort by `weekDay`; the API now guarantees it |
+| `GET /v1` health response is documented (`health`, `database`, `redis`) | AUD-046 | None |
+| OpenAPI: global bearer security with `security: []` on the 8 public operations; `PATCH diet-preferences/me` documents 200 | AUD-044, AUD-045 | Documentation only; generated clients now send the token on protected routes |
+| `POST /diets/portions` with many foods in one meal returns in bounded time (only the first 14 foods compare alternatives) | RSK-12 | Same response shape; portions beyond the 14th take their nearest household option |
