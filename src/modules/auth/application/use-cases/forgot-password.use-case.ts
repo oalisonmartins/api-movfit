@@ -27,7 +27,6 @@ export class ForgotPasswordUseCase {
       purpose: "password_reset",
     })
 
-    // Not awaited: otherwise timing and SMTP failures reveal which e-mails exist.
     this.mailSender
       .sendPasswordResetEmail({
         name: user.name,

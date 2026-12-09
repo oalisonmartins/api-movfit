@@ -19,7 +19,6 @@ const ERROR_TYPES_BY_STATUS: Record<number, string> = {
   500: "INTERNAL_SERVER_ERROR",
 }
 
-// Mirrors what the global guards and the exception filter add to every route.
 function withGlobalErrors(errors: ErrorCodesByStatus, options: ApiErrorResponsesOptions): ErrorCodesByStatus {
   const global: ErrorCodesByStatus = { 500: ["UNKNOWN_SERVER_ERROR"] }
 

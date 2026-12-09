@@ -22,7 +22,6 @@ describe("bootstrap", () => {
     await new Promise(resolve => setImmediate(resolve))
 
     expect(app.enableShutdownHooks).toHaveBeenCalled()
-    // isolateModules loads its own copy of the class, so compare by name.
     expect(jest.mocked(NestFactory.create).mock.calls[0][2]?.logger).toHaveProperty(
       "constructor.name",
       "RequestIdLogger",

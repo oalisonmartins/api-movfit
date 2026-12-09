@@ -25,7 +25,6 @@ import { ResetPasswordRequestDto } from "./dtos/reset-password.dto"
 import { SigninWithSocialProviderRequestDto } from "./dtos/signin-with-social-provider.dto"
 import { ResetPasswordDeepLinkPresenter } from "./presenters/reset-password-deep-link.presenter"
 
-/** Subconjunto do `FastifyReply` usado aqui (o pacote `fastify` não é dependência direta). */
 interface ContentTypeReply {
   type(contentType: string): unknown
 }
@@ -130,13 +129,10 @@ export class AuthController {
     await this.forgotPasswordUseCase.execute(forgotPasswordDto)
   }
 
-  /**
-   * Destino do link enviado por e-mail (`PASSWORD_RESET_URL`). Devolve uma página que abre o app
-   * no deep link `PASSWORD_RESET_DEEP_LINK?token=...`; a redefinição em si é feita pelo POST.
-   */
   @IsPublic()
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
+  @ApiOkResponse({ description: "HTML page that opens the app through the reset deep link" })
   @ApiErrorResponses({ 400: ["HTTP_ERROR"] }, { public: true, skipOnboarding: true })
   @Get("reset-password")
   @ApiProduces("text/html")
@@ -149,7 +145,6 @@ export class AuthController {
     const deepLinkUrl = new URL(this.configService.getOrThrow<string>("PASSWORD_RESET_DEEP_LINK"))
     deepLinkUrl.searchParams.set("token", token)
 
-    // Definido aqui (e não via @Header) para que erros de validação continuem sendo serializados em JSON.
     reply.type("text/html; charset=utf-8")
 
     return ResetPasswordDeepLinkPresenter.toHtml(deepLinkUrl.toString())
@@ -169,7 +164,6 @@ export class AuthController {
     await this.resetPasswordUseCase.execute(resetPasswordDto)
   }
 
-  /** Revoga todos os tokens emitidos antes da troca e devolve um novo par para a sessão atual. */
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
   @ApiErrorResponses(

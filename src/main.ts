@@ -7,6 +7,7 @@ import { FastifyAdapter, NestFastifyApplication } from "@nestjs/platform-fastify
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger"
 
 import { AppModule } from "./app.module"
+import { applyPublicRouteSecurity } from "./http/swagger/apply-public-route-security"
 import { parseTrustProxy } from "./infra/config/parse-trust-proxy"
 import { RequestIdLogger } from "./infra/logging/request-id-logger"
 
@@ -38,9 +39,10 @@ async function bootstrap() {
       .setDescription("Documentação - Saas Movfit")
       .setVersion("1.0")
       .addBearerAuth()
+      .addSecurityRequirements("bearer")
       .build()
 
-    const documentFactory = SwaggerModule.createDocument(app, swaggerConfig)
+    const documentFactory = applyPublicRouteSecurity(SwaggerModule.createDocument(app, swaggerConfig))
     SwaggerModule.setup("docs", app, documentFactory)
   }
 

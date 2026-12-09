@@ -3,7 +3,6 @@ import { UniqueConstraintViolationError } from "./unique-constraint-violation.er
 
 const UNIQUE_VIOLATION_CODE = "P2002"
 
-/** Com driver adapter o `meta.target` pode faltar; nesse caso o `meta` inteiro vai para o log. */
 const describeConstraint = (meta: Record<string, unknown> | undefined): string => {
   const target = meta?.target
 

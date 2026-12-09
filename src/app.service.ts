@@ -23,7 +23,6 @@ export class AppService {
     return { health: database === "up" && redis === "up", database, redis }
   }
 
-  // Status only: the error (which can carry connection strings) is never returned.
   private async probe(run: () => Promise<unknown>): Promise<DependencyStatus> {
     let timer: NodeJS.Timeout | undefined
 

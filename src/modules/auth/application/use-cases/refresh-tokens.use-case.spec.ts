@@ -94,13 +94,6 @@ describe("RefreshTokensUseCase", () => {
     jest.useRealTimers()
   })
 
-  it("Deve inicializar corretamente", () => {
-    expect(refreshTokenUseCase).toBeDefined()
-    expect(tokenGenerator).toBeDefined()
-    expect(tokenVerificator).toBeDefined()
-    expect(userRepository).toBeDefined()
-  })
-
   it("Deve lançar erro para usuário não encontrado", async () => {
     jest.spyOn(tokenVerificator, "verify").mockResolvedValue(mockPayload)
     jest.spyOn(userRepository, "findOneById").mockResolvedValue(null)

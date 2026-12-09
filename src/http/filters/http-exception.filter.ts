@@ -48,7 +48,6 @@ export class HttpExceptionFilter implements ExceptionFilter {
     })
   }
 
-  // Stack and cause only: the request body and user data are never logged.
   private describeCause(exception: unknown): string {
     if (!(exception instanceof Error)) return String(exception)
 

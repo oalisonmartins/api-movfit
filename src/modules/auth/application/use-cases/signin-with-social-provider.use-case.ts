@@ -78,7 +78,6 @@ export class SigninWithSocialProviderUseCase {
       const existingUser = await this.userRepository.findOneByEmail(email)
 
       if (existingUser?.passwordHash) {
-        // E-mail never verified at sign-up: drop the password so a pre-registration cannot keep access (RSK-01).
         await this.userRepository.clearPassword(existingUser.id)
       }
 

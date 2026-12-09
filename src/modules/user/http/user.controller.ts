@@ -53,6 +53,10 @@ export class UserController {
   @ApiOkResponse({ description: "JSON com formatVersion, exportedAt e os dados do usuário" })
   @Header("Cache-Control", "no-store")
   @Header("Content-Disposition", 'attachment; filename="movfit-dados.json"')
+  @ApiOkResponse({
+    description: "JSON file with the data of the user",
+    schema: { type: "object", additionalProperties: true },
+  })
   @ApiErrorResponses({ 404: ["USER_NOT_FOUND"] }, { skipOnboarding: true })
   @Get("me/export")
   async exportData() {

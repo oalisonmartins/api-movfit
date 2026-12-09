@@ -47,10 +47,6 @@ export class PrismaUserRepository extends BaseRepository implements UserReposito
     return rawUser ? UserMapper.toDomain(rawUser) : null
   }
 
-  /**
-   * Persiste todas as etapas do onboarding atomicamente. Entidades que o usuário já criou pelos
-   * endpoints individuais são preservadas (upsert com `update: {}`).
-   */
   async completeOnboarding({
     userId,
     date,
@@ -106,7 +102,6 @@ export class PrismaUserRepository extends BaseRepository implements UserReposito
         })
       }
 
-      // O WeightLog é a fonte da verdade do peso: só cria o primeiro registro, espelhando o profile.
       const existingWeightLog = await tx.weightLog.findFirst({
         where: { userId },
         select: { id: true },
@@ -141,7 +136,6 @@ export class PrismaUserRepository extends BaseRepository implements UserReposito
     return UserMapper.toDomain(rawUser)
   }
 
-  /** Setting `passwordChangedAt` revokes every token issued before now. */
   async clearPassword(userId: string): Promise<void> {
     await this.db.user.update({ where: { id: userId }, data: { passwordHash: null, passwordChangedAt: new Date() } })
   }

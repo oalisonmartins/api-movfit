@@ -57,12 +57,6 @@ describe("SignoutUseCase", () => {
     jest.useRealTimers()
   })
 
-  it("Deve inicializar corretamente", () => {
-    expect(signoutUseCase).toBeDefined()
-    expect(tokenBlacklist).toBeDefined()
-    expect(tokenVerificator).toBeDefined()
-  })
-
   it("Deve revogar os tokens corretamente", async () => {
     const now = Math.floor(Date.now() / 1000)
 

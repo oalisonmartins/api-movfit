@@ -38,8 +38,6 @@ export class ChangePasswordUseCase {
 
     await this.userRepository.changePassword(user.id, newPasswordHash)
 
-    // A troca atualiza `passwordChangedAt`, revogando todos os tokens anteriores (inclusive os desta sessão).
-    // Novos tokens são emitidos depois da troca para manter o usuário autenticado no dispositivo atual.
     const [accessToken, refreshToken] = await Promise.all([
       this.tokenGenerator.generateAccessToken(user.id),
       this.tokenGenerator.generateRefreshToken(user.id),

@@ -7,10 +7,6 @@ import type { SendPasswordResetEmailInput } from "../../domain/contracts/types/s
 
 const TEMPLATE_ASSETS_DIR = join(__dirname, "..", "..", "templates", "assets")
 
-/**
- * Logos embutidos no e-mail via CID: clientes de e-mail não renderizam SVG e muitos bloqueiam
- * imagens remotas por padrão. O template alterna entre as duas versões conforme o modo de cor.
- */
 const BRAND_LOGO_ATTACHMENTS = [
   { filename: "movfit-logo.png", path: join(TEMPLATE_ASSETS_DIR, "logo-light.png"), cid: "movfit-logo-light" },
   { filename: "movfit-logo-dark.png", path: join(TEMPLATE_ASSETS_DIR, "logo-dark.png"), cid: "movfit-logo-dark" },

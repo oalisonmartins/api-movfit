@@ -36,7 +36,6 @@ export class ResetPasswordUseCase {
       passwordChangedAt: user.passwordChangedAt,
     })
 
-    // Token de redefinição é de uso único: claim atômico revoga até a expiração natural.
     const tokenTtl = Math.max(0, exp - Math.floor(Date.now() / 1000))
     const claimed = await this.tokenBlacklist.claim(jti, tokenTtl)
 

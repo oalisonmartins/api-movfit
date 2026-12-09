@@ -22,7 +22,6 @@ export class OnboardingController {
     return this.getOnboardingStatusUseCase.execute()
   }
 
-  /** Envia todas as etapas de uma vez e persiste em uma única transação. */
   @ApiErrorResponses(
     {
       400: [

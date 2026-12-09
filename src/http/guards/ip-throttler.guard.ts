@@ -4,7 +4,6 @@ import { RateLimitExceededError } from "src/application/errors/rate-limit-exceed
 
 export const IP_THROTTLER_NAME = "ip"
 
-// Runs before authentication so requests with an invalid token are limited too.
 @Injectable()
 export class IpThrottlerGuard extends ThrottlerGuard {
   protected override async handleRequest(requestProps: ThrottlerRequest): Promise<boolean> {

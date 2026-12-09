@@ -12,7 +12,6 @@ export class JwtTokenVerificator extends TokenVerificator {
     super()
   }
 
-  /** Traduz falhas da lib para erros de domínio (401) em vez de vazar um 500. */
   async verify(token: string): Promise<Payload> {
     try {
       return await this.jwtService.verifyAsync<Payload>(token)

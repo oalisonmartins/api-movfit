@@ -1,6 +1,5 @@
 import { IsNotEmpty, IsNumberString, IsString } from "class-validator"
 
-// Only variables read with getOrThrow or at startup are listed; S3, social, weather and USDA stay optional.
 export class EnvironmentVariables {
   @IsNumberString()
   PORT!: string

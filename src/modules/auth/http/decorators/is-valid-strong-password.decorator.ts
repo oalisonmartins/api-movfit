@@ -12,7 +12,6 @@ export const IsValidStrongPassword = () => {
       minSymbols: 1,
       minUppercase: 1,
     }),
-    // bcrypt ignora tudo após 72 bytes (UTF-8), então o limite é em bytes, não em caracteres.
     ValidateBy({
       name: "maxPasswordBytes",
       validator: {

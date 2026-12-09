@@ -65,13 +65,6 @@ describe("SigninUseCase", () => {
     tokenGenerator = module.get(TokenGenerator)
   })
 
-  it("Deve inicializar corretamtente", () => {
-    expect(userRepository).toBeDefined()
-    expect(passwordHasher).toBeDefined()
-    expect(tokenGenerator).toBeDefined()
-    expect(signinUseCase).toBeDefined()
-  })
-
   it("Deve lançar erro quando a conta não tem senha (criada por login social)", async () => {
     jest.spyOn(userRepository, "findOneByEmail").mockResolvedValue({ ...mockedUser, passwordHash: null })
 

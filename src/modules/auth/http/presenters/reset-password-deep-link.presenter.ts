@@ -8,11 +8,6 @@ const HTML_ESCAPES: Record<string, string> = {
 
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, char => HTML_ESCAPES[char])
 
-/**
- * Página intermediária do link de redefinição de senha: clientes de e-mail costumam bloquear
- * links com esquema próprio (`movfit-app://`), então o e-mail aponta para a API e esta página abre o app.
- * Usa `meta refresh` + link manual, pois a CSP padrão do helmet bloqueia scripts inline.
- */
 export class ResetPasswordDeepLinkPresenter {
   static toHtml(deepLinkUrl: string): string {
     const href = escapeHtml(deepLinkUrl)
