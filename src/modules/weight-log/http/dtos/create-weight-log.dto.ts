@@ -1,6 +1,6 @@
 import { Type } from "class-transformer"
 import { IsDate, IsNumber, IsOptional, IsPositive } from "class-validator"
-import { CreateWeightLogInput, CreateWeightLogOutput } from "../../application/types/create-weight-log.type"
+import { CreateWeightLogInput } from "../../application/types/create-weight-log.type"
 import { WeightLogHttpOutput } from "../presenters/weight-log.presenter"
 
 export class CreateWeightLogRequestDto implements CreateWeightLogInput {
@@ -21,6 +21,6 @@ export class WeightLogDto implements WeightLogHttpOutput {
   weight: number
 }
 
-export class CreateWeightLogResponseDto implements CreateWeightLogOutput {
+export class CreateWeightLogResponseDto {
   weightLog: WeightLogDto
 }

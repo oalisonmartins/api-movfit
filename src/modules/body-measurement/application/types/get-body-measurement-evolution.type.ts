@@ -1,6 +1,6 @@
 import type { BodyMeasurementSite } from "src/modules/body-measurement/domain/enums/body-measurement-site.enum"
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
 import type { EvolutionSummary } from "src/shared/utils/evolution-calculator.util"
-import { BodyMeasurementEvolutionHttpOutput } from "../../http/presenters/body-measurement-evolution.presenter"
 
 export interface GetBodyMeasurementEvolutionInput {
   sites?: BodyMeasurementSite[]
@@ -21,5 +21,6 @@ export interface SiteEvolution {
 }
 
 export interface GetBodyMeasurementEvolutionOutput {
-  bodyMeasurementEvolution: BodyMeasurementEvolutionHttpOutput
+  siteEvolutions: SiteEvolution[]
+  unitSystem: UnitSystem
 }

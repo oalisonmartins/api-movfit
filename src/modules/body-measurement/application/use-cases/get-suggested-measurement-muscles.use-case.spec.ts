@@ -1,4 +1,3 @@
-import { BODY_MEASUREMENT_SITES } from "src/modules/body-measurement/domain/enums/body-measurement-site.enum"
 import { GetSuggestedMeasurementMusclesUseCase } from "./get-suggested-measurement-muscles.use-case"
 
 describe("GetSuggestedMeasurementMusclesUseCase", () => {
@@ -11,8 +10,7 @@ describe("GetSuggestedMeasurementMusclesUseCase", () => {
 
     const result = await useCase.execute()
 
-    expect(result.suggestedMuscles).toEqual(["CHEST", "BICEPS"])
-    expect(result.availableSites).toEqual([...BODY_MEASUREMENT_SITES])
+    expect(result.emphasizedMuscles).toEqual(["CHEST", "BICEPS"])
   })
 
   it("suggests no muscle when the user has no workout preference yet", async () => {
@@ -22,6 +20,6 @@ describe("GetSuggestedMeasurementMusclesUseCase", () => {
 
     const result = await useCase.execute()
 
-    expect(result.suggestedMuscles).toEqual([])
+    expect(result.emphasizedMuscles).toEqual([])
   })
 })

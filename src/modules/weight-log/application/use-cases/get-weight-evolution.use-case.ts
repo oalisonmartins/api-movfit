@@ -4,7 +4,6 @@ import { calculateEvolution } from "src/shared/utils/evolution-calculator.util"
 import { resolveBoundedDateRange } from "src/shared/utils/resolve-bounded-date-range.util"
 import { toCalendarDay } from "src/shared/utils/to-calendar-day.util"
 import { WeightLogRepository } from "../../domain/repositories/weight-log.repository"
-import { WeightEvolutionPresenter } from "../../http/presenters/weight-evolution.presenter"
 import { GetWeightEvolutionInput, GetWeightEvolutionOutput } from "../types/get-weight-evolution.type"
 
 @Injectable()
@@ -33,12 +32,6 @@ export class GetWeightEvolutionUseCase {
           })
         : null
 
-    return {
-      weightEvolution: WeightEvolutionPresenter.toHttp({
-        weightLogs,
-        summary,
-        unitSystem: this.requestContext.getUnitSystem(),
-      }),
-    }
+    return { weightLogs, summary, unitSystem: this.requestContext.getUnitSystem() }
   }
 }

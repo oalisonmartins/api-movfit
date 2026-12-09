@@ -1,10 +1,7 @@
 import { Type } from "class-transformer"
 import { IsDate, IsOptional } from "class-validator"
 import type { UnitSystem } from "src/shared/enums/unit-system.enum"
-import type {
-  GetWeightEvolutionInput,
-  GetWeightEvolutionOutput,
-} from "../../application/types/get-weight-evolution.type"
+import type { GetWeightEvolutionInput } from "../../application/types/get-weight-evolution.type"
 import type { WeightEvolutionHttpOutput } from "../presenters/weight-evolution.presenter"
 import type { WeightLogHttpOutput } from "../presenters/weight-log.presenter"
 
@@ -40,6 +37,6 @@ export class WeightEvolutionDto implements WeightEvolutionHttpOutput {
   history: WeightLogDto[]
 }
 
-export class GetWeightEvolutionResponseDto implements GetWeightEvolutionOutput {
+export class GetWeightEvolutionResponseDto {
   weightEvolution: WeightEvolutionDto
 }

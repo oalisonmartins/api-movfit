@@ -51,32 +51,19 @@ describe("GetBodyMeasurementsEvolutionUseCase", () => {
       sites: ["BICEPS", "QUADRICEPS"],
       range: { from, to },
     })
-    expect(result.bodyMeasurementEvolution.totalSites).toBe(2)
-    expect(result.bodyMeasurementEvolution.sites).toEqual([
+    expect(result.siteEvolutions.map(({ site, summary, history }) => ({ site, summary, history }))).toEqual([
       {
         site: "BICEPS",
-        totalMeasurements: 2,
-        summary: {
-          initialValue: 35,
-          currentValue: 36.2,
-          difference: 1.2,
-          differenceInPercentage: 3.43,
-        },
+        summary: { initialValue: 35, currentValue: 36.2, difference: 1.2, differenceInPercentage: 3.43 },
         history: [
-          { id: "entry-1", date: new Date("2026-01-01T00:00:00.000Z"), value: 35 },
-          { id: "entry-3", date: new Date("2026-02-01T00:00:00.000Z"), value: 36.2 },
+          { id: "entry-1", date: new Date("2026-01-01T00:00:00.000Z"), valueInCm: 35 },
+          { id: "entry-3", date: new Date("2026-02-01T00:00:00.000Z"), valueInCm: 36.2 },
         ],
       },
       {
         site: "QUADRICEPS",
-        totalMeasurements: 1,
-        summary: {
-          initialValue: 58.5,
-          currentValue: 58.5,
-          difference: 0,
-          differenceInPercentage: 0,
-        },
-        history: [{ id: "entry-2", date: new Date("2026-01-01T00:00:00.000Z"), value: 58.5 }],
+        summary: { initialValue: 58.5, currentValue: 58.5, difference: 0, differenceInPercentage: 0 },
+        history: [{ id: "entry-2", date: new Date("2026-01-01T00:00:00.000Z"), valueInCm: 58.5 }],
       },
     ])
   })
@@ -91,7 +78,7 @@ describe("GetBodyMeasurementsEvolutionUseCase", () => {
     expect(bodyMeasurementLogRepository.findManyByUserId).toHaveBeenCalledWith(
       expect.objectContaining({ userId: "user-1", sites: undefined }),
     )
-    expect(result.bodyMeasurementEvolution).toEqual({ unitSystem: "METRIC", totalSites: 0, sites: [] })
+    expect(result).toEqual({ unitSystem: "METRIC", siteEvolutions: [] })
   })
 })
 

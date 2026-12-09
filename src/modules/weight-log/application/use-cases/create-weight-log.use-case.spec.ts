@@ -69,14 +69,14 @@ describe("CreateWeightLogUseCase", () => {
     })
   })
 
-  it("converts a weight informed in pounds to kilograms and presents it back in pounds", async () => {
+  it("converts a weight informed in pounds to kilograms", async () => {
     const { sut, weightLogRepository } = await makeSut("IMPERIAL")
     weightLogRepository.upsert.mockImplementation(async ({ weightInKg }) => makeWeightLog({ weightInKg }))
 
     const result = await sut.execute({ weight: 180, date: new Date("2026-01-16T00:00:00.000Z") })
 
     expect(weightLogRepository.upsert.mock.calls[0][0].weightInKg).toBeCloseTo(81.6466266, 6)
-    expect(result.weightLog.weight).toBe(180)
+    expect(result.unitSystem).toBe("IMPERIAL")
   })
 
   it("rejects a date after today in the user's timezone", async () => {

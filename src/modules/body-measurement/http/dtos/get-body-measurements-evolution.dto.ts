@@ -5,10 +5,7 @@ import {
   type BodyMeasurementSite,
 } from "src/modules/body-measurement/domain/enums/body-measurement-site.enum"
 import type { UnitSystem } from "src/shared/enums/unit-system.enum"
-import type {
-  GetBodyMeasurementEvolutionInput,
-  GetBodyMeasurementEvolutionOutput,
-} from "../../application/types/get-body-measurement-evolution.type"
+import type { GetBodyMeasurementEvolutionInput } from "../../application/types/get-body-measurement-evolution.type"
 import type { BodyMeasurementEvolutionHttpOutput } from "../presenters/body-measurement-evolution.presenter"
 
 export class GetBodyMeasurementsEvolutionRequestQueryDto implements GetBodyMeasurementEvolutionInput {
@@ -57,6 +54,6 @@ export class BodyMeasurementEvolutionDto implements BodyMeasurementEvolutionHttp
   sites: SiteEvolutionDto[]
 }
 
-export class GetBodyMeasurementEvolutionResponseDto implements GetBodyMeasurementEvolutionOutput {
+export class GetBodyMeasurementEvolutionResponseDto {
   bodyMeasurementEvolution: BodyMeasurementEvolutionDto
 }

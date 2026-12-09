@@ -16,7 +16,6 @@ import {
 import type {
   BodyMeasurementInput,
   CreateBodyMeasurementLogInput,
-  CreateBodyMeasurementLogOutput,
 } from "../../application/types/create-body-measurement-log.type"
 import { BodyMeasurementLogDto } from "./body-measurement-log.dto"
 
@@ -44,6 +43,6 @@ export class CreateBodyMeasurementLogRequestDto implements CreateBodyMeasurement
   measurements?: BodyMeasurementRequestDto[]
 }
 
-export class CreateBodyMeasurementLogResponseDto implements CreateBodyMeasurementLogOutput {
+export class CreateBodyMeasurementLogResponseDto {
   bodyMeasurementLog: BodyMeasurementLogDto
 }

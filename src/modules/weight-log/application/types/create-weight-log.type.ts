@@ -1,4 +1,5 @@
-import type { WeightLogHttpOutput } from "../../http/presenters/weight-log.presenter"
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
+import type { WeightLog } from "../../domain/entities/weight-log.entity"
 
 export interface CreateWeightLogInput {
   weight: number
@@ -6,5 +7,6 @@ export interface CreateWeightLogInput {
 }
 
 export interface CreateWeightLogOutput {
-  weightLog: WeightLogHttpOutput
+  weightLog: WeightLog
+  unitSystem: UnitSystem
 }

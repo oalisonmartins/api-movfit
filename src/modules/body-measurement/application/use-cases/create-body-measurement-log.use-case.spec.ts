@@ -75,9 +75,7 @@ describe("CreateBodyMeasurementLogUseCase", () => {
       date: new Date("2026-01-16T00:00:00.000Z"),
       measurements: [{ site: "CHEST", valueInCm: 104.5 }],
     })
-    expect(result.bodyMeasurementLog.measurements).toEqual([
-      { id: "body-measurement-entry-1", site: "CHEST", value: 104.5 },
-    ])
+    expect(result.bodyMeasurementLog.bodyMeasurementEntries).toHaveLength(1)
   })
 
   it("uses today in the user's timezone when no date is informed", async () => {
@@ -108,7 +106,7 @@ describe("CreateBodyMeasurementLogUseCase", () => {
     expect(bodyMeasurementLogRepository.upsert).not.toHaveBeenCalled()
   })
 
-  it("converts measurements informed in inches to centimeters and presents them back in inches", async () => {
+  it("converts measurements informed in inches to centimeters", async () => {
     const { sut, bodyMeasurementLogRepository } = await makeSut("IMPERIAL")
     bodyMeasurementLogRepository.upsert.mockResolvedValue(
       makeBodyMeasurementLog({
@@ -133,10 +131,7 @@ describe("CreateBodyMeasurementLogUseCase", () => {
 
     const [{ measurements }] = bodyMeasurementLogRepository.upsert.mock.calls[0]
     expect(measurements[0].valueInCm).toBeCloseTo(81.28, 10)
-    expect(result.bodyMeasurementLog.unitSystem).toBe("IMPERIAL")
-    expect(result.bodyMeasurementLog.measurements).toEqual([
-      { id: "body-measurement-entry-1", site: "WAIST", value: 32 },
-    ])
+    expect(result.unitSystem).toBe("IMPERIAL")
   })
 
   it("rejects measurements out of the valid range once converted to centimeters", async () => {

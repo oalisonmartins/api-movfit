@@ -29,9 +29,8 @@ describe("GetLatestBodyMeasurementLogUseCase", () => {
     const result = await useCase.execute()
 
     expect(bodyMeasurementLogRepository.findLatestByUserId).toHaveBeenCalledWith({ userId: "user-1" })
-    expect(result.bodyMeasurementLog.measurements).toEqual([
-      { id: "body-measurement-entry-1", site: "QUADRICEPS", value: 60 },
-    ])
+    expect(result.bodyMeasurementLog.bodyMeasurementEntries.map(entry => entry.valueInCm)).toEqual([60])
+    expect(result.unitSystem).toBe("METRIC")
   })
 
   it("throws when the user has no body measurement log", async () => {

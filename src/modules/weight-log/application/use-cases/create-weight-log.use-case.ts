@@ -6,7 +6,6 @@ import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
 import { toCalendarDay } from "src/shared/utils/to-calendar-day.util"
 import { toKilograms } from "src/shared/utils/to-kilograms.util"
 import { WeightLogRepository } from "../../domain/repositories/weight-log.repository"
-import { WeightLogPresenter } from "../../http/presenters/weight-log.presenter"
 import { CreateWeightLogInput, CreateWeightLogOutput } from "../types/create-weight-log.type"
 import { assertLogDateNotInFuture } from "../validators/assert-log-date-not-in-future.validator"
 
@@ -38,11 +37,6 @@ export class CreateWeightLogUseCase {
       }),
     )
 
-    return {
-      weightLog: WeightLogPresenter.toHttp({
-        weightLog,
-        unitSystem,
-      }),
-    }
+    return { weightLog, unitSystem }
   }
 }

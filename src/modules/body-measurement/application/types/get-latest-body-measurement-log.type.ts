@@ -1,5 +1,7 @@
-import { BodyMeasurementLogHttpOutput } from "../../http/presenters/body-measurement-log.presenter"
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
+import type { BodyMeasurementLog } from "../../domain/entities/body-measurement-log.entity"
 
 export interface GetLatestBodyMeasurementLogOutput {
-  bodyMeasurementLog: BodyMeasurementLogHttpOutput
+  bodyMeasurementLog: BodyMeasurementLog
+  unitSystem: UnitSystem
 }

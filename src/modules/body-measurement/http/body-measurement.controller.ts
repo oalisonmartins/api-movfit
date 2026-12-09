@@ -18,6 +18,9 @@ import {
 } from "./dtos/get-body-measurements-evolution.dto"
 import { GetLatestBodyMeasurementLogResponseDto } from "./dtos/get-latest-body-measurement-log.dto"
 import { GetSuggestedMeasurementMusclesResponseDto } from "./dtos/get-suggested-measurement-muscles.dto"
+import { BodyMeasurementEvolutionPresenter } from "./presenters/body-measurement-evolution.presenter"
+import { BodyMeasurementLogPresenter } from "./presenters/body-measurement-log.presenter"
+import { SuggestedMeasurementMusclesPresenter } from "./presenters/suggested-measurement-muscles.presenter"
 
 @Controller()
 export class BodyMeasurementController {
@@ -34,30 +37,43 @@ export class BodyMeasurementController {
   @UseInterceptors(ProfileContextInterceptor)
   @ApiCreatedResponse({ type: CreateBodyMeasurementLogResponseDto })
   @Post("body-measurements/logs")
-  createBodyMeasurementLog(@Body() createBodyMeasurementLogDto: CreateBodyMeasurementLogRequestDto) {
-    return this.createBodyMeasurementLogUseCase.execute(createBodyMeasurementLogDto)
+  async createBodyMeasurementLog(@Body() createBodyMeasurementLogDto: CreateBodyMeasurementLogRequestDto) {
+    const { bodyMeasurementLog, unitSystem } =
+      await this.createBodyMeasurementLogUseCase.execute(createBodyMeasurementLogDto)
+
+    return { bodyMeasurementLog: BodyMeasurementLogPresenter.toHttp({ bodyMeasurementLog, unitSystem }) }
   }
 
   @SkipOnboarding()
   @ApiOkResponse({ type: GetSuggestedMeasurementMusclesResponseDto })
   @Get("body-measurements/me/suggested-muscles")
-  getSuggestedMeasurementMuscles() {
-    return this.getSuggestedMeasurementMusclesUseCase.execute()
+  async getSuggestedMeasurementMuscles() {
+    const { emphasizedMuscles } = await this.getSuggestedMeasurementMusclesUseCase.execute()
+
+    return SuggestedMeasurementMusclesPresenter.toHttp({ emphasizedMuscles })
   }
 
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({ type: GetLatestBodyMeasurementLogResponseDto })
   @Get("body-measurements/logs/me/latest")
-  getLatestBodyMeasurementLog() {
-    return this.getLatestBodyMeasurementLogUseCase.execute()
+  async getLatestBodyMeasurementLog() {
+    const { bodyMeasurementLog, unitSystem } = await this.getLatestBodyMeasurementLogUseCase.execute()
+
+    return { bodyMeasurementLog: BodyMeasurementLogPresenter.toHttp({ bodyMeasurementLog, unitSystem }) }
   }
 
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({ type: GetBodyMeasurementEvolutionResponseDto })
   @Get("body-measurements/me/evolution")
-  getBodyMeasurementsEvolution(@Query() getBodyMeasurementsEvolutionsDto: GetBodyMeasurementsEvolutionRequestQueryDto) {
-    return this.getBodyMeasurementsEvolutionUseCase.execute(getBodyMeasurementsEvolutionsDto)
+  async getBodyMeasurementsEvolution(
+    @Query() getBodyMeasurementsEvolutionsDto: GetBodyMeasurementsEvolutionRequestQueryDto,
+  ) {
+    const { siteEvolutions, unitSystem } = await this.getBodyMeasurementsEvolutionUseCase.execute(
+      getBodyMeasurementsEvolutionsDto,
+    )
+
+    return { bodyMeasurementEvolution: BodyMeasurementEvolutionPresenter.toHttp({ siteEvolutions, unitSystem }) }
   }
 }

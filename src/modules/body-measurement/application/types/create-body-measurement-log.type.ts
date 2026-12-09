@@ -1,5 +1,6 @@
 import type { BodyMeasurementSite } from "src/modules/body-measurement/domain/enums/body-measurement-site.enum"
-import { BodyMeasurementLogHttpOutput } from "../../http/presenters/body-measurement-log.presenter"
+import type { UnitSystem } from "src/shared/enums/unit-system.enum"
+import type { BodyMeasurementLog } from "../../domain/entities/body-measurement-log.entity"
 
 export interface BodyMeasurementInput {
   site: BodyMeasurementSite
@@ -12,5 +13,6 @@ export interface CreateBodyMeasurementLogInput {
 }
 
 export interface CreateBodyMeasurementLogOutput {
-  bodyMeasurementLog: BodyMeasurementLogHttpOutput
+  bodyMeasurementLog: BodyMeasurementLog
+  unitSystem: UnitSystem
 }

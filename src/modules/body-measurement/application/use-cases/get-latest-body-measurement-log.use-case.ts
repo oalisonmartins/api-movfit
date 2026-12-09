@@ -1,7 +1,6 @@
 import { Injectable } from "@nestjs/common"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { BodyMeasurementLogRepository } from "../../domain/repositories/body-measurement-log.repository"
-import { BodyMeasurementLogPresenter } from "../../http/presenters/body-measurement-log.presenter"
 import { BodyMeasurementLogNotFoundError } from "../errors/body-measurement-log-not-found.error"
 import { GetLatestBodyMeasurementLogOutput } from "../types/get-latest-body-measurement-log.type"
 
@@ -21,11 +20,6 @@ export class GetLatestBodyMeasurementLogUseCase {
       throw new BodyMeasurementLogNotFoundError()
     }
 
-    return {
-      bodyMeasurementLog: BodyMeasurementLogPresenter.toHttp({
-        bodyMeasurementLog,
-        unitSystem: this.requestContext.getUnitSystem(),
-      }),
-    }
+    return { bodyMeasurementLog, unitSystem: this.requestContext.getUnitSystem() }
   }
 }

@@ -7,6 +7,8 @@ import { CreateWeightLogUseCase } from "../application/use-cases/create-weight-l
 import { GetWeightEvolutionUseCase } from "../application/use-cases/get-weight-evolution.use-case"
 import { CreateWeightLogRequestDto, CreateWeightLogResponseDto } from "./dtos/create-weight-log.dto"
 import { GetWeightEvolutionRequestDto, GetWeightEvolutionResponseDto } from "./dtos/get-weight-evolution.dto"
+import { WeightEvolutionPresenter } from "./presenters/weight-evolution.presenter"
+import { WeightLogPresenter } from "./presenters/weight-log.presenter"
 
 @Controller()
 export class WeightLogController {
@@ -21,20 +23,24 @@ export class WeightLogController {
   @ApiCreatedResponse({ type: CreateWeightLogResponseDto })
   @Post("weight-log")
   async create(@Body() createWeightLogRequestDto: CreateWeightLogRequestDto) {
-    return this.createWeightLogUseCase.execute({
+    const { weightLog, unitSystem } = await this.createWeightLogUseCase.execute({
       weight: createWeightLogRequestDto.weight,
       date: createWeightLogRequestDto.date,
     })
+
+    return { weightLog: WeightLogPresenter.toHttp({ weightLog, unitSystem }) }
   }
 
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({ type: GetWeightEvolutionResponseDto })
   @Get("weight-logs/me/evolution")
-  getWeightEvolution(@Query() getWeightEvolutionRequestDto: GetWeightEvolutionRequestDto) {
-    return this.getWeightEvolutionUseCase.execute({
+  async getWeightEvolution(@Query() getWeightEvolutionRequestDto: GetWeightEvolutionRequestDto) {
+    const { weightLogs, summary, unitSystem } = await this.getWeightEvolutionUseCase.execute({
       from: getWeightEvolutionRequestDto.from,
       to: getWeightEvolutionRequestDto.to,
     })
+
+    return { weightEvolution: WeightEvolutionPresenter.toHttp({ weightLogs, summary, unitSystem }) }
   }
 }

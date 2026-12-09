@@ -1,7 +1,6 @@
 import { Injectable } from "@nestjs/common"
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import { SuggestedMeasurementMusclesPresenter } from "../../http/presenters/suggested-measurement-muscles.presenter"
 import { GetSuggestedMeasurementMusclesOutput } from "../types/get-suggested-measurement-muscles.type"
 
 @Injectable()
@@ -16,8 +15,6 @@ export class GetSuggestedMeasurementMusclesUseCase {
 
     const workoutPreference = await this.workoutPreferenceRepository.findOne(userId)
 
-    return SuggestedMeasurementMusclesPresenter.toHttp({
-      emphasizedMuscles: workoutPreference?.emphasizedMuscles ?? [],
-    })
+    return { emphasizedMuscles: workoutPreference?.emphasizedMuscles ?? [] }
   }
 }

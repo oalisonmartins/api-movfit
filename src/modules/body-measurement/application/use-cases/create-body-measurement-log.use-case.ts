@@ -4,7 +4,6 @@ import { TransactionRunner } from "src/shared/contracts/transaction.contract"
 import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
 import { toCalendarDay } from "src/shared/utils/to-calendar-day.util"
 import { BodyMeasurementLogRepository } from "../../domain/repositories/body-measurement-log.repository"
-import { BodyMeasurementLogPresenter } from "../../http/presenters/body-measurement-log.presenter"
 import {
   CreateBodyMeasurementLogInput,
   CreateBodyMeasurementLogOutput,
@@ -43,11 +42,6 @@ export class CreateBodyMeasurementLogUseCase {
       }),
     )
 
-    return {
-      bodyMeasurementLog: BodyMeasurementLogPresenter.toHttp({
-        bodyMeasurementLog: upsertedMeasurementLog,
-        unitSystem: this.requestContext.getUnitSystem(),
-      }),
-    }
+    return { bodyMeasurementLog: upsertedMeasurementLog, unitSystem: this.requestContext.getUnitSystem() }
   }
 }

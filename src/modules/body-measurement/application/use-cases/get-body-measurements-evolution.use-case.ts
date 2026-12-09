@@ -6,7 +6,6 @@ import { resolveBoundedDateRange } from "src/shared/utils/resolve-bounded-date-r
 import { toCalendarDay } from "src/shared/utils/to-calendar-day.util"
 import { BodyMeasurementLog } from "../../domain/entities/body-measurement-log.entity"
 import { BodyMeasurementLogRepository } from "../../domain/repositories/body-measurement-log.repository"
-import { BodyMeasurementEvolutionPresenter } from "../../http/presenters/body-measurement-evolution.presenter"
 import {
   GetBodyMeasurementEvolutionInput,
   GetBodyMeasurementEvolutionOutput,
@@ -43,12 +42,7 @@ export class GetBodyMeasurementsEvolutionUseCase {
       }),
     )
 
-    return {
-      bodyMeasurementEvolution: BodyMeasurementEvolutionPresenter.toHttp({
-        siteEvolutions,
-        unitSystem: this.requestContext.getUnitSystem(),
-      }),
-    }
+    return { siteEvolutions, unitSystem: this.requestContext.getUnitSystem() }
   }
 
   private groupHistoryBySite(
