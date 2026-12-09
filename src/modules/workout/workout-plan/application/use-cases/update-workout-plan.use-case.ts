@@ -25,6 +25,9 @@ import { assertUniqueWeekDays } from "../validators/assert-unique-week-days.vali
 import { assertValidRepsRange } from "../validators/assert-valid-reps-range.validator"
 import { assertWorkoutDaysDurationWithinAvailability } from "../validators/assert-workout-days-duration-within-availability.validator"
 
+const countTrainingDays = (workoutDays: { isRest: boolean }[]) =>
+  workoutDays.filter(workoutDay => !workoutDay.isRest).length
+
 @Injectable()
 export class UpdateWorkoutPlanUseCase {
   constructor(
@@ -66,10 +69,6 @@ export class UpdateWorkoutPlanUseCase {
     assertExercisesMatchWorkoutPlanMode({ mode, workoutDays: input.workoutDays })
 
     assertUniqueWeekDays(input.workoutDays)
-    assertTrainingDaysWithinAvailability({
-      workoutDays: input.workoutDays,
-      availableDaysPerWeek: workoutPreferences.availableDaysPerWeek,
-    })
     assertWorkoutDaysDurationWithinAvailability({
       workoutDays: input.workoutDays,
       availableTimePerDayInSeconds: workoutPreferences.availableTimePerDayInSeconds,
@@ -82,6 +81,18 @@ export class UpdateWorkoutPlanUseCase {
     })
 
     this.assertPlanStructure({ storedWorkoutDays, workoutDays: input.workoutDays })
+
+    const mergedWorkoutDays = storedWorkoutDays.map(
+      storedDay => input.workoutDays.find(workoutDay => workoutDay.id === storedDay.id) ?? storedDay,
+    )
+
+    // A plan already above availability stays editable as long as its training-day count does not grow.
+    if (countTrainingDays(mergedWorkoutDays) > countTrainingDays(storedWorkoutDays)) {
+      assertTrainingDaysWithinAvailability({
+        workoutDays: mergedWorkoutDays,
+        availableDaysPerWeek: workoutPreferences.availableDaysPerWeek,
+      })
+    }
 
     for (const workoutDay of input.workoutDays) {
       assertUploadedImageBelongsToUser({

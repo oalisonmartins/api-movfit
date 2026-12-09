@@ -2,7 +2,7 @@ import { InvalidWorkoutDaysQuantityError } from "src/modules/workout/application
 import type { WorkoutDayInput } from "../types/workout-day-input.type"
 
 interface AssertTrainingDaysWithinAvailabilityInput {
-  workoutDays: WorkoutDayInput[]
+  workoutDays: Pick<WorkoutDayInput, "isRest">[]
   availableDaysPerWeek: number
 }
 

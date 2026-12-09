@@ -1,6 +1,7 @@
 import { Test } from "@nestjs/testing"
 import { UploadedImageNotOwnedError } from "src/modules/upload/application/errors/uploaded-image-not-owned.error"
 import { ImageStorage } from "src/modules/upload/domain/contracts/image-storage.contract"
+import { InvalidWorkoutDaysQuantityError } from "src/modules/workout/application/errors/invalid-workout-days-quantity.error"
 import { WorkoutPreferenceRepository } from "src/modules/workout/workout-preference/domain/repositories/workout-preference.repository"
 import { WorkoutSetTypeRepository } from "src/modules/workout/workout-set-type/domain/repositories/workout-set-type.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
@@ -38,10 +39,13 @@ const makeStoredWorkoutDays = () => [
   {
     id: "day-monday",
     weekDay: "MONDAY",
+    isRest: false,
     exercises: [makeStoredExercise("exercise-bench"), makeStoredExercise("exercise-fly")],
   },
-  { id: "day-tuesday", weekDay: "TUESDAY", exercises: [makeStoredExercise("exercise-squat")] },
+  { id: "day-tuesday", weekDay: "TUESDAY", isRest: false, exercises: [makeStoredExercise("exercise-squat")] },
 ]
+
+const makeStoredRestDay = (id: string, weekDay: string) => ({ id, weekDay, isRest: true, exercises: [] })
 
 const makeExercise = (overrides: Partial<UpdateWorkoutExerciseInput> = {}): UpdateWorkoutExerciseInput => ({
   name: "Supino reto",
@@ -308,5 +312,50 @@ describe("UpdateWorkoutPlanUseCase", () => {
       sut.execute({ workoutPlanId: WORKOUT_PLAN_ID, name: "ABC", workoutDays: [makeWorkoutDay({ coverImageUrl })] }),
     ).rejects.toBeInstanceOf(UploadedImageNotOwnedError)
     expect(workoutPlanRepository.update).not.toHaveBeenCalled()
+  })
+
+  describe("training days within availability", () => {
+    const makeRestDay = (id: string, weekDay: UpdateWorkoutDayInput["weekDay"]) =>
+      makeWorkoutDay({ id, weekDay, isRest: true, estimatedDurationInSeconds: 0, exercises: [] })
+
+    it("rejects turning a stored rest day into a training day beyond availability", async () => {
+      const { sut, workoutPlanRepository, workoutDayRepository } = await makeSut()
+      const [monday, tuesday] = makeStoredWorkoutDays()
+      workoutDayRepository.findManyByWorkoutPlanId.mockResolvedValue([
+        monday,
+        tuesday,
+        { id: "day-wednesday", weekDay: "WEDNESDAY", isRest: false, exercises: [] },
+        makeStoredRestDay("day-thursday", "THURSDAY"),
+      ])
+
+      await expect(
+        sut.execute({
+          workoutPlanId: WORKOUT_PLAN_ID,
+          name: "ABC",
+          workoutDays: [makeWorkoutDay({ id: "day-thursday", weekDay: "THURSDAY", exercises: [] })],
+        }),
+      ).rejects.toBeInstanceOf(InvalidWorkoutDaysQuantityError)
+      expect(workoutPlanRepository.update).not.toHaveBeenCalled()
+    })
+
+    it("keeps a plan already above availability editable while the training-day count does not grow", async () => {
+      const { sut, workoutPlanRepository, workoutDayRepository } = await makeSut()
+      const [monday, tuesday] = makeStoredWorkoutDays()
+      workoutDayRepository.findManyByWorkoutPlanId.mockResolvedValue([
+        monday,
+        tuesday,
+        { id: "day-wednesday", weekDay: "WEDNESDAY", isRest: false, exercises: [] },
+        { id: "day-thursday", weekDay: "THURSDAY", isRest: false, exercises: [] },
+      ])
+
+      await sut.execute({ workoutPlanId: WORKOUT_PLAN_ID, name: "ABC 2", workoutDays: [makeWorkoutDay()] })
+      await sut.execute({
+        workoutPlanId: WORKOUT_PLAN_ID,
+        name: "ABC 3",
+        workoutDays: [makeRestDay("day-thursday", "THURSDAY")],
+      })
+
+      expect(workoutPlanRepository.update).toHaveBeenCalledTimes(2)
+    })
   })
 })
