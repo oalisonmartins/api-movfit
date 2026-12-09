@@ -39,7 +39,7 @@
   },
   "include": [
     "src/**/*",
-    "test/auth.e2e-spec.ts"
+    "test"
   ],
   "exclude": [
     "node_modules",
