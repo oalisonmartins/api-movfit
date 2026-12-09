@@ -83,21 +83,6 @@ describe("UpdateProfileUseCase", () => {
     expect(profileInput.currentWeightInKg).toBeCloseTo(81.6466, 4)
   })
 
-  it("presents the profile in the unit system of the profile", async () => {
-    const { sut, profileRepository } = await makeSut("IMPERIAL")
-    profileRepository.update.mockResolvedValue({
-      ...makeProfile(),
-      unitSystem: "IMPERIAL",
-      heightInCm: 178,
-      currentWeightInKg: 81.6466266,
-      targetWeightInKg: null,
-    })
-
-    const { profile } = await sut.execute({ goal: "MAINTENANCE" })
-
-    expect(profile).toMatchObject({ unitSystem: "IMPERIAL", height: 70, currentWeight: 180, targetWeight: null })
-  })
-
   it("rejects metric values outside the allowed ranges without persisting", async () => {
     const { sut, profileRepository } = await makeSut()
 

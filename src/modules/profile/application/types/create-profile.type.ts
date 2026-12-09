@@ -1,10 +1,10 @@
 import { UnitSystem } from "src/shared/enums/unit-system.enum"
 import { BiologicalSex } from "../../../profile/domain/enums/biological-sex.enum"
+import { Profile } from "../../domain/entities/profile.entity"
 import { ActivityLevel } from "../../domain/enums/activity-level.enum"
 import { Goal } from "../../domain/enums/goal.enum"
 import { SweatLevel } from "../../domain/enums/sweat-level.enum"
 import { WeightChangePace } from "../../domain/enums/weight-change-pace.enum"
-import { ProfileHttpOutput } from "../../http/presenters/profile.presenter"
 
 export interface CreateProfileInput {
   biologicalSex: BiologicalSex
@@ -25,5 +25,5 @@ export interface CreateProfileInput {
 }
 
 export interface CreateProfileOutput {
-  profile: ProfileHttpOutput
+  profile: Profile
 }

@@ -14,7 +14,7 @@ import {
   Min,
 } from "class-validator"
 
-import { CreateProfileInput, CreateProfileOutput } from "src/modules/profile/application/types/create-profile.type"
+import { CreateProfileInput } from "src/modules/profile/application/types/create-profile.type"
 import { ACTIVITY_LEVELS, type ActivityLevel } from "src/modules/profile/domain/enums/activity-level.enum"
 import { BIOLOGICAL_SEXES, type BiologicalSex } from "src/modules/profile/domain/enums/biological-sex.enum"
 import { GOALS, type Goal } from "src/modules/profile/domain/enums/goal.enum"
@@ -91,6 +91,6 @@ export class CreateProfileRequestDto implements CreateProfileInput {
   targetDate?: Date | null
 }
 
-export class CreateProfileResponseDto implements CreateProfileOutput {
+export class CreateProfileResponseDto {
   profile: ProfileDto
 }

@@ -1,6 +1,4 @@
-import type { GetMeResponse } from "../../application/types/get-me.type"
-
-export class GetMeResponseDto implements GetMeResponse {
+export class GetMeResponseDto {
   user: {
     id: string
     name: string

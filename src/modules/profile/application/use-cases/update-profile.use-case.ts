@@ -5,7 +5,6 @@ import { RequestContextService } from "src/shared/context/request-context.servic
 import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
 import { toCentimeters } from "src/shared/utils/to-centimeters.util"
 import { toKilograms } from "src/shared/utils/to-kilograms.util"
-import { ProfilePresenter } from "../../http/presenters/profile.presenter"
 import { assertValidBirthDate } from "../validators/assert-valid-birth-date.validator"
 import { assertValidHeight } from "../validators/assert-valid-height.validator"
 import { assertValidTargetDate } from "../validators/assert-valid-target-date.validator"
@@ -54,7 +53,7 @@ export class UpdateProfileUseCase {
     })
 
     return {
-      profile: ProfilePresenter.toHttp(updatedProfile),
+      profile: updatedProfile,
     }
   }
 }

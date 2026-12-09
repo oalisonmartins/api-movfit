@@ -4,7 +4,6 @@ import { UserNotFoundError } from "src/application/errors/user-not-found.error"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
 import { GetMeResponse } from "src/modules/user/application/types/get-me.type"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
-import { GetMePresenter } from "src/modules/user/http/presenters/get-me.presenter"
 import { RequestContextService } from "src/shared/context/request-context.service"
 
 @Injectable()
@@ -31,7 +30,8 @@ export class GetMeUseCase {
     }
 
     return {
-      user: GetMePresenter.toHttp({ user, profile }),
+      user,
+      profile,
     }
   }
 }

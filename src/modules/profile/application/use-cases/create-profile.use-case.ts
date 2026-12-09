@@ -2,7 +2,6 @@ import { Injectable } from "@nestjs/common"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
 import { ProfileRepository } from "../../domain/repositories/profile.repository"
-import { ProfilePresenter } from "../../http/presenters/profile.presenter"
 import { ProfileAlreadyExistsError } from "../errors/profile-already-exists.error"
 import { CreateProfileInput, CreateProfileOutput } from "../types/create-profile.type"
 import { toMetricProfile } from "../utils/to-metric-profile.util"
@@ -38,7 +37,7 @@ export class CreateProfileUseCase {
     const createdProfile = await this.profileRepository.create(userId, toMetricProfile(input))
 
     return {
-      profile: ProfilePresenter.toHttp(createdProfile),
+      profile: createdProfile,
     }
   }
 }

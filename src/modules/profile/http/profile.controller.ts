@@ -15,6 +15,7 @@ import { GetProfileUseCase } from "../application/use-cases/get-profile.use-case
 import { UpdateProfileLocationUseCase } from "../application/use-cases/update-profile-location.use-case"
 import { GetProfileResponseDto } from "./dtos/get-profile.dto"
 import { UpdateProfileLocationRequestDto } from "./dtos/update-profile-location.dto"
+import { ProfilePresenter } from "./presenters/profile.presenter"
 
 @Controller()
 export class ProfileController {
@@ -29,16 +30,20 @@ export class ProfileController {
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
   @ApiOkResponse({ type: GetProfileResponseDto })
   @Get("profiles/me")
-  getProfile() {
-    return this.getProfileUseCase.execute()
+  async getProfile() {
+    const { profile } = await this.getProfileUseCase.execute()
+
+    return { profile: ProfilePresenter.toHttp(profile) }
   }
 
   @SkipOnboarding()
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
   @ApiCreatedResponse({ type: CreateProfileResponseDto })
   @Post("profiles")
-  createProfile(@Body() createProfileDto: CreateProfileRequestDto) {
-    return this.createProfileUseCase.execute(createProfileDto)
+  async createProfile(@Body() createProfileDto: CreateProfileRequestDto) {
+    const { profile } = await this.createProfileUseCase.execute(createProfileDto)
+
+    return { profile: ProfilePresenter.toHttp(profile) }
   }
 
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
@@ -47,8 +52,10 @@ export class ProfileController {
   @UseInterceptors(ProfileContextInterceptor)
   @ApiOkResponse({ type: UpdateProfileResponseDto })
   @Patch("profiles/me")
-  updateProfile(@Body() updateProfileDto: UpdateProfileRequestDto) {
-    return this.updateProfileUseCase.execute(updateProfileDto)
+  async updateProfile(@Body() updateProfileDto: UpdateProfileRequestDto) {
+    const { profile } = await this.updateProfileUseCase.execute(updateProfileDto)
+
+    return { profile: ProfilePresenter.toHttp(profile) }
   }
 
   /** Localização aproximada enviada pelo app (com permissão), usada só para ajustar a meta de água ao clima. */

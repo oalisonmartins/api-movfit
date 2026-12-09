@@ -7,6 +7,7 @@ import { DeleteAccountUseCase } from "../application/use-cases/delete-account.us
 import { ExportUserDataUseCase } from "../application/use-cases/export-user-data.use-case"
 import { GetMeUseCase } from "../application/use-cases/get-me.use-case"
 import { GetMeResponseDto } from "./dtos/get-me.dto"
+import { GetMePresenter } from "./presenters/get-me.presenter"
 import { UserDataExportPresenter } from "./presenters/user-data-export.presenter"
 
 @Controller("users")
@@ -19,8 +20,10 @@ export class UserController {
 
   @ApiOkResponse({ type: GetMeResponseDto })
   @Get("me")
-  getMe() {
-    return this.getMeUseCase.execute()
+  async getMe() {
+    const { user, profile } = await this.getMeUseCase.execute()
+
+    return { user: GetMePresenter.toHttp({ user, profile }) }
   }
 
   @SkipOnboarding()

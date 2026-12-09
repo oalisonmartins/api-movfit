@@ -1,5 +1,7 @@
-import { MeHttpResponse } from "../../http/presenters/get-me.presenter"
+import { Profile } from "src/modules/profile/domain/entities/profile.entity"
+import { User } from "../../domain/entities/user.entity"
 
 export interface GetMeResponse {
-  user: MeHttpResponse
+  user: User
+  profile: Profile
 }
