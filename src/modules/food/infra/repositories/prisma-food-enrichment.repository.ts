@@ -53,31 +53,38 @@ export class PrismaFoodEnrichmentRepository extends BaseRepository implements Fo
     })
     const foodIdsWithCatalogPortion = new Set(foodsWithCatalogPortion.map(portion => portion.foodId))
 
-    await this.prisma.$transaction([
-      ...input.map(item =>
-        this.prisma.food.update({
-          where: { id: item.foodId },
-          data: {
-            category: item.category,
-            tags: item.tags,
-            isHidden: item.isHidden,
-            hiddenReason: item.hiddenReason,
-            enrichmentVersion: item.version,
-          },
-        }),
-      ),
-      this.prisma.foodPortion.deleteMany({ where: { foodId: { in: foodIds }, source: "REFERENCE" } }),
-      this.prisma.foodPortion.createMany({
-        data: input.flatMap(item =>
-          item.referencePortions.map(portion => ({
-            ...portion,
-            isDefault: portion.isDefault && !foodIdsWithCatalogPortion.has(item.foodId),
-            foodId: item.foodId,
-            source: "REFERENCE" as const,
-          })),
-        ),
-        skipDuplicates: true,
-      }),
-    ])
+    const updateGroups = new Map<string, SaveFoodEnrichmentInput[]>()
+
+    for (const item of input) {
+      const key = JSON.stringify([item.category, [...item.tags].sort(), item.isHidden, item.hiddenReason, item.version])
+      updateGroups.set(key, [...(updateGroups.get(key) ?? []), item])
+    }
+
+    await this.db.$transaction(
+      async tx => {
+        for (const [, items] of updateGroups) {
+          const [{ category, tags, isHidden, hiddenReason, version }] = items
+
+          await tx.food.updateMany({
+            where: { id: { in: items.map(item => item.foodId) } },
+            data: { category, tags, isHidden, hiddenReason, enrichmentVersion: version },
+          })
+        }
+
+        await tx.foodPortion.deleteMany({ where: { foodId: { in: foodIds }, source: "REFERENCE" } })
+        await tx.foodPortion.createMany({
+          data: input.flatMap(item =>
+            item.referencePortions.map(portion => ({
+              ...portion,
+              isDefault: portion.isDefault && !foodIdsWithCatalogPortion.has(item.foodId),
+              foodId: item.foodId,
+              source: "REFERENCE" as const,
+            })),
+          ),
+          skipDuplicates: true,
+        })
+      },
+      { timeout: 30_000 },
+    )
   }
 }
