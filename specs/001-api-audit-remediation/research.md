@@ -39,6 +39,8 @@ Check them against what the app sends.
 | Age from `birthDate` | 10–120 years, never future |
 | Hydration entry | 1–5,000 ml; `consumedAt` ≤ now + 5 min |
 | Workout session | `completedAt` ≤ now + 5 min; duration ≤ 24 h |
+
+**Collection bounds (AUD-026, approved by the owner on 2026-12-09)**: date-based lists (weight and measurement evolution, nutrition entries) accept at most 366 days per request (`to` defaults to today, `from` to 365 days before `to`); item lists (diets, recipes, workout plans) are paginated with `limit` 1-50 (default 20) and `offset` 0-10,000 (default 0), response `pagination: { limit, offset, hasMore }`.
 | Meals / foods per meal / recipes per meal | ≤ 12 / ≤ 30 / ≤ 10 |
 | Recipe ingredients | ≤ 50 |
 | Workout days / exercises per day / sets | ≤ 7 / ≤ 30 / ≤ 20 |
