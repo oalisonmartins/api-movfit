@@ -1,11 +1,11 @@
 import { Injectable } from "@nestjs/common"
+import { groupHydrationEntriesByLog } from "src/modules/hydration/application/utils/group-hydration-entries-by-log.util"
 import { assertHydrationRange } from "src/modules/hydration/application/validators/assert-hydration-range.validator"
 import { HydrationLogService } from "src/modules/hydration/hydration-log/application/services/hydration-log.service"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { addCalendarDays } from "src/shared/utils/add-calendar-days.util"
 import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
 import { toCalendarDay } from "src/shared/utils/to-calendar-day.util"
-import { HydrationEntry } from "../../domain/entities/hydration-entry.entity"
 import { HydrationEntryRepository } from "../../domain/repositories/hydration-entry.repository"
 import { HydrationEntriesPresenter } from "../../http/presenters/hydration-entries.presenter"
 import { GetHydrationEntriesInput, GetHydrationEntriesOutput } from "../types/get-hydration-entries.type"
@@ -40,18 +40,11 @@ export class GetHydrationEntriesUseCase {
         to: toDate,
       },
     })
-    const hydrationEntriesMap = new Map<string, HydrationEntry[]>()
-
-    for (const hydrationLog of hydrationLogs) {
-      const hydrationEntries = await this.hydrationEntryRepository.findMany({
-        userId,
-        hydrationLogId: hydrationLog.id,
-      })
-
-      if (hydrationEntries.length > 0) {
-        hydrationEntriesMap.set(hydrationLog.id, hydrationEntries)
-      }
-    }
+    const hydrationLogIds = hydrationLogs.map(hydrationLog => hydrationLog.id)
+    const hydrationEntriesMap = groupHydrationEntriesByLog(
+      hydrationLogIds,
+      await this.hydrationEntryRepository.findMany({ userId, hydrationLogIds }),
+    )
 
     return {
       hydrationEntries: HydrationEntriesPresenter.toHttp({

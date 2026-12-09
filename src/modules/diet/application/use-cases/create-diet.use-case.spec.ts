@@ -1,5 +1,6 @@
 import { Test } from "@nestjs/testing"
 import { IncompleteAccountError } from "src/application/errors/incomplete-account.error"
+import { RecipeIngredientFoodsService } from "src/modules/diet/recipe/application/services/recipe-ingredient-foods.service"
 import { FoodRepository } from "src/modules/food/domain/repositories/food.repository"
 import { MacroTargetService } from "src/modules/macro-target/application/services/macro-target.service"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
@@ -75,7 +76,11 @@ const makeSut = async () => {
     create: jest.fn().mockImplementation(async () => ({ id: "diet-1", meals: [] })),
   }
   const foodRepository = {
-    findOne: jest.fn().mockImplementation(async (_language: string, foodId: string) => ({ ...FOOD, id: foodId })),
+    findManyByIds: jest
+      .fn()
+      .mockImplementation(async (_language: string, foodIds: string[]) =>
+        foodIds.map(foodId => ({ ...FOOD, id: foodId })),
+      ),
   }
   const recipeRepository = {
     findManyByIds: jest.fn().mockResolvedValue([EXISTING_RECIPE]),
@@ -118,6 +123,7 @@ const makeSut = async () => {
     providers: [
       CreateDietUseCase,
       DietMealsService,
+      RecipeIngredientFoodsService,
       { provide: DietRepository, useValue: dietRepository },
       { provide: FoodRepository, useValue: foodRepository },
       { provide: RecipeRepository, useValue: recipeRepository },

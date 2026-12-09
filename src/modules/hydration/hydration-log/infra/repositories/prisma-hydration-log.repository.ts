@@ -87,13 +87,6 @@ export class PrismaHydrationLogRepository extends BaseRepository implements Hydr
       orderBy: {
         date: "desc",
       },
-      include: {
-        hydrationEntries: {
-          orderBy: {
-            consumedAt: "desc",
-          },
-        },
-      },
     })
   }
 

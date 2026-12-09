@@ -132,7 +132,7 @@ export class PrismaHydrationEntryRepository extends BaseRepository implements Hy
     return this.db.hydrationEntry.findMany({
       where: {
         userId: input.userId,
-        hydrationLogId: input.hydrationLogId,
+        hydrationLogId: { in: input.hydrationLogIds },
       },
       orderBy: {
         consumedAt: "desc",

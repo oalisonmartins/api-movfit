@@ -6,6 +6,7 @@ import { SaveSearchCatalogFoodsInput } from "./types/save-search-catalog-foods.t
 
 export abstract class FoodRepository {
   abstract findOne(language: string, foodId: string): Promise<Food | null>
+  abstract findManyByIds(language: string, foodIds: string[]): Promise<Food[]>
   abstract findMany(language: string, input: ListFoodsInput): Promise<Food[]>
   abstract findByBarcode(input: FindFoodByBarcodeInput): Promise<Food | null>
   abstract createFromCatalog(input: CreateCatalogFoodInput): Promise<Food>

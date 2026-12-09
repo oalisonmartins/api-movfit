@@ -18,21 +18,30 @@ export class RecipeIngredientFoodsService {
   }: BuildRecipeIngredientFoodsInput): Promise<CreateRecipeInput["ingredientFoods"]> {
     assertUniqueRecipeIngredientFoods(ingredientFoods)
 
-    return Promise.all(
-      ingredientFoods.map(async ({ foodId, amount }) => {
-        const amountInGrams = toGrams(amount, unitSystem)
-        const food = await this.foodRepository.findOne(language, foodId)
+    return this.resolve({ language, unitSystem, ingredientFoods })
+  }
 
-        if (!food) {
-          throw new FoodNotFoundError()
-        }
+  /** Resolve os alimentos com uma única consulta, qualquer que seja a quantidade. */
+  async resolve({ language, unitSystem, ingredientFoods }: BuildRecipeIngredientFoodsInput) {
+    const foods = await this.foodRepository.findManyByIds(language, [
+      ...new Set(ingredientFoods.map(item => item.foodId)),
+    ])
+    const foodsById = new Map(foods.map(food => [food.id, food]))
 
-        return {
-          foodId: food.id,
-          amountInGrams,
-          ...calculateFoodPortionMacros({ food, amountInGrams }),
-        }
-      }),
-    )
+    return ingredientFoods.map(({ foodId, amount }) => {
+      const food = foodsById.get(foodId)
+
+      if (!food) {
+        throw new FoodNotFoundError()
+      }
+
+      const amountInGrams = toGrams(amount, unitSystem)
+
+      return {
+        foodId: food.id,
+        amountInGrams,
+        ...calculateFoodPortionMacros({ food, amountInGrams }),
+      }
+    })
   }
 }

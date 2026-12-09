@@ -36,6 +36,12 @@ export class PrismaFoodRepository extends BaseRepository implements FoodReposito
     return { ...rawFood, name: this.resolveNameWithFallback(rawFood, language) }
   }
 
+  async findManyByIds(language: string, foodIds: string[]): Promise<Food[]> {
+    const rawFoods = await this.db.food.findMany({ where: { id: { in: foodIds } } })
+
+    return rawFoods.map(rawFood => ({ ...rawFood, name: this.resolveNameWithFallback(rawFood, language) }))
+  }
+
   async findMany(language: string, input: ListFoodsInput): Promise<Food[]> {
     const searchWords = toSearchWords(input.name)
     const localizedNames = Prisma.sql`COALESCE(foods.name -> ${language}, foods.name -> ${USDA_NAME_LANGUAGE})`

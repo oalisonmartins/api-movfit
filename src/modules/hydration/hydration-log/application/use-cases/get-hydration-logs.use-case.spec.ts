@@ -6,11 +6,12 @@ import { GetHydrationLogsUseCase } from "./get-hydration-logs.use-case"
 
 const makeSut = async () => {
   const hydrationLogService = { findOrCreateMany: jest.fn().mockResolvedValue([]) }
+  const hydrationEntryRepository = { findMany: jest.fn().mockResolvedValue([]) }
 
   const module = await Test.createTestingModule({
     providers: [
       GetHydrationLogsUseCase,
-      { provide: HydrationEntryRepository, useValue: { findMany: jest.fn().mockResolvedValue([]) } },
+      { provide: HydrationEntryRepository, useValue: hydrationEntryRepository },
       { provide: HydrationLogService, useValue: hydrationLogService },
       {
         provide: RequestContextService,
@@ -19,7 +20,7 @@ const makeSut = async () => {
     ],
   }).compile()
 
-  return { sut: module.get(GetHydrationLogsUseCase), hydrationLogService }
+  return { sut: module.get(GetHydrationLogsUseCase), hydrationLogService, hydrationEntryRepository }
 }
 
 describe("GetHydrationLogsUseCase range", () => {
@@ -61,5 +62,29 @@ describe("GetHydrationLogsUseCase range", () => {
     await sut.execute({})
 
     expect(hydrationLogService.findOrCreateMany).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe("GetHydrationLogsUseCase queries", () => {
+  const hydrationLogs = Array.from({ length: 30 }, (_, index) => ({ id: `log-${index}` }))
+  const entry = (id: string) => ({
+    id,
+    hydrationLogId: "log-0",
+    userId: "user-1",
+    amountInMl: 200,
+    consumedAt: new Date(),
+  })
+
+  it("reads the entries of every day in one repository call", async () => {
+    const { sut, hydrationLogService, hydrationEntryRepository } = await makeSut()
+    hydrationLogService.findOrCreateMany.mockResolvedValue(hydrationLogs)
+    hydrationEntryRepository.findMany.mockResolvedValue([entry("entry-a"), entry("entry-b")])
+
+    const result = await sut.execute({})
+
+    expect(hydrationEntryRepository.findMany).toHaveBeenCalledTimes(1)
+    expect(result.hydrationLogs.map(log => log.hydrationEntries.map(entry => entry.id))).toEqual(
+      hydrationLogs.map((_, index) => (index === 0 ? ["entry-a", "entry-b"] : [])),
+    )
   })
 })

@@ -6,11 +6,12 @@ import { GetHydrationEntriesUseCase } from "./get-hydration-entries.use-case"
 
 const makeSut = async () => {
   const hydrationLogService = { findOrCreateMany: jest.fn().mockResolvedValue([]) }
+  const hydrationEntryRepository = { findMany: jest.fn().mockResolvedValue([]) }
 
   const module = await Test.createTestingModule({
     providers: [
       GetHydrationEntriesUseCase,
-      { provide: HydrationEntryRepository, useValue: { findMany: jest.fn().mockResolvedValue([]) } },
+      { provide: HydrationEntryRepository, useValue: hydrationEntryRepository },
       { provide: HydrationLogService, useValue: hydrationLogService },
       {
         provide: RequestContextService,
@@ -19,7 +20,7 @@ const makeSut = async () => {
     ],
   }).compile()
 
-  return { sut: module.get(GetHydrationEntriesUseCase), hydrationLogService }
+  return { sut: module.get(GetHydrationEntriesUseCase), hydrationLogService, hydrationEntryRepository }
 }
 
 describe("GetHydrationEntriesUseCase range", () => {
@@ -61,5 +62,30 @@ describe("GetHydrationEntriesUseCase range", () => {
     await sut.execute({})
 
     expect(hydrationLogService.findOrCreateMany).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe("GetHydrationEntriesUseCase queries", () => {
+  const hydrationLogs = Array.from({ length: 30 }, (_, index) => ({ id: `log-${index}` }))
+  const entry = (id: string) => ({
+    id,
+    hydrationLogId: "log-0",
+    userId: "user-1",
+    amountInMl: 200,
+    consumedAt: new Date(),
+  })
+
+  it("reads the entries of every day in one repository call", async () => {
+    const { sut, hydrationLogService, hydrationEntryRepository } = await makeSut()
+    hydrationLogService.findOrCreateMany.mockResolvedValue(hydrationLogs)
+    hydrationEntryRepository.findMany.mockResolvedValue([entry("entry-a"), entry("entry-b")])
+
+    const result = await sut.execute({})
+
+    expect(hydrationEntryRepository.findMany).toHaveBeenCalledTimes(1)
+    expect(result.hydrationEntries.map(entry => [entry.hydrationLogId, entry.id])).toEqual([
+      ["log-0", "entry-a"],
+      ["log-0", "entry-b"],
+    ])
   })
 })

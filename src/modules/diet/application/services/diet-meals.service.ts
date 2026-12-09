@@ -1,20 +1,15 @@
 import { Injectable } from "@nestjs/common"
-import { FoodNotFoundError } from "src/modules/food/application/errors/food-not-found.error"
-import { FoodRepository } from "src/modules/food/domain/repositories/food.repository"
+import { RecipeIngredientFoodsService } from "src/modules/diet/recipe/application/services/recipe-ingredient-foods.service"
 import { assertUploadedImageBelongsToUser } from "src/modules/upload/application/validators/assert-uploaded-image-belongs-to-user.validator"
 import { ImageStorage } from "src/modules/upload/domain/contracts/image-storage.contract"
-import type { UnitSystem } from "src/shared/enums/unit-system.enum"
-import { toGrams } from "src/shared/utils/to-grams.util"
 import { RecipeNotFoundError } from "../../recipe/application/errors/recipe-not-found.error"
 import { Recipe } from "../../recipe/domain/entities/recipe.entity"
 import { RecipeRepository } from "../../recipe/domain/repositories/recipe.repository"
 import { DuplicatedFoodIntoMealError } from "../errors/duplicated-food-into-meal.error"
 import { InvalidMealRecipeError } from "../errors/invalid-meal-recipe.error"
 import { MealTimeConflictError } from "../errors/meal-time-conflict.error"
-import { CreateDietMealFoodInput } from "../types/create-diet.type"
 import { BuildDietMealsInput } from "../types/diet-meals.type"
 import { FindExistingRecipesInput } from "../types/find-existing-recipes.type"
-import { calculateFoodPortionMacros } from "../utils/calculate-food-portion-macros.util"
 import { calculateMealTotalMacros } from "../utils/calculate-meal-total-macros.util"
 import { sortMealsByScheduleTime } from "../utils/sort-meals-by-schedule-time.util"
 import { assertExclusiveMealRecipeSource } from "../validators/assert-exclusive-meal-recipe-source.validator"
@@ -23,16 +18,10 @@ import { assertUniqueMealNames } from "../validators/assert-unique-meal-names.va
 import { assertUniqueMealRecipes } from "../validators/assert-unique-meal-recipes.validator"
 import { assertUniqueRecipeIngredientFoods } from "../validators/assert-unique-recipe-ingredient-foods.validator"
 
-interface ResolveMealFoodsInput {
-  language: string
-  unitSystem: UnitSystem
-  foods: CreateDietMealFoodInput[]
-}
-
 @Injectable()
 export class DietMealsService {
   constructor(
-    private readonly foodRepository: FoodRepository,
+    private readonly recipeIngredientFoodsService: RecipeIngredientFoodsService,
     private readonly recipeRepository: RecipeRepository,
     private readonly imageStorage: ImageStorage,
   ) {}
@@ -78,7 +67,7 @@ export class DietMealsService {
         const recipes = dietMeal.recipes ?? []
 
         const [mealFoods, newRecipes] = await Promise.all([
-          this.resolveFoods({ language, unitSystem, foods: dietMeal.foods }),
+          this.recipeIngredientFoodsService.resolve({ language, unitSystem, ingredientFoods: dietMeal.foods }),
           Promise.all(
             recipes
               .filter(recipe => !recipe.recipeId)
@@ -98,7 +87,11 @@ export class DietMealsService {
                   description: recipe.description ?? null,
                   coverImageUrl: recipe.coverImageUrl ?? null,
                   category: recipe.category ?? null,
-                  ingredientFoods: await this.resolveFoods({ language, unitSystem, foods: recipe.ingredientFoods }),
+                  ingredientFoods: await this.recipeIngredientFoodsService.resolve({
+                    language,
+                    unitSystem,
+                    ingredientFoods: recipe.ingredientFoods,
+                  }),
                 }
               }),
           ),
@@ -151,24 +144,5 @@ export class DietMealsService {
     }
 
     return new Map(recipes.map(recipe => [recipe.id, recipe]))
-  }
-
-  private async resolveFoods({ language, unitSystem, foods }: ResolveMealFoodsInput) {
-    return Promise.all(
-      foods.map(async ({ foodId, amount }) => {
-        const amountInGrams = toGrams(amount, unitSystem)
-        const food = await this.foodRepository.findOne(language, foodId)
-
-        if (!food) {
-          throw new FoodNotFoundError()
-        }
-
-        return {
-          foodId: food.id,
-          amountInGrams,
-          ...calculateFoodPortionMacros({ food, amountInGrams }),
-        }
-      }),
-    )
   }
 }

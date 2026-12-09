@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common"
+import { groupHydrationEntriesByLog } from "src/modules/hydration/application/utils/group-hydration-entries-by-log.util"
 import { assertHydrationRange } from "src/modules/hydration/application/validators/assert-hydration-range.validator"
 import { HydrationEntryRepository } from "src/modules/hydration/hydration-entry/domain/repositories/hydration-entry.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
@@ -40,17 +41,12 @@ export class GetHydrationLogsUseCase {
       },
     })
 
-    const hydrationEntries = new Map(
-      await Promise.all(
-        hydrationLogs.map(async hydrationLog => {
-          const hydrationEntries = await this.hydrationEntryRepository.findMany({
-            userId,
-            hydrationLogId: hydrationLog.id,
-          })
-
-          return [hydrationLog.id, hydrationEntries] as const
-        }),
-      ),
+    const hydrationEntries = groupHydrationEntriesByLog(
+      hydrationLogs.map(hydrationLog => hydrationLog.id),
+      await this.hydrationEntryRepository.findMany({
+        userId,
+        hydrationLogIds: hydrationLogs.map(hydrationLog => hydrationLog.id),
+      }),
     )
 
     return {
