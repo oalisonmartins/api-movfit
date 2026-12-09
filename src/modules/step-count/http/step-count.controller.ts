@@ -20,7 +20,7 @@ export class StepCountController {
   @ApiNoContentResponse()
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiErrorResponses({ 400: ["HTTP_ERROR", "INVALID_STEP_COUNT_DAYS"], 403: ["INCOMPLETE_ACCOUNT"] })
-  @Put("me/step-counts")
+  @Put("step-counts/me")
   upsertDailyStepCounts(@Body() upsertDailyStepCountsDto: UpsertDailyStepCountsRequestDto) {
     return this.upsertDailyStepCountsUseCase.execute(upsertDailyStepCountsDto)
   }
@@ -29,7 +29,7 @@ export class StepCountController {
   @ApiNoContentResponse()
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiErrorResponses()
-  @Delete("me/step-counts")
+  @Delete("step-counts/me")
   deleteDailyStepCounts() {
     return this.deleteDailyStepCountsUseCase.execute()
   }
