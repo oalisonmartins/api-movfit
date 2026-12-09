@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Patch, Post, Query, UseInterceptors } from "@nestjs/common"
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query, UseInterceptors } from "@nestjs/common"
 import { ApiCreatedResponse, ApiOkResponse } from "@nestjs/swagger"
 import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { RequireTimezone } from "src/http/decorators/require-timezone.decorator"
@@ -12,8 +12,8 @@ import {
 import { DeleteHydrationEntryUseCase } from "../application/use-cases/delete-hydration-entry.use-case"
 import { GetHydrationEntriesUseCase } from "../application/use-cases/get-hydration-entries.use-case"
 import { UpdateHydrationEntryUseCase } from "../application/use-cases/update-hydration-entry.use-case"
-import { DeleteHydrationEntryQueryDto } from "./dtos/delete-hydration-entry.dto"
 import { GetHydrationEntriesRequestDto, GetHydrationEntriesResponseDto } from "./dtos/get-hydration-entries.dto"
+import { HydrationEntryParamDto } from "./dtos/hydration-entry-param.dto"
 import { UpdateHydrationEntryRequestDto } from "./dtos/update-hydration-entry.dto"
 
 @Controller()
@@ -30,7 +30,7 @@ export class HydrationEntryController {
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
   @ApiErrorResponses({ 400: ["HTTP_ERROR", "INVALID_HYDRATION_ENTRY"], 403: ["INCOMPLETE_ACCOUNT"] })
-  @Post("hydration-entries/me")
+  @Post("hydration-entries")
   createHydrationEntry(@Body() createHydrationEntryRequestDto: CreateHydrationEntryRequestDto) {
     return this.createHydrationEntryUseCase.execute({
       amount: createHydrationEntryRequestDto.amount,
@@ -40,9 +40,9 @@ export class HydrationEntryController {
 
   @ApiOkResponse({})
   @ApiErrorResponses({ 400: ["HTTP_ERROR"], 404: ["HYDRATION_ENTRY_NOT_FOUND"] })
-  @Delete("hydration-entries/me")
-  deleteHydrationEntry(@Query() deleteHydrationEntryDto: DeleteHydrationEntryQueryDto) {
-    return this.deleteHydrationEntryUseCase.execute(deleteHydrationEntryDto)
+  @Delete("hydration-logs/me/:hydrationLogId/entries/:hydrationEntryId")
+  deleteHydrationEntry(@Param() hydrationEntryParamDto: HydrationEntryParamDto) {
+    return this.deleteHydrationEntryUseCase.execute(hydrationEntryParamDto)
   }
 
   @RequireTimezone()
@@ -54,9 +54,12 @@ export class HydrationEntryController {
     403: ["INCOMPLETE_ACCOUNT"],
     404: ["HYDRATION_ENTRY_NOT_FOUND", "HYDRATION_LOG_NOT_FOUND"],
   })
-  @Patch("hydration-entries/me")
-  updateHydrationEntry(@Body() updateHydrationEntryDto: UpdateHydrationEntryRequestDto) {
-    return this.updateHydrationEntryUseCase.execute(updateHydrationEntryDto)
+  @Patch("hydration-logs/me/:hydrationLogId/entries/:hydrationEntryId")
+  updateHydrationEntry(
+    @Param() hydrationEntryParamDto: HydrationEntryParamDto,
+    @Body() updateHydrationEntryDto: UpdateHydrationEntryRequestDto,
+  ) {
+    return this.updateHydrationEntryUseCase.execute({ ...hydrationEntryParamDto, ...updateHydrationEntryDto })
   }
 
   @RequireTimezone()

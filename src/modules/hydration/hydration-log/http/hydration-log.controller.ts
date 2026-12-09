@@ -28,18 +28,18 @@ export class HydrationLogController {
     private readonly getHydrationProgressUseCase: GetHydrationProgressUseCase,
   ) {}
 
-  @ApiOkResponse({ type: GetHydrationLogResponseDto })
-  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 403: ["INCOMPLETE_ACCOUNT"] })
-  @Get("hydration-logs/me/:date")
-  getHydrationLog(@Param() getHydrationLogDto: GetHydrationLogParamDto) {
-    return this.getHydrationLogUseCase.execute(getHydrationLogDto)
-  }
-
   @ApiOkResponse({ type: GetHydrationProgressResponseDto })
   @ApiErrorResponses({ 400: ["HTTP_ERROR"], 403: ["INCOMPLETE_ACCOUNT"] })
   @Get("hydration-logs/me/progress")
   getHydrationProgress(@Query() getHydrationProgressDto: GetHydrationProgressRequestDto) {
     return this.getHydrationProgressUseCase.execute(getHydrationProgressDto)
+  }
+
+  @ApiOkResponse({ type: GetHydrationLogResponseDto })
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 403: ["INCOMPLETE_ACCOUNT"] })
+  @Get("hydration-logs/me/:date")
+  getHydrationLog(@Param() getHydrationLogDto: GetHydrationLogParamDto) {
+    return this.getHydrationLogUseCase.execute(getHydrationLogDto)
   }
 
   @ApiOkResponse({ type: GetHydrationLogsResponseDto })
