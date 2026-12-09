@@ -8,7 +8,7 @@ observable changes; update this file when each one lands. New code names are fix
 | AUD-001 | `GET hydration-logs/me`, `hydration-entries/me` | 400 `INVALID_HYDRATION_RANGE` for inverted ranges, ranges above 366 days, or `to` beyond today + 31 days | Request ≤ 366 days ending ≤ today + 31 |
 | AUD-002 | all authenticated, `auth/refresh`, `auth/signout` | Wrong token type → 401; older tokens invalid | Sign in again |
 | AUD-003/008 | all | 429 can now be returned before authentication | Handle 429 |
-| AUD-004 | `GET foods` | 400 for `limit`/`offset` outside bounds | Page within bounds |
+| AUD-004 | `GET foods` | 400 for `limit` outside 1–50 or `offset` outside 0–10,000 | Page within bounds |
 | AUD-009 | `auth/refresh` | Parallel reuse → 401 on the second | Serialize refresh |
 | AUD-011 | diet create/update, meal recipes | `UPLOADED_IMAGE_NOT_OWNED` for foreign URLs | Upload first |
 | AUD-013–016, 018, 020, 021 | write routes | 400 for out-of-range, `null`, future or oversized input | Respect [limits](../research.md#r6-validation-limits) |
