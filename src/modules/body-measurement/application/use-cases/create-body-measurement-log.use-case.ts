@@ -10,6 +10,7 @@ import {
   CreateBodyMeasurementLogOutput,
 } from "../types/create-body-measurement-log.type"
 import { toMetricBodyMeasurements } from "../utils/to-metric-body-measurements.util"
+import { assertLogDateNotInFuture } from "../validators/assert-log-date-not-in-future.validator"
 import { assertMeasurementValuesWithinRange } from "../validators/assert-measurement-values-within-range.validator"
 import { assertUniqueMeasurementSites } from "../validators/assert-unique-measurement-sites.validator"
 
@@ -28,7 +29,10 @@ export class CreateBodyMeasurementLogUseCase {
     assertUniqueMeasurementSites(measurements)
     assertMeasurementValuesWithinRange(measurements)
 
-    const date = input.date ? toCalendarDay(input.date) : getTodayInTimezone(this.requestContext.getTimezone())
+    const timezone = this.requestContext.getTimezone()
+    const date = input.date ? toCalendarDay(input.date) : getTodayInTimezone(timezone)
+
+    assertLogDateNotInFuture({ date, timezone })
 
     // Medir de novo o mesmo ponto no mesmo dia atualiza o valor registrado.
     const upsertedMeasurementLog = await this.transaction.run(() =>

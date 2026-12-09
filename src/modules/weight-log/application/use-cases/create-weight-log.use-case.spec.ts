@@ -1,9 +1,11 @@
 import { Test } from "@nestjs/testing"
+import { InvalidWeightError } from "src/modules/profile/application/errors/invalid-weight.error"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { TransactionRunner } from "src/shared/contracts/transaction.contract"
 import type { UnitSystem } from "src/shared/enums/unit-system.enum"
 import type { WeightLog } from "../../domain/entities/weight-log.entity"
 import { WeightLogRepository } from "../../domain/repositories/weight-log.repository"
+import { LogDateInFutureError } from "../errors/log-date-in-future.error"
 import { CreateWeightLogUseCase } from "./create-weight-log.use-case"
 
 const USER_ID = "user-1"
@@ -75,5 +77,23 @@ describe("CreateWeightLogUseCase", () => {
 
     expect(weightLogRepository.upsert.mock.calls[0][0].weightInKg).toBeCloseTo(81.6466266, 6)
     expect(result.weightLog.weight).toBe(180)
+  })
+
+  it("rejects a date after today in the user's timezone", async () => {
+    jest.useFakeTimers({ now: new Date("2026-01-17T01:30:00.000Z") }) // 16/01 em São Paulo
+    const { sut, weightLogRepository } = await makeSut()
+
+    await expect(sut.execute({ weight: 82, date: new Date("2026-01-17T00:00:00.000Z") })).rejects.toThrow(
+      LogDateInFutureError,
+    )
+    expect(weightLogRepository.upsert).not.toHaveBeenCalled()
+  })
+
+  it("rejects a weight outside 20-500 kg", async () => {
+    const { sut, weightLogRepository } = await makeSut()
+
+    await expect(sut.execute({ weight: 501 })).rejects.toThrow(InvalidWeightError)
+    await expect(sut.execute({ weight: 19 })).rejects.toThrow(InvalidWeightError)
+    expect(weightLogRepository.upsert).not.toHaveBeenCalled()
   })
 })

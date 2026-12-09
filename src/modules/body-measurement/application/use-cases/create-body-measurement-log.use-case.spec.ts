@@ -5,6 +5,7 @@ import type { UnitSystem } from "src/shared/enums/unit-system.enum"
 import type { BodyMeasurementLog } from "../../domain/entities/body-measurement-log.entity"
 import { BodyMeasurementLogRepository } from "../../domain/repositories/body-measurement-log.repository"
 import { DuplicatedMeasuredMuscleError } from "../errors/duplicated-measured-muscle.error"
+import { LogDateInFutureError } from "../errors/log-date-in-future.error"
 import { MeasurementValueOutOfRangeError } from "../errors/measurement-value-out-of-range.error"
 import { CreateBodyMeasurementLogUseCase } from "./create-body-measurement-log.use-case"
 
@@ -145,6 +146,16 @@ describe("CreateBodyMeasurementLogUseCase", () => {
       MeasurementValueOutOfRangeError,
     )
 
+    expect(bodyMeasurementLogRepository.upsert).not.toHaveBeenCalled()
+  })
+
+  it("rejects a date after today in the user's timezone", async () => {
+    jest.useFakeTimers({ now: new Date("2026-01-17T01:30:00.000Z") }) // 16/01 em São Paulo
+    const { sut, bodyMeasurementLogRepository } = await makeSut()
+
+    await expect(
+      sut.execute({ date: new Date("2026-01-17T00:00:00.000Z"), measurements: [{ site: "CHEST", value: 104.5 }] }),
+    ).rejects.toThrow(LogDateInFutureError)
     expect(bodyMeasurementLogRepository.upsert).not.toHaveBeenCalled()
   })
 })
