@@ -36,12 +36,25 @@ export class HttpExceptionFilter implements ExceptionFilter {
 
     const error = this.resolve(exception)
 
+    if (error.status >= 500) {
+      this.logger.error(error.code, this.describeCause(exception))
+    }
+
     return response.status(error.status).send({
       error: this.getErrorType(error.status),
       status: error.status,
       message: error.message,
       code: error.code,
     })
+  }
+
+  // Stack and cause only: the request body and user data are never logged.
+  private describeCause(exception: unknown): string {
+    if (!(exception instanceof Error)) return String(exception)
+
+    const cause = exception.cause instanceof Error ? exception.cause.stack : exception.cause
+
+    return [exception.stack, cause === undefined ? undefined : `Caused by: ${String(cause)}`].filter(Boolean).join("\n")
   }
 
   private getErrorType(status: number) {
@@ -152,8 +165,6 @@ export class HttpExceptionFilter implements ExceptionFilter {
 
       return this.resolveAppError(uniqueViolation)
     }
-
-    this.logger.error(exception instanceof Error ? exception.stack : exception)
 
     return {
       status: 500,
