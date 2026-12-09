@@ -1,0 +1,19 @@
+# Contract Changes: migration note for the mobile app
+
+The error body stays `{ error, status, message, code }`. Routes and `v1` stay. These are the planned
+observable changes; update this file when each one lands. New code names are fixed in the Red test.
+
+| Finding | Routes | Change | App action |
+|---|---|---|---|
+| AUD-001 | `GET hydration-logs/me`, `hydration-entries/me` | 400 for ranges above the limit | Request ≤ 366 days |
+| AUD-002 | all authenticated, `auth/refresh`, `auth/signout` | Wrong token type → 401; older tokens invalid | Sign in again |
+| AUD-003/008 | all | 429 can now be returned before authentication | Handle 429 |
+| AUD-004 | `GET foods` | 400 for `limit`/`offset` outside bounds | Page within bounds |
+| AUD-009 | `auth/refresh` | Parallel reuse → 401 on the second | Serialize refresh |
+| AUD-011 | diet create/update, meal recipes | `UPLOADED_IMAGE_NOT_OWNED` for foreign URLs | Upload first |
+| AUD-013–016, 018, 020, 021 | write routes | 400 for out-of-range, `null`, future or oversized input | Respect [limits](../research.md#r6-validation-limits) |
+| AUD-017 | create routes, diets, sessions | 400/409 instead of 500 | Handle conflict codes |
+| AUD-022 | `PATCH workouts/preferences/me` | `trainingStyle`, `weeklyCardioMinutes` now saved | None |
+| AUD-023 | workout plan update | 400 when training days exceed availability | Handle code |
+| AUD-026 | evolutions, nutrition entries, diets, recipes, plans | Bounded range or pagination | Defined per route after Q-06 |
+| AUD-041 | naming | Only if chosen in Q-11 | Per item |
