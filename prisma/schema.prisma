@@ -13,11 +13,9 @@ enum FoodSource {
   OPENFOODFACTS
   TACO
   USDA
-  // Alimento médio de variedades parecidas da TACO (ex.: maçã = média de Fuji e Argentina).
   GENERIC
 }
 
-// Por que um alimento não aparece na busca nem nas sugestões (ele continua no banco para dietas e registros antigos).
 enum FoodHiddenReason {
   RAW_INGREDIENT
   UNCOMMON
@@ -237,8 +235,8 @@ model User {
   email        String  @db.Citext
   passwordHash String? @map("password_hash")
 
-  hasCompletedOnboarding   Boolean   @default(false) @map("has_completed_onboarding")
-  passwordChangedAt        DateTime? @map("password_changed_at") @db.Timestamptz()
+  hasCompletedOnboarding Boolean   @default(false) @map("has_completed_onboarding")
+  passwordChangedAt      DateTime? @map("password_changed_at") @db.Timestamptz()
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
@@ -308,7 +306,6 @@ model MacroTarget {
   totalSugarsInGrams   Float @map("total_sugars_in_grams")
   addedSugarsInGrams   Float @map("added_sugars_in_grams")
 
-  // Diferença de calorias (só carboidrato) em dia de treino e de descanso, usada quando a pessoa ativa metas por dia
   trainingDayCalorieDelta Float @default(0) @map("training_day_calorie_delta")
   restDayCalorieDelta     Float @default(0) @map("rest_day_calorie_delta")
 
@@ -329,7 +326,6 @@ model MacroTargetSettings {
   allowsEvolutionSuggestions Boolean @default(false) @map("allows_evolution_suggestions")
   usesTrainingDayTargets     Boolean @default(false) @map("uses_training_day_targets")
 
-  // Ajuste do gasto de manutenção aceito pela pessoa a partir das sugestões por evolução
   calibrationAdjustmentInKcal Float     @default(0) @map("calibration_adjustment_in_kcal")
   calibratedAt                DateTime? @map("calibrated_at") @db.Timestamptz()
 
@@ -409,7 +405,6 @@ model DailyStepCount {
 }
 
 model WeatherGridCell {
-  // Coordenadas arredondadas em 0,1° ("lat:lon"), compartilhadas por quem está na mesma região
   gridKey String @id @map("grid_key")
 
   latitude          Float
@@ -462,13 +457,11 @@ model Profile {
   currentWeightInKg Float  @map("current_weight_in_kg")
   targetWeightInKg  Float? @map("target_weight_in_kg")
 
-  // Dados opcionais que deixam as metas mais precisas
   bodyFatPercentage Float?            @map("body_fat_percentage")
   sweatLevel        SweatLevel?       @map("sweat_level")
   weightChangePace  WeightChangePace? @map("weight_change_pace")
   targetDate        DateTime?         @map("target_date") @db.Date
 
-  // Localização aproximada (arredondada em 0,1°) usada só para o clima
   approximateLatitude  Float?    @map("approximate_latitude")
   approximateLongitude Float?    @map("approximate_longitude")
   locationUpdatedAt    DateTime? @map("location_updated_at") @db.Timestamptz()
@@ -540,6 +533,8 @@ model NutritionEntry {
   @@index([userId, dietId])
   @@index([userId, consumedAt])
   @@index([mealId, foodId])
+  @@index([dietId])
+  @@index([foodId])
   @@map("nutrition_entries")
 }
 
@@ -661,13 +656,10 @@ model Food {
   totalSugarsPer100g   Float? @map("total_sugars_per_100g")
   addedSugarsPer100g   Float? @map("added_sugars_per_100g")
 
-  // Classificação usada pelo planejador de porções e pelas sugestões de alimentos. Preenchida pelo
-  // enriquecimento de alimentos; `enrichmentVersion` abaixo da versão atual significa "classificar de novo".
   category          FoodCategory?
   tags              FoodTag[]     @default([])
   enrichmentVersion Int           @default(0) @map("enrichment_version")
 
-  // Fora da busca e das sugestões, sem apagar: definido pelo enriquecimento.
   isHidden     Boolean           @default(false) @map("is_hidden")
   hiddenReason FoodHiddenReason? @map("hidden_reason")
 
@@ -686,7 +678,6 @@ model Food {
   @@map("foods")
 }
 
-// Medida caseira de um alimento (ex.: 1 colher de sopa de arroz cozido = 25 g).
 model FoodPortion {
   id String @id @default(uuid())
 
@@ -737,8 +728,6 @@ model Recipe {
   coverImageUrl String? @map("cover_image_url")
   category      String?
 
-  // Receitas arquivadas saem da biblioteca do usuário e não podem ser vinculadas a novas
-  // refeições, mas continuam nas refeições que já as usam.
   archivedAt DateTime? @map("archived_at") @db.Timestamptz()
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
@@ -784,8 +773,6 @@ model WeightLog {
   @@unique([userId, date])
   @@map("weight_logs")
 }
-
-// Treinos
 
 model WorkoutPreference {
   id String @id @default(uuid())
@@ -860,11 +847,8 @@ model WorkoutExercise {
   order         Int
   primaryMuscle EmphasizedMuscle? @map("primary_muscle")
 
-  // Com `isBodyweight`, o `weightInKg` das séries representa apenas a carga adicional (lastro).
   isBodyweight Boolean @default(false) @map("is_bodyweight")
 
-  // Prescrição em dupla progressão: `targetSets` conta apenas séries válidas e a carga
-  // sobe (em `weightIncrementInKg`) quando todas elas atingem `maxReps`.
   targetSets          Int   @map("target_sets")
   minReps             Int   @map("min_reps")
   maxReps             Int   @map("max_reps")
@@ -927,10 +911,10 @@ model WorkoutSession {
 
   sets WorkoutSet[]
 
-  // No máximo uma sessão aberta (sem `completedAt`) por usuário.
   @@unique([userId], where: raw("completed_at IS NULL"), map: "workout_sessions_user_id_open_key")
   @@unique([userId, clientId])
   @@index([userId, workoutDayId, completedAt])
+  @@index([workoutDayId])
   @@map("workout_sessions")
 }
 
@@ -975,20 +959,16 @@ model WorkoutSetType {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
 
-  // null = tipo do sistema (seed); preenchido = tipo personalizado do usuário
   userId String? @map("user_id")
   user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   sets        WorkoutSet[]
   plannedSets WorkoutPlannedSet[]
 
-  // O unique composto não cobre os tipos do sistema (NULL ≠ NULL no PostgreSQL).
   @@unique([name], where: raw("user_id IS NULL"), map: "workout_set_types_system_name_key")
   @@unique([userId, name])
   @@map("workout_set_types")
 }
-
-// Hidratação diária
 
 model HydrationLog {
   id String @id @default(uuid())
@@ -997,12 +977,11 @@ model HydrationLog {
   dailyGoalInMl     Int      @map("daily_goal_in_ml")
   totalConsumedInMl Int      @default(0) @map("total_consumed_in_ml")
 
-  // Composição da meta do dia; o ajuste de clima fica fixo depois de aplicado (null = ainda não aplicado)
-  baseGoalInMl                    Int?      @map("base_goal_in_ml")
-  trainingAdjustmentInMl          Int       @default(0) @map("training_adjustment_in_ml")
-  reproductiveAdjustmentInMl      Int       @default(0) @map("reproductive_adjustment_in_ml")
-  climateAdjustmentInMl           Int?      @map("climate_adjustment_in_ml")
-  maxApparentTemperatureInCelsius Float?    @map("max_apparent_temperature_in_celsius")
+  baseGoalInMl                    Int?   @map("base_goal_in_ml")
+  trainingAdjustmentInMl          Int    @default(0) @map("training_adjustment_in_ml")
+  reproductiveAdjustmentInMl      Int    @default(0) @map("reproductive_adjustment_in_ml")
+  climateAdjustmentInMl           Int?   @map("climate_adjustment_in_ml")
+  maxApparentTemperatureInCelsius Float? @map("max_apparent_temperature_in_celsius")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz()
@@ -1029,10 +1008,9 @@ model HydrationEntry {
   hydrationLog   HydrationLog @relation(fields: [hydrationLogId], references: [id], onDelete: Cascade)
 
   @@index([hydrationLogId])
+  @@index([userId])
   @@map("hydration_entries")
 }
-
-// Medidas Corporais
 
 model BodyMeasurementLog {
   id String @id @default(uuid())
@@ -1067,5 +1045,6 @@ model BodyMeasurementEntry {
   bodyMeasurementLog   BodyMeasurementLog @relation(fields: [bodyMeasurementLogId], references: [id], onDelete: Cascade)
 
   @@unique([bodyMeasurementLogId, site])
+  @@index([userId])
   @@map("body_measurement_entries")
 }
