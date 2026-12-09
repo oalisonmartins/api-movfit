@@ -14,7 +14,7 @@ export class NutritionLogController {
 
   @ApiOkResponse({ type: GetNutritionProgressResponseDto })
   @ApiErrorResponses({ 400: ["HTTP_ERROR"], 403: ["INCOMPLETE_ACCOUNT"] })
-  @Get("me/nutrition-logs/progress")
+  @Get("nutrition-logs/me/progress")
   async getNutritionProgress(@Query() getNutritionProgressRequestDto: GetNutritionProgressRequestDto) {
     const { nutritionLog, macroTarget, dayType } = await this.getNutritionProgressUseCase.execute({
       date: getNutritionProgressRequestDto.date,
