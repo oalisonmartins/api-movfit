@@ -47,7 +47,6 @@ export class MacroTargetController {
     return { settings: MacroTargetSettingsPresenter.toHttp(settings) }
   }
 
-  /** Aceita a nova meta sugerida pela evolução; as porções das dietas são recalculadas. */
   @ApiOkResponse({ type: MacroTargetResponseDto })
   @HttpCode(HttpStatus.OK)
   @ApiErrorResponses({

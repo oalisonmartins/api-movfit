@@ -22,7 +22,6 @@ export interface FoodSuggestion {
   grams: number
   householdMeasure: HouseholdMeasure | null
   reason: FoodSuggestionReason
-  /** Como a refeição fica se o alimento for adicionado na quantidade sugerida. */
   resultingStatus: MealFitStatus
   isFromHistory: boolean
 }

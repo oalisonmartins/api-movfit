@@ -11,7 +11,6 @@ export interface GetOrCalculateMacroTargetInput {
 }
 
 export interface CalculateMacroTargetForUserInput extends GetOrCalculateMacroTargetInput {
-  /** Simula a meta com outra calibração (prévia de sugestão); ausente, usa a calibração salva. */
   calibrationAdjustmentInKcal?: number
 }
 

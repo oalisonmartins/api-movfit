@@ -6,15 +6,17 @@ import type { MealPlanHint } from "../../domain/enums/meal-plan-hint.enum"
 import type { PlannerFood, SuggestionCandidate } from "../../domain/repositories/types/planner-food.type"
 import type { FoodSuggestion, RankFoodSuggestionsInput } from "../types/food-suggestion.type"
 import type { PlannerNutrients } from "../types/planner-nutrients.type"
-import { calculateNutrientScales } from "./evaluate-meal-fit.util"
-import { isCarbohydrateSource, isFatSource, isProteinSource } from "./is-nutrient-source.util"
+import { calculateNutrientScales } from "./calculate-nutrient-scales.util"
+import { getNutrientsPerGram } from "./get-nutrients-per-gram.util"
+import { isCarbohydrateSource } from "./is-carbohydrate-source.util"
+import { isFatSource } from "./is-fat-source.util"
+import { isProteinSource } from "./is-protein-source.util"
 import { planMealPortions } from "./plan-meal-portions.util"
-import { getNutrientsPerGram, toNutrientVector } from "./planner-nutrient-vector.util"
 import { resolveFoodBaseName } from "./resolve-food-base-name.util"
 import { resolvePortionBounds } from "./resolve-portion-bounds.util"
 import { resolveSuggestibleCategories } from "./resolve-suggestible-categories.util"
+import { toNutrientVector } from "./to-nutrient-vector.util"
 
-/** Nunca sugeridos, mesmo que estejam no histórico: a sugestão deve ser sempre uma boa escolha. */
 const NEVER_SUGGESTED_TAGS: readonly FoodTag[] = ["RAW_INGREDIENT", "ULTRA_PROCESSED", "HIGH_SUGAR"]
 const NEVER_SUGGESTED_CATEGORIES: ReadonlySet<FoodCategory> = new Set([
   "SWEETS",
@@ -23,10 +25,8 @@ const NEVER_SUGGESTED_CATEGORIES: ReadonlySet<FoodCategory> = new Set([
   "PROCESSED_MEATS",
 ])
 
-/** Quantos candidatos passam pela simulação completa depois da triagem rápida. */
 const SIMULATED_CANDIDATES = 30
 
-/** Melhora mínima (fração do erro atual) para valer a sugestão. */
 const MIN_IMPROVEMENT = 0.05
 
 const HISTORY_WEIGHT = 0.2
@@ -46,10 +46,6 @@ interface RequiredSource {
   reason: FoodSuggestionReason
 }
 
-/**
- * Quando a refeição não tem fonte de um macro, a tela diz "Falta uma fonte de proteína" (a primeira dica de fonte, na
- * ordem das dicas): as sugestões precisam ser fontes desse macro, e o motivo é ele.
- */
 const REQUIRED_SOURCE_BY_HINT: Partial<Record<MealPlanHint, RequiredSource>> = {
   MISSING_PROTEIN_SOURCE: { isSource: isProteinSource, reason: "CLOSES_PROTEIN_GAP" },
   MISSING_CARBOHYDRATE_SOURCE: { isSource: isCarbohydrateSource, reason: "CLOSES_CARBOHYDRATE_GAP" },
@@ -79,15 +75,12 @@ const isSuggestible = ({
   if (mealFoodIds.has(food.id) || food.category === null || NEVER_SUGGESTED_CATEGORIES.has(food.category)) return false
   if (food.tags.some(tag => excludedTags.has(tag) || NEVER_SUGGESTED_TAGS.includes(tag))) return false
   if (food.tags.includes("OFFAL") && timesUsed === 0) return false
-  // Variedade: outra preparação de um alimento que já está no prato (batata cozida → batata frita) não é opção nova.
   if (mealFoodBaseNames.has(resolveFoodBaseName(food.name))) return false
   if (requiredSource && !requiredSource.isSource(food)) return false
 
-  // Fora dos grupos típicos da refeição, só entra o que a pessoa já costuma comer.
   return mealCategories.has(food.category) || timesUsed > 0
 }
 
-/** Triagem rápida: quanto uma porção habitual do alimento reduziria o erro, sem rodar o otimizador. */
 const estimateImprovement = (
   food: PlannerFood,
   residual: readonly number[],
@@ -104,7 +97,6 @@ const estimateImprovement = (
   }, 0)
 }
 
-/** Preferência por perfil: proteína e fibra pesam mais para quem está em déficit, energia para quem quer ganhar massa. */
 const calculateGoalFit = (food: PlannerFood, goal: Goal) => {
   const caloriesPerGram = food.caloriesPer100g / 100
   const proteinShare = food.caloriesPer100g > 0 ? (food.proteinsPer100g * 4) / food.caloriesPer100g : 0
@@ -119,7 +111,6 @@ const calculateGoalFit = (food: PlannerFood, goal: Goal) => {
   return (hasFiber ? 0.5 : 0) + proteinShare / 2
 }
 
-/** Qualidade nutricional: Nutri-Score quando existe; sódio alto e fritura pesam contra. */
 const calculateQuality = (food: PlannerFood) => {
   const nutriScoreQuality =
     food.nutriScore === "a" || food.nutriScore === "b" ? 1 : food.nutriScore === "d" || food.nutriScore === "e" ? -1 : 0
@@ -127,7 +118,6 @@ const calculateQuality = (food: PlannerFood) => {
   return nutriScoreQuality - (food.tags.includes("HIGH_SODIUM") ? 0.5 : 0) - (food.tags.includes("FRIED") ? 1 : 0)
 }
 
-/** O nutriente cujo desvio (ponderado) mais diminuiu com o alimento explica a sugestão. */
 const resolveReason = (
   before: PlannerNutrients,
   after: PlannerNutrients,
@@ -146,19 +136,12 @@ const resolveReason = (
     return weights[index] * (beforeError - afterError)
   })
 
-  // Calorias só explicam a sugestão quando nenhum macro específico melhorou.
   const macroGains = gains.slice(1)
   const bestMacroIndex = macroGains.indexOf(Math.max(...macroGains)) + 1
 
   return macroGains[bestMacroIndex - 1] > 0 ? REASON_BY_NUTRIENT_INDEX[bestMacroIndex] : REASON_BY_NUTRIENT_INDEX[0]
 }
 
-/**
- * Sugere os alimentos que mais aproximam a refeição da meta, para esta pessoa: respeita tipo de dieta, alergias e
- * restrições, combina com o tipo de refeição, favorece o que ela já come e o que serve ao objetivo dela. Cada
- * candidato é testado de verdade: o otimizador refaz a refeição com ele, e a quantidade sugerida vem dessa simulação.
- * Se falta uma fonte de um macro, só fontes dele entram; outra preparação de algo que já está no prato, nunca.
- */
 export const rankFoodSuggestions = ({
   meal,
   currentPlan,
@@ -225,7 +208,6 @@ export const rankFoodSuggestions = ({
     ]
   })
 
-  // Uma sugestão por grupo, para oferecer opções diferentes (uma proteína, um carboidrato...) em vez de três carnes.
   const usedCategories = new Set<FoodCategory | null>()
 
   return scored

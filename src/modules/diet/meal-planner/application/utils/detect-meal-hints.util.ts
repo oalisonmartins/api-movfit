@@ -2,7 +2,9 @@ import type { MealPlanHint } from "../../domain/enums/meal-plan-hint.enum"
 import type { PlannerFood } from "../../domain/repositories/types/planner-food.type"
 import type { MealFit } from "../types/meal-portion-plan.type"
 import type { PlannerNutrients } from "../types/planner-nutrients.type"
-import { isCarbohydrateSource, isFatSource, isProteinSource } from "./is-nutrient-source.util"
+import { isCarbohydrateSource } from "./is-carbohydrate-source.util"
+import { isFatSource } from "./is-fat-source.util"
+import { isProteinSource } from "./is-protein-source.util"
 
 interface DetectMealHintsInput {
   foods: readonly PlannerFood[]
@@ -15,7 +17,6 @@ interface DetectMealHintsInput {
 const FIXED_CALORIES_TOLERANCE = 1.1
 const CALORIE_DEVIATION_FOR_HINT = 0.15
 
-/** Explica por que a refeição não fechou a meta e o que falta nela (ex.: uma fonte de proteína). */
 export const detectMealHints = ({
   foods,
   hasFixedItems,

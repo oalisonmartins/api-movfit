@@ -6,14 +6,12 @@ const roundNutrient = (value: number) => Math.round(value * 10 ** NUTRITION_DECI
 
 const average = (values: readonly number[]) => values.reduce((sum, value) => sum + value, 0) / values.length
 
-/** Média de um nutriente opcional só entre as variedades que o informam; `null` se nenhuma informa. */
 const averageKnown = (values: ReadonlyArray<number | null>) => {
   const known = values.filter((value): value is number => value !== null)
 
   return known.length > 0 ? roundNutrient(average(known)) : null
 }
 
-/** Nutrientes por 100 g do alimento médio: média simples das variedades, com uma casa decimal. */
 export const averageFoodNutrition = (foods: readonly FoodNutrition[]): FoodNutrition | null => {
   if (foods.length === 0) return null
 

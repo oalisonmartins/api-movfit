@@ -8,10 +8,6 @@ import { distributeMacros } from "./distribute-macros.util"
 import { resolveExpectedWeeklyWeightChange } from "./resolve-expected-weekly-weight-change.util"
 import { resolveNonExerciseActivityFactor } from "./resolve-non-exercise-activity-factor.util"
 
-/**
- * Calcula a meta diária: metabolismo basal × rotina fora do treino + gasto do treino (= manutenção pela fórmula),
- * mais a calibração aceita pela pessoa, mais o ajuste do ritmo de peso, com as travas de segurança.
- */
 export const calculateMacroTarget = (input: MacroTargetCalculationInput): MacroTargetCalculation => {
   const isMinor = input.age < ADULT_AGE
 
@@ -70,7 +66,6 @@ export const calculateMacroTarget = (input: MacroTargetCalculationInput): MacroT
     hasKidneyDisease: input.health.hasKidneyDisease,
   })
 
-  // Em metas por dia, o gasto da sessão sai da média semanal: o dia de treino ganha o que os de descanso perdem.
   const trainingDaysShare = Math.min(input.training.sessionsPerWeek, DAYS_PER_WEEK) / DAYS_PER_WEEK
 
   return {

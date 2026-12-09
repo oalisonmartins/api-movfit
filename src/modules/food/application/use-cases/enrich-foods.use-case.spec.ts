@@ -47,7 +47,6 @@ describe("EnrichFoodsUseCase", () => {
         version: FOOD_ENRICHMENT_VERSION,
         category: "LEGUMES",
         tags: [],
-        // Feijão preto virou parte do "Feijão, cozido" médio: fica fora da busca, mas continua com medidas caseiras.
         isHidden: true,
         hiddenReason: "MERGED_VARIETY",
         referencePortions: [

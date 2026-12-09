@@ -122,9 +122,6 @@ export class PrismaDietRepository extends BaseRepository implements DietReposito
         },
       })
 
-      // As refeições (e seus alimentos e vínculos de receita, em cascata) são substituídas por completo.
-      // Entradas nutricionais já registradas não são apagadas: `NutritionEntry.meal` é `onDelete: SetNull`,
-      // então elas permanecem no histórico, porém sem vínculo com a refeição.
       await tx.meal.deleteMany({
         where: {
           userId,

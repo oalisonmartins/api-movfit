@@ -36,7 +36,6 @@ export class PrismaMacroTargetRepository extends BaseRepository implements Macro
       restDayCalorieDelta: macros.restDayCalorieDelta,
     }
 
-    // `userId` é único: o Postgres resolve concorrência com `ON CONFLICT DO UPDATE`.
     return this.db.macroTarget.upsert({
       where: { userId },
       create: { userId, ...data },

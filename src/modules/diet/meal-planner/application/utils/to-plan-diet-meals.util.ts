@@ -3,7 +3,6 @@ import { toGrams } from "src/shared/utils/to-grams.util"
 import type { DietMealDraftInput } from "../../../application/types/create-diet.type"
 import type { PlanDietMealInput } from "../types/plan-diet.type"
 
-/** Converte as refeições enviadas pelo app (quantidades no sistema do perfil, opcionais) na entrada do planejador. */
 export const toPlanDietMeals = (meals: readonly DietMealDraftInput[], unitSystem: UnitSystem): PlanDietMealInput[] =>
   meals.map(meal => ({
     name: meal.name,

@@ -9,12 +9,6 @@ interface CalculateBasalMetabolicRateInput {
   bodyFatPercentage: number | null
 }
 
-/**
- * Metabolismo basal (kcal/dia):
- * - menores de 18 anos: Schofield (10 a 18 anos), já que as fórmulas de adulto não foram validadas para essa faixa;
- * - com % de gordura conhecido: Katch-McArdle (pela massa magra);
- * - sem % de gordura: Mifflin-St Jeor.
- */
 export const calculateBasalMetabolicRate = ({
   age,
   biologicalSex,

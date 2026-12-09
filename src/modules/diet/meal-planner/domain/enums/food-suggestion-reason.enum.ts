@@ -1,4 +1,3 @@
-/** Por que um alimento foi sugerido para a refeição. */
 export const FOOD_SUGGESTION_REASONS = [
   "CLOSES_PROTEIN_GAP",
   "CLOSES_CARBOHYDRATE_GAP",

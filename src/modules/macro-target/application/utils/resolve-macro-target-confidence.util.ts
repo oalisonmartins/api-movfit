@@ -11,10 +11,6 @@ interface ResolveMacroTargetConfidenceInput {
   isCalibrated: boolean
 }
 
-/**
- * Nível de confiança da meta: alto depois de calibrada pela evolução da pessoa; médio com pelo menos dois dados de
- * precisão (% de gordura, passos, estilo de treino, ritmo/data da meta); baixo só com os dados básicos.
- */
 export const resolveMacroTargetConfidence = (input: ResolveMacroTargetConfidenceInput): MacroTargetConfidence => {
   const precisionData: [boolean, MacroTargetMissingData][] = [
     [input.hasBodyFatPercentage, "BODY_FAT_PERCENTAGE"],

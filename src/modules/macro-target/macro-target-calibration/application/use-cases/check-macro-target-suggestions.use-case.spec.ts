@@ -59,7 +59,7 @@ describe("CheckMacroTargetSuggestionsUseCase", () => {
   it("expires old pending suggestions and suggests a lower target on a plateau", async () => {
     await sut.execute()
 
-    expect(suggestionRepository.expirePendingCreatedBefore).toHaveBeenCalled()
+    expect(suggestionRepository.expirePendingCreatedBefore).toHaveBeenCalledWith(expect.any(Date))
     expect(suggestionRepository.create).toHaveBeenCalledWith(
       expect.objectContaining({
         userId: "user-1",

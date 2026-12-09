@@ -13,11 +13,6 @@ export type PrismaFoodWithPortions = PrismaFood & { portions: PrismaFoodPortion[
 const resolveName = (names: Record<string, string>, language: string) =>
   [language, ...FALLBACK_NAME_LANGUAGES].map(candidate => names[candidate]).find(Boolean) ?? ""
 
-/**
- * Converte o alimento do banco no formato do planejador. Se o enriquecimento agendado ainda não processou o alimento
- * na versão atual (ex.: recém-importado do catálogo), a classificação e as medidas de referência são calculadas aqui,
- * em memória, com as mesmas regras.
- */
 export const toPlannerFood = (rawFood: PrismaFoodWithPortions, language: string): PlannerFood => {
   const names = toLocalizedFoodNames(rawFood.name)
   const isEnriched = rawFood.enrichmentVersion >= FOOD_ENRICHMENT_VERSION

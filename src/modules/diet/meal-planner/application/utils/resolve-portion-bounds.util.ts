@@ -7,7 +7,6 @@ export interface PortionBounds {
   typicalGrams: number
 }
 
-/** Faixa realista de porção (em gramas) por grupo de alimento, para uma refeição. */
 const BOUNDS_BY_CATEGORY: Record<FoodCategory, PortionBounds> = {
   CEREALS_AND_GRAINS: { minGrams: 20, maxGrams: 350, typicalGrams: 120 },
   VEGETABLES: { minGrams: 30, maxGrams: 250, typicalGrams: 80 },
@@ -26,7 +25,6 @@ const BOUNDS_BY_CATEGORY: Record<FoodCategory, PortionBounds> = {
   CONDIMENTS_AND_OTHERS: { minGrams: 5, maxGrams: 60, typicalGrams: 15 },
 }
 
-/** Queijos e afins têm porção bem menor que leite e iogurte, apesar de estarem no mesmo grupo. */
 const CHEESE_LIKE_BOUNDS: PortionBounds = { minGrams: 15, maxGrams: 120, typicalGrams: 40 }
 const CHEESE_LIKE_MIN_PROTEINS_PER_100G = 9
 const CHEESE_LIKE_MIN_CALORIES_PER_100G = 200
@@ -36,13 +34,8 @@ const isCheeseLike = (food: PlannerFood) =>
   (food.proteinsPer100g >= CHEESE_LIKE_MIN_PROTEINS_PER_100G ||
     food.caloriesPer100g >= CHEESE_LIKE_MIN_CALORIES_PER_100G)
 
-/** Porção habitual de um alimento sem grupo: a que fornece ~150 kcal. */
 const TYPICAL_CALORIES_WITHOUT_CATEGORY = 150
 
-/**
- * Alimentos muito calóricos (queijos amarelos, oleaginosas, pastas) não podem ter a mesma faixa de um laticínio
- * líquido ou de uma carne; acima desta densidade, o teto passa a ser por calorias.
- */
 const DENSE_FOOD_CALORIES_PER_GRAM = 3
 const MAX_CALORIES_FROM_DENSE_FOOD = 450
 
@@ -52,7 +45,6 @@ const resolveBoundsWithoutCategory = (caloriesPerGram: number): PortionBounds =>
   return { minGrams: typicalGrams / 4, maxGrams: typicalGrams * 3, typicalGrams }
 }
 
-/** Faixa de porção (mínimo, máximo e habitual) que o otimizador respeita para o alimento em uma refeição. */
 export const resolvePortionBounds = (food: PlannerFood): PortionBounds => {
   const caloriesPerGram = food.caloriesPer100g / 100
   const base = isCheeseLike(food)

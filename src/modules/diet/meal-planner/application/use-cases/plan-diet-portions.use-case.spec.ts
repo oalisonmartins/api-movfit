@@ -58,7 +58,9 @@ describe("PlanDietPortionsUseCase", () => {
 
     await sut.execute({ meals: [{ name: "Dinner", scheduledTimeInSeconds: 72000, foods: [] }] })
 
-    expect(mealPlanner.planDiet).toHaveBeenCalled()
+    expect(mealPlanner.planDiet).toHaveBeenCalledWith(
+      expect.objectContaining({ meals: [expect.objectContaining({ name: "Dinner", foods: [] })] }),
+    )
   })
 
   it("rejects two meals at the same time and repeated foods in a meal", async () => {

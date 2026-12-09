@@ -9,7 +9,6 @@ interface RawGenericFood extends FoodNutrition {
 const isStringArray = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every(item => typeof item === "string")
 
-/** Lê a coluna `name` de um alimento médio (`{ pt: [...], en, es }`); devolve `null` se ela não tiver esse formato. */
 export const toGenericFood = ({ externalId, name, ...nutrition }: RawGenericFood): GenericFood | null => {
   if (!externalId || name === null || typeof name !== "object" || Array.isArray(name)) return null
 

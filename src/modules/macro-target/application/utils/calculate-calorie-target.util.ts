@@ -8,7 +8,6 @@ const MAX_SURPLUS_RATIO = { adult: 0.15, minor: 0.1 }
 const MIN_CALORIES_BY_SEX: Record<BiologicalSex, number> = { MALE: 1500, FEMALE: 1200 }
 const MINOR_MIN_MAINTENANCE_RATIO = 0.9
 
-/** Acréscimos de referência (IOM) na gestação, por trimestre, e na lactação. */
 const PREGNANCY_EXTRA_KCAL_BY_TRIMESTER: Record<PregnancyTrimester, number> = { 1: 0, 2: 340, 3: 452 }
 const LACTATION_EXTRA_KCAL = 330
 
@@ -22,10 +21,6 @@ interface CalculateCalorieTargetInput {
   pregnancyTrimester: PregnancyTrimester | null
 }
 
-/**
- * Meta de calorias: manutenção + ajuste do ritmo de peso, com travas de segurança (déficit/superávit máximos,
- * piso por sexo e pelo metabolismo basal, sem déficit na gestação e na lactação e menores perto da manutenção).
- */
 export const calculateCalorieTarget = ({
   maintenanceInKcal,
   basalMetabolicRateInKcal,

@@ -81,7 +81,6 @@ const readNutriScore = (product: UnknownRecord): string | null => {
   return nutriScore && VALID_NUTRI_SCORES.includes(nutriScore) ? nutriScore : null
 }
 
-/** Porção do rótulo; mL conta como grama (densidade ~1), outras unidades são ignoradas. */
 const readServingSizeInGrams = (product: UnknownRecord): number | null => {
   const servingQuantity = readNonNegativeNumber(product, "serving_quantity")
   const servingUnit = readText(product, "serving_quantity_unit")?.toLowerCase() ?? "g"

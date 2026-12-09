@@ -9,10 +9,6 @@ import type { PlanDietPortionsInput, PlanDietPortionsOutput } from "../types/pla
 import { toPlanDietMeals } from "../utils/to-plan-diet-meals.util"
 import { assertValidMealDrafts } from "../validators/assert-valid-meal-drafts.validator"
 
-/**
- * Prévia do planejamento para o editor de dieta: calcula as quantidades dos alimentos sem quantidade, mostra quão perto
- * cada refeição ficou da meta e sugere alimentos para completar as que não fecharam. Nada é gravado.
- */
 @Injectable()
 export class PlanDietPortionsUseCase {
   constructor(

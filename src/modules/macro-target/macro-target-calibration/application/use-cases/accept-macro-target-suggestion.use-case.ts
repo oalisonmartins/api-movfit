@@ -9,10 +9,6 @@ import { MacroTargetSubjectService } from "../services/macro-target-subject.serv
 import type { GetMacroTargetUseCaseOutput } from "../types/get-macro-target.type"
 import type { RespondMacroTargetSuggestionUseCaseInput } from "../types/respond-macro-target-suggestion.type"
 
-/**
- * Aceita a sugestão: grava a calibração, recalcula a meta e replaneja as porções de todas as dietas da pessoa
- * (os alimentos continuam os mesmos). Cada dieta é atualizada na sua própria transação depois da calibração.
- */
 @Injectable()
 export class AcceptMacroTargetSuggestionUseCase {
   constructor(

@@ -5,10 +5,6 @@ interface WeightPoint {
   weightInKg: number
 }
 
-/**
- * Tendência do peso (kg por dia) pela reta de mínimos quadrados, que dilui a oscilação diária (água, sal, intestino)
- * melhor que comparar duas pesagens. Com menos de duas datas diferentes, devolve `null`.
- */
 export const calculateWeightTrend = (points: WeightPoint[]): number | null => {
   if (points.length < 2) return null
 

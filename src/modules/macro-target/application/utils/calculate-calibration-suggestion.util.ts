@@ -10,12 +10,6 @@ import type { CalculateCalibrationSuggestionInput, CalibrationSuggestion } from 
 const KCAL_PER_DAY_PER_WEEKLY_KG = KCAL_PER_KG_OF_BODY_WEIGHT / DAYS_PER_WEEK
 const ADJUSTMENT_ROUNDING_IN_KCAL = 10
 
-/**
- * Ajuste da manutenção sugerido pela evolução real:
- * - com alimentação registrada (`INTAKE_BALANCE`): gasto real = média ingerida − variação do peso em kcal;
- * - só com o peso (`WEIGHT_TREND`): a diferença entre o ritmo real e o esperado vira kcal por dia.
- * A mudança é limitada por passo e só é sugerida quando passa do mínimo relevante; senão, devolve `null`.
- */
 export const calculateCalibrationSuggestion = (
   input: CalculateCalibrationSuggestionInput,
 ): CalibrationSuggestion | null => {

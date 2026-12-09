@@ -4,7 +4,6 @@ import { GenericFoodRepository } from "../../domain/repositories/generic-food.re
 import type { GenericFood, TacoVarietyFood } from "../../domain/repositories/types/generic-food.type"
 import { averageFoodNutrition } from "../utils/average-food-nutrition.util"
 
-/** Grupos com menos variedades no banco que isso não viram alimento médio (ainda não há o que unificar). */
 const MIN_VARIETIES_FOR_GENERIC_FOOD = 2
 
 const buildGenericFood = (group: GenericFoodGroup, varieties: readonly TacoVarietyFood[]): GenericFood | null => {
@@ -35,12 +34,6 @@ const toComparable = ({ externalId, names, ...nutrition }: GenericFood): Generic
   addedSugarsPer100g: nutrition.addedSugarsPer100g,
 })
 
-/**
- * Cria e mantém os alimentos médios (fonte `GENERIC`): para cada grupo de variedades parecidas da TACO (maçã, banana,
- * feijão…), um alimento com a média dos nutrientes e os nomes das variedades para a busca. Só grava o que mudou, então
- * pode rodar a cada ciclo do enriquecimento. As variedades ficam ocultas pelo enriquecimento (`MERGED_VARIETY`).
- * Devolve quantos alimentos médios foram criados ou atualizados.
- */
 @Injectable()
 export class SyncGenericFoodsUseCase {
   private readonly logger = new Logger(SyncGenericFoodsUseCase.name)

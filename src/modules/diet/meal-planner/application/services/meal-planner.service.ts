@@ -22,17 +22,20 @@ import type {
 } from "../types/plan-diet.type"
 import type { PlannerNutrients } from "../types/planner-nutrients.type"
 import { adaptTargetToDietType } from "../utils/adapt-target-to-diet-type.util"
+import { calculatePlannerFoodNutrients } from "../utils/calculate-planner-food-nutrients.util"
 import { classifyMealKind } from "../utils/classify-meal-kind.util"
 import { distributeDailyTarget } from "../utils/distribute-daily-target.util"
+import { evaluateDayStatus } from "../utils/evaluate-day-status.util"
 import { evaluateMealFit } from "../utils/evaluate-meal-fit.util"
-import { evaluateDayStatus, evaluateMealStatus } from "../utils/evaluate-meal-status.util"
+import { evaluateMealStatus } from "../utils/evaluate-meal-status.util"
 import { findUnrecognizedDietLabels } from "../utils/find-unrecognized-diet-labels.util"
 import { planMealPortions } from "../utils/plan-meal-portions.util"
-import { calculatePlannerFoodNutrients, sumNutrients, ZERO_NUTRIENTS } from "../utils/planner-nutrient-vector.util"
+import { ZERO_NUTRIENTS } from "../utils/planner-nutrients.constant"
 import { rankFoodSuggestions } from "../utils/rank-food-suggestions.util"
 import { resolveExcludedFoodTags } from "../utils/resolve-excluded-food-tags.util"
 import { resolveNutrientWeights } from "../utils/resolve-nutrient-weights.util"
 import { resolveSuggestibleCategories } from "../utils/resolve-suggestible-categories.util"
+import { sumNutrients } from "../utils/sum-nutrients.util"
 import { toPlanDietMeals } from "../utils/to-plan-diet-meals.util"
 
 const SUGGESTIONS_PER_MEAL = 3
@@ -55,10 +58,6 @@ interface ResolveRecipesNutrientsInput {
   foodsById: Map<string, PlannerFood>
 }
 
-/**
- * Planeja as quantidades de uma dieta inteira a partir da meta da pessoa: divide a meta do dia entre as refeições,
- * resolve as porções de cada uma e, se pedido, sugere alimentos para as refeições que não fecharam a meta.
- */
 @Injectable()
 export class MealPlannerService {
   constructor(
@@ -164,10 +163,6 @@ export class MealPlannerService {
     }
   }
 
-  /**
-   * Preenche as quantidades que o usuário não informou ao criar ou editar a dieta, usando o planejador. Sem nenhum
-   * alimento pendente, devolve as refeições como vieram, sem consultar nada.
-   */
   async completeMealAmounts({
     userId,
     profile,
@@ -186,7 +181,6 @@ export class MealPlannerService {
       }))
     }
 
-    // As preferências só são exigidas quando há quantidade a calcular (a edição de dieta não as exigia antes).
     if (!dietPreference || !workoutPreference) throw new IncompleteAccountError()
 
     const { unitSystem } = profile
@@ -252,7 +246,6 @@ export class MealPlannerService {
     return food
   }
 
-  /** Receitas entram como parte fixa da refeição: o planejador ajusta os demais alimentos em volta delas. */
   private async resolveRecipesNutrients({
     userId,
     language,

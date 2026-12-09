@@ -40,7 +40,6 @@ describe("listHouseholdPortionOptions", () => {
   })
 
   it("lets a coarse unit go one step past the group ceiling", () => {
-    // Carnes vão até 250 g: sem meio filé, 3 filés de 100 g ainda precisam ser possíveis.
     expect(listOptions(CHICKEN_BREAST).map(option => option.grams)).toContain(300)
     expect(listOptions(CHICKEN_BREAST).map(option => option.grams)).not.toContain(400)
   })
@@ -61,5 +60,19 @@ describe("listHouseholdPortionOptions", () => {
     })
 
     expect(listOptions(yogurt).length).toBeGreaterThan(0)
+  })
+
+  it.each([0, -5, Number.NaN])("ignores a portion with %s grams per unit and still terminates", gramsPerUnit => {
+    const food = makePlannerFood({
+      id: "broken",
+      category: "CEREALS_AND_GRAINS",
+      per100g: [128, 2.5, 28.1, 0.2, 1.6],
+      portions: [{ unit: "TABLESPOON", gramsPerUnit }],
+    })
+
+    const options = listOptions(food)
+
+    expect(options.length).toBeGreaterThan(0)
+    expect(options.every(option => option.householdMeasure === null)).toBe(true)
   })
 })

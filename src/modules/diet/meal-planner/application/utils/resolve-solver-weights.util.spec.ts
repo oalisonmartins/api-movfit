@@ -1,4 +1,4 @@
-import { ZERO_NUTRIENTS } from "./planner-nutrient-vector.util"
+import { ZERO_NUTRIENTS } from "./planner-nutrients.constant"
 import { BEANS, CHICKEN_BREAST, LETTUCE, LUNCH_TARGET, OLIVE_OIL, RICE } from "./planner-test-foods.fixture-spec"
 import { resolveSolverWeights } from "./resolve-solver-weights.util"
 

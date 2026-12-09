@@ -25,11 +25,6 @@ const hide = (hiddenReason: FoodHiddenReason): FoodVisibility => ({ isHidden: tr
 const hasNoNutritionData = (food: ResolveFoodVisibilityInput) =>
   food.caloriesPer100g === 0 && food.proteinsPer100g + food.carbohydratesPer100g + food.fatsPer100g === 0
 
-/**
- * Decide se o alimento aparece na busca e nas sugestões. Some da lista (sem ser apagado) o que não tem dados, a
- * variedade que virou um alimento médio, o ingrediente cru de preparo e o que é pouco usado no dia a dia. Produtos
- * lidos por código de barras seguem a mesma regra na busca, mas continuam acessíveis pelo código.
- */
 export const resolveFoodVisibility = (food: ResolveFoodVisibilityInput): FoodVisibility => {
   if (hasNoNutritionData(food)) return hide("NO_NUTRITION_DATA")
 

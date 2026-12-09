@@ -26,7 +26,6 @@ export class DietMapper {
     }
   }
 
-  /** Converte uma variação de macros em incrementos atômicos dos totais da dieta. */
   static toTotalMacrosIncrement(increment: DietTotalMacrosInput): DietUpdateInput {
     return {
       totalCalories: { increment: increment.totalCalories },

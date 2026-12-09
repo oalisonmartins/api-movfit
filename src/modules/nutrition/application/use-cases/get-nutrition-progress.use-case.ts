@@ -54,7 +54,6 @@ export class GetNutritionProgressUseCase {
 
     const nutritionLog = await this.nutritionLogService.findOrCreate(userId, input.date)
 
-    // Com metas por dia ativadas, o dia de treino e o de descanso têm calorias (carboidrato) diferentes.
     const isTrainingDay = settings.usesTrainingDayTargets
       ? await this.isTrainingDay({
           userId,
@@ -64,7 +63,6 @@ export class GetNutritionProgressUseCase {
         })
       : false
 
-    // Sem metas por dia, o tipo do dia não muda a meta e não é informado.
     const dayType: NutritionDayType | null = settings.usesTrainingDayTargets
       ? isTrainingDay
         ? "TRAINING"

@@ -8,7 +8,6 @@ export class AddMealRecipeRequestParamDto {
   mealId!: string
 }
 
-/** Envie `recipeId` (receita já salva) ou `name` + `ingredientFoods` (receita nova), nunca os dois. */
 export class AddMealRecipeRequestDto extends DietMealRecipe {}
 
 export class AddMealRecipeResponseDto {

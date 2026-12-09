@@ -24,7 +24,6 @@ import { CreateDietUseCase } from "./create-diet.use-case"
 const USER_ID = "user-1"
 const MACRO_TARGET_ID = "macro-target-1"
 
-/** 100g deste alimento = 100 kcal, 10g de proteína, 20g de carboidrato, 5g de gordura e 2g de fibra. */
 const FOOD = {
   id: "food-1",
   name: "Arroz",
@@ -205,7 +204,6 @@ describe("CreateDietUseCase", () => {
 
     const [input] = dietRepository.create.mock.calls[0]
 
-    // 200g do alimento da refeição (200 kcal) + 100g do ingrediente da receita (100 kcal)
     expect(input.totalCalories).toBe(300)
     expect(input.totalProteinsInGrams).toBe(30)
     expect(input.totalCarbohydratesInGrams).toBe(60)
@@ -230,7 +228,6 @@ describe("CreateDietUseCase", () => {
 
     expect(input.meals[0].existingRecipeIds).toEqual([EXISTING_RECIPE.id])
     expect(input.meals[0].newRecipes).toEqual([])
-    // 200 kcal da refeição + 200 kcal da receita existente
     expect(input.totalCalories).toBe(400)
     expect(input.totalProteinsInGrams).toBe(35)
   })

@@ -2,12 +2,12 @@ import { findGenericGroup } from "../../domain/constants/food-curation.constant"
 import type { FoodCategory } from "../../domain/enums/food-category.enum"
 import type { FoodSource } from "../../domain/enums/food-source.enum"
 import type { FoodTag } from "../../domain/enums/food-tag.enum"
-import { hasAnyFoodTerm, normalizeFoodName } from "./normalize-food-name.util"
+import { hasAnyFoodTerm } from "./has-any-food-term.util"
+import { normalizeFoodName } from "./normalize-food-name.util"
 
 export interface ClassifyFoodInput {
   source: FoodSource
   externalId: string | null
-  /** Nomes já resolvidos por idioma (ex.: `{ pt: "Arroz, tipo 1, cozido" }`). */
   names: Record<string, string>
   caloriesPer100g: number
   proteinsPer100g: number
@@ -22,10 +22,6 @@ export interface ClassifyFoodOutput {
   tags: FoodTag[]
 }
 
-/**
- * Faixas de `externalId` da TACO (4ª edição), que numera os alimentos por grupo. Os grupos "miscelâneas" e
- * "outros industrializados" são refinados pelo nome em `refineTacoCategory`.
- */
 const TACO_CATEGORY_RANGES: ReadonlyArray<{ from: number; to: number; category: FoodCategory }> = [
   { from: 1, to: 63, category: "CEREALS_AND_GRAINS" },
   { from: 64, to: 162, category: "VEGETABLES" },
@@ -63,7 +59,6 @@ const PROCESSED_MEAT_TERMS = [
   "hot dog",
 ]
 
-/** Regras por palavra-chave para alimentos sem faixa conhecida (Open Food Facts, USDA). A primeira que casar vence. */
 const CATEGORY_KEYWORD_RULES: ReadonlyArray<{ category: FoodCategory; terms: string[] }> = [
   { category: "PROCESSED_MEATS", terms: PROCESSED_MEAT_TERMS },
   {
@@ -468,10 +463,8 @@ const HIGH_SUGAR_TERMS = [
   "soda",
 ]
 
-/** Alimentos normalmente consumidos crus apesar de terem "cru" no nome da TACO. */
 const EDIBLE_RAW_TERMS = ["aveia", "granola", "flocos", "tapioca"]
 
-/** Tubérculos e legumes que quase sempre se comem cozidos. */
 const COOKED_VEGETABLE_TERMS = [
   "batata",
   "mandioca",
@@ -503,10 +496,8 @@ const INGREDIENT_ONLY_TERMS = [
   "starch",
 ]
 
-/** "Fresca/fresco" é como a TACO marca peixes e carnes crus (ex.: "Dourada de água doce, fresca"). */
 const RAW_TERMS = ["cru", "crua", "crus", "cruas", "fresca", "fresco", "raw"]
 
-/** Nomes com preparo nunca são ingrediente cru, mesmo com "fresca" no nome ("Lasanha, massa fresca, cozida"). */
 const COOKED_TERMS = [
   "cozid*",
   "grelhad*",
@@ -521,10 +512,8 @@ const COOKED_TERMS = [
   "fried",
 ]
 
-/** Grupos de origem vegetal: nomes como "couve manteiga" ou "queijo de soja" não indicam ingrediente animal. */
 const PLANT_CATEGORIES: ReadonlySet<FoodCategory> = new Set(["VEGETABLES", "FRUITS", "LEGUMES", "NUTS_AND_SEEDS"])
 
-/** Grupos em que o açúcar no nome não é açúcar adicionado ("água doce", "erva-doce"). */
 const NO_SUGAR_KEYWORD_CATEGORIES: ReadonlySet<FoodCategory> = new Set([
   "FISH_AND_SEAFOOD",
   "MEATS",
@@ -533,7 +522,6 @@ const NO_SUGAR_KEYWORD_CATEGORIES: ReadonlySet<FoodCategory> = new Set([
   "EGGS",
 ])
 
-/** Grupos em que "cru" indica um ingrediente a ser preparado, não uma comida pronta. */
 const COOK_BEFORE_EATING_CATEGORIES: ReadonlySet<FoodCategory> = new Set([
   "CEREALS_AND_GRAINS",
   "MEATS",
@@ -558,7 +546,6 @@ const findTacoCategory = (externalId: string | null): FoodCategory | null => {
 const refineTacoCategory = (category: FoodCategory, name: string): FoodCategory => {
   if (category === "MEATS" && hasAnyFoodTerm(name, PROCESSED_MEAT_TERMS)) return "PROCESSED_MEATS"
   if (category === "MEATS" && hasAnyFoodTerm(name, ["caldo de"])) return "CONDIMENTS_AND_OTHERS"
-  // A TACO lista os derivados de mandioca entre as hortaliças, mas pão de queijo leva queijo, leite e ovo.
   if (category === "VEGETABLES" && hasAnyFoodTerm(name, ["pao de queijo"])) return "CEREALS_AND_GRAINS"
   if (category === "LEGUMES" && hasAnyFoodTerm(name, ["pacoca", "pe-de-moleque"])) return "SWEETS"
   if (category === "CONDIMENTS_AND_OTHERS" && hasAnyFoodTerm(name, ["leite de coco"])) return "FATS_AND_OILS"
@@ -575,7 +562,6 @@ const inferCategoryFromMacros = ({ caloriesPer100g, fatsPer100g }: ClassifyFoodI
 }
 
 const resolveCategory = (input: ClassifyFoodInput, name: string): FoodCategory | null => {
-  // Alimento médio de variedades (ex.: maçã): o grupo já diz a categoria das variedades da TACO.
   if (input.source === "GENERIC" && input.externalId) {
     const genericGroup = findGenericGroup(input.externalId)
 
@@ -601,10 +587,8 @@ const isRawIngredient = (category: FoodCategory | null, name: string): boolean =
   return category !== null && COOK_BEFORE_EATING_CATEGORIES.has(category)
 }
 
-/** Laticínios adoçados: iogurtes com sabor, petit suisse, bebidas lácteas, leite condensado. */
 const SWEETENED_DAIRY_TERMS = ["sabor", "petit suisse", "bebida lactea", "achocolatado", "condensado"]
 
-/** Miúdos: nutritivos, mas pouco aceitos; só aparecem como sugestão para quem já os come. */
 const OFFAL_TERMS = [
   "figado",
   "coracao",
@@ -635,17 +619,12 @@ const isHighSugar = (input: ClassifyFoodInput, category: FoodCategory | null, na
     return true
   }
 
-  // Açúcar natural de frutas e laticínios não conta: só o adicionado ou, sem esse dado, o total de produtos industrializados.
   const sugarsPer100g =
     input.addedSugarsPer100g ?? (category === "FRUITS" || category === "DAIRY" ? null : input.totalSugarsPer100g)
 
   return sugarsPer100g !== null && sugarsPer100g >= SUGAR_GRAMS_THRESHOLD
 }
 
-/**
- * Classifica um alimento em categoria e marcadores (alérgenos, origem animal, preparo) a partir do nome, da origem
- * e dos macros. Função pura: é usada tanto pelo enriquecimento persistido quanto em memória pelo planejador.
- */
 export const classifyFood = (input: ClassifyFoodInput): ClassifyFoodOutput => {
   const name = normalizeFoodName(Object.values(input.names).join(" | "))
   const category = resolveCategory(input, name)
@@ -695,7 +674,6 @@ export const classifyFood = (input: ClassifyFoodInput): ClassifyFoodOutput => {
   if (hasAnyFoodTerm(name, GLUTEN_TERMS) && !hasAnyFoodTerm(name, GLUTEN_FREE_TERMS)) tags.add("CONTAINS_GLUTEN")
   if (hasAnyFoodTerm(name, PEANUT_TERMS)) tags.add("CONTAINS_PEANUT")
   if (hasAnyFoodTerm(name, TREE_NUT_TERMS)) tags.add("CONTAINS_TREE_NUTS")
-  // Óleo de soja refinado não carrega a proteína alergênica (e é isento de declaração de alergênico).
   if (hasAnyFoodTerm(name.replaceAll("oleo de soja", ""), SOY_TERMS)) tags.add("CONTAINS_SOY")
 
   const hasAnimalIngredient =

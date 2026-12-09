@@ -12,7 +12,7 @@ import { AddNutritionEntryUseCase } from "./add-nutrition-entry.use-case"
 
 const USER_ID = "user-1"
 const TIMEZONE = "America/Sao_Paulo"
-const CONSUMED_AT = new Date("2026-01-17T01:30:00.000Z") // 16/01 22:30 em São Paulo
+const CONSUMED_AT = new Date("2026-01-17T01:30:00.000Z")
 
 const makeMeal = (overrides: Partial<{ id: string; dietId: string }> = {}) => ({
   id: "meal-1",

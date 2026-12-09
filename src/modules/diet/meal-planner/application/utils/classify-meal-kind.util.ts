@@ -2,7 +2,6 @@ import type { MealKind } from "../../domain/enums/meal-kind.enum"
 
 const HOUR_IN_SECONDS = 3600
 
-/** Janelas de horário (início inclusivo, em horas) de cada tipo de refeição; o que passar das 22h é ceia. */
 const MEAL_KIND_WINDOWS: ReadonlyArray<{ startsAtHour: number; kind: MealKind }> = [
   { startsAtHour: 4, kind: "BREAKFAST" },
   { startsAtHour: 10, kind: "MORNING_SNACK" },
@@ -12,7 +11,6 @@ const MEAL_KIND_WINDOWS: ReadonlyArray<{ startsAtHour: number; kind: MealKind }>
   { startsAtHour: 22, kind: "SUPPER" },
 ]
 
-/** Deduz o tipo da refeição pelo horário, sem depender do nome que o usuário deu a ela. */
 export const classifyMealKind = (scheduledTimeInSeconds: number): MealKind => {
   const hour = scheduledTimeInSeconds / HOUR_IN_SECONDS
 

@@ -64,7 +64,6 @@ export class MealMapper {
     }
   }
 
-  /** `Food.name` é um JSON por idioma, cujo valor pode ser string ou lista de sinônimos. */
   private static resolveFoodName(name: unknown, language: string): string {
     const namesByLanguage = (name ?? {}) as Record<string, string | string[] | undefined>
     const rawValue = namesByLanguage[language]

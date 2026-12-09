@@ -15,10 +15,8 @@ export interface MacroTargetBodyMeasurements {
   hipsInCm: number | null
 }
 
-/** Dados complementares da meta, além do perfil e da preferência de treino. */
 export interface MacroTargetContext {
   healthProfile: MacroTargetHealthContext | null
-  /** Última medida de cada ponto usado na estimativa de gordura, dentro da janela pedida. */
   bodyMeasurements: MacroTargetBodyMeasurements
   dailySteps: { date: Date; steps: number }[]
   settings: MacroTargetSettings | null

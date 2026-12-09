@@ -33,9 +33,7 @@ export interface MacroTargetCalculationInput {
   heightInCm: number
   goal: Goal
   activityLevel: ActivityLevel
-  /** Informado pela pessoa ou estimado pelas medidas corporais; `null` quando desconhecido. */
   bodyFatPercentage: number | null
-  /** Média diária de passos do aparelho; `null` quando não há dias suficientes. */
   averageDailySteps: number | null
   training: MacroTargetTrainingInput
   weightGoal: MacroTargetWeightGoalInput
@@ -55,9 +53,7 @@ export interface MacroNutrients {
 export interface MacroTargetCalculation extends MacroNutrients {
   calories: number
   basalMetabolicRateInKcal: number
-  /** Gasto de manutenção pela fórmula, sem a calibração aceita pela pessoa. */
   formulaMaintenanceInKcal: number
-  /** Gasto de manutenção usado na meta (fórmula + calibração). */
   maintenanceInKcal: number
   expectedWeeklyWeightChangeInKg: number
   trainingDayCalorieDelta: number

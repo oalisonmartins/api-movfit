@@ -22,7 +22,6 @@ const resolveHealth = ({ context, today }: BuildMacroTargetCalculationInput): Ma
       ? resolvePregnancyTrimester({ dueDate: healthProfile.pregnancyDueDate, today })
       : null
 
-  // Depois da data prevista do parto, a gestação deixa de valer até a pessoa atualizar os dados.
   const reproductiveStatus =
     healthProfile.reproductiveStatus === "PREGNANT" && pregnancyTrimester === null
       ? "NONE"
@@ -36,7 +35,6 @@ const resolveHealth = ({ context, today }: BuildMacroTargetCalculationInput): Ma
   }
 }
 
-/** Junta perfil, preferência de treino, dados opcionais e configurações na entrada pura do cálculo da meta. */
 export const buildMacroTargetCalculationInput = (
   input: BuildMacroTargetCalculationInput,
 ): BuiltMacroTargetCalculationInput => {
@@ -49,7 +47,6 @@ export const buildMacroTargetCalculationInput = (
       biologicalSex: profile.biologicalSex,
       heightInCm: profile.heightInCm,
       neckInCm: bodyMeasurements.neckInCm,
-      // Para homens o método usa a circunferência na altura do umbigo (abdômen); para mulheres, a cintura.
       waistInCm:
         profile.biologicalSex === "MALE"
           ? (bodyMeasurements.abdomenInCm ?? bodyMeasurements.waistInCm)

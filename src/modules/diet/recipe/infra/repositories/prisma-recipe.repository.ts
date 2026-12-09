@@ -123,7 +123,6 @@ export class PrismaRecipeRepository extends BaseRepository implements RecipeRepo
       }
 
       if (input.dietsTotalMacrosIncrement) {
-        // Uma mesma dieta pode usar a receita em mais de uma refeição: o incremento é aplicado por refeição.
         const mealRecipes = await tx.mealRecipe.findMany({
           where: {
             recipeId,

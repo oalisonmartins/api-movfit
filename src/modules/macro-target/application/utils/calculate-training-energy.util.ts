@@ -1,7 +1,6 @@
 import type { TrainingStyle } from "src/modules/workout/workout-preference/domain/enums/training-style.enum"
 import { DAYS_PER_WEEK } from "../../domain/constants/energy-balance.constant"
 
-/** Equivalentes metabólicos médios da sessão inteira (com descanso entre séries). Sem estilo informado, musculação. */
 const SESSION_MET_BY_STYLE: Record<TrainingStyle, number> = {
   STRENGTH: 5,
   MIXED: 6,
@@ -18,7 +17,6 @@ interface CalculateTrainingEnergyInput {
   sessionDurationInMinutes: number
   style: TrainingStyle | null
   weeklyCardioMinutes: number | null
-  /** Com passos do aparelho, o cardio extra (caminhada, corrida) já entra na contagem de passos. */
   isCardioCountedInSteps: boolean
 }
 
@@ -27,7 +25,6 @@ interface TrainingEnergy {
   dailyAverageInKcal: number
 }
 
-/** Gasto do treino acima do repouso (kcal), por sessão e na média diária da semana. */
 export const calculateTrainingEnergy = ({
   weightInKg,
   sessionsPerWeek,

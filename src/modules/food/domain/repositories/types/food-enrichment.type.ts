@@ -27,9 +27,7 @@ export interface SaveFoodEnrichmentInput {
   version: number
   category: FoodCategory | null
   tags: FoodTag[]
-  /** Fora da busca e das sugestões (sem apagar): cru de preparo, pouco usado, sem dados ou variedade unificada. */
   isHidden: boolean
   hiddenReason: FoodHiddenReason | null
-  /** Substituem as medidas de referência anteriores do alimento; as que vieram do catálogo (rótulo) são mantidas. */
   referencePortions: Array<{ unit: HouseholdUnit; gramsPerUnit: number; isDefault: boolean }>
 }

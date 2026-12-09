@@ -1,75 +1,53 @@
 import type { FoodCategory } from "../enums/food-category.enum"
 
-/**
- * Alimentos da TACO pouco usados no dia a dia, ocultos da busca e das sugestões (`externalId`): misturas em pó e
- * ingredientes industriais, temperos e ervas de macros desprezíveis, frutas e peixes muito regionais e óleos raros.
- * Pratos regionais continuam visíveis: são comida do dia a dia de quem mora na região.
- */
 export const UNCOMMON_TACO_EXTERNAL_IDS: ReadonlySet<string> = new Set([
-  // Misturas e ingredientes industriais
-  "14", // Bolo, mistura para
-  "23", // Cereais, mingau, milho, infantil
-  "24", // Cereais, mistura para vitamina
-  "30", // Curau, milho verde, mistura para
-  "47", // Pamonha, barra para cozimento
-  "60", // Pastel, massa, frita
-  "502", // Geléia, mocotó, natural
-  "503", // Glicose de milho
-  "519", // Tempero a base de sal
-  "522", // Chantilly, spray
-  "552", // Tucupi, com pimenta-de-cheiro
-  // Temperos e ervas
-  "81", // Alfavaca
-  "82", // Alho
-  "108", // Cebolinha
-  "114", // Coentro, folhas desidratadas
-  "133", // Manjericão
-  "153", // Salsa
-  // Hortaliças e frutas muito regionais ou raras
-  "104", // Caruru
-  "105", // Catalonha, crua
-  "106", // Catalonha, refogada
-  "128", // Jurubeba
-  "155", // Serralha
-  "156", // Taioba
-  "166", // Abiu
-  "183", // Cacau, cru
-  "184", // Cajá-Manga
-  "196", // Fruta-pão
-  "205", // Jambo
-  "206", // Jamelão
-  "223", // Macaúba
-  "227", // Mamão verde, doce em calda
-  "240", // Nêspera
-  "253", // Tucumã
-  // Óleos raros
-  "267", // Óleo, de babaçu
-  "271", // Óleo, de pequi
-  // Peixes muito regionais
-  "289", // Corimbatá, assado
-  "290", // Corimbatá, cozido
-  "297", // Lambari, congelado, frito
+  "14",
+  "23",
+  "24",
+  "30",
+  "47",
+  "60",
+  "502",
+  "503",
+  "519",
+  "522",
+  "552",
+  "81",
+  "82",
+  "108",
+  "114",
+  "133",
+  "153",
+  "104",
+  "105",
+  "106",
+  "128",
+  "155",
+  "156",
+  "166",
+  "183",
+  "184",
+  "196",
+  "205",
+  "206",
+  "223",
+  "227",
+  "240",
+  "253",
+  "267",
+  "271",
+  "289",
+  "290",
+  "297",
 ])
 
 export interface GenericFoodGroup {
-  /** `externalId` do alimento médio (fonte `GENERIC`). */
   key: string
   category: FoodCategory
-  /**
-   * Nome por idioma. Em português, os nomes das variedades entram depois do nome médio: a tela mostra o primeiro, e a
-   * busca por "maçã fuji" ou "feijão preto" continua encontrando o alimento.
-   */
   names: { pt: string; en: string; es: string }
-  /** Variedades da TACO (`externalId`) que viram este alimento e ficam ocultas. */
   tacoExternalIds: readonly string[]
 }
 
-/**
- * Variedades com macros quase iguais que a maioria das pessoas não sabe diferenciar (tipos de maçã, banana, laranja,
- * feijão…): viram um alimento só, com a média dos nutrientes. A diferença de calorias entre as variedades de cada grupo
- * fica abaixo de ~20% da média, menor que a variação natural entre frutas do mesmo tipo e que a tolerância de ±20% da
- * ANVISA para rótulos. Grupos com diferença real de macros (cortes de carne, queijos, pães) não são unificados.
- */
 export const GENERIC_FOOD_GROUPS: readonly GenericFoodGroup[] = [
   {
     key: "maca-crua",
@@ -81,7 +59,6 @@ export const GENERIC_FOOD_GROUPS: readonly GenericFoodGroup[] = [
     key: "banana-crua",
     category: "FRUITS",
     names: { pt: "Banana, crua", en: "Banana, raw", es: "Banana, cruda" },
-    // Sem a banana-da-terra, que tem 30% mais calorias e costuma ser comida cozida ou frita.
     tacoExternalIds: ["177", "178", "179", "180", "181", "182"],
   },
   {
@@ -172,7 +149,6 @@ export const GENERIC_FOOD_GROUPS: readonly GenericFoodGroup[] = [
     key: "arroz-branco-cozido",
     category: "CEREALS_AND_GRAINS",
     names: { pt: "Arroz, branco, cozido", en: "Rice, white, cooked", es: "Arroz, blanco, cocido" },
-    // Tipos 1 e 2; o integral continua separado (tem mais fibra e as pessoas o escolhem de propósito).
     tacoExternalIds: ["3", "5"],
   },
   {
@@ -191,7 +167,6 @@ export const GENERIC_FOOD_GROUPS: readonly GenericFoodGroup[] = [
     key: "oleo-vegetal",
     category: "FATS_AND_OILS",
     names: { pt: "Óleo, vegetal", en: "Vegetable oil", es: "Aceite, vegetal" },
-    // Soja, milho, girassol e canola: 884 kcal e 100 g de gordura em todos. Azeite e dendê continuam separados.
     tacoExternalIds: ["268", "269", "270", "272"],
   },
   {
@@ -204,7 +179,6 @@ export const GENERIC_FOOD_GROUPS: readonly GenericFoodGroup[] = [
     key: "margarina",
     category: "FATS_AND_OILS",
     names: { pt: "Margarina, 65% de lipídeos", en: "Margarine, 65% fat", es: "Margarina, 65% de grasa" },
-    // A de 80% de lipídeos continua separada (tem 20% mais calorias).
     tacoExternalIds: ["263", "265", "266"],
   },
   {

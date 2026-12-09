@@ -7,12 +7,6 @@ import type { RecalculateDietInput, RecalculateDietPortionsInput } from "../type
 import { calculateDietTotalMacros } from "../utils/calculate-diet-total-macros.util"
 import { DietMealsService } from "./diet-meals.service"
 
-/**
- * Recalcula as quantidades de todas as dietas da pessoa a partir da meta atual (depois que ela aceita uma nova
- * meta). Os alimentos e receitas continuam os mesmos; só as porções são replanejadas, com as receitas como parte
- * fixa da refeição, e o histórico de registros continua ligado às refeições. A falha em uma dieta não impede as
- * outras: a meta nova já foi aceita.
- */
 @Injectable()
 export class RecalculateDietPortionsService {
   private readonly logger = new Logger(RecalculateDietPortionsService.name)

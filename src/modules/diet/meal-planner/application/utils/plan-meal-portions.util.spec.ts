@@ -1,5 +1,5 @@
 import { planMealPortions } from "./plan-meal-portions.util"
-import { ZERO_NUTRIENTS } from "./planner-nutrient-vector.util"
+import { ZERO_NUTRIENTS } from "./planner-nutrients.constant"
 import { BEANS, CHICKEN_BREAST, LETTUCE, LUNCH_TARGET, OLIVE_OIL, RICE } from "./planner-test-foods.fixture-spec"
 import { resolveNutrientWeights } from "./resolve-nutrient-weights.util"
 
@@ -14,7 +14,6 @@ describe("planMealPortions", () => {
       weights: WEIGHTS,
     })
 
-    // Todos os macros perto da meta, não só calorias e proteína (que decidem o status).
     expect(plan.fit.status).not.toBe("OFF_TARGET")
     expect(Math.abs(plan.fit.deviation.calories)).toBeLessThanOrEqual(0.1)
     expect(Math.abs(plan.fit.deviation.proteinsInGrams)).toBeLessThanOrEqual(0.1)
@@ -57,7 +56,6 @@ describe("planMealPortions", () => {
   })
 
   it("does not make the other foods chase a missing protein source", () => {
-    // Arroz e feijão sem uma carne/ovo: subir o arroz para "caçar" as calorias da proteína estouraria o carboidrato.
     const plan = planMealPortions({
       target: LUNCH_TARGET,
       foods: [RICE, BEANS].map(food => ({ food, lockedGrams: null })),

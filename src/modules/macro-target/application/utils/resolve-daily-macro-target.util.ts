@@ -8,10 +8,6 @@ interface ResolveDailyMacroTargetInput {
   isTrainingDay: boolean
 }
 
-/**
- * Meta de um dia específico. Com metas por dia ativadas, o dia de treino ganha e o de descanso perde o gasto da
- * sessão (só em carboidrato), mantendo a média da semana; desativadas, todos os dias usam a meta média.
- */
 export const resolveDailyMacroTarget = ({
   macroTarget,
   usesTrainingDayTargets,

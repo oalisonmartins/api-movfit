@@ -16,7 +16,6 @@ import type { NutrientStatus } from "../../domain/enums/nutrient-status.enum"
 import type { DietPortionPlanHttpOutput } from "../presenters/diet-portion-plan.presenter"
 
 export class PlanDietPortionsRequestDto implements PlanDietPortionsInput {
-  /** Refeições do editor. Alimentos sem `amount` recebem a quantidade calculada; refeições vazias recebem sugestões. */
   @IsArray()
   @ArrayMinSize(1)
   @ArrayMaxSize(12)
@@ -35,18 +34,14 @@ class PlannerNutrientsHttpDto {
 
 class MealFitHttpDto {
   status!: MealFitStatus
-  /** Desvio relativo em relação à meta (0,1 = 10% acima; −0,1 = 10% abaixo). */
   deviation!: PlannerNutrientsHttpDto
 }
 
 class NutrientEvaluationHttpDto {
   target!: number
   total!: number
-  /** Quanto falta (positivo) ou passou (negativo). */
   remaining!: number
-  /** Já com a tolerância: 7% de calorias e 10% por macro na refeição; 10% de calorias e 1 g por macro no dia. */
   status!: NutrientStatus
-  /** Quanto da meta foi atingido, de 0 a 1. */
   progress!: number
 }
 
@@ -60,9 +55,7 @@ class MealStatusHttpDto {
   isOnTarget!: boolean
   calories!: NutrientEvaluationHttpDto
   macros!: MacroEvaluationsHttpDto
-  /** Principal problema da refeição fora as calorias; `null` quando não há. */
   issue!: MealIssue | null
-  /** O que fazer para fechar a refeição; `null` quando ela está na meta. */
   guidance!: MealGuidance | null
 }
 
@@ -74,7 +67,6 @@ class DayStatusHttpDto {
 class HouseholdMeasureHttpDto {
   unit!: HouseholdUnit
   quantity!: number
-  /** Quanto vale uma medida, no sistema de unidades do perfil (g ou oz). */
   amountPerUnit!: number
 }
 
@@ -87,12 +79,10 @@ class PlannedFoodSummaryHttpDto {
 
 class PlannedMealFoodHttpDto {
   food!: PlannedFoodSummaryHttpDto
-  /** Quantidade no sistema de unidades do perfil (g ou oz). */
   amount!: number
   isLocked!: boolean
   householdMeasure!: HouseholdMeasureHttpDto | null
   nutrients!: PlannerNutrientsHttpDto
-  /** Marcadores do alimento que conflitam com a dieta, alergias ou restrições da pessoa. */
   conflictingTags!: FoodTag[]
 }
 
@@ -126,6 +116,5 @@ export class PlanDietPortionsResponseDto implements DietPortionPlanHttpOutput {
   fit!: MealFitHttpDto
   status!: DayStatusHttpDto
   meals!: PlannedMealHttpDto[]
-  /** Alergias e restrições não reconhecidas, que não foram aplicadas ao planejamento; o app deve avisar a pessoa. */
   unrecognizedLabels!: string[]
 }

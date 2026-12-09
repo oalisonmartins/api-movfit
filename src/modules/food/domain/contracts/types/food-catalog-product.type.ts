@@ -12,6 +12,5 @@ export interface FoodCatalogProduct {
   fibersPer100g: number | null
   totalSugarsPer100g: number | null
   addedSugarsPer100g: number | null
-  /** Porção do rótulo em gramas (ou mL, tratado como grama), quando o catálogo informa. */
   servingSizeInGrams: number | null
 }

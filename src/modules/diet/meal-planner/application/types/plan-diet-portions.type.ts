@@ -6,7 +6,6 @@ export interface PlanDietPortionsInput {
   meals: DietMealDraftInput[]
 }
 
-/** Resultado do planejamento (não é entidade: é uma prévia calculada, não persistida). */
 export interface PlanDietPortionsOutput extends DietPortionPlan {
   unitSystem: UnitSystem
 }

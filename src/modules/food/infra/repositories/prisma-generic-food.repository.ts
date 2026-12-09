@@ -64,7 +64,6 @@ export class PrismaGenericFoodRepository extends BaseRepository implements Gener
         return this.prisma.food.upsert({
           where: { source_externalId: { source: "GENERIC", externalId } },
           create: { source: "GENERIC", externalId, ...data },
-          // Nome ou nutrientes mudaram: o enriquecimento classifica e atribui medidas caseiras de novo.
           update: { ...data, enrichmentVersion: 0 },
         })
       }),

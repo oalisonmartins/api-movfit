@@ -1,9 +1,5 @@
 import { DietTotalMacrosInput } from "../../domain/repositories/types/diet-total-macros.type"
 
-/**
- * Calcula `minuend - subtrahend` campo a campo. Usado para obter a variação de macros
- * que precisa ser aplicada aos totais das dietas quando uma receita muda.
- */
 export const subtractTotalMacros = (
   minuend: DietTotalMacrosInput,
   subtrahend: DietTotalMacrosInput,

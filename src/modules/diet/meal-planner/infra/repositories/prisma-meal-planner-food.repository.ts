@@ -13,17 +13,10 @@ import type {
 } from "../../domain/repositories/types/planner-food.type"
 import { toPlannerFood } from "../mappers/planner-food.mapper"
 
-/** Teto do catálogo genérico carregado por pedido (a TACO inteira tem ~600 alimentos). */
 const MAX_CATALOG_CANDIDATES = 600
 
-/** Alimentos do histórico considerados (os mais usados). */
 const MAX_HISTORY_CANDIDATES = 100
 
-/**
- * Base genérica de sugestões por idioma: a TACO tem nomes em português; para os outros idiomas, os alimentos do USDA
- * (em inglês) são os únicos genéricos com nome legível, como na listagem de alimentos.
- */
-/** Em português, a TACO e os alimentos médios das variedades dela; nos outros idiomas, a USDA. */
 const resolveCatalogSources = (language: string): FoodSource[] => (language === "pt" ? ["TACO", "GENERIC"] : ["USDA"])
 
 @Injectable()
@@ -70,8 +63,7 @@ export class PrismaMealPlannerFoodRepository extends BaseRepository implements M
         take: MAX_CATALOG_CANDIDATES,
       }),
       historyFoodIds.length > 0
-        ? // Variedade oculta do histórico (ex.: maçã Fuji) não é sugerida: o alimento médio entra pelo catálogo.
-          this.db.food.findMany({ where: { id: { in: historyFoodIds }, isHidden: false }, include: { portions: true } })
+        ? this.db.food.findMany({ where: { id: { in: historyFoodIds }, isHidden: false }, include: { portions: true } })
         : Promise.resolve([]),
     ])
 
@@ -83,7 +75,6 @@ export class PrismaMealPlannerFoodRepository extends BaseRepository implements M
     }))
   }
 
-  /** Quantas vezes cada alimento aparece nos registros de consumo e nas dietas do usuário desde a data. */
   private async countFoodUsage(userId: string, usedSince: Date): Promise<Map<string, number>> {
     const [entryCounts, mealFoodCounts] = await Promise.all([
       this.db.nutritionEntry.groupBy({

@@ -44,8 +44,6 @@ export class UpdateRecipeUseCase {
         })
       : undefined
 
-    // As refeições referenciam a receita (não uma cópia dela), então os totais persistidos das
-    // dietas que a usam precisam acompanhar a mudança dos ingredientes.
     const dietsTotalMacrosIncrement = ingredientFoods
       ? subtractTotalMacros(calculateMealTotalMacros(ingredientFoods), calculateMealTotalMacros(recipe.ingredientFoods))
       : undefined

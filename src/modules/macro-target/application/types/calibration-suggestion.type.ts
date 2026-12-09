@@ -2,7 +2,6 @@ import type { MacroTargetCalibrationMethod } from "../../domain/enums/macro-targ
 
 export interface CalculateCalibrationSuggestionInput {
   observedWeeklyWeightChangeInKg: number
-  /** Média diária registrada; `null` quando a alimentação não foi registrada em dias suficientes. */
   averageDailyIntakeInKcal: number | null
   formulaMaintenanceInKcal: number
   maintenanceInKcal: number

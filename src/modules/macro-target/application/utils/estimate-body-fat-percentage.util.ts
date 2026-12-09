@@ -11,10 +11,6 @@ interface EstimateBodyFatPercentageInput {
   hipsInCm: number | null
 }
 
-/**
- * Estima o % de gordura pelas circunferências (método da Marinha americana, em cm). Homens usam cintura e pescoço;
- * mulheres, cintura, quadril e pescoço. Sem as medidas ou com resultado fora de uma faixa plausível, devolve `null`.
- */
 export const estimateBodyFatPercentage = ({
   biologicalSex,
   heightInCm,

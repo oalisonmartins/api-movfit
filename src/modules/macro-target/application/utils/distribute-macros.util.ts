@@ -42,11 +42,6 @@ const resolveProteinPerKg = ({ goal, isMinor, hasKidneyDisease }: DistributeMacr
   return PROTEIN_IN_GRAMS_PER_KG_BY_GOAL[goal]
 }
 
-/**
- * Divide as calorias: proteína por kg do peso de referência, gordura pela fatia do objetivo (com mínimo por kg) e
- * carboidrato com o restante. Com diabetes, o carboidrato fica em até 45% das calorias (o excedente vai para gordura).
- * Fibra proporcional às calorias e açúcar adicionado em até 10% (OMS).
- */
 export const distributeMacros = (input: DistributeMacrosInput): MacroNutrients => {
   const { calories, goal, referenceWeightInKg, hasDiabetes } = input
   const minFatInGrams = MIN_FAT_IN_GRAMS_PER_KG * referenceWeightInKg

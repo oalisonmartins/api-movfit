@@ -1,21 +1,16 @@
 export interface BoundedPortionVariable {
-  /** Nutrientes por grama, na mesma ordem de `target`. */
   nutrientsPerGram: readonly number[]
   minGrams: number
   maxGrams: number
-  /** Porção habitual: puxa a solução para quantidades realistas quando vários alimentos competem. */
   typicalGrams: number
 }
 
 export interface SolveBoundedPortionsInput {
   variables: readonly BoundedPortionVariable[]
-  /** Meta de cada nutriente já descontada a parte fixa (alimentos travados, receitas). */
   target: readonly number[]
-  /** Escala do erro relativo de cada nutriente; evita dividir por metas muito pequenas. */
   scales: readonly number[]
   weights: readonly number[]
   regularization: number
-  /** Nutrientes que são um mínimo (fibra): ficar acima da meta não é erro. Ausente: todos são metas. */
   minimumOnly?: readonly boolean[]
 }
 
@@ -24,15 +19,6 @@ const CONVERGENCE_TOLERANCE_IN_GRAMS = 1e-4
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 
-/**
- * Minimiza Σ wₖ·((Σᵢ aᵢₖ·xᵢ − tₖ)/sₖ)² + λ·Σᵢ ((xᵢ − pᵢ)/pᵢ)² com minᵢ ≤ xᵢ ≤ maxᵢ, em que xᵢ são os gramas de cada
- * alimento, aᵢₖ os nutrientes por grama, tₖ a meta, sₖ a escala, wₖ o peso e pᵢ a porção habitual. Nos nutrientes
- * marcados em `minimumOnly`, o termo só conta abaixo da meta (continua convexo).
- *
- * É um problema quadrático convexo com limites por variável, resolvido por descida coordenada: cada passo minimiza
- * exatamente em uma variável e corta no limite. Converge para o ótimo e, com poucos alimentos por refeição, em
- * microssegundos, sem biblioteca externa.
- */
 export const solveBoundedPortions = ({
   variables,
   target,

@@ -5,7 +5,6 @@ import { MacroTargetSuggestionRepository } from "src/modules/macro-target/domain
 import { RequestContextService } from "src/shared/context/request-context.service"
 import type { UpdateMacroTargetSettingsUseCaseInput } from "../types/update-macro-target-settings.type"
 
-/** Permissões da pessoa: sugestões pela evolução e metas diferentes em dia de treino e de descanso. */
 @Injectable()
 export class UpdateMacroTargetSettingsUseCase {
   constructor(
@@ -23,7 +22,6 @@ export class UpdateMacroTargetSettingsUseCase {
       usesTrainingDayTargets: input.usesTrainingDayTargets,
     })
 
-    // Sem permissão, uma sugestão que estava esperando resposta deixa de valer.
     if (input.allowsEvolutionSuggestions === false) {
       const pendingSuggestion = await this.macroTargetSuggestionRepository.findPending(userId)
 

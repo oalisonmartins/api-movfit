@@ -1,4 +1,3 @@
-/** O principal problema de uma refeição fora da meta, para o app explicar em uma frase. */
 export const MEAL_ISSUES = [
   "MISSING_PROTEIN_SOURCE",
   "MISSING_CARBOHYDRATE_SOURCE",

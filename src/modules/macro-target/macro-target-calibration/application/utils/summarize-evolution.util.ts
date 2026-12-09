@@ -12,13 +12,9 @@ import type { EvolutionData } from "src/modules/macro-target/domain/repositories
 
 export interface EvolutionSummary {
   observedWeeklyWeightChangeInKg: number
-  /** `null` quando a alimentação não foi registrada em dias suficientes. */
   averageDailyIntakeInKcal: number | null
-  /** Pesagens usadas na tendência. */
   weighInCount: number
-  /** Dias com alimentação registrada (a partir da primeira pesagem). */
   loggedDaysCount: number
-  /** Dias analisados, da primeira pesagem da janela até hoje. */
   windowInDays: number
 }
 
@@ -27,10 +23,6 @@ interface SummarizeEvolutionInput {
   today: Date
 }
 
-/**
- * Resume a evolução da janela: tendência semanal do peso e, se a alimentação foi registrada em pelo menos 80% dos
- * dias desde a primeira pesagem, a média ingerida. Com poucas pesagens ou período curto, devolve `null`.
- */
 export const summarizeEvolution = ({ data, today }: SummarizeEvolutionInput): EvolutionSummary | null => {
   const { weightLogs, dailyIntakes } = data
 

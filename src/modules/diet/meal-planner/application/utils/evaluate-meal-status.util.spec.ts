@@ -1,4 +1,5 @@
-import { evaluateDayStatus, evaluateMealStatus } from "./evaluate-meal-status.util"
+import { evaluateDayStatus } from "./evaluate-day-status.util"
+import { evaluateMealStatus } from "./evaluate-meal-status.util"
 import { LUNCH_TARGET } from "./planner-test-foods.fixture-spec"
 
 const ZERO = { calories: 0, proteinsInGrams: 0, carbohydratesInGrams: 0, fatsInGrams: 0, fibersInGrams: 0 }

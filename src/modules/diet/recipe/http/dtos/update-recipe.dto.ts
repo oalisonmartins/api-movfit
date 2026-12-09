@@ -24,7 +24,6 @@ export class UpdateRecipeRequestParamDto {
   recipeId!: string
 }
 
-/** Campos opcionais: os ausentes não mudam; `null` limpa os campos anuláveis. */
 export class UpdateRecipeRequestDto implements Omit<UpdateRecipeInput, "recipeId"> {
   @IsOptionalNotNull()
   @IsString()

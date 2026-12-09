@@ -1,9 +1,5 @@
 import type { ActivityLevel } from "src/modules/profile/domain/enums/activity-level.enum"
 
-/**
- * Fator da rotina fora do treino (trabalho, deslocamento, tarefas). O treino é somado à parte, então estes
- * valores são menores que os fatores clássicos de "nível de atividade", que já embutem o exercício.
- */
 const FACTOR_BY_ACTIVITY_LEVEL: Record<ActivityLevel, number> = {
   SEDENTARY: 1.2,
   LIGHTLY_ACTIVE: 1.3,
@@ -25,7 +21,6 @@ interface ResolveNonExerciseActivityFactorInput {
   averageDailySteps: number | null
 }
 
-/** Com média de passos do aparelho, ela substitui a rotina declarada. */
 export const resolveNonExerciseActivityFactor = ({
   activityLevel,
   averageDailySteps,

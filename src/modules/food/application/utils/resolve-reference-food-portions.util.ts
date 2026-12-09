@@ -1,6 +1,7 @@
 import type { FoodCategory } from "../../domain/enums/food-category.enum"
 import type { HouseholdUnit } from "../../domain/enums/household-unit.enum"
-import { hasAnyFoodTerm, normalizeFoodName } from "./normalize-food-name.util"
+import { hasAnyFoodTerm } from "./has-any-food-term.util"
+import { normalizeFoodName } from "./normalize-food-name.util"
 
 export interface ReferenceFoodPortion {
   unit: HouseholdUnit
@@ -14,24 +15,16 @@ interface ResolveReferenceFoodPortionsInput {
 }
 
 interface PortionRule {
-  /** Todos os grupos precisam casar (cada grupo é uma lista de termos alternativos). */
   allOf: ReadonlyArray<readonly string[]>
   noneOf?: readonly string[]
   category?: FoodCategory
-  /** A primeira porção é a padrão: a unidade em que o app mostra a quantidade sugerida. */
   portions: ReadonlyArray<{ unit: HouseholdUnit; gramsPerUnit: number }>
 }
 
 const COOKED = ["cozid*", "grelhad*", "assad*", "refogad*", "frit*", "cooked", "grilled", "roasted", "baked"]
 const RAW = ["cru", "crua", "raw"]
 
-/**
- * Medidas caseiras de referência (gramas por medida) para os alimentos mais comuns. São valores aproximados, no
- * padrão das tabelas brasileiras de medidas caseiras (porções médias), e servem para mostrar a quantidade sugerida de
- * forma que dê para servir sem balança. A primeira regra que casar vence, então as mais específicas vêm antes.
- */
 const PORTION_RULES: readonly PortionRule[] = [
-  // Cereais e derivados
   {
     category: "CEREALS_AND_GRAINS",
     allOf: [["arroz", "rice"], COOKED],
@@ -85,7 +78,6 @@ const PORTION_RULES: readonly PortionRule[] = [
   },
   { allOf: [["mandioca", "aipim", "cassava"], COOKED], portions: [{ unit: "TABLESPOON", gramsPerUnit: 40 }] },
 
-  // Leguminosas
   {
     allOf: [["feijao", "beans"], COOKED],
     portions: [
@@ -101,7 +93,6 @@ const PORTION_RULES: readonly PortionRule[] = [
     ],
   },
 
-  // Ovos
   { allOf: [["clara", "egg white"]], noneOf: RAW, portions: [{ unit: "UNIT", gramsPerUnit: 30 }] },
   {
     allOf: [["ovo de galinha", "ovo galinha", "whole egg", "egg whole"]],
@@ -110,7 +101,6 @@ const PORTION_RULES: readonly PortionRule[] = [
   },
   { allOf: [["ovo de codorna", "ovo codorna"]], portions: [{ unit: "UNIT", gramsPerUnit: 10 }] },
 
-  // Carnes e pescados
   { allOf: [["moid*", "ground"]], category: "MEATS", portions: [{ unit: "TABLESPOON", gramsPerUnit: 25 }] },
   {
     allOf: [["frango", "chicken"], ["peito", "file", "breast"], COOKED],
@@ -160,7 +150,6 @@ const PORTION_RULES: readonly PortionRule[] = [
     portions: [{ unit: "SLICE", gramsPerUnit: 15 }],
   },
 
-  // Leite e derivados
   { category: "DAIRY", allOf: [["requeijao", "cream cheese"]], portions: [{ unit: "TABLESPOON", gramsPerUnit: 30 }] },
   { category: "DAIRY", allOf: [["parmesao", "parmesan"]], portions: [{ unit: "TABLESPOON", gramsPerUnit: 10 }] },
   {
@@ -195,7 +184,6 @@ const PORTION_RULES: readonly PortionRule[] = [
     portions: [{ unit: "GLASS", gramsPerUnit: 200 }],
   },
 
-  // Frutas
   { category: "FRUITS", allOf: [["banana"], ["nanica", "dagua"]], portions: [{ unit: "UNIT", gramsPerUnit: 90 }] },
   {
     category: "FRUITS",
@@ -219,7 +207,6 @@ const PORTION_RULES: readonly PortionRule[] = [
   { category: "FRUITS", allOf: [["kiwi"]], portions: [{ unit: "UNIT", gramsPerUnit: 75 }] },
   { category: "FRUITS", allOf: [["abacate", "avocado"]], portions: [{ unit: "TABLESPOON", gramsPerUnit: 45 }] },
 
-  // Gorduras, oleaginosas e açúcares
   {
     allOf: [["azeite", "olive oil"]],
     portions: [
@@ -281,7 +268,6 @@ const PORTION_RULES: readonly PortionRule[] = [
     ],
   },
 
-  // Hortaliças
   {
     allOf: [["tomate", "tomato"]],
     noneOf: ["molho", "extrato", "pure", "sauce"],
@@ -293,11 +279,9 @@ const PORTION_RULES: readonly PortionRule[] = [
   { allOf: [["cenoura", "carrot"], RAW], portions: [{ unit: "TABLESPOON", gramsPerUnit: 12 }] },
   { allOf: [COOKED], category: "VEGETABLES", portions: [{ unit: "TABLESPOON", gramsPerUnit: 25 }] },
 
-  // Bebidas
   { allOf: [["refrigerante", "agua de coco", "soda"]], portions: [{ unit: "GLASS", gramsPerUnit: 200 }] },
 ]
 
-/** Devolve as medidas caseiras de referência do alimento, com a primeira marcada como padrão, ou `[]`. */
 export const resolveReferenceFoodPortions = ({
   names,
   category,

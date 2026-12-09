@@ -1,6 +1,6 @@
 import type { PlanMealPortionsInput } from "../types/meal-portion-plan.type"
 import { planMealPortions } from "./plan-meal-portions.util"
-import { ZERO_NUTRIENTS } from "./planner-nutrient-vector.util"
+import { ZERO_NUTRIENTS } from "./planner-nutrients.constant"
 import {
   BEANS,
   CHICKEN_BREAST,
@@ -59,7 +59,6 @@ describe("rankFoodSuggestions", () => {
   it("suggests a protein source first when the meal lacks protein", () => {
     const [first] = rank(makeMeal())
 
-    // Arroz com alface não tem proteína nem gordura: ovo, frango ou peixe resolvem a maior parte do que falta.
     expect(["chicken-breast", "tilapia", "egg"]).toContain(first.food.id)
     expect(first.reason).toBe("CLOSES_PROTEIN_GAP")
     expect(first.householdMeasure).not.toBeNull()
@@ -96,7 +95,6 @@ describe("rankFoodSuggestions", () => {
   })
 
   it("only suggests sources of the macro the meal is missing", () => {
-    // Arroz com feijão: faltam proteína e gordura; a tela diz "Falta uma fonte de proteína", então o azeite não entra.
     const suggestions = rank(makeMeal([RICE, BEANS]), {
       candidates: [EGG, OLIVE_OIL, CHICKEN_BREAST].map(food => ({ food, timesUsed: 5 })),
     })

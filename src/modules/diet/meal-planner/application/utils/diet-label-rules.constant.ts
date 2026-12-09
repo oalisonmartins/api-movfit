@@ -1,10 +1,5 @@
 import type { FoodTag } from "src/modules/food/domain/enums/food-tag.enum"
 
-/**
- * Alergias e restrições são texto livre (o app envia rótulos como "Frutos do mar" ou "Sem lactose"). Cada regra
- * reconhece o rótulo em português, inglês ou espanhol e o converte nos marcadores de alimento a evitar. A mesma
- * tabela vale para alergias e restrições, pois a pessoa pode declarar "lactose" em qualquer uma.
- */
 export const DIET_LABEL_RULES: ReadonlyArray<{ terms: string[]; tags: FoodTag[] }> = [
   { terms: ["amendoim", "peanut*", "mani", "cacahuete*"], tags: ["CONTAINS_PEANUT"] },
   {

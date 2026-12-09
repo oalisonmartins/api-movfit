@@ -12,10 +12,6 @@ import { PrismaMacroTargetContextRepository } from "./infra/repositories/prisma-
 import { PrismaMacroTargetSettingsRepository } from "./infra/repositories/prisma-macro-target-settings.repository"
 import { PrismaMacroTargetSuggestionRepository } from "./infra/repositories/prisma-macro-target-suggestion.repository"
 
-/**
- * Núcleo da meta de macros (cálculo e persistência), sem dependência de outros módulos de domínio: é importado
- * pela dieta e pela alimentação. Rotas, sugestões por evolução e o cron ficam em `MacroTargetCalibrationModule`.
- */
 @Module({
   imports: [DatabaseModule],
   providers: [

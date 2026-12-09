@@ -13,7 +13,6 @@ export interface MacroTargetSubject {
   dietPreference: DietPreference | null
 }
 
-/** Carrega o perfil e as preferências que a meta exige; sem perfil ou treino, a conta está incompleta. */
 @Injectable()
 export class MacroTargetSubjectService {
   constructor(

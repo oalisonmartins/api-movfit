@@ -48,7 +48,7 @@ export class DietPreferencesController {
   }
 
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
-  @ApiCreatedResponse({ type: UpdateDietPreferenceResponseDto })
+  @ApiOkResponse({ type: UpdateDietPreferenceResponseDto })
   @ApiErrorResponses({ 400: ["HTTP_ERROR"], 403: ["INCOMPLETE_ACCOUNT"] })
   @Patch("diet-preferences/me")
   async updateDietsPreference(@Body() updateDietPreferenceDto: UpdateDietPreferenceRequestDto) {

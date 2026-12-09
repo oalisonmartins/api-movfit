@@ -17,7 +17,6 @@ import { CreateDietMealRecipeInput } from "../../application/types/create-diet.t
 import { MealFood } from "./meal-food.dto"
 
 export class DietMealRecipe implements CreateDietMealRecipeInput {
-  /** Vincula uma receita já existente do usuário. Exclusivo com os campos de criação. */
   @ValidateIf(recipe => !recipe.name && !recipe.ingredientFoods)
   @IsString()
   @IsNotEmpty()

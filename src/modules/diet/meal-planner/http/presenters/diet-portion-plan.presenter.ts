@@ -22,7 +22,6 @@ const toNutrientsHttp = (nutrients: PlannerNutrients) => ({
 
 const toFitHttp = (fit: MealFit) => ({
   status: fit.status,
-  /** Desvio em relação à meta, em fração (0,1 = 10% acima). */
   deviation: {
     calories: roundToDecimals({ value: fit.deviation.calories, decimals: 3 }),
     proteinsInGrams: roundToDecimals({ value: fit.deviation.proteinsInGrams, decimals: 3 }),
@@ -32,7 +31,6 @@ const toFitHttp = (fit: MealFit) => ({
   },
 })
 
-/** Calorias sem casas decimais; gramas com uma, como nos totais. */
 const toNutrientEvaluationHttp = (evaluation: NutrientEvaluation, decimals: number) => ({
   target: roundToDecimals({ value: evaluation.target, decimals }),
   total: roundToDecimals({ value: evaluation.total, decimals }),

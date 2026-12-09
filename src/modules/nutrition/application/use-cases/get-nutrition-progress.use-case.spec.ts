@@ -27,7 +27,6 @@ describe("GetNutritionProgressUseCase", () => {
     completedWorkoutSessionRepository as unknown as CompletedWorkoutSessionRepository,
   )
 
-  // 2026-11-23 é uma segunda-feira.
   const monday = new Date("2026-11-23T00:00:00.000Z")
 
   const macroTarget = {

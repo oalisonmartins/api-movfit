@@ -46,7 +46,6 @@ export class PrismaFoodEnrichmentRepository extends BaseRepository implements Fo
 
     const foodIds = input.map(item => item.foodId)
 
-    // Quem já tem a porção do rótulo (Open Food Facts) mantém ela como padrão; as de referência entram como alternativas.
     const foodsWithCatalogPortion = await this.db.foodPortion.findMany({
       where: { foodId: { in: foodIds }, source: { not: "REFERENCE" } },
       select: { foodId: true },
@@ -77,7 +76,6 @@ export class PrismaFoodEnrichmentRepository extends BaseRepository implements Fo
             source: "REFERENCE" as const,
           })),
         ),
-        // Uma medida do rótulo (Open Food Facts) na mesma unidade tem prioridade sobre a de referência.
         skipDuplicates: true,
       }),
     ])

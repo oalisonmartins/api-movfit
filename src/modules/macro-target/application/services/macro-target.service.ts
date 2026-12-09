@@ -41,10 +41,6 @@ export class MacroTargetService {
     private readonly macroTargetContextRepository: MacroTargetContextRepository,
   ) {}
 
-  /**
-   * A meta é sempre recalculada com os dados atuais (perfil, treino, dados opcionais e calibração aceita) e só é
-   * gravada quando muda. A calibração pela evolução nunca muda aqui: só quando a pessoa aceita uma sugestão.
-   */
   async getOrCalculate(input: GetOrCalculateMacroTargetInput): Promise<GetOrCalculateMacroTargetOutput> {
     const macroTargetForUser = await this.calculateForUser(input)
     const { calculation } = macroTargetForUser
@@ -71,7 +67,6 @@ export class MacroTargetService {
     return { ...macroTargetForUser, macroTarget: this.toOutput(savedMacroTarget) }
   }
 
-  /** Calcula sem gravar; com `calibrationAdjustmentInKcal`, simula a meta com outra calibração. */
   async calculateForUser({
     userId,
     profile,

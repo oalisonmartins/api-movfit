@@ -5,37 +5,25 @@ import type {
   PlannedMealPortions,
 } from "../types/meal-portion-plan.type"
 import type { PlannerNutrients } from "../types/planner-nutrients.type"
+import { calculateNutrientScales } from "./calculate-nutrient-scales.util"
+import { calculatePlannerFoodNutrients } from "./calculate-planner-food-nutrients.util"
 import { detectMealHints } from "./detect-meal-hints.util"
-import { calculateNutrientScales, evaluateMealFit } from "./evaluate-meal-fit.util"
+import { evaluateMealFit } from "./evaluate-meal-fit.util"
+import { getNutrientsPerGram } from "./get-nutrients-per-gram.util"
 import { listHouseholdPortionOptions } from "./list-household-portion-options.util"
-import {
-  calculatePlannerFoodNutrients,
-  getNutrientsPerGram,
-  MINIMUM_ONLY_NUTRIENTS,
-  PLANNER_NUTRIENT_KEYS,
-  subtractNutrients,
-  sumNutrients,
-  toNutrientVector,
-} from "./planner-nutrient-vector.util"
+import { MINIMUM_ONLY_NUTRIENTS, PLANNER_NUTRIENT_KEYS } from "./planner-nutrients.constant"
 import { resolvePortionBounds } from "./resolve-portion-bounds.util"
 import { resolveSolverWeights } from "./resolve-solver-weights.util"
 import { searchHouseholdPortions } from "./search-household-portions.util"
 import { solveBoundedPortions } from "./solve-bounded-portions.util"
+import { subtractNutrients } from "./subtract-nutrients.util"
+import { sumNutrients } from "./sum-nutrients.util"
+import { toNutrientVector } from "./to-nutrient-vector.util"
 
-/** Quanto o otimizador puxa cada alimento para a porção habitual em vez de concentrar tudo em um só. */
 const PORTION_REGULARIZATION = 0.05
 
-/**
- * Na busca por porções reais, a regularização só desempata: a solução contínua já distribuiu a refeição entre os
- * alimentos, e a busca, que parte dela, precisa priorizar a meta. Com o peso cheio, uma colher a mais de arroz num
- * prato grande custava mais que deixar as calorias 15% abaixo.
- */
 const SEARCH_REGULARIZATION = 0.01
 
-/**
- * Quanto custa mudar a quantidade que a pessoa já está vendo (por porção habitual, ao quadrado). Sem isso, adicionar
- * um ovo podia fazer o feijão cair de 2 ½ para ½ concha.
- */
 const PORTION_STABILITY = 0.03
 
 interface FreeFood {
@@ -64,7 +52,6 @@ const solveFreeFoods = ({ freeFoods, target, fixedNutrients, scales, weights }: 
     minimumOnly: MINIMUM_ONLY_NUTRIENTS,
   })
 
-/** Erro ponderado da refeição em relação à meta, no mesmo critério do otimizador (sem a regularização). */
 const calculateMealError = (
   totals: PlannerNutrients,
   target: PlannerNutrients,
@@ -77,15 +64,6 @@ const calculateMealError = (
     return sum + weights[index] * ((totals[key] - target[key]) / scales[index]) ** 2
   }, 0)
 
-/**
- * Calcula as quantidades de uma refeição para chegar o mais perto possível da meta, só com porções reais:
- *
- * 1. Resolve as quantidades contínuas (em gramas) dos alimentos não travados, dentro de porções realistas. Se falta
- *    uma fonte de proteína ou de carboidrato, os demais não compensam (`resolveSolverWeights`).
- * 2. Em volta dessa solução, testa as combinações de medidas caseiras servíveis (`listHouseholdPortionOptions`) e fica
- *    com a melhor (`searchHouseholdPortions`): o arredondamento de um alimento é compensado pelos outros, e quem já
- *    está na tela muda o mínimo necessário.
- */
 export const planMealPortions = ({
   target,
   foods,

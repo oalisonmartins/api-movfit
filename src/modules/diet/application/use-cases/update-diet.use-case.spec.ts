@@ -21,7 +21,6 @@ import { UpdateDietUseCase } from "./update-diet.use-case"
 const USER_ID = "user-1"
 const DIET_ID = "diet-1"
 
-/** 100g deste alimento = 100 kcal, 10g de proteína, 20g de carboidrato, 5g de gordura e 2g de fibra. */
 const FOOD = {
   id: "food-1",
   name: "Arroz",
@@ -91,7 +90,11 @@ describe("UpdateDietUseCase", () => {
 
     await sut.execute({ dietId: DIET_ID, meals: [makeMeal()] })
 
-    expect(dietRepository.update).toHaveBeenCalled()
+    expect(dietRepository.update).toHaveBeenCalledWith(
+      USER_ID,
+      DIET_ID,
+      expect.objectContaining({ totalCalories: expect.any(Number) }),
+    )
   })
 
   it("requires the preferences to calculate missing amounts", async () => {
@@ -117,7 +120,6 @@ describe("UpdateDietUseCase", () => {
     expect(dietId).toBe(DIET_ID)
     expect(input.name).toBe("Cutting")
     expect(input.meals).toHaveLength(2)
-    // 200g em cada uma das duas refeições: 200 kcal + 200 kcal
     expect(input.totalCalories).toBe(400)
     expect(input.totalProteinsInGrams).toBe(40)
   })

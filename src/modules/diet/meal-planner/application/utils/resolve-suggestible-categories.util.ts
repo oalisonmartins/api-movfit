@@ -12,7 +12,6 @@ const MAIN_MEAL_CATEGORIES: FoodCategory[] = [
   "FATS_AND_OILS",
 ]
 
-/** Grupos de alimento que combinam com cada tipo de refeição (arroz e feijão no almoço, fruta e iogurte no lanche). */
 const SUGGESTIBLE_CATEGORIES_BY_MEAL_KIND: Record<MealKind, FoodCategory[]> = {
   BREAKFAST: ["DAIRY", "FRUITS", "CEREALS_AND_GRAINS", "EGGS", "NUTS_AND_SEEDS"],
   MORNING_SNACK: SNACK_CATEGORIES,

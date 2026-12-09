@@ -4,6 +4,5 @@ export interface RemoveMealRecipeRepositoryInput {
   userId: string
   mealId: string
   recipeId: string
-  /** Macros da receita com sinal negativo, aplicados aos totais da dieta da refeição. */
   dietTotalMacrosIncrement: DietTotalMacrosInput
 }

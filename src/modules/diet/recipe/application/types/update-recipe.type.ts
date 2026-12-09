@@ -6,6 +6,5 @@ export interface UpdateRecipeInput {
   description?: string | null
   coverImageUrl?: string | null
   category?: string | null
-  /** Quando informado, substitui por completo os ingredientes da receita. */
   ingredientFoods?: CreateDietMealFoodInput[]
 }

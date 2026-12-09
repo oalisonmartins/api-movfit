@@ -21,7 +21,6 @@ export class RecipeIngredientFoodsService {
     return this.resolve({ language, unitSystem, ingredientFoods })
   }
 
-  /** Resolve os alimentos com uma única consulta, qualquer que seja a quantidade. */
   async resolve({ language, unitSystem, ingredientFoods }: BuildRecipeIngredientFoodsInput) {
     const foods = await this.foodRepository.findManyByIds(language, [
       ...new Set(ingredientFoods.map(item => item.foodId)),

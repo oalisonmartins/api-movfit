@@ -11,7 +11,6 @@ interface MakePlannerFoodInput {
   overrides?: Partial<PlannerFood>
 }
 
-/** Alimentos de teste com os macros da TACO, para os specs do planejador. */
 export const makePlannerFood = ({
   id,
   category,

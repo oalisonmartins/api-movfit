@@ -28,10 +28,6 @@ const enrichFood = (food: FoodPendingEnrichment): SaveFoodEnrichmentInput => {
   }
 }
 
-/**
- * Classifica (categoria e marcadores), decide se o alimento aparece na busca e atribui medidas caseiras aos alimentos
- * ainda não enriquecidos na versão atual das regras. Roda em lotes; devolve quantos alimentos foram enriquecidos.
- */
 @Injectable()
 export class EnrichFoodsUseCase {
   private readonly logger = new Logger(EnrichFoodsUseCase.name)

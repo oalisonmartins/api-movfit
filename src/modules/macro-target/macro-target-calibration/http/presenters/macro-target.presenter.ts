@@ -32,7 +32,6 @@ export class MacroTargetPresenter {
         fibersInGrams: macroTarget.fibersInGrams,
         addedSugarsInGrams: macroTarget.addedSugarsInGrams,
         totalSugarsInGrams: macroTarget.totalSugarsInGrams,
-        // Só com metas por dia ativadas; os outros macros são os mesmos em todos os dias.
         trainingDay: settings.usesTrainingDayTargets ? resolveDay(true) : null,
         restDay: settings.usesTrainingDayTargets ? resolveDay(false) : null,
       },

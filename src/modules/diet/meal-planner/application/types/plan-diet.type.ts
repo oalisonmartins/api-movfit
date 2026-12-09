@@ -12,9 +12,7 @@ import type { PlannerNutrients } from "./planner-nutrients.type"
 
 export interface PlanDietMealFoodInput {
   foodId: string
-  /** Quantidade definida pelo usuário (em gramas), mantida como está; `null` deixa o planejador calcular. */
   lockedGrams: number | null
-  /** Quantidade calculada que a pessoa está vendo (em gramas), para estabilidade; `null` sem referência. */
   currentGrams: number | null
 }
 
@@ -48,7 +46,6 @@ export interface CompleteMealAmountsInput {
 }
 
 export interface PlannedDietMealFood extends PlannedMealFood {
-  /** Marcadores do alimento que conflitam com a dieta, alergias ou restrições da pessoa. */
   conflictingTags: FoodTag[]
 }
 
@@ -62,7 +59,6 @@ export interface PlannedDietMeal {
   totals: PlannerNutrients
   fit: MealFit
   hints: MealPlanHint[]
-  /** Situação pronta para exibir: na meta, o que falta ou passou e o que fazer. */
   status: MealStatus
   suggestions: FoodSuggestion[]
 }
@@ -71,9 +67,7 @@ export interface DietPortionPlan {
   dailyTarget: PlannerNutrients
   totals: PlannerNutrients
   fit: MealFit
-  /** Situação do dia: calorias e gramas de cada macro que faltam ou passaram. */
   status: DayStatus
   meals: PlannedDietMeal[]
-  /** Alergias e restrições que o planejador não reconhece e portanto não aplicou; o app deve avisar a pessoa. */
   unrecognizedLabels: string[]
 }

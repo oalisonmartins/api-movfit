@@ -48,7 +48,6 @@ export class PrismaMacroTargetContextRepository extends BaseRepository implement
       this.db.macroTargetSettings.findUnique({ where: { userId } }),
     ])
 
-    // As entradas vêm da mais recente para a mais antiga: a primeira de cada ponto é a última medida.
     const latestBySite = new Map<string, number>()
     for (const entry of measurementEntries) {
       if (!latestBySite.has(entry.site)) latestBySite.set(entry.site, entry.valueInCm)

@@ -1,8 +1,5 @@
 import type { Prisma } from "generated/prisma/client"
 
-/**
- * Converte a coluna JSON `name` (`{ pt: "Arroz" }` ou, no USDA, `{ en: ["Rice", ...] }`) em um nome por idioma.
- */
 export const toLocalizedFoodNames = (rawNames: Prisma.JsonValue): Record<string, string> => {
   if (rawNames === null || typeof rawNames !== "object" || Array.isArray(rawNames)) return {}
 
