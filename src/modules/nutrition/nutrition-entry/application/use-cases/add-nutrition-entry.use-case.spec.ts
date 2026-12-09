@@ -85,6 +85,7 @@ const makeSut = async (unitSystem: UnitSystem = "METRIC") => {
     sut: module.get(AddNutritionEntryUseCase),
     mealRepository,
     dietRepository,
+    foodRepository,
     nutritionEntryRepository,
   }
 }
@@ -166,5 +167,26 @@ describe("AddNutritionEntryUseCase", () => {
     expect(createInput.amountConsumedInGrams).toBeCloseTo(113.398, 3)
     expect(createInput.calories).toBeCloseTo(147.418, 3)
     expect(createInput.proteinsInGrams).toBeCloseTo(3.0617, 4)
+  })
+
+  it("stores 0 for a nutrient informed as 0 g and null for an unknown one", async () => {
+    const { sut, mealRepository, foodRepository, nutritionEntryRepository } = await makeSut()
+    mealRepository.findOne.mockResolvedValue(makeMeal())
+    foodRepository.findOne.mockResolvedValue({
+      id: "food-1",
+      caloriesPer100g: 130,
+      carbohydratesPer100g: 0,
+      proteinsPer100g: 0,
+      fatsPer100g: 0,
+      fibersPer100g: 0,
+      addedSugarsPer100g: 0,
+      totalSugarsPer100g: null,
+    })
+
+    await sut.execute(makeInput())
+
+    expect(nutritionEntryRepository.create).toHaveBeenCalledWith(
+      expect.objectContaining({ fibersInGrams: 0, addedSugarsInGrams: 0, totalSugarsInGrams: null }),
+    )
   })
 })

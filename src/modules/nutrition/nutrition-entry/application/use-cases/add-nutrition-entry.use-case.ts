@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common"
 import { Meal } from "generated/prisma/client"
 import { DietNotFoundError } from "src/modules/diet/application/errors/diet-not-found.error"
+import { calculateFoodPortionMacros } from "src/modules/diet/application/utils/calculate-food-portion-macros.util"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
 import { MealRepository } from "src/modules/diet/meal/domain/repositories/meal.repository"
 import { FoodNotFoundError } from "src/modules/food/application/errors/food-not-found.error"
@@ -56,25 +57,7 @@ export class AddNutritionEntryUseCase {
       foodId: input.foodId,
       dietId: meal.dietId,
       mealId: meal.id,
-      calories: (nutritionEntryFood.caloriesPer100g * amountConsumedInGrams) / 100,
-      carbohydratesInGrams: nutritionEntryFood.carbohydratesPer100g
-        ? (nutritionEntryFood.carbohydratesPer100g * amountConsumedInGrams) / 100
-        : null,
-      fatsInGrams: nutritionEntryFood.fatsPer100g
-        ? (nutritionEntryFood.fatsPer100g * amountConsumedInGrams) / 100
-        : null,
-      proteinsInGrams: nutritionEntryFood.proteinsPer100g
-        ? (nutritionEntryFood.proteinsPer100g * amountConsumedInGrams) / 100
-        : null,
-      fibersInGrams: nutritionEntryFood.fibersPer100g
-        ? (nutritionEntryFood.fibersPer100g * amountConsumedInGrams) / 100
-        : null,
-      addedSugarsInGrams: nutritionEntryFood.addedSugarsPer100g
-        ? (nutritionEntryFood.addedSugarsPer100g * amountConsumedInGrams) / 100
-        : null,
-      totalSugarsInGrams: nutritionEntryFood.totalSugarsPer100g
-        ? (nutritionEntryFood.totalSugarsPer100g * amountConsumedInGrams) / 100
-        : null,
+      ...calculateFoodPortionMacros({ food: nutritionEntryFood, amountInGrams: amountConsumedInGrams }),
     })
 
     return {
