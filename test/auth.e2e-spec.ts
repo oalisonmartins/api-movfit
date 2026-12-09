@@ -10,6 +10,7 @@ import { ClsModule } from "nestjs-cls"
 import { AppService } from "src/app.service"
 import { JwtAuthGuard } from "src/http/guards/jwt-auth.guard"
 import { OnboardingGuard } from "src/http/guards/onboarding.guard"
+import { DatabaseModule } from "src/infra/database/database.module"
 import { SignupInput } from "src/modules/auth/application/types/signup.type"
 import { WeightLogModule } from "src/modules/weight-log/weight-log.module"
 import { RequestContextService } from "src/shared/context/request-context.service"
@@ -57,6 +58,7 @@ describe("AuthModule (e2e)", () => {
           type: "single",
           url: process.env.REDIS_URL,
         }),
+        DatabaseModule,
         UserModule,
         AuthModule,
         ProfileModule,
