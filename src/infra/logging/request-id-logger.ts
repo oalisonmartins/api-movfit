@@ -3,7 +3,9 @@ import { ClsServiceManager } from "nestjs-cls"
 
 export class RequestIdLogger extends ConsoleLogger {
   constructor() {
-    super({ json: true })
+    super({
+      json: process.env.NODE_ENV === "production",
+    })
   }
 
   protected getJsonLogObject(message: unknown, options: Parameters<ConsoleLogger["getJsonLogObject"]>[1]) {
