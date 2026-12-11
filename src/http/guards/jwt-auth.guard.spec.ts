@@ -5,6 +5,7 @@ import { Test } from "@nestjs/testing"
 import { ExpiredJwtError } from "src/application/errors/expired-jwt.error"
 import { InvalidJwtError } from "src/application/errors/invalid-jwt.error"
 import { UnauthenticatedUserError } from "src/application/errors/unauthenticated-user.error"
+import { UserNotFoundError } from "src/application/errors/user-not-found.error"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import type { AuthUser } from "../types/auth-user.type"
 import { JwtAuthGuard } from "./jwt-auth.guard"
@@ -126,6 +127,12 @@ describe("JwtAuthGuard", () => {
       const error = new Error("No auth token")
 
       expect(() => sut.handleRequest(null, false, error)).toThrow(UnauthenticatedUserError)
+    })
+
+    it("should throw unauthenticated when the token user no longer exists", () => {
+      const error = new UserNotFoundError()
+
+      expect(() => sut.handleRequest(error, false, null)).toThrow(UnauthenticatedUserError)
     })
 
     it("should propagate unexpected errors", () => {

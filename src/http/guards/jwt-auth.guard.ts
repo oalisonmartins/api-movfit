@@ -6,6 +6,7 @@ import { FastifyRequest } from "fastify"
 import { ExpiredJwtError } from "src/application/errors/expired-jwt.error"
 import { InvalidJwtError } from "src/application/errors/invalid-jwt.error"
 import { UnauthenticatedUserError } from "src/application/errors/unauthenticated-user.error"
+import { UserNotFoundError } from "src/application/errors/user-not-found.error"
 import { IS_PUBLIC_KEY } from "src/modules/auth/http/decorators/is-public.decorator"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { AuthUser } from "../types/auth-user.type"
@@ -52,6 +53,10 @@ export class JwtAuthGuard extends AuthGuard("jwt") {
     user: TUser | false | null | undefined,
     info: unknown,
   ): TUser {
+    if (err instanceof UserNotFoundError) {
+      throw new UnauthenticatedUserError()
+    }
+
     if (err) {
       throw err
     }
