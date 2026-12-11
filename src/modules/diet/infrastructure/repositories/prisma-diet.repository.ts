@@ -79,12 +79,9 @@ export class PrismaDietRepository extends BaseRepository implements DietReposito
     return diet ? DietMapper.toDomain(diet) : null
   }
 
-  async findMany(userId: string, isActive?: boolean, page?: Pagination): Promise<Diet[]> {
+  async findMany(userId: string, page?: Pagination): Promise<Diet[]> {
     const diets = await this.db.diet.findMany({
-      where: {
-        userId,
-        ...(isActive !== undefined && { isActive }),
-      },
+      where: { userId },
       orderBy: [{ createdAt: "desc" }, { id: "desc" }],
       ...(page && { take: page.limit, skip: page.offset }),
     })
@@ -171,12 +168,11 @@ export class PrismaDietRepository extends BaseRepository implements DietReposito
     })
   }
 
-  async deactivate(userId: string, manyActiveDietsIds?: string[]): Promise<void> {
-    await this.db.diet.updateMany({
+  async deactivate(userId: string, dietId: string): Promise<void> {
+    await this.db.diet.update({
       where: {
         userId,
-        isActive: true,
-        ...(manyActiveDietsIds?.length ? { id: { in: manyActiveDietsIds } } : {}),
+        id: dietId,
       },
       data: {
         isActive: false,

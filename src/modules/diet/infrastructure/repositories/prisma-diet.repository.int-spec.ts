@@ -43,9 +43,9 @@ describe("PrismaDietRepository (integration)", () => {
   afterAll(() => prisma.$disconnect())
 
   it("pages diets newest first without overlap", async () => {
-    const first = await repository.findMany(userId, undefined, { limit: 2, offset: 0 })
-    const second = await repository.findMany(userId, undefined, { limit: 2, offset: 2 })
-    const third = await repository.findMany(userId, undefined, { limit: 2, offset: 4 })
+    const first = await repository.findMany(userId, { limit: 2, offset: 0 })
+    const second = await repository.findMany(userId, { limit: 2, offset: 2 })
+    const third = await repository.findMany(userId, { limit: 2, offset: 4 })
 
     expect([...first, ...second, ...third].map(diet => diet.name)).toEqual([
       "Diet 4",
@@ -56,9 +56,21 @@ describe("PrismaDietRepository (integration)", () => {
     ])
   })
 
-  it("filters by active state", async () => {
-    expect(await repository.findMany(userId, true)).toHaveLength(1)
-    expect(await repository.findMany(userId, false)).toHaveLength(4)
+  it("keeps a single active diet when another one is activated", async () => {
+    const inactiveDiet = await prisma.diet.findFirstOrThrow({ where: { userId, isActive: false } })
+
+    await repository.activate(userId, inactiveDiet.id)
+
+    const activeDiets = await prisma.diet.findMany({ where: { userId, isActive: true } })
+    expect(activeDiets.map(diet => diet.id)).toEqual([inactiveDiet.id])
+  })
+
+  it("deactivates the given diet", async () => {
+    const activeDiet = await prisma.diet.findFirstOrThrow({ where: { userId, isActive: true } })
+
+    await repository.deactivate(userId, activeDiet.id)
+
+    expect(await prisma.diet.count({ where: { userId, isActive: true } })).toBe(0)
   })
 
   it("updates only the name and keeps the meals when no meals are given", async () => {

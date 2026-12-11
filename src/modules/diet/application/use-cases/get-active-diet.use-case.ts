@@ -4,17 +4,15 @@ import { RequestContextService } from "src/shared/context/request-context.servic
 import { Diet } from "../../domain/entities/diet.entity"
 
 @Injectable()
-export class GetActiveDietsUseCase {
+export class GetActiveDietUseCase {
   constructor(
     private readonly dietRepository: DietRepository,
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(): Promise<Diet[]> {
+  async execute(): Promise<Diet | null> {
     const userId = this.requestContext.getUserId()
 
-    const activeDiets = await this.dietRepository.findMany(userId, true)
-
-    return activeDiets
+    return this.dietRepository.findOne(userId, { isActive: true })
   }
 }

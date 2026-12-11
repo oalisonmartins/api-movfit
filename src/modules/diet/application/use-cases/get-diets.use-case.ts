@@ -17,7 +17,7 @@ export class GetDietsUseCase {
     const userId = this.requestContext.getUserId()
     const pagination = resolvePagination(input)
 
-    const diets = await this.dietRepository.findMany(userId, undefined, {
+    const diets = await this.dietRepository.findMany(userId, {
       limit: pagination.limit + 1,
       offset: pagination.offset,
     })

@@ -4,9 +4,9 @@ import { DietMealsService } from "src/modules/diet/application/services/diet-mea
 import { RecalculateDietPortionsService } from "src/modules/diet/application/services/recalculate-diet-portions.service"
 import { ActivateDietUseCase } from "src/modules/diet/application/use-cases/activate-diet.use-case"
 import { CreateDietUseCase } from "src/modules/diet/application/use-cases/create-diet.use-case"
-import { DeactivateDietsUseCase } from "src/modules/diet/application/use-cases/deactivate-diets.use-case"
+import { DeactivateDietUseCase } from "src/modules/diet/application/use-cases/deactivate-diet.use-case"
 import { DeleteDietUseCase } from "src/modules/diet/application/use-cases/delete-diet.use-case"
-import { GetActiveDietsUseCase } from "src/modules/diet/application/use-cases/get-active-diets.use-case"
+import { GetActiveDietUseCase } from "src/modules/diet/application/use-cases/get-active-diet.use-case"
 import { GetDietUseCase } from "src/modules/diet/application/use-cases/get-diet.use-case"
 import { GetDietMealsUseCase } from "src/modules/diet/application/use-cases/get-diet-meals.use-case"
 import { GetDietsUseCase } from "src/modules/diet/application/use-cases/get-diets.use-case"
@@ -68,10 +68,10 @@ import { PrismaMealPlannerFoodRepository } from "./meal-planner/infra/repositori
     GetDietsUseCase,
     GetDietUseCase,
     GetDietMealsUseCase,
-    GetActiveDietsUseCase,
+    GetActiveDietUseCase,
     CreateDietUseCase,
     DeleteDietUseCase,
-    DeactivateDietsUseCase,
+    DeactivateDietUseCase,
     UpdateDietUseCase,
     ActivateDietUseCase,
     MealPlannerService,

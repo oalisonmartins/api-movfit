@@ -1,20 +1,20 @@
 import { Test, type TestingModule } from "@nestjs/testing"
-import { DeactivateDietsUseCase } from "../../application/use-cases/deactivate-diets.use-case"
+import { DeactivateDietUseCase } from "../../application/use-cases/deactivate-diet.use-case"
 import { DeactivateDietController } from "./deactivate-diet.controller"
 
 describe("DeactivateDietController", () => {
   let module: TestingModule
   let controller: DeactivateDietController
-  let deactivateDietsUseCase: jest.Mocked<Pick<DeactivateDietsUseCase, "execute">>
+  let deactivateDietUseCase: jest.Mocked<Pick<DeactivateDietUseCase, "execute">>
 
   beforeEach(async () => {
-    deactivateDietsUseCase = {
+    deactivateDietUseCase = {
       execute: jest.fn(),
     }
 
     module = await Test.createTestingModule({
       controllers: [DeactivateDietController],
-      providers: [{ provide: DeactivateDietsUseCase, useValue: deactivateDietsUseCase }],
+      providers: [{ provide: DeactivateDietUseCase, useValue: deactivateDietUseCase }],
     }).compile()
 
     controller = module.get(DeactivateDietController)
@@ -24,12 +24,12 @@ describe("DeactivateDietController", () => {
     await module.close()
   })
 
-  it("should delegate the active diets deactivation and return no content", async () => {
-    deactivateDietsUseCase.execute.mockResolvedValueOnce()
+  it("should delegate the diet deactivation and return no content", async () => {
+    deactivateDietUseCase.execute.mockResolvedValueOnce()
 
-    const result = await controller.handle()
+    const result = await controller.handle({ dietId: "diet-1" })
 
-    expect(deactivateDietsUseCase.execute).toHaveBeenCalledTimes(1)
+    expect(deactivateDietUseCase.execute).toHaveBeenCalledWith({ dietId: "diet-1" })
     expect(result).toBeUndefined()
   })
 })

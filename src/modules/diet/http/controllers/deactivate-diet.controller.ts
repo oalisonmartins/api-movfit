@@ -1,18 +1,19 @@
-import { Controller, Delete, HttpCode, HttpStatus } from "@nestjs/common"
+import { Controller, HttpCode, HttpStatus, Param, Patch } from "@nestjs/common"
 import { ApiNoContentResponse } from "@nestjs/swagger"
 import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
-import { DeactivateDietsUseCase } from "../../application/use-cases/deactivate-diets.use-case"
+import { DeactivateDietUseCase } from "../../application/use-cases/deactivate-diet.use-case"
 import { DEACTIVATE_DIET_ERRORS } from "../constants/deactivate-diet.constant"
+import { DeactivateDietRequestParamDto } from "../dtos/deactivate-diet.dto"
 
 @Controller("/diets")
 export class DeactivateDietController {
-  constructor(private readonly deactivateDietsUseCase: DeactivateDietsUseCase) {}
+  constructor(private readonly deactivateDietUseCase: DeactivateDietUseCase) {}
 
   @ApiErrorResponses(DEACTIVATE_DIET_ERRORS)
   @ApiNoContentResponse()
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Delete("/me/active")
-  async handle() {
-    await this.deactivateDietsUseCase.execute()
+  @Patch("/me/:dietId/deactivate")
+  async handle(@Param() params: DeactivateDietRequestParamDto) {
+    await this.deactivateDietUseCase.execute(params)
   }
 }

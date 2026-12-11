@@ -1,5 +1,5 @@
 import { Test, type TestingModule } from "@nestjs/testing"
-import { GetActiveDietsUseCase } from "../../application/use-cases/get-active-diets.use-case"
+import { GetActiveDietUseCase } from "../../application/use-cases/get-active-diet.use-case"
 import type { Diet } from "../../domain/entities/diet.entity"
 import { GetActiveDietController } from "./get-active-diet.controller"
 
@@ -41,16 +41,16 @@ const presentedDiet = {
 describe("GetActiveDietController", () => {
   let module: TestingModule
   let controller: GetActiveDietController
-  let getActiveDietsUseCase: jest.Mocked<Pick<GetActiveDietsUseCase, "execute">>
+  let getActiveDietUseCase: jest.Mocked<Pick<GetActiveDietUseCase, "execute">>
 
   beforeEach(async () => {
-    getActiveDietsUseCase = {
+    getActiveDietUseCase = {
       execute: jest.fn(),
     }
 
     module = await Test.createTestingModule({
       controllers: [GetActiveDietController],
-      providers: [{ provide: GetActiveDietsUseCase, useValue: getActiveDietsUseCase }],
+      providers: [{ provide: GetActiveDietUseCase, useValue: getActiveDietUseCase }],
     }).compile()
 
     controller = module.get(GetActiveDietController)
@@ -60,12 +60,20 @@ describe("GetActiveDietController", () => {
     await module.close()
   })
 
-  it("should return the presented active diets", async () => {
-    getActiveDietsUseCase.execute.mockResolvedValueOnce([diet])
+  it("should return the presented active diet", async () => {
+    getActiveDietUseCase.execute.mockResolvedValueOnce(diet)
 
     const result = await controller.handle()
 
-    expect(getActiveDietsUseCase.execute).toHaveBeenCalledTimes(1)
-    expect(result).toStrictEqual({ diets: [presentedDiet] })
+    expect(getActiveDietUseCase.execute).toHaveBeenCalledTimes(1)
+    expect(result).toStrictEqual({ diet: presentedDiet })
+  })
+
+  it("should return a null diet when there is no active diet", async () => {
+    getActiveDietUseCase.execute.mockResolvedValueOnce(null)
+
+    const result = await controller.handle()
+
+    expect(result).toStrictEqual({ diet: null })
   })
 })

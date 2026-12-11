@@ -4,18 +4,18 @@ import { DietDetailsPresenter, DietHttpOutput } from "./diet-details.presenter"
 
 interface DietsDetailsPresenterInput {
   diets: Diet[]
-  pagination?: Page<Diet>["pagination"]
+  pagination: Page<Diet>["pagination"]
 }
 
 export interface DietsDetailsHttpResponse {
-  pagination?: Page<Diet>["pagination"]
+  pagination: Page<Diet>["pagination"]
   diets: DietHttpOutput[]
 }
 
 export class DietsDetailsPresenter {
   static toHttp({ diets, pagination }: DietsDetailsPresenterInput): DietsDetailsHttpResponse {
     return {
-      ...(pagination === undefined ? {} : { pagination }),
+      pagination,
       diets: diets.map(diet => DietDetailsPresenter.toHttp({ diet }).diet),
     }
   }
