@@ -1,4 +1,4 @@
-import { Controller, HttpCode, HttpStatus, Param, Put } from "@nestjs/common"
+import { Controller, HttpCode, HttpStatus, Param, Patch } from "@nestjs/common"
 import { ApiNoContentResponse } from "@nestjs/swagger"
 import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { ActivateDietUseCase } from "../../application/use-cases/activate-diet.use-case"
@@ -12,7 +12,7 @@ export class ActivateDietController {
   @ApiErrorResponses(ACTIVATE_DIET_ERRORS)
   @ApiNoContentResponse()
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Put("/me/:dietId/activation")
+  @Patch("/me/:dietId/activate")
   async handle(@Param() params: ActivateDietRequestParamDto) {
     await this.activateDietUseCase.execute(params)
   }
