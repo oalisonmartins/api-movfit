@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common"
 import { ThrottlerGuard, type ThrottlerRequest } from "@nestjs/throttler"
+import type { FastifyRequest } from "fastify"
 import { RateLimitExceededError } from "src/application/errors/rate-limit-exceeded.error"
 
 export const IP_THROTTLER_NAME = "ip"
@@ -14,7 +15,7 @@ export class IpThrottlerGuard extends ThrottlerGuard {
     return super.handleRequest(requestProps)
   }
 
-  protected override async getTracker(request: { ip: string }): Promise<string> {
+  protected override async getTracker(request: FastifyRequest): Promise<string> {
     return `ip:${request.ip}`
   }
 
