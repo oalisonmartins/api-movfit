@@ -7,7 +7,7 @@ import { GetHealthProfileUseCase } from "./application/use-cases/get-health-prof
 import { UpsertHealthProfileUseCase } from "./application/use-cases/upsert-health-profile.use-case"
 import { HealthProfileRepository } from "./domain/repositories/health-profile.repository"
 import { HealthProfileController } from "./http/health-profile.controller"
-import { PrismaHealthProfileRepository } from "./infra/repositories/prisma-health-profile.repository"
+import { PrismaHealthProfileRepository } from "./infrastructure/repositories/prisma-health-profile.repository"
 
 @Module({
   imports: [DatabaseModule, ProfileModule],
