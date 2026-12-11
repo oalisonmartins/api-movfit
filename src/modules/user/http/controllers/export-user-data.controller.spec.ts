@@ -67,9 +67,9 @@ describe("ExportUserDataController", () => {
 
     expect(exportUserDataUseCase.execute).toHaveBeenCalledTimes(1)
     expect(result).toStrictEqual({
-      formatVersion: 1,
-      exportedAt: "2026-12-11T12:00:00.000Z",
-      ...exportOutput.data,
+      formatVersion: 2,
+      exportedAt: exportOutput.exportedAt,
+      data: exportOutput.data,
     })
   })
 })

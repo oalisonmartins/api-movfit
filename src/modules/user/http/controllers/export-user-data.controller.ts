@@ -5,6 +5,7 @@ import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decor
 import { SkipOnboarding } from "src/http/decorators/skip-onboarding.decorator"
 import { ExportUserDataUseCase } from "../../application/use-cases/export-user-data.use-case"
 import { EXPORT_USER_DATA_API_OPERATION, EXPORT_USER_DATA_ERRORS } from "../constants/export-user-data.constant"
+import { ExportUserDataResponseDto } from "../dtos/export-user-data.dto"
 import { UserDataExportPresenter } from "../presenters/user-data-export.presenter"
 
 @Controller("/users")
@@ -15,10 +16,7 @@ export class ExportUserDataController {
   @SkipOnboarding()
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
   @ApiOperation(EXPORT_USER_DATA_API_OPERATION)
-  @ApiOkResponse({
-    description: "JSON file with the data of the user",
-    schema: { type: "object", additionalProperties: true },
-  })
+  @ApiOkResponse({ type: ExportUserDataResponseDto })
   @Header("Cache-Control", "no-store")
   @Header("Content-Disposition", 'attachment; filename="movfit-dados.json"')
   @Get("/me/export")
