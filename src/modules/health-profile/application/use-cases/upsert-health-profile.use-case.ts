@@ -4,15 +4,16 @@ import { RequestContextService } from "src/shared/context/request-context.servic
 import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
 import { toMilliliters } from "src/shared/utils/to-milliliters.util"
 import type { HealthProfile } from "../../domain/entities/health-profile.entity"
+import {
+  MAX_FLUID_RESTRICTION_IN_ML,
+  MAX_WEEKS_UNTIL_DUE_DATE,
+  MIN_FLUID_RESTRICTION_IN_ML,
+} from "../../domain/constants/health-profile.constant"
 import { HealthProfileRepository } from "../../domain/repositories/health-profile.repository"
 import { FluidRestrictionOutOfRangeError } from "../errors/fluid-restriction-out-of-range.error"
 import { HealthDataConsentRequiredError } from "../errors/health-data-consent-required.error"
 import { InvalidPregnancyDueDateError } from "../errors/invalid-pregnancy-due-date.error"
 import type { UpsertHealthProfileUseCaseInput } from "../types/upsert-health-profile.type"
-
-const MAX_WEEKS_UNTIL_DUE_DATE = 42
-const MIN_FLUID_RESTRICTION_IN_ML = 500
-const MAX_FLUID_RESTRICTION_IN_ML = 5000
 
 @Injectable()
 export class UpsertHealthProfileUseCase {

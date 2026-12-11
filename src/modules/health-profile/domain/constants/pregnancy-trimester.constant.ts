@@ -1,0 +1,3 @@
+export const PREGNANCY_DURATION_IN_DAYS = 280 as const
+export const SECOND_TRIMESTER_START_IN_DAYS = 14 * 7
+export const THIRD_TRIMESTER_START_IN_DAYS = 28 * 7
