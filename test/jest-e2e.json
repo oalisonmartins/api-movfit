@@ -16,6 +16,6 @@
     "^(\\.{1,2}/.*)\\.js$": "$1"
   },
   "setupFiles": [
-    "<rootDir>/setup-e2e.ts"
+    "<rootDir>/e2e/setup-e2e.ts"
   ]
 }

@@ -27,7 +27,7 @@ import type { User } from "src/modules/user/domain/entities/user.entity"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
 import { TransactionRunner } from "src/shared/contracts/transaction.contract"
 import request from "supertest"
-import { HttpExceptionFilter } from "../src/http/filters/http-exception.filter"
+import { HttpExceptionFilter } from "../../src/http/filters/http-exception.filter"
 
 const identitiesByToken: Record<string, SocialIdentity> = {
   "google-valid-token": {
