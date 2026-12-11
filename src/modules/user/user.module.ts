@@ -6,24 +6,23 @@ import { RequestContextService } from "src/shared/context/request-context.servic
 
 import { DietModule } from "../diet/diet.module"
 import { WorkoutModule } from "../workout/workout.module"
-import { DeleteAccountUseCase } from "./application/use-cases/delete-account.use-case"
+import { DeleteUserAccountUseCase } from "./application/use-cases/delete-user-account.use-case"
 import { ExportUserDataUseCase } from "./application/use-cases/export-user-data.use-case"
-import { GetMeUseCase } from "./application/use-cases/get-me.use-case"
+import { GetUserDetailsUseCase } from "./application/use-cases/get-user-details.use-case"
 import { UserRepository } from "./domain/repositories/user.repository"
-import { UserController } from "./http/user.controller"
+import { DeleteUserAccountController } from "./http/controllers/delete-user-account.controller"
+import { ExportUserDataController } from "./http/controllers/export-user-data.controller"
+import { GetUserDetailsController } from "./http/controllers/get-user-details.controller"
 
 @Module({
   imports: [DatabaseModule, WorkoutModule, ProfileModule, DietModule],
-  controllers: [UserController],
+  controllers: [GetUserDetailsController, DeleteUserAccountController, ExportUserDataController],
   providers: [
-    GetMeUseCase,
-    DeleteAccountUseCase,
+    GetUserDetailsUseCase,
+    DeleteUserAccountUseCase,
     ExportUserDataUseCase,
     RequestContextService,
-    {
-      provide: UserRepository,
-      useClass: PrismaUserRepository,
-    },
+    { provide: UserRepository, useClass: PrismaUserRepository },
   ],
   exports: [UserRepository],
 })

@@ -1,4 +1,4 @@
-export class GetMeResponseDto {
+export class GetUserDetailsResponseDto {
   user!: {
     id: string
     name: string

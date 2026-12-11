@@ -2,19 +2,19 @@ import { Injectable } from "@nestjs/common"
 import { IncompleteAccountError } from "src/application/errors/incomplete-account.error"
 import { UserNotFoundError } from "src/application/errors/user-not-found.error"
 import { ProfileRepository } from "src/modules/profile/domain/repositories/profile.repository"
-import { GetMeResponse } from "src/modules/user/application/types/get-me.type"
+import { GetUserDetailsOutput } from "src/modules/user/application/types/get-user-details.type"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
 
 @Injectable()
-export class GetMeUseCase {
+export class GetUserDetailsUseCase {
   constructor(
     private readonly requestContext: RequestContextService,
     private readonly userRepository: UserRepository,
     private readonly profileRepository: ProfileRepository,
   ) {}
 
-  async execute(): Promise<GetMeResponse> {
+  async execute(): Promise<GetUserDetailsOutput> {
     const userId = this.requestContext.getUserId()
 
     const user = await this.userRepository.findOneById(userId)
@@ -29,9 +29,6 @@ export class GetMeUseCase {
       throw new IncompleteAccountError()
     }
 
-    return {
-      user,
-      profile,
-    }
+    return { user, profile }
   }
 }

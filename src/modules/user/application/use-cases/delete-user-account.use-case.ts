@@ -4,7 +4,7 @@ import { RequestContextService } from "src/shared/context/request-context.servic
 import { UserRepository } from "../../domain/repositories/user.repository"
 
 @Injectable()
-export class DeleteAccountUseCase {
+export class DeleteUserAccountUseCase {
   constructor(
     private readonly userRepository: UserRepository,
     private readonly requestContext: RequestContextService,

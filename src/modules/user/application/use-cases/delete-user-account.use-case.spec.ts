@@ -2,7 +2,7 @@ import { Test } from "@nestjs/testing"
 import { UserNotFoundError } from "src/application/errors/user-not-found.error"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { UserRepository } from "../../domain/repositories/user.repository"
-import { DeleteAccountUseCase } from "./delete-account.use-case"
+import { DeleteUserAccountUseCase } from "./delete-user-account.use-case"
 
 const makeSut = async () => {
   const userRepository = {
@@ -12,16 +12,16 @@ const makeSut = async () => {
 
   const module = await Test.createTestingModule({
     providers: [
-      DeleteAccountUseCase,
+      DeleteUserAccountUseCase,
       { provide: UserRepository, useValue: userRepository },
       { provide: RequestContextService, useValue: { getUserId: () => "user-1" } },
     ],
   }).compile()
 
-  return { sut: module.get(DeleteAccountUseCase), userRepository }
+  return { sut: module.get(DeleteUserAccountUseCase), userRepository }
 }
 
-describe("DeleteAccountUseCase", () => {
+describe("DeleteUserAccountUseCase", () => {
   it("deletes the authenticated user", async () => {
     const { sut, userRepository } = await makeSut()
 
