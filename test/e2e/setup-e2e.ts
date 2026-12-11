@@ -8,8 +8,14 @@ if (!testDatabaseUrl) {
   throw new Error("Defina TEST_DATABASE_URL no .env.development para rodar os testes e2e.")
 }
 
-if (testDatabaseUrl === process.env.DATABASE_URL) {
-  throw new Error("TEST_DATABASE_URL não pode ser o mesmo banco de DATABASE_URL: os testes e2e apagam dados.")
+const toDirectUrl = (url?: string) => url?.replace("-pooler.", ".")
+const appDatabaseUrls = [process.env.DATABASE_URL, process.env.DIRECT_URL].map(toDirectUrl)
+
+if (appDatabaseUrls.includes(toDirectUrl(testDatabaseUrl))) {
+  throw new Error(
+    "TEST_DATABASE_URL não pode ser o mesmo banco de DATABASE_URL/DIRECT_URL: os testes e2e apagam dados.",
+  )
 }
 
 process.env.DATABASE_URL = testDatabaseUrl
+process.env.DIRECT_URL = testDatabaseUrl
