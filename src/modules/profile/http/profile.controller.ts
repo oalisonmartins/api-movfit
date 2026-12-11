@@ -38,16 +38,13 @@ export class ProfileController {
     return { profile: ProfilePresenter.toHttp(profile) }
   }
 
+  @ApiErrorResponses({
+    400: ["HTTP_ERROR", "INVALID_BIRTH_DATE", "INVALID_HEIGHT", "INVALID_TARGET_DATE", "INVALID_WEIGHT"],
+    409: ["PROFILE_ALREADY_EXISTS"],
+  })
   @SkipOnboarding()
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
   @ApiCreatedResponse({ type: CreateProfileResponseDto })
-  @ApiErrorResponses(
-    {
-      400: ["HTTP_ERROR", "INVALID_BIRTH_DATE", "INVALID_HEIGHT", "INVALID_TARGET_DATE", "INVALID_WEIGHT"],
-      409: ["PROFILE_ALREADY_EXISTS"],
-    },
-    { skipOnboarding: true },
-  )
   @Post("profiles")
   async createProfile(@Body() createProfileDto: CreateProfileRequestDto) {
     const { profile } = await this.createProfileUseCase.execute(createProfileDto)

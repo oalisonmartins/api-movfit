@@ -28,6 +28,7 @@ export class UserController {
     return { user: GetMePresenter.toHttp({ user, profile }) }
   }
 
+  @ApiErrorResponses({ 404: ["USER_NOT_FOUND"] })
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
   @ApiOperation({
@@ -37,12 +38,12 @@ export class UserController {
   })
   @ApiNoContentResponse()
   @HttpCode(HttpStatus.NO_CONTENT)
-  @ApiErrorResponses({ 404: ["USER_NOT_FOUND"] }, { skipOnboarding: true })
   @Delete("me")
   async deleteAccount(): Promise<void> {
     await this.deleteAccountUseCase.execute()
   }
 
+  @ApiErrorResponses({ 404: ["USER_NOT_FOUND"] })
   @SkipOnboarding()
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
   @ApiOperation({
@@ -57,7 +58,6 @@ export class UserController {
     description: "JSON file with the data of the user",
     schema: { type: "object", additionalProperties: true },
   })
-  @ApiErrorResponses({ 404: ["USER_NOT_FOUND"] }, { skipOnboarding: true })
   @Get("me/export")
   async exportData() {
     const userDataExport = await this.exportUserDataUseCase.execute()

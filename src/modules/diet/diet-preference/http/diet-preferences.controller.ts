@@ -22,10 +22,10 @@ export class DietPreferencesController {
     private readonly getDietPreferenceUseCase: GetDietPreferenceUseCase,
   ) {}
 
+  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 409: ["DIET_PREFERENCE_ALREADY_EXISTS"] })
   @SkipOnboarding()
   @Throttle({ heavy: { ttl: 60000, limit: 5 } })
   @ApiCreatedResponse({ type: CreateDietPreferenceResponseDto })
-  @ApiErrorResponses({ 400: ["HTTP_ERROR"], 409: ["DIET_PREFERENCE_ALREADY_EXISTS"] }, { skipOnboarding: true })
   @Post("diet-preferences")
   async createDietPreference(@Body() createDietPreferenceDto: CreateDietPreferenceRequestDto) {
     const { dietPreference } = await this.createDietPreferenceUseCase.execute({

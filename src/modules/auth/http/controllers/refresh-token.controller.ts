@@ -12,16 +12,13 @@ import { RefreshTokenRequestDto } from "../dtos/refresh-token.dto"
 export class RefreshTokenController {
   constructor(private readonly refreshTokenUseCase: RefreshTokenUseCase) {}
 
+  @ApiErrorResponses({
+    400: ["HTTP_ERROR"],
+    401: ["INVALID_JWT", "REVOKED_JWT"],
+    404: ["USER_NOT_FOUND"],
+  })
   @PublicRoute()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
-  @ApiErrorResponses(
-    {
-      400: ["HTTP_ERROR"],
-      401: ["INVALID_JWT", "REVOKED_JWT"],
-      404: ["USER_NOT_FOUND"],
-    },
-    { public: true, skipOnboarding: true },
-  )
   @Post("/refresh")
   @ApiOkResponse({ type: AuthResponseDto })
   @HttpCode(HttpStatus.OK)

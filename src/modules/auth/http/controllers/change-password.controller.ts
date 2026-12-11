@@ -12,15 +12,12 @@ import { ChangePasswordRequestDto } from "../dtos/change-password.dto"
 export class ChangePasswordController {
   constructor(private readonly changePasswordUseCase: ChangePasswordUseCase) {}
 
+  @ApiErrorResponses({
+    400: ["CURRENT_PASSWORD_REQUIRED", "HTTP_ERROR", "INCORRECT_CURRENT_PASSWORD"],
+    404: ["USER_NOT_FOUND"],
+  })
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
-  @ApiErrorResponses(
-    {
-      400: ["CURRENT_PASSWORD_REQUIRED", "HTTP_ERROR", "INCORRECT_CURRENT_PASSWORD"],
-      404: ["USER_NOT_FOUND"],
-    },
-    { skipOnboarding: true },
-  )
   @Patch("/change-password")
   @ApiOkResponse({ type: AuthResponseDto })
   @HttpCode(HttpStatus.OK)

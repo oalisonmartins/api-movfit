@@ -1,7 +1,26 @@
-import { applyDecorators } from "@nestjs/common"
+import { applyDecorators, HttpStatus } from "@nestjs/common"
+import { Reflector } from "@nestjs/core"
 import { ApiResponse } from "@nestjs/swagger"
+import { IS_PUBLIC_KEY } from "src/modules/auth/http/decorators/is-public.decorator"
+import { SKIP_ONBOARDING_KEY } from "./skip-onboarding.decorator"
+import { SKIP_THROTTLE_KEY } from "./skip-throttle.decorator"
 
-export type ErrorCodesByStatus = Partial<Record<number, string[]>>
+const reflector = new Reflector()
+
+const ERROR_TYPES_BY_STATUS = {
+  [HttpStatus.BAD_REQUEST]: "BAD_REQUEST",
+  [HttpStatus.UNAUTHORIZED]: "UNAUTHORIZED",
+  [HttpStatus.FORBIDDEN]: "FORBIDDEN",
+  [HttpStatus.NOT_FOUND]: "NOT_FOUND",
+  [HttpStatus.CONFLICT]: "CONFLICT",
+  [HttpStatus.TOO_MANY_REQUESTS]: "TOO_MANY_REQUESTS",
+  [HttpStatus.INTERNAL_SERVER_ERROR]: "INTERNAL_SERVER_ERROR",
+  [HttpStatus.SERVICE_UNAVAILABLE]: "SERVICE_UNAVAILABLE",
+} as const
+
+type ErrorStatus = keyof typeof ERROR_TYPES_BY_STATUS
+
+export type ErrorCodesByStatus = Partial<Record<ErrorStatus, readonly string[]>>
 
 interface ApiErrorResponsesOptions {
   public?: boolean
@@ -9,55 +28,87 @@ interface ApiErrorResponsesOptions {
   skipThrottle?: boolean
 }
 
-const ERROR_TYPES_BY_STATUS: Record<number, string> = {
-  400: "BAD_REQUEST",
-  401: "UNAUTHORIZED",
-  403: "FORBIDDEN",
-  404: "NOT_FOUND",
-  409: "CONFLICT",
-  429: "TOO_MANY_REQUESTS",
-  500: "INTERNAL_SERVER_ERROR",
-}
+const AUTHENTICATION_ERROR_CODES = ["EXPIRED_JWT", "INVALID_JWT", "REVOKED_JWT", "UNAUTHENTICATED_USER"] as const
 
-function withGlobalErrors(errors: ErrorCodesByStatus, options: ApiErrorResponsesOptions): ErrorCodesByStatus {
-  const global: ErrorCodesByStatus = { 500: ["UNKNOWN_SERVER_ERROR"] }
-
-  if (!options.public) {
-    global[401] = ["EXPIRED_JWT", "INVALID_JWT", "REVOKED_JWT", "UNAUTHENTICATED_USER"]
-    global[404] = ["USER_NOT_FOUND"]
+function getGlobalErrors(options: ApiErrorResponsesOptions): ErrorCodesByStatus {
+  const errors: ErrorCodesByStatus = {
+    [HttpStatus.INTERNAL_SERVER_ERROR]: ["UNKNOWN_SERVER_ERROR"],
   }
 
-  if (!options.skipOnboarding) global[403] = ["INCOMPLETE_ONBOARDING"]
-  if (!options.skipThrottle) global[429] = ["RATE_LIMIT_EXCEEDED"]
+  if (!options.public) {
+    errors[HttpStatus.UNAUTHORIZED] = AUTHENTICATION_ERROR_CODES
+    errors[HttpStatus.NOT_FOUND] = ["USER_NOT_FOUND"]
 
-  const merged: ErrorCodesByStatus = {}
-
-  for (const source of [global, errors]) {
-    for (const [status, codes] of Object.entries(source)) {
-      merged[Number(status)] = [...new Set([...(merged[Number(status)] ?? []), ...(codes ?? [])])]
+    if (!options.skipOnboarding) {
+      errors[HttpStatus.FORBIDDEN] = ["INCOMPLETE_ONBOARDING"]
     }
   }
 
-  return merged
+  if (!options.skipThrottle) {
+    errors[HttpStatus.TOO_MANY_REQUESTS] = ["RATE_LIMIT_EXCEEDED"]
+  }
+
+  return errors
 }
 
-export function ApiErrorResponses(errors: ErrorCodesByStatus = {}, options: ApiErrorResponsesOptions = {}) {
-  const responses = Object.entries(withGlobalErrors(errors, options)).map(([status, codes = []]) =>
-    ApiResponse({
-      status: Number(status),
-      description: codes.join(", "),
-      schema: {
-        type: "object",
-        required: ["error", "status", "message", "code"],
-        properties: {
-          error: { type: "string", example: ERROR_TYPES_BY_STATUS[Number(status)] ?? "UNKNOWN_ERROR" },
-          status: { type: "number", example: Number(status) },
-          message: { type: "string" },
-          code: { type: "string", enum: codes },
-        },
-      },
-    }),
-  )
+function isErrorStatus(status: number): status is ErrorStatus {
+  return Object.hasOwn(ERROR_TYPES_BY_STATUS, status)
+}
 
-  return applyDecorators(...responses)
+export function ApiErrorResponses(errors: ErrorCodesByStatus = {}): MethodDecorator {
+  return (target, propertyKey, descriptor) => {
+    const handler = descriptor.value
+
+    if (typeof handler !== "function") {
+      throw new TypeError("ApiErrorResponses must be applied to a method")
+    }
+
+    const globalErrors = getGlobalErrors({
+      public: reflector.get<boolean>(IS_PUBLIC_KEY, handler),
+      skipOnboarding: reflector.get<boolean>(SKIP_ONBOARDING_KEY, handler),
+      skipThrottle: reflector.get<boolean>(SKIP_THROTTLE_KEY, handler),
+    })
+
+    const responses = Object.keys(ERROR_TYPES_BY_STATUS).flatMap(key => {
+      const status = Number(key)
+
+      if (!isErrorStatus(status)) {
+        return []
+      }
+
+      const codes = [...new Set([...(globalErrors[status] ?? []), ...(errors[status] ?? [])])]
+
+      if (!codes.length) {
+        return []
+      }
+
+      return ApiResponse({
+        status,
+        description: codes.join(", "),
+        schema: {
+          type: "object",
+          required: ["error", "status", "message", "code"],
+          properties: {
+            error: {
+              type: "string",
+              example: ERROR_TYPES_BY_STATUS[status],
+            },
+            status: {
+              type: "integer",
+              example: status,
+            },
+            message: {
+              type: "string",
+            },
+            code: {
+              type: "string",
+              enum: codes,
+            },
+          },
+        },
+      })
+    })
+
+    applyDecorators(...responses)(target, propertyKey, descriptor)
+  }
 }

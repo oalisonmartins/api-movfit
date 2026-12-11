@@ -11,14 +11,11 @@ import { ForgotPasswordRequestDto } from "../dtos/forgot-password.dto"
 export class ForgotPasswordController {
   constructor(private readonly forgotPasswordUseCase: ForgotPasswordUseCase) {}
 
+  @ApiErrorResponses({
+    400: ["HTTP_ERROR"],
+  })
   @PublicRoute()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
-  @ApiErrorResponses(
-    {
-      400: ["HTTP_ERROR"],
-    },
-    { public: true, skipOnboarding: true },
-  )
   @Post("/forgot-password")
   @ApiNoContentResponse({})
   @HttpCode(HttpStatus.NO_CONTENT)

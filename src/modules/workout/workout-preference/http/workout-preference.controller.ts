@@ -25,16 +25,13 @@ export class WorkoutPreferenceController {
     private readonly updateWorkoutPreferenceUseCase: UpdateWorkoutPreferenceUseCase,
   ) {}
 
+  @ApiErrorResponses({
+    400: ["HTTP_ERROR", "INCONSISTENT_AVAILABLE_DAYS_PER_WEEK", "INVALID_AVAILABLE_WEEK_DAYS"],
+    409: ["WORKOUT_PREFERENCE_ALREADY_EXISTS"],
+  })
   @SkipOnboarding()
   @Throttle({ heavy: { ttl: 60000, limit: 10 } })
   @ApiCreatedResponse({ type: CreateWorkoutPreferenceResponseDto })
-  @ApiErrorResponses(
-    {
-      400: ["HTTP_ERROR", "INCONSISTENT_AVAILABLE_DAYS_PER_WEEK", "INVALID_AVAILABLE_WEEK_DAYS"],
-      409: ["WORKOUT_PREFERENCE_ALREADY_EXISTS"],
-    },
-    { skipOnboarding: true },
-  )
   @Post("workouts/preferences")
   createWorkoutPreference(@Body() createWorkoutPreferenceDto: CreateWorkoutPreferenceRequestDto) {
     return this.createWorkoutPreferenceUseCase.execute(createWorkoutPreferenceDto)

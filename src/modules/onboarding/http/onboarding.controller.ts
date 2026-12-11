@@ -7,7 +7,6 @@ import { CompleteOnboardingUseCase } from "../application/use-cases/complete-onb
 import { GetOnboardingStatusUseCase } from "../application/use-cases/get-onboarding-status.use-case"
 import { CompleteOnboardingRequestDto } from "./dtos/complete-onboarding-setup.dto"
 
-@SkipOnboarding()
 @Controller("onboarding")
 export class OnboardingController {
   constructor(
@@ -15,31 +14,30 @@ export class OnboardingController {
     private readonly completeOnboardingUseCase: CompleteOnboardingUseCase,
   ) {}
 
-  @ApiErrorResponses({ 404: ["USER_NOT_FOUND"] }, { skipOnboarding: true })
+  @ApiErrorResponses({ 404: ["USER_NOT_FOUND"] })
+  @SkipOnboarding()
   @Get("status")
   @HttpCode(HttpStatus.OK)
   getOnboardingStatus() {
     return this.getOnboardingStatusUseCase.execute()
   }
 
-  @ApiErrorResponses(
-    {
-      400: [
-        "DUPLICATED_MEASURED_MUSCLE",
-        "HTTP_ERROR",
-        "INCONSISTENT_AVAILABLE_DAYS_PER_WEEK",
-        "INVALID_AVAILABLE_WEEK_DAYS",
-        "INVALID_BIRTH_DATE",
-        "INVALID_HEIGHT",
-        "INVALID_TARGET_DATE",
-        "INVALID_WEIGHT",
-        "MEASUREMENT_VALUE_OUT_OF_RANGE",
-      ],
-      404: ["USER_NOT_FOUND"],
-      409: ["ONBOARDING_ALREADY_COMPLETED"],
-    },
-    { skipOnboarding: true },
-  )
+  @ApiErrorResponses({
+    400: [
+      "DUPLICATED_MEASURED_MUSCLE",
+      "HTTP_ERROR",
+      "INCONSISTENT_AVAILABLE_DAYS_PER_WEEK",
+      "INVALID_AVAILABLE_WEEK_DAYS",
+      "INVALID_BIRTH_DATE",
+      "INVALID_HEIGHT",
+      "INVALID_TARGET_DATE",
+      "INVALID_WEIGHT",
+      "MEASUREMENT_VALUE_OUT_OF_RANGE",
+    ],
+    404: ["USER_NOT_FOUND"],
+    409: ["ONBOARDING_ALREADY_COMPLETED"],
+  })
+  @SkipOnboarding()
   @Post()
   @ApiNoContentResponse({})
   @HttpCode(HttpStatus.NO_CONTENT)
