@@ -56,11 +56,7 @@
   },
   "overrides": [
     {
-      "includes": [
-        "**/*.spec.ts",
-        "**/*.test.ts",
-        "**/test/**"
-      ],
+      "includes": ["**/*.spec.ts", "**/*.test.ts", "**/test/**"],
       "javascript": {
         "parser": {
           "unsafeParameterDecoratorsEnabled": true
@@ -79,12 +75,6 @@
     }
   ],
   "files": {
-    "includes": [
-      "**/*.ts",
-      "src/**/*.ts",
-      "test/**/*.ts",
-      "prisma/schema.prisma",
-      "prisma/migrations/**/*.sql"
-    ]
+    "includes": ["**/*.ts", "src/**/*.ts", "test/**/*.ts", "prisma/schema.prisma", "prisma/migrations/**/*.sql"]
   }
 }

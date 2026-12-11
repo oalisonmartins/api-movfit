@@ -1,17 +1,17 @@
-import {config} from "dotenv";
+import { config } from "dotenv"
 
-import type { PrismaConfig } from 'prisma'
-import { env } from "prisma/config";
+import type { PrismaConfig } from "prisma"
+import { env } from "prisma/config"
 
-config({ path: `.env.${process.env.NODE_ENV ?? "development"}`})
+config({ path: `.env.${process.env.NODE_ENV ?? "development"}` })
 
-export default({
+export default {
   schema: "prisma/schema.prisma",
   migrations: {
     path: "prisma/migrations",
-    seed: "ts-node -r tsconfig-paths/register src/infra/database/prisma/seed.ts"
+    seed: "ts-node -r tsconfig-paths/register src/infra/database/prisma/seed.ts",
   },
   datasource: {
     url: env("DIRECT_URL"),
   },
-}) satisfies PrismaConfig;
+} satisfies PrismaConfig
