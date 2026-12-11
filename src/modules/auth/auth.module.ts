@@ -12,7 +12,6 @@ import { SocialTokenVerifier } from "src/modules/auth/domain/contracts/social-to
 import { TokenBlacklist } from "src/modules/auth/domain/contracts/token-blacklist.contract"
 import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generator.contract"
 import { TokenVerificator } from "src/modules/auth/domain/contracts/token-verificator.contract"
-import { AuthController } from "src/modules/auth/http/auth.controller"
 import { JwtStrategy } from "src/modules/auth/http/strategies/jwt.strategy"
 import { AppleTokenVerifier } from "src/modules/auth/infrastructure/providers/apple-token-verifier.provider"
 import { BcryptPasswordHasher } from "src/modules/auth/infrastructure/providers/bcrypt-password-hasher.provider"
@@ -29,13 +28,23 @@ import { ForgotPasswordUseCase } from "./application/use-cases/forgot-password.u
 import { ResetPasswordUseCase } from "./application/use-cases/reset-password.use-case"
 import { SocialSigninUseCase } from "./application/use-cases/social-signin.use-case"
 import { UserAuthProviderRepository } from "./domain/repositories/user-auth-provider.repository"
+import { ChangePasswordController } from "./http/controllers/change-password.controller"
+import { ForgotPasswordController } from "./http/controllers/forgot-password.controller"
+import { OpenResetPasswordLinkController } from "./http/controllers/open-reset-password-link.controller"
+import { RefreshTokenController } from "./http/controllers/refresh-token.controller"
+import { ResetPasswordController } from "./http/controllers/reset-password.controller"
+import { SigninController } from "./http/controllers/signin.controller"
+import { SignoutController } from "./http/controllers/signout.controller"
+import { SignupController } from "./http/controllers/signup.controller"
+import { SocialSigninController } from "./http/controllers/social-signin.controller"
 import { PrismaUserAuthProviderRepository } from "./infrastructure/repositories/prisma-user-auth-provider.repository"
 
 @Module({
   imports: [
-    PassportModule.register({
-      defaultStrategy: "jwt",
-    }),
+    DatabaseModule,
+    UserModule,
+    MailModule,
+    PassportModule.register({ defaultStrategy: "jwt" }),
     JwtModule.registerAsync({
       imports: [ConfigModule],
       useFactory: (config: ConfigService) => ({
@@ -53,11 +62,18 @@ import { PrismaUserAuthProviderRepository } from "./infrastructure/repositories/
       }),
       inject: [ConfigService],
     }),
-    DatabaseModule,
-    UserModule,
-    MailModule,
   ],
-  controllers: [AuthController],
+  controllers: [
+    SignupController,
+    SigninController,
+    SignoutController,
+    RefreshTokenController,
+    ChangePasswordController,
+    ForgotPasswordController,
+    OpenResetPasswordLinkController,
+    ResetPasswordController,
+    SocialSigninController,
+  ],
   providers: [
     SigninUseCase,
     SignupUseCase,
@@ -69,32 +85,14 @@ import { PrismaUserAuthProviderRepository } from "./infrastructure/repositories/
     SocialSigninUseCase,
     RequestContextService,
     JwtStrategy,
-    {
-      provide: TokenVerificator,
-      useClass: JwtTokenVerificator,
-    },
-    {
-      provide: TokenGenerator,
-      useClass: JwtTokenGenerator,
-    },
-    {
-      provide: PasswordHasher,
-      useClass: BcryptPasswordHasher,
-    },
-    {
-      provide: TokenBlacklist,
-      useClass: RedisTokenBlacklist,
-    },
     AppleTokenVerifier,
     GoogleTokenVerifier,
-    {
-      provide: SocialTokenVerifier,
-      useClass: MultiProviderSocialTokenVerifier,
-    },
-    {
-      provide: UserAuthProviderRepository,
-      useClass: PrismaUserAuthProviderRepository,
-    },
+    { provide: TokenVerificator, useClass: JwtTokenVerificator },
+    { provide: TokenGenerator, useClass: JwtTokenGenerator },
+    { provide: PasswordHasher, useClass: BcryptPasswordHasher },
+    { provide: TokenBlacklist, useClass: RedisTokenBlacklist },
+    { provide: SocialTokenVerifier, useClass: MultiProviderSocialTokenVerifier },
+    { provide: UserAuthProviderRepository, useClass: PrismaUserAuthProviderRepository },
   ],
   exports: [SigninUseCase, SignupUseCase],
 })

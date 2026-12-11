@@ -21,7 +21,7 @@ import type {
   FindUserAuthProviderInput,
 } from "src/modules/auth/domain/repositories/types/user-auth-provider-repository.type"
 import { UserAuthProviderRepository } from "src/modules/auth/domain/repositories/user-auth-provider.repository"
-import { AuthController } from "src/modules/auth/http/auth.controller"
+import { SocialSigninController } from "src/modules/auth/http/controllers/social-signin.controller"
 import type { CreateUserInput } from "src/modules/user/application/types/create-user.type"
 import type { User } from "src/modules/user/domain/entities/user.entity"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
@@ -127,7 +127,7 @@ describe("POST /auth/social (e2e)", () => {
     const unusedUseCase = { execute: jest.fn() }
 
     const module = await Test.createTestingModule({
-      controllers: [AuthController],
+      controllers: [SocialSigninController],
       providers: [
         SocialSigninUseCase,
         { provide: SocialTokenVerifier, useClass: FakeSocialTokenVerifier },
