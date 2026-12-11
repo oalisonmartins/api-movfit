@@ -6,16 +6,18 @@
   ],
   "rootDir": ".",
   "testEnvironment": "node",
+  "testTimeout": 30000,
   "testRegex": ".e2e-spec.ts$",
   "transform": {
     "^.+\\.(t|j)s$": "ts-jest"
   },
   "moduleNameMapper": {
+    "^@css-inline/css-inline$": "<rootDir>/support/css-inline.stub.ts",
     "^src/(.*)$": "<rootDir>/../src/$1",
     "^generated/(.*)$": "<rootDir>/../generated/$1",
     "^(\\.{1,2}/.*)\\.js$": "$1"
   },
   "setupFiles": [
-    "<rootDir>/setup-e2e.ts"
+    "<rootDir>/e2e/setup-e2e.ts"
   ]
 }

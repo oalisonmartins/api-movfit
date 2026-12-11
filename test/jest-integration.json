@@ -12,5 +12,5 @@
     "^generated/(.*)$": "<rootDir>/generated/$1",
     "^(\\.{1,2}/.*)\\.js$": "$1"
   },
-  "setupFiles": ["<rootDir>/test/setup-e2e.ts"]
+  "setupFiles": ["<rootDir>/test/e2e/setup-e2e.ts"]
 }

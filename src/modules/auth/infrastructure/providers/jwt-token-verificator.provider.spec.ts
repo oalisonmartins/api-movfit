@@ -1,7 +1,7 @@
 import { JsonWebTokenError, TokenExpiredError } from "@nestjs/jwt"
 import { ExpiredJwtError } from "src/application/errors/expired-jwt.error"
 import { InvalidJwtError } from "src/application/errors/invalid-jwt.error"
-import { JwtTokenVerificator } from "../providers/jwt-token-verificator.provider"
+import { JwtTokenVerificator } from "./jwt-token-verificator.provider"
 
 const makeSut = (verifyAsync: jest.Mock) => new JwtTokenVerificator({ verifyAsync } as any)
 

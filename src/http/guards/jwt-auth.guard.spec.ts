@@ -1,78 +1,154 @@
 import type { ExecutionContext } from "@nestjs/common"
-import type { Reflector } from "@nestjs/core"
+import { Reflector } from "@nestjs/core"
 import { JsonWebTokenError, TokenExpiredError } from "@nestjs/jwt"
+import { Test } from "@nestjs/testing"
 import { ExpiredJwtError } from "src/application/errors/expired-jwt.error"
 import { InvalidJwtError } from "src/application/errors/invalid-jwt.error"
 import { UnauthenticatedUserError } from "src/application/errors/unauthenticated-user.error"
-import type { AuthUser } from "src/modules/auth/types/auth-user.type"
-import type { RequestContextService } from "src/shared/context/request-context.service"
+import { UserNotFoundError } from "src/application/errors/user-not-found.error"
+import { RequestContextService } from "src/shared/context/request-context.service"
+import type { AuthUser } from "../types/auth-user.type"
 import { JwtAuthGuard } from "./jwt-auth.guard"
 
-const makeSut = (isPublic: boolean, request: { user?: { id: string } } = {}) => {
-  const reflector = { getAllAndOverride: jest.fn().mockReturnValue(isPublic) } as unknown as Reflector
-  const requestContext = { setUserId: jest.fn() }
-  const context = {
-    getHandler: jest.fn(),
-    getClass: jest.fn(),
-    switchToHttp: () => ({ getRequest: () => request }),
-  } as unknown as ExecutionContext
-  const parentCanActivate = jest.spyOn(Object.getPrototypeOf(JwtAuthGuard.prototype), "canActivate")
-
-  parentCanActivate.mockResolvedValue(true)
-
-  return {
-    sut: new JwtAuthGuard(reflector, requestContext as unknown as RequestContextService),
-    context,
-    requestContext,
-    parentCanActivate,
-  }
-}
-
 describe("JwtAuthGuard", () => {
-  afterEach(() => jest.restoreAllMocks())
+  let sut: JwtAuthGuard
+  let context: ExecutionContext
+  let parentCanActivate: jest.SpyInstance
 
-  it("lets public routes through without checking the token", async () => {
-    const { sut, context, parentCanActivate } = makeSut(true)
+  let reflector: jest.Mocked<Pick<Reflector, "getAllAndOverride">>
+  let requestContext: jest.Mocked<Pick<RequestContextService, "setUserId">>
 
-    await expect(sut.canActivate(context)).resolves.toBe(true)
-    expect(parentCanActivate).not.toHaveBeenCalled()
+  let request: { user?: AuthUser }
+
+  beforeEach(async () => {
+    request = {}
+
+    reflector = {
+      getAllAndOverride: jest.fn().mockReturnValue(false),
+    }
+
+    requestContext = {
+      setUserId: jest.fn(),
+    }
+
+    context = {
+      getHandler: jest.fn(),
+      getClass: jest.fn(),
+      switchToHttp: jest.fn().mockReturnValue({
+        getRequest: jest.fn().mockReturnValue(request),
+      }),
+    } as unknown as ExecutionContext
+
+    parentCanActivate = jest.spyOn(Object.getPrototypeOf(JwtAuthGuard.prototype), "canActivate").mockResolvedValue(true)
+
+    const module = await Test.createTestingModule({
+      providers: [
+        JwtAuthGuard,
+        {
+          provide: Reflector,
+          useValue: reflector,
+        },
+        {
+          provide: RequestContextService,
+          useValue: requestContext,
+        },
+      ],
+    }).compile()
+
+    sut = module.get(JwtAuthGuard)
   })
 
-  it("stores the user id of an authenticated request", async () => {
-    const { sut, context, requestContext } = makeSut(false, { user: { id: "user-1" } })
-
-    await expect(sut.canActivate(context)).resolves.toBe(true)
-    expect(requestContext.setUserId).toHaveBeenCalledWith("user-1")
+  afterEach(() => {
+    jest.restoreAllMocks()
   })
 
-  it("rejects a request that finished authentication without a user", async () => {
-    const { sut, context } = makeSut(false, {})
+  describe("canActivate", () => {
+    it("should allow public routes without authentication", async () => {
+      reflector.getAllAndOverride.mockReturnValueOnce(true)
 
-    await expect(sut.canActivate(context)).rejects.toBeInstanceOf(UnauthenticatedUserError)
+      const output = await sut.canActivate(context)
+
+      expect(output).toBe(true)
+      expect(parentCanActivate).not.toHaveBeenCalled()
+      expect(requestContext.setUserId).not.toHaveBeenCalled()
+    })
+
+    it("should store the authenticated user id in the request context", async () => {
+      request.user = { id: "user-1" }
+
+      const output = await sut.canActivate(context)
+
+      expect(output).toBe(true)
+      expect(parentCanActivate).toHaveBeenCalledWith(context)
+      expect(requestContext.setUserId).toHaveBeenCalledTimes(1)
+      expect(requestContext.setUserId).toHaveBeenCalledWith("user-1")
+    })
+
+    it("should return false when authentication fails", async () => {
+      parentCanActivate.mockResolvedValueOnce(false)
+
+      const output = await sut.canActivate(context)
+
+      expect(output).toBe(false)
+      expect(requestContext.setUserId).not.toHaveBeenCalled()
+    })
+
+    it("should throw when the authenticated user is missing", async () => {
+      await expect(sut.canActivate(context)).rejects.toThrow(UnauthenticatedUserError)
+
+      expect(requestContext.setUserId).not.toHaveBeenCalled()
+    })
+
+    it("should propagate authentication errors", async () => {
+      const error = new InvalidJwtError()
+
+      parentCanActivate.mockRejectedValueOnce(error)
+
+      await expect(sut.canActivate(context)).rejects.toBe(error)
+
+      expect(requestContext.setUserId).not.toHaveBeenCalled()
+    })
   })
 
-  it("maps an expired token", () => {
-    const { sut } = makeSut(false)
+  describe("handleRequest", () => {
+    it("should throw when the token is expired", () => {
+      const error = new TokenExpiredError("expired", new Date())
 
-    expect(() => sut.handleRequest(null, false, new TokenExpiredError("expired", new Date()))).toThrow(ExpiredJwtError)
-  })
+      expect(() => sut.handleRequest(null, false, error)).toThrow(ExpiredJwtError)
+    })
 
-  it("maps a malformed token", () => {
-    const { sut } = makeSut(false)
+    it("should throw when the token is invalid", () => {
+      const error = new JsonWebTokenError("invalid token")
 
-    expect(() => sut.handleRequest(null, false, new JsonWebTokenError("bad"))).toThrow(InvalidJwtError)
-  })
+      expect(() => sut.handleRequest(null, false, error)).toThrow(InvalidJwtError)
+    })
 
-  it("maps a missing token", () => {
-    const { sut } = makeSut(false)
+    it("should throw when the token is missing", () => {
+      const error = new Error("No auth token")
 
-    expect(() => sut.handleRequest(null, false, new Error("No auth token"))).toThrow(UnauthenticatedUserError)
-  })
+      expect(() => sut.handleRequest(null, false, error)).toThrow(UnauthenticatedUserError)
+    })
 
-  it("returns the user when the strategy accepted the token", () => {
-    const { sut } = makeSut(false)
-    const user = { id: "user-1" } as AuthUser
+    it("should throw unauthenticated when the token user no longer exists", () => {
+      const error = new UserNotFoundError()
 
-    expect(sut.handleRequest(null, user, null)).toBe(user)
+      expect(() => sut.handleRequest(error, false, null)).toThrow(UnauthenticatedUserError)
+    })
+
+    it("should propagate unexpected errors", () => {
+      const error = new Error("Database connection failed")
+
+      expect(() => sut.handleRequest(error, false, null)).toThrow(error)
+    })
+
+    it("should return the authenticated user", () => {
+      const user: AuthUser = {
+        id: "user-1",
+      }
+
+      const output = sut.handleRequest(null, user, null)
+
+      expect(output).toBe(user)
+    })
   })
 })

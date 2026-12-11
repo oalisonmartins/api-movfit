@@ -1,9 +1,9 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
 import { IsEnum, IsNotEmpty, IsOptional, IsString, MaxLength } from "class-validator"
-import type { SigninWithSocialProviderInput } from "../../application/types/signin-with-social-provider.type"
+import type { SocialSigninInput } from "../../application/types/social-signin.type"
 import { AUTH_PROVIDERS, type AuthProvider } from "../../domain/enums/auth-provider.enum"
 
-export class SigninWithSocialProviderRequestDto implements SigninWithSocialProviderInput {
+export class SocialSigninRequestDto implements SocialSigninInput {
   @ApiProperty({ enum: AUTH_PROVIDERS })
   @IsEnum(AUTH_PROVIDERS)
   provider!: AuthProvider

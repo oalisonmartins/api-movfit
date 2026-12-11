@@ -10,7 +10,7 @@ import type { AuthProvider } from "../../domain/enums/auth-provider.enum"
 import { UserAuthProviderRepository } from "../../domain/repositories/user-auth-provider.repository"
 import { SocialEmailNotVerifiedError } from "../errors/social-email-not-verified.error"
 import type { AuthOutput } from "../types/auth.type"
-import type { SigninWithSocialProviderInput } from "../types/signin-with-social-provider.type"
+import type { SocialSigninInput } from "../types/social-signin.type"
 
 interface LinkOrCreateUserInput {
   provider: AuthProvider
@@ -25,7 +25,7 @@ interface ResolveNameInput {
 }
 
 @Injectable()
-export class SigninWithSocialProviderUseCase {
+export class SocialSigninUseCase {
   constructor(
     private readonly socialTokenVerifier: SocialTokenVerifier,
     private readonly userAuthProviderRepository: UserAuthProviderRepository,
@@ -34,7 +34,7 @@ export class SigninWithSocialProviderUseCase {
     private readonly transaction: TransactionRunner,
   ) {}
 
-  async execute(input: SigninWithSocialProviderInput): Promise<AuthOutput> {
+  async execute(input: SocialSigninInput): Promise<AuthOutput> {
     const identity = await this.socialTokenVerifier.verify({
       provider: input.provider,
       identityToken: input.identityToken,
