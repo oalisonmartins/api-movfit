@@ -1,6 +1,7 @@
-import { CanActivate, ExecutionContext, Injectable } from "@nestjs/common"
+import { type CanActivate, type ExecutionContext, Injectable } from "@nestjs/common"
 import { Reflector } from "@nestjs/core"
 import { IncompleteOnboardingError } from "src/application/errors/incomplete-onboarding.error"
+import { IS_PUBLIC_KEY } from "src/modules/auth/http/decorators/is-public.decorator"
 import { OnboardingService } from "src/modules/onboarding/application/services/onboarding.service"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { SKIP_ONBOARDING_KEY } from "../../http/decorators/skip-onboarding.decorator"
@@ -14,17 +15,16 @@ export class OnboardingGuard implements CanActivate {
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    const skipOnboarding = this.reflector.getAllAndOverride<boolean>(SKIP_ONBOARDING_KEY, [
-      context.getHandler(),
-      context.getClass(),
-    ])
+    const targets = [context.getHandler(), context.getClass()]
 
-    if (skipOnboarding) {
+    const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, targets)
+    const skipOnboarding = this.reflector.getAllAndOverride<boolean>(SKIP_ONBOARDING_KEY, targets)
+
+    if (isPublic || skipOnboarding) {
       return true
     }
 
     const userId = this.requestContext.getUserId()
-
     const hasCompletedOnboarding = await this.onboardingService.hasCompleted(userId)
 
     if (!hasCompletedOnboarding) {
