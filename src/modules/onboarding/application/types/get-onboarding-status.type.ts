@@ -10,7 +10,7 @@ export interface OnboardingStatusByStep {
   bodyMeasurement: OnboardingStepStatus
 }
 
-export interface OnboardingStatusResponse {
+export interface GetOnboardingStatusOutput {
   totalSteps: number
   totalCompletedSteps: number
   totalRemainingSteps: number
