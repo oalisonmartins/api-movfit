@@ -14,7 +14,7 @@ export class CompleteOnboardingController {
   @SkipOnboarding()
   @ApiNoContentResponse()
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Post()
+  @Post("/me")
   async handle(@Body() { bodyMeasurement, ...body }: CompleteOnboardingRequestDto) {
     await this.completeOnboardingUseCase.execute({ ...body, measurements: bodyMeasurement?.measurements })
   }
