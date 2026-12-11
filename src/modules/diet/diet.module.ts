@@ -12,7 +12,15 @@ import { GetDietMealsUseCase } from "src/modules/diet/application/use-cases/get-
 import { GetDietsUseCase } from "src/modules/diet/application/use-cases/get-diets.use-case"
 import { UpdateDietUseCase } from "src/modules/diet/application/use-cases/update-diet.use-case"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
-import { DietController } from "src/modules/diet/http/diet.controller"
+import { ActivateDietController } from "src/modules/diet/http/controllers/activate-diet.controller"
+import { CreateDietController } from "src/modules/diet/http/controllers/create-diet.controller"
+import { DeactivateDietController } from "src/modules/diet/http/controllers/deactivate-diet.controller"
+import { DeleteDietController } from "src/modules/diet/http/controllers/delete-diet.controller"
+import { GetActiveDietController } from "src/modules/diet/http/controllers/get-active-diet.controller"
+import { GetDietDetailsController } from "src/modules/diet/http/controllers/get-diet-details.controller"
+import { GetDietMealsController } from "src/modules/diet/http/controllers/get-diet-meals.controller"
+import { GetDietsDetailsController } from "src/modules/diet/http/controllers/get-diets-details.controller"
+import { UpdateDietController } from "src/modules/diet/http/controllers/update-diet.controller"
 import { PrismaDietRepository } from "src/modules/diet/infrastructure/repositories/prisma-diet.repository"
 import { MealModule } from "src/modules/diet/meal/meal.module"
 import { RecipeModule } from "src/modules/diet/recipe/recipe.module"
@@ -41,7 +49,18 @@ import { PrismaMealPlannerFoodRepository } from "./meal-planner/infra/repositori
     FoodModule,
     UploadModule,
   ],
-  controllers: [DietController, MealPlannerController],
+  controllers: [
+    ActivateDietController,
+    CreateDietController,
+    DeactivateDietController,
+    DeleteDietController,
+    GetActiveDietController,
+    GetDietDetailsController,
+    GetDietMealsController,
+    GetDietsDetailsController,
+    UpdateDietController,
+    MealPlannerController,
+  ],
   providers: [
     RequestContextService,
     DietMealsService,

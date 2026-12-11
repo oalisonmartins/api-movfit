@@ -1,8 +1,7 @@
 import { Injectable } from "@nestjs/common"
-import { GetDietMealsInput } from "src/modules/diet/application/types/get-diet-meals.type"
+import { GetDietMealsInput, GetDietMealsOutput } from "src/modules/diet/application/types/get-diet-meals.type"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import { Meal } from "../../meal/domain/entities/meal.entity"
 import { MealRepository } from "../../meal/domain/repositories/meal.repository"
 import { DietNotFoundError } from "../errors/diet-not-found.error"
 
@@ -14,9 +13,8 @@ export class GetDietMealsUseCase {
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(input: GetDietMealsInput): Promise<Meal[]> {
+  async execute(input: GetDietMealsInput): Promise<GetDietMealsOutput> {
     const userId = this.requestContext.getUserId()
-    const language = this.requestContext.getLanguage()
 
     const diet = await this.dietRepository.findOne(userId, {
       id: input.dietId,
@@ -26,12 +24,16 @@ export class GetDietMealsUseCase {
       throw new DietNotFoundError()
     }
 
+    const language = this.requestContext.getLanguage()
+
     const meals = await this.mealRepository.findManyByDietId({
       language,
       userId,
       dietId: diet.id,
     })
 
-    return meals
+    const unitSystem = this.requestContext.getUnitSystem()
+
+    return { meals, unitSystem }
   }
 }
