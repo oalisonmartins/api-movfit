@@ -57,37 +57,17 @@ import { RequestContextService } from "./shared/context/request-context.service"
     }),
     DatabaseModule,
     ThrottlerModule.forRoot([
-      {
-        ttl: 60000,
-        limit: 120,
-      },
-      {
-        name: "ip",
-        ttl: 60000,
-        limit: 300,
-      },
-      {
-        name: "auth",
-        ttl: 60000,
-        limit: 5,
-        blockDuration: 30000,
-      },
-      {
-        name: "heavy",
-        ttl: 60000,
-        limit: 5,
-        blockDuration: 15000,
-      },
+      { ttl: 60000, limit: 120 },
+      { name: "ip", ttl: 60000, limit: 300 },
+      { name: "auth", ttl: 60000, limit: 5, blockDuration: 30000 },
+      { name: "heavy", ttl: 60000, limit: 5, blockDuration: 15000 },
     ]),
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: `.env.${process.env.NODE_ENV ?? "development"}`,
       validate: validateEnv,
     }),
-    RedisModule.forRoot({
-      type: "single",
-      url: process.env.REDIS_URL,
-    }),
+    RedisModule.forRoot({ type: "single", url: process.env.REDIS_URL }),
     UserModule,
     AuthModule,
     ProfileModule,
@@ -118,26 +98,15 @@ import { RequestContextService } from "./shared/context/request-context.service"
   providers: [
     AppService,
     RequestContextService,
-    {
-      provide: APP_GUARD,
-      useClass: IpThrottlerGuard,
-    },
-    {
-      provide: APP_GUARD,
-      useClass: JwtAuthGuard,
-    },
-    {
-      provide: APP_GUARD,
-      useClass: OnboardingGuard,
-    },
-    {
-      provide: APP_GUARD,
-      useClass: AppThrottlerGuard,
-    },
-    {
-      provide: APP_FILTER,
-      useClass: HttpExceptionFilter,
-    },
+    IpThrottlerGuard,
+    JwtAuthGuard,
+    OnboardingGuard,
+    AppThrottlerGuard,
+    { provide: APP_GUARD, useExisting: IpThrottlerGuard },
+    { provide: APP_GUARD, useExisting: JwtAuthGuard },
+    { provide: APP_GUARD, useExisting: OnboardingGuard },
+    { provide: APP_GUARD, useExisting: AppThrottlerGuard },
+    { provide: APP_FILTER, useClass: HttpExceptionFilter },
   ],
 })
 export class AppModule {}
