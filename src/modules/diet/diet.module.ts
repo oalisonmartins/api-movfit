@@ -13,7 +13,7 @@ import { GetDietsUseCase } from "src/modules/diet/application/use-cases/get-diet
 import { UpdateDietUseCase } from "src/modules/diet/application/use-cases/update-diet.use-case"
 import { DietRepository } from "src/modules/diet/domain/repositories/diet.repository"
 import { DietController } from "src/modules/diet/http/diet.controller"
-import { PrismaDietRepository } from "src/modules/diet/infra/repositories/prisma-diet.repository"
+import { PrismaDietRepository } from "src/modules/diet/infrastructure/repositories/prisma-diet.repository"
 import { MealModule } from "src/modules/diet/meal/meal.module"
 import { RecipeModule } from "src/modules/diet/recipe/recipe.module"
 import { FoodModule } from "src/modules/food/food.module"
