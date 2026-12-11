@@ -46,15 +46,17 @@ describe("GetOnboardingStatusController", () => {
     expect(getOnboardingStatusUseCase.execute).toHaveBeenCalledTimes(1)
     expect(getOnboardingStatusUseCase.execute).toHaveBeenCalledWith()
     expect(result).toStrictEqual({
-      totalSteps: 4,
-      totalCompletedSteps: 1,
-      totalRemainingSteps: 3,
-      isOnboardingCompleted: false,
-      statusByStep: {
-        profile: { isCompleted: true, isOptional: false },
-        dietPreference: { isCompleted: false, isOptional: false },
-        workoutPreference: { isCompleted: false, isOptional: false },
-        bodyMeasurement: { isCompleted: false, isOptional: true },
+      onboardingStatus: {
+        totalSteps: 4,
+        totalCompletedSteps: 1,
+        totalRemainingSteps: 3,
+        isOnboardingCompleted: false,
+        statusByStep: {
+          profile: { isCompleted: true, isOptional: false },
+          dietPreference: { isCompleted: false, isOptional: false },
+          workoutPreference: { isCompleted: false, isOptional: false },
+          bodyMeasurement: { isCompleted: false, isOptional: true },
+        },
       },
     })
   })
