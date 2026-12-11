@@ -1,4 +1,4 @@
-import { applyDecorators, HttpStatus } from "@nestjs/common"
+import { applyDecorators, HttpStatus, SetMetadata } from "@nestjs/common"
 import { Reflector } from "@nestjs/core"
 import { ApiResponse } from "@nestjs/swagger"
 import { IS_PUBLIC_KEY } from "src/modules/auth/http/decorators/is-public.decorator"
@@ -6,6 +6,8 @@ import { SKIP_ONBOARDING_KEY } from "./skip-onboarding.decorator"
 import { SKIP_THROTTLE_KEY } from "./skip-throttle.decorator"
 
 const reflector = new Reflector()
+
+export const API_ERROR_RESPONSES_FLAGS_KEY = "api_error_responses_flags" as const
 
 const ERROR_TYPES_BY_STATUS = {
   [HttpStatus.BAD_REQUEST]: "BAD_REQUEST",
@@ -22,15 +24,15 @@ type ErrorStatus = keyof typeof ERROR_TYPES_BY_STATUS
 
 export type ErrorCodesByStatus = Partial<Record<ErrorStatus, readonly string[]>>
 
-interface ApiErrorResponsesOptions {
-  public?: boolean
-  skipOnboarding?: boolean
-  skipThrottle?: boolean
+export interface ApiErrorResponsesFlags {
+  public: boolean
+  skipOnboarding: boolean
+  skipThrottle: boolean
 }
 
 const AUTHENTICATION_ERROR_CODES = ["EXPIRED_JWT", "INVALID_JWT", "REVOKED_JWT", "UNAUTHENTICATED_USER"] as const
 
-function getGlobalErrors(options: ApiErrorResponsesOptions): ErrorCodesByStatus {
+function getGlobalErrors(options: ApiErrorResponsesFlags): ErrorCodesByStatus {
   const errors: ErrorCodesByStatus = {
     [HttpStatus.INTERNAL_SERVER_ERROR]: ["UNKNOWN_SERVER_ERROR"],
   }
@@ -63,11 +65,13 @@ export function ApiErrorResponses(errors: ErrorCodesByStatus = {}): MethodDecora
       throw new TypeError("ApiErrorResponses must be applied to a method")
     }
 
-    const globalErrors = getGlobalErrors({
-      public: reflector.get<boolean>(IS_PUBLIC_KEY, handler),
-      skipOnboarding: reflector.get<boolean>(SKIP_ONBOARDING_KEY, handler),
-      skipThrottle: reflector.get<boolean>(SKIP_THROTTLE_KEY, handler),
-    })
+    const flags: ApiErrorResponsesFlags = {
+      public: reflector.get<boolean>(IS_PUBLIC_KEY, handler) === true,
+      skipOnboarding: reflector.get<boolean>(SKIP_ONBOARDING_KEY, handler) === true,
+      skipThrottle: reflector.get<boolean>(SKIP_THROTTLE_KEY, handler) === true,
+    }
+
+    const globalErrors = getGlobalErrors(flags)
 
     const responses = Object.keys(ERROR_TYPES_BY_STATUS).flatMap(key => {
       const status = Number(key)
@@ -109,6 +113,6 @@ export function ApiErrorResponses(errors: ErrorCodesByStatus = {}): MethodDecora
       })
     })
 
-    applyDecorators(...responses)(target, propertyKey, descriptor)
+    applyDecorators(...responses, SetMetadata(API_ERROR_RESPONSES_FLAGS_KEY, flags))(target, propertyKey, descriptor)
   }
 }
