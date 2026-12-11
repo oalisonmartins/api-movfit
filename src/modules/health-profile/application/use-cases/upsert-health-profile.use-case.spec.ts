@@ -3,7 +3,7 @@ import { HealthProfileRepository } from "../../domain/repositories/health-profil
 import { FluidRestrictionOutOfRangeError } from "../errors/fluid-restriction-out-of-range.error"
 import { HealthDataConsentRequiredError } from "../errors/health-data-consent-required.error"
 import { InvalidPregnancyDueDateError } from "../errors/invalid-pregnancy-due-date.error"
-import type { UpsertHealthProfileUseCaseInput } from "../types/upsert-health-profile.type"
+import type { UpsertHealthProfileInput } from "../types/upsert-health-profile.type"
 import { UpsertHealthProfileUseCase } from "./upsert-health-profile.use-case"
 
 describe("UpsertHealthProfileUseCase", () => {
@@ -18,7 +18,7 @@ describe("UpsertHealthProfileUseCase", () => {
     requestContext as unknown as RequestContextService,
   )
 
-  const input: UpsertHealthProfileUseCaseInput = {
+  const input: UpsertHealthProfileInput = {
     hasConsented: true,
     reproductiveStatus: "NONE",
     hasDiabetes: false,

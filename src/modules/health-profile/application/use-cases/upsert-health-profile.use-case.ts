@@ -3,16 +3,16 @@ import { addWeeks } from "date-fns"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
 import { toMilliliters } from "src/shared/utils/to-milliliters.util"
-import type { HealthProfile } from "../../domain/entities/health-profile.entity"
+import {
+  MAX_FLUID_RESTRICTION_IN_ML,
+  MAX_WEEKS_UNTIL_DUE_DATE,
+  MIN_FLUID_RESTRICTION_IN_ML,
+} from "../../domain/constants/health-profile.constant"
 import { HealthProfileRepository } from "../../domain/repositories/health-profile.repository"
 import { FluidRestrictionOutOfRangeError } from "../errors/fluid-restriction-out-of-range.error"
 import { HealthDataConsentRequiredError } from "../errors/health-data-consent-required.error"
 import { InvalidPregnancyDueDateError } from "../errors/invalid-pregnancy-due-date.error"
-import type { UpsertHealthProfileUseCaseInput } from "../types/upsert-health-profile.type"
-
-const MAX_WEEKS_UNTIL_DUE_DATE = 42
-const MIN_FLUID_RESTRICTION_IN_ML = 500
-const MAX_FLUID_RESTRICTION_IN_ML = 5000
+import type { UpsertHealthProfileInput, UpsertHealthProfileOutput } from "../types/upsert-health-profile.type"
 
 @Injectable()
 export class UpsertHealthProfileUseCase {
@@ -21,13 +21,16 @@ export class UpsertHealthProfileUseCase {
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(input: UpsertHealthProfileUseCaseInput): Promise<HealthProfile> {
+  async execute(input: UpsertHealthProfileInput): Promise<UpsertHealthProfileOutput> {
     if (!input.hasConsented) {
       throw new HealthDataConsentRequiredError()
     }
 
     const userId = this.requestContext.getUserId()
-    const today = getTodayInTimezone(this.requestContext.getTimezone())
+    const unitSystem = this.requestContext.getUnitSystem()
+    const timezone = this.requestContext.getTimezone()
+
+    const today = getTodayInTimezone(timezone)
 
     const pregnancyDueDate = input.reproductiveStatus === "PREGNANT" ? (input.pregnancyDueDate ?? null) : null
 
@@ -45,7 +48,7 @@ export class UpsertHealthProfileUseCase {
     const fluidRestrictionInMl =
       input.fluidRestriction === undefined || input.fluidRestriction === null
         ? null
-        : Math.round(toMilliliters(input.fluidRestriction, this.requestContext.getUnitSystem()))
+        : Math.round(toMilliliters(input.fluidRestriction, unitSystem))
 
     if (
       fluidRestrictionInMl !== null &&
@@ -56,7 +59,7 @@ export class UpsertHealthProfileUseCase {
 
     const existentHealthProfile = await this.healthProfileRepository.findOne(userId)
 
-    return this.healthProfileRepository.upsert({
+    const healthProfile = await this.healthProfileRepository.upsert({
       userId,
       reproductiveStatus: input.reproductiveStatus,
       pregnancyDueDate,
@@ -65,5 +68,7 @@ export class UpsertHealthProfileUseCase {
       fluidRestrictionInMl,
       consentedAt: existentHealthProfile?.consentedAt ?? new Date(),
     })
+
+    return { healthProfile, unitSystem }
   }
 }
