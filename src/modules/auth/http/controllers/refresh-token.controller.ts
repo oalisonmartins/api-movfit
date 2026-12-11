@@ -15,7 +15,6 @@ export class RefreshTokenController {
   @ApiErrorResponses({
     400: ["HTTP_ERROR"],
     401: ["INVALID_JWT", "REVOKED_JWT"],
-    404: ["USER_NOT_FOUND"],
   })
   @PublicRoute()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })

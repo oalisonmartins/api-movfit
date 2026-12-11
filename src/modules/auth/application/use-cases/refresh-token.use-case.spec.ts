@@ -2,7 +2,6 @@ import type { TestingModule } from "@nestjs/testing"
 import { Test } from "@nestjs/testing"
 import { InvalidJwtError } from "src/application/errors/invalid-jwt.error"
 import { RevokedJwtError } from "src/application/errors/revoked-jwt.error"
-import { UserNotFoundError } from "src/application/errors/user-not-found.error"
 import { RefreshTokenUseCase } from "src/modules/auth/application/use-cases/refresh-token.use-case"
 import { TokenBlacklist } from "src/modules/auth/domain/contracts/token-blacklist.contract"
 import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generator.contract"
@@ -94,11 +93,11 @@ describe("RefreshTokenUseCase", () => {
     jest.useRealTimers()
   })
 
-  it("Deve lançar erro para usuário não encontrado", async () => {
+  it("Deve lançar erro de token inválido para usuário não encontrado", async () => {
     jest.spyOn(tokenVerificator, "verify").mockResolvedValue(mockPayload)
     jest.spyOn(userRepository, "findOneById").mockResolvedValue(null)
 
-    await expect(refreshTokenUseCase.execute(mockInput)).rejects.toThrow(new UserNotFoundError())
+    await expect(refreshTokenUseCase.execute(mockInput)).rejects.toThrow(new InvalidJwtError())
 
     expect(tokenVerificator.verify).toHaveBeenCalledWith(mockInput.refreshToken)
     expect(userRepository.findOneById).toHaveBeenCalledWith(mockPayload.sub)

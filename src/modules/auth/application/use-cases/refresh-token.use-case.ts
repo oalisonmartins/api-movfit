@@ -1,7 +1,6 @@
 import { Injectable } from "@nestjs/common"
 import { InvalidJwtError } from "src/application/errors/invalid-jwt.error"
 import { RevokedJwtError } from "src/application/errors/revoked-jwt.error"
-import { UserNotFoundError } from "src/application/errors/user-not-found.error"
 import { AuthOutput } from "src/modules/auth/application/types/auth.type"
 import { RefreshTokenInput } from "src/modules/auth/application/types/refresh-token.type"
 import { TokenBlacklist } from "src/modules/auth/domain/contracts/token-blacklist.contract"
@@ -33,7 +32,7 @@ export class RefreshTokenUseCase {
     const user = await this.userRepository.findOneById(sub)
 
     if (!user) {
-      throw new UserNotFoundError()
+      throw new InvalidJwtError()
     }
 
     assertTokenIssuedAfterPasswordChange({
