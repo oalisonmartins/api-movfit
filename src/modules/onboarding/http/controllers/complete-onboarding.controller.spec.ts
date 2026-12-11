@@ -46,19 +46,14 @@ describe("CompleteOnboardingController", () => {
         availableWeekDays: ["MONDAY", "WEDNESDAY"],
         availableTimePerDayInSeconds: 4200,
       },
-      bodyMeasurement: { measurements: [{ site: "CHEST", value: 104.5 }] },
+      measurements: [{ site: "CHEST", value: 104.5 }],
     }
     completeOnboardingUseCase.execute.mockResolvedValueOnce()
 
     const result = await controller.handle(body)
 
     expect(completeOnboardingUseCase.execute).toHaveBeenCalledTimes(1)
-    expect(completeOnboardingUseCase.execute).toHaveBeenCalledWith({
-      profile: body.profile,
-      dietPreference: body.dietPreference,
-      workoutPreference: body.workoutPreference,
-      measurements: [{ site: "CHEST", value: 104.5 }],
-    })
+    expect(completeOnboardingUseCase.execute).toHaveBeenCalledWith(body)
     expect(result).toBeUndefined()
   })
 })

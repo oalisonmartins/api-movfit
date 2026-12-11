@@ -31,7 +31,7 @@ const makeBody = (overrides: Record<string, unknown> = {}): Record<string, unkno
     availableWeekDays: ["MONDAY", "WEDNESDAY"],
     availableTimePerDayInSeconds: 4200,
   },
-  bodyMeasurement: { measurements: [{ site: "CHEST", value: 104.5 }] },
+  measurements: [{ site: "CHEST", value: 104.5 }],
   ...overrides,
 })
 
@@ -70,27 +70,27 @@ describe("CompleteOnboardingRequestDto", () => {
     })
   })
 
-  describe("bodyMeasurement", () => {
+  describe("measurements", () => {
     it("should accept the absence of measurements", () => {
-      expect(getInvalidProperties(makeBody({ bodyMeasurement: undefined }))).toEqual([])
+      expect(getInvalidProperties(makeBody({ measurements: undefined }))).toEqual([])
     })
 
     it("should reject measurements that are not an array", () => {
-      expect(
-        getInvalidProperties(makeBody({ bodyMeasurement: { measurements: { site: "CHEST", value: 104.5 } } })),
-      ).toEqual(["bodyMeasurement"])
+      expect(getInvalidProperties(makeBody({ measurements: { site: "CHEST", value: 104.5 } }))).toEqual([
+        "measurements",
+      ])
     })
 
     it("should accept one measurement for each body measurement site", () => {
       const measurements = BODY_MEASUREMENT_SITES.map(site => ({ site, value: 30 }))
 
-      expect(getInvalidProperties(makeBody({ bodyMeasurement: { measurements } }))).toEqual([])
+      expect(getInvalidProperties(makeBody({ measurements }))).toEqual([])
     })
 
     it("should reject more measurements than body measurement sites", () => {
       const measurements = [...BODY_MEASUREMENT_SITES, "CHEST"].map(site => ({ site, value: 30 }))
 
-      expect(getInvalidProperties(makeBody({ bodyMeasurement: { measurements } }))).toEqual(["bodyMeasurement"])
+      expect(getInvalidProperties(makeBody({ measurements }))).toEqual(["measurements"])
     })
 
     it.each([
@@ -98,9 +98,7 @@ describe("CompleteOnboardingRequestDto", () => {
       ["a non-positive value", { site: "CHEST", value: 0 }],
       ["more than two decimal places", { site: "CHEST", value: 30.123 }],
     ])("should reject a measurement with %s", (_, measurement) => {
-      expect(getInvalidProperties(makeBody({ bodyMeasurement: { measurements: [measurement] } }))).toEqual([
-        "bodyMeasurement",
-      ])
+      expect(getInvalidProperties(makeBody({ measurements: [measurement] }))).toEqual(["measurements"])
     })
   })
 })
