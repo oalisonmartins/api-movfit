@@ -10,6 +10,7 @@ export class DeleteHealthProfileUseCase {
   ) {}
 
   async execute(): Promise<void> {
-    await this.healthProfileRepository.delete(this.requestContext.getUserId())
+    const userId = this.requestContext.getUserId()
+    await this.healthProfileRepository.delete(userId)
   }
 }

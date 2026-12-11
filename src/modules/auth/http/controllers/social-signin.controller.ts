@@ -12,18 +12,15 @@ import { SocialSigninRequestDto } from "../dtos/social-signin.dto"
 export class SocialSigninController {
   constructor(private readonly socialSigninUseCase: SocialSigninUseCase) {}
 
+  @ApiErrorResponses({
+    400: ["HTTP_ERROR"],
+    401: ["INVALID_SOCIAL_TOKEN"],
+    403: ["SOCIAL_EMAIL_NOT_VERIFIED"],
+    404: ["USER_NOT_FOUND"],
+    500: ["SOCIAL_PROVIDER_NOT_CONFIGURED"],
+  })
   @PublicRoute()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
-  @ApiErrorResponses(
-    {
-      400: ["HTTP_ERROR"],
-      401: ["INVALID_SOCIAL_TOKEN"],
-      403: ["SOCIAL_EMAIL_NOT_VERIFIED"],
-      404: ["USER_NOT_FOUND"],
-      500: ["SOCIAL_PROVIDER_NOT_CONFIGURED"],
-    },
-    { public: true, skipOnboarding: true },
-  )
   @Post("/social")
   @ApiOperation({
     summary: "Entra ou cria a conta com Apple ou Google",

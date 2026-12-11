@@ -7,7 +7,7 @@ import { WorkoutPreferenceRepository } from "src/modules/workout/workout-prefere
 import { RequestContextService } from "src/shared/context/request-context.service"
 
 import { OnboardingService } from "../services/onboarding.service"
-import { OnboardingStatusByStep, OnboardingStatusResponse } from "../types/onboarding-status.type"
+import type { GetOnboardingStatusOutput, OnboardingStatusByStep } from "../types/get-onboarding-status.type"
 
 @Injectable()
 export class GetOnboardingStatusUseCase {
@@ -21,7 +21,8 @@ export class GetOnboardingStatusUseCase {
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(): Promise<OnboardingStatusResponse> {
+  // TODO: Melhorar rota de onboarding-status, p/ facilitar consumo pelo front.
+  async execute(): Promise<GetOnboardingStatusOutput> {
     const userId = this.requestContext.getUserId()
     const isOnboardingCompleted = await this.onboardingService.hasCompleted(userId)
 
@@ -32,7 +33,6 @@ export class GetOnboardingStatusUseCase {
       this.bodyMeasurementLogRepository.findLatestByUserId({ userId }),
     ])
 
-    const totalSteps = steps.length
     const statusByStep: OnboardingStatusByStep = {
       profile: {
         isCompleted: Boolean(steps[0]),
@@ -51,6 +51,8 @@ export class GetOnboardingStatusUseCase {
         isOptional: true,
       },
     }
+
+    const totalSteps = steps.length
 
     if (isOnboardingCompleted) {
       return {

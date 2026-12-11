@@ -1,15 +1,16 @@
 import { addYears } from "date-fns"
+import { MAX_TARGET_DATE_IN_YEARS } from "../../domain/constants/target-date.constant"
 import { InvalidTargetDateError } from "../errors/invalid-target-date.error"
-
-const MAX_TARGET_DATE_IN_YEARS = 2
 
 interface AssertValidTargetDateInput {
   targetDate: Date | null | undefined
   today: Date
 }
 
-export const assertValidTargetDate = ({ targetDate, today }: AssertValidTargetDateInput): void => {
-  if (targetDate === null || targetDate === undefined) return
+export function assertValidTargetDate({ targetDate, today }: AssertValidTargetDateInput): void {
+  if (targetDate === null || targetDate === undefined) {
+    return
+  }
 
   if (
     targetDate.getTime() <= today.getTime() ||

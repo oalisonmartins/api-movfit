@@ -32,18 +32,15 @@ export class BodyMeasurementController {
     private readonly getBodyMeasurementsEvolutionUseCase: GetBodyMeasurementsEvolutionUseCase,
   ) {}
 
+  @ApiErrorResponses({
+    400: ["DUPLICATED_MEASURED_MUSCLE", "HTTP_ERROR", "LOG_DATE_IN_FUTURE", "MEASUREMENT_VALUE_OUT_OF_RANGE"],
+    403: ["INCOMPLETE_ACCOUNT"],
+  })
   @SkipOnboarding()
   @RequireTimezone()
   @RequireUnitSystem()
   @UseInterceptors(ProfileContextInterceptor)
   @ApiCreatedResponse({ type: CreateBodyMeasurementLogResponseDto })
-  @ApiErrorResponses(
-    {
-      400: ["DUPLICATED_MEASURED_MUSCLE", "HTTP_ERROR", "LOG_DATE_IN_FUTURE", "MEASUREMENT_VALUE_OUT_OF_RANGE"],
-      403: ["INCOMPLETE_ACCOUNT"],
-    },
-    { skipOnboarding: true },
-  )
   @Post("body-measurements/logs")
   async createBodyMeasurementLog(@Body() createBodyMeasurementLogDto: CreateBodyMeasurementLogRequestDto) {
     const { bodyMeasurementLog, unitSystem } =
@@ -52,9 +49,9 @@ export class BodyMeasurementController {
     return { bodyMeasurementLog: BodyMeasurementLogPresenter.toHttp({ bodyMeasurementLog, unitSystem }) }
   }
 
+  @ApiErrorResponses({})
   @SkipOnboarding()
   @ApiOkResponse({ type: GetSuggestedMeasurementMusclesResponseDto })
-  @ApiErrorResponses({}, { skipOnboarding: true })
   @Get("body-measurements/me/suggested-muscles")
   async getSuggestedMeasurementMuscles() {
     const { emphasizedMuscles } = await this.getSuggestedMeasurementMusclesUseCase.execute()

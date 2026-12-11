@@ -12,7 +12,7 @@ import { InconsistentAvailableDaysPerWeekError } from "src/modules/workout/appli
 import { InvalidAvailableWeekDaysError } from "src/modules/workout/application/errors/invalid-available-week-days.error"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { OnboardingAlreadyCompletedError } from "../errors/onboarding-already-completed.error"
-import type { CompleteOnboardingInput } from "../types/complete-onboarding-setup.type"
+import type { CompleteOnboardingInput } from "../types/complete-onboarding.type"
 import { CompleteOnboardingUseCase } from "./complete-onboarding.use-case"
 
 describe("CompleteOnboardingUseCase", () => {

@@ -12,15 +12,12 @@ import { SignupRequestDto } from "../dtos/signup.dto"
 export class SignupController {
   constructor(private readonly signupUseCase: SignupUseCase) {}
 
+  @ApiErrorResponses({
+    400: ["HTTP_ERROR"],
+    409: ["EMAIL_ALREADY_IN_USE"],
+  })
   @PublicRoute()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
-  @ApiErrorResponses(
-    {
-      400: ["HTTP_ERROR"],
-      409: ["EMAIL_ALREADY_IN_USE"],
-    },
-    { public: true, skipOnboarding: true },
-  )
   @Post("/signup")
   @ApiCreatedResponse({ type: AuthResponseDto })
   @HttpCode(HttpStatus.CREATED)

@@ -19,6 +19,7 @@ export class UpdateProfileUseCase {
 
   async execute(input: UpdateProfileInput): Promise<UpdateProfileOutput> {
     const userId = this.requestContext.getUserId()
+
     const unitSystem = input.unitSystem ?? this.requestContext.getUnitSystem()
     const currentWeightInKg =
       input.currentWeight === undefined ? undefined : toKilograms(input.currentWeight, unitSystem)
@@ -34,26 +35,18 @@ export class UpdateProfileUseCase {
       assertValidTargetDate({ targetDate: input.targetDate, today })
     }
 
-    const updatedProfile = await this.profileRepository.update(userId, {
-      heightInCm: input.height === undefined ? undefined : Math.round(toCentimeters(input.height, unitSystem)),
-      targetWeightInKg: input.targetWeight === undefined ? undefined : toKilograms(input.targetWeight, unitSystem),
+    const heightInCm = input.height === undefined ? undefined : Math.round(toCentimeters(input.height, unitSystem))
+    const targetWeightInKg = input.targetWeight === undefined ? undefined : toKilograms(input.targetWeight, unitSystem)
+
+    const { height, currentWeight, targetWeight, ...profileData } = input
+
+    const profile = await this.profileRepository.update(userId, {
+      ...profileData,
+      heightInCm,
+      targetWeightInKg,
       currentWeightInKg,
-      goal: input.goal,
-      activityLevel: input.activityLevel,
-      biologicalSex: input.biologicalSex,
-      birthDate: input.birthDate,
-      timezone: input.timezone,
-      unitSystem: input.unitSystem,
-      language: input.language,
-      locale: input.locale,
-      bodyFatPercentage: input.bodyFatPercentage,
-      sweatLevel: input.sweatLevel,
-      weightChangePace: input.weightChangePace,
-      targetDate: input.targetDate,
     })
 
-    return {
-      profile: updatedProfile,
-    }
+    return { profile }
   }
 }

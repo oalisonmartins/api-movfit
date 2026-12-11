@@ -1,9 +1,8 @@
 import { ApiProperty } from "@nestjs/swagger"
 import { UNIT_SYSTEMS, type UnitSystem } from "src/shared/enums/unit-system.enum"
 import { REPRODUCTIVE_STATUSES, type ReproductiveStatus } from "../../domain/enums/reproductive-status.enum"
-import type { HealthProfileHttpOutput } from "../presenters/health-profile.presenter"
 
-export class HealthProfileDto implements HealthProfileHttpOutput {
+export class HealthProfileDto {
   @ApiProperty({ enum: UNIT_SYSTEMS })
   unitSystem!: UnitSystem
 

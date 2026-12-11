@@ -53,6 +53,19 @@ describe("UpdateProfileUseCase", () => {
     expect(profileRepository.update).toHaveBeenCalledWith(USER_ID, expect.objectContaining({ currentWeightInKg: 80 }))
   })
 
+  it("sends only the metric fields to the repository, never the values in the user unit", async () => {
+    const { sut, profileRepository } = await makeSut()
+
+    await sut.execute({ height: 180, currentWeight: 80, targetWeight: 75, goal: "MAINTENANCE" })
+
+    expect(profileRepository.update).toHaveBeenCalledWith(USER_ID, {
+      goal: "MAINTENANCE",
+      heightInCm: 180,
+      currentWeightInKg: 80,
+      targetWeightInKg: 75,
+    })
+  })
+
   it("does not send a current weight when the weight is not informed", async () => {
     const { sut, profileRepository } = await makeSut()
 

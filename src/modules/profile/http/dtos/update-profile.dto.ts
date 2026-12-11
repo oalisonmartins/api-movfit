@@ -14,7 +14,6 @@ import {
   Min,
 } from "class-validator"
 
-import { UpdateProfileInput } from "src/modules/profile/application/types/update-profile.type"
 import { ACTIVITY_LEVELS, type ActivityLevel } from "src/modules/profile/domain/enums/activity-level.enum"
 import { BIOLOGICAL_SEXES, type BiologicalSex } from "src/modules/profile/domain/enums/biological-sex.enum"
 import { GOALS, type Goal } from "src/modules/profile/domain/enums/goal.enum"
@@ -27,7 +26,7 @@ import { ProfileDto } from "./profile.dto"
 const SUPPORTED_LANGUAGES = ["pt", "en", "es"]
 const LOCALE_PATTERN = /^[a-z]{2}-[A-Z]{2}$/
 
-export class UpdateProfileRequestDto implements UpdateProfileInput {
+export class UpdateProfileRequestDto {
   @IsOptionalNotNull()
   @IsInt()
   @Type(() => Number)
@@ -77,7 +76,12 @@ export class UpdateProfileRequestDto implements UpdateProfileInput {
   @Matches(LOCALE_PATTERN)
   locale?: string
 
-  @ApiPropertyOptional({ minimum: 3, maximum: 60, nullable: true, description: "% de gordura corporal, se souber" })
+  @ApiPropertyOptional({
+    minimum: 3,
+    maximum: 60,
+    nullable: true,
+    description: "% de gordura corporal, se souber",
+  })
   @IsOptional()
   @IsNumber({ maxDecimalPlaces: 1 })
   @Min(3)
@@ -95,7 +99,12 @@ export class UpdateProfileRequestDto implements UpdateProfileInput {
   @IsEnum(WEIGHT_CHANGE_PACES)
   weightChangePace?: WeightChangePace | null
 
-  @ApiPropertyOptional({ type: String, format: "date", nullable: true, description: "Dia para chegar à meta de peso" })
+  @ApiPropertyOptional({
+    type: String,
+    format: "date",
+    nullable: true,
+    description: "Dia para chegar à meta de peso",
+  })
   @IsOptional()
   @IsDate()
   @Type(() => Date)

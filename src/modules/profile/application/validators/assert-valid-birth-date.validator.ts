@@ -1,15 +1,15 @@
+import { MAX_AGE_IN_YEARS, MIN_AGE_IN_YEARS } from "../../domain/constants/birth-date.constant"
 import { InvalidBirthDateError } from "../errors/invalid-birth-date.error"
-
-const MIN_AGE_IN_YEARS = 10
-const MAX_AGE_IN_YEARS = 120
 
 interface AssertValidBirthDateInput {
   birthDate: Date | undefined
   today: Date
 }
 
-export const assertValidBirthDate = ({ birthDate, today }: AssertValidBirthDateInput): void => {
-  if (birthDate === undefined) return
+export function assertValidBirthDate({ birthDate, today }: AssertValidBirthDateInput): void {
+  if (birthDate === undefined) {
+    return
+  }
 
   const hadBirthday =
     today.getUTCMonth() * 100 + today.getUTCDate() >= birthDate.getUTCMonth() * 100 + birthDate.getUTCDate()

@@ -1,8 +1,8 @@
 import { Injectable } from "@nestjs/common"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import type { HealthProfile } from "../../domain/entities/health-profile.entity"
 import { HealthProfileRepository } from "../../domain/repositories/health-profile.repository"
 import { HealthProfileNotFoundError } from "../errors/health-profile-not-found.error"
+import { GetHealthProfileOutput } from "../types/get-health-profile.type"
 
 @Injectable()
 export class GetHealthProfileUseCase {
@@ -11,13 +11,16 @@ export class GetHealthProfileUseCase {
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(): Promise<HealthProfile> {
-    const healthProfile = await this.healthProfileRepository.findOne(this.requestContext.getUserId())
+  async execute(): Promise<GetHealthProfileOutput> {
+    const userId = this.requestContext.getUserId()
+    const unitSystem = this.requestContext.getUnitSystem()
+
+    const healthProfile = await this.healthProfileRepository.findOne(userId)
 
     if (healthProfile === null) {
       throw new HealthProfileNotFoundError()
     }
 
-    return healthProfile
+    return { healthProfile, unitSystem }
   }
 }

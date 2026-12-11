@@ -4,7 +4,7 @@ import { roundToDecimals } from "src/shared/utils/round-to-decimals.util"
 import { LOCATION_DECIMALS } from "../../domain/constants/location-precision.constant"
 import { ProfileRepository } from "../../domain/repositories/profile.repository"
 import { ProfileNotFoundError } from "../errors/profile-not-found.error"
-import type { UpdateProfileLocationUseCaseInput } from "../types/update-profile-location.type"
+import type { UpdateProfileLocationInput } from "../types/update-profile-location.type"
 
 @Injectable()
 export class UpdateProfileLocationUseCase {
@@ -13,7 +13,7 @@ export class UpdateProfileLocationUseCase {
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(input: UpdateProfileLocationUseCaseInput): Promise<void> {
+  async execute(input: UpdateProfileLocationInput): Promise<void> {
     const userId = this.requestContext.getUserId()
 
     const profile = await this.profileRepository.findOne(userId)

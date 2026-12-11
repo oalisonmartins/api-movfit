@@ -12,14 +12,11 @@ import { SigninRequestDto } from "../dtos/signin.dto"
 export class SigninController {
   constructor(private readonly signinUseCase: SigninUseCase) {}
 
+  @ApiErrorResponses({
+    400: ["HTTP_ERROR", "INVALID_EMAIL_OR_PASSWORD"],
+  })
   @PublicRoute()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
-  @ApiErrorResponses(
-    {
-      400: ["HTTP_ERROR", "INVALID_EMAIL_OR_PASSWORD"],
-    },
-    { public: true, skipOnboarding: true },
-  )
   @Post("/signin")
   @ApiCreatedResponse({ type: AuthResponseDto })
   @HttpCode(HttpStatus.CREATED)

@@ -1,8 +1,8 @@
 import { Injectable } from "@nestjs/common"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import { Profile } from "../../domain/entities/profile.entity"
 import { ProfileRepository } from "../../domain/repositories/profile.repository"
 import { ProfileNotFoundError } from "../errors/profile-not-found.error"
+import { GetProfileOutput } from "../types/get-profile.type"
 
 @Injectable()
 export class GetProfileUseCase {
@@ -11,7 +11,7 @@ export class GetProfileUseCase {
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(): Promise<{ profile: Profile }> {
+  async execute(): Promise<GetProfileOutput> {
     const userId = this.requestContext.getUserId()
 
     const profile = await this.profileRepository.findOne(userId)
@@ -20,8 +20,6 @@ export class GetProfileUseCase {
       throw new ProfileNotFoundError()
     }
 
-    return {
-      profile: profile,
-    }
+    return { profile }
   }
 }

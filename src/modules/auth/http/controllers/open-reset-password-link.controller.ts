@@ -16,14 +16,11 @@ interface ContentTypeReply {
 export class OpenResetPasswordLinkController {
   constructor(private readonly configService: ConfigService) {}
 
+  @ApiErrorResponses({
+    400: ["HTTP_ERROR"],
+  })
   @PublicRoute()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
-  @ApiErrorResponses(
-    {
-      400: ["HTTP_ERROR"],
-    },
-    { public: true, skipOnboarding: true },
-  )
   @Get("/reset-password")
   @ApiProduces("text/html")
   @ApiOkResponse({

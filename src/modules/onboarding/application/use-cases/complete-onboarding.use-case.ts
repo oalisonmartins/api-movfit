@@ -13,7 +13,7 @@ import { resolveAvailableWeekDays } from "src/modules/workout/workout-preference
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { getTodayInTimezone } from "src/shared/utils/get-today-in-timezone.util"
 import { OnboardingAlreadyCompletedError } from "../errors/onboarding-already-completed.error"
-import { CompleteOnboardingInput } from "../types/complete-onboarding-setup.type"
+import { CompleteOnboardingInput } from "../types/complete-onboarding.type"
 
 @Injectable()
 export class CompleteOnboardingUseCase {
@@ -40,13 +40,13 @@ export class CompleteOnboardingUseCase {
       throw new OnboardingAlreadyCompletedError()
     }
 
-    const today = getTodayInTimezone(profile.timezone)
+    const date = getTodayInTimezone(profile.timezone)
 
     assertValidWeight({ weight: profile.currentWeight, unitSystem: profile.unitSystem })
     assertValidWeight({ weight: profile.targetWeight, unitSystem: profile.unitSystem })
     assertValidHeight({ height: profile.height, unitSystem: profile.unitSystem })
-    assertValidBirthDate({ birthDate: profile.birthDate, today })
-    assertValidTargetDate({ targetDate: profile.targetDate, today })
+    assertValidBirthDate({ birthDate: profile.birthDate, today: date })
+    assertValidTargetDate({ targetDate: profile.targetDate, today: date })
 
     const metricMeasurements = toMetricBodyMeasurements(measurements, profile.unitSystem)
 
@@ -57,21 +57,20 @@ export class CompleteOnboardingUseCase {
     assertUniqueMeasurementSites(metricMeasurements)
     assertMeasurementValuesWithinRange(metricMeasurements)
 
+    const metricProfile = toMetricProfile(profile)
+    const availableDaysPerWeek = availableWeekDays.length
+
+    // TODO: Futuramente, criar um OnboardingRepository
     await this.userRepository.completeOnboarding({
       userId,
-      date: getTodayInTimezone(profile.timezone),
-      profile: toMetricProfile(profile),
+      date,
       dietPreference,
       workoutPreference: {
-        experienceLevel: workoutPreference.experienceLevel,
-        sessionsDuration: workoutPreference.sessionsDuration,
-        availableDaysPerWeek: availableWeekDays.length,
+        ...workoutPreference,
+        availableDaysPerWeek,
         availableWeekDays,
-        availableTimePerDayInSeconds: workoutPreference.availableTimePerDayInSeconds,
-        emphasizedMuscles: workoutPreference.emphasizedMuscles,
-        trainingStyle: workoutPreference.trainingStyle,
-        weeklyCardioMinutes: workoutPreference.weeklyCardioMinutes,
       },
+      profile: metricProfile,
       measurements: metricMeasurements,
     })
   }

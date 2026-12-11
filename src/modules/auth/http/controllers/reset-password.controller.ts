@@ -11,16 +11,13 @@ import { ResetPasswordRequestDto } from "../dtos/reset-password.dto"
 export class ResetPasswordController {
   constructor(private readonly resetPasswordUseCase: ResetPasswordUseCase) {}
 
+  @ApiErrorResponses({
+    400: ["HTTP_ERROR"],
+    401: ["INVALID_JWT", "REVOKED_JWT"],
+    404: ["USER_NOT_FOUND"],
+  })
   @PublicRoute()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
-  @ApiErrorResponses(
-    {
-      400: ["HTTP_ERROR"],
-      401: ["INVALID_JWT", "REVOKED_JWT"],
-      404: ["USER_NOT_FOUND"],
-    },
-    { public: true, skipOnboarding: true },
-  )
   @Post("/reset-password")
   @ApiNoContentResponse({})
   @HttpCode(HttpStatus.NO_CONTENT)

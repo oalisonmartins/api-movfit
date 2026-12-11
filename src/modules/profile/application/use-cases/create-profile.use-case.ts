@@ -34,10 +34,8 @@ export class CreateProfileUseCase {
     assertValidBirthDate({ birthDate: input.birthDate, today })
     assertValidTargetDate({ targetDate: input.targetDate, today })
 
-    const createdProfile = await this.profileRepository.create(userId, toMetricProfile(input))
+    const profile = await this.profileRepository.create(userId, toMetricProfile(input))
 
-    return {
-      profile: createdProfile,
-    }
+    return { profile }
   }
 }

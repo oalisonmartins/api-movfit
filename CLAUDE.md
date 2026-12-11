@@ -1,18 +1,19 @@
 # Movfit API
 
-Backend API for Movfit, a fitness mobile application for Android and iOS that centralizes workout management, nutrition, hydration, and progress tracking. The platform supports users of all fitness experience levels.
+Backend for Movfit, an Android/iOS fitness app for all experience levels: workouts, nutrition, hydration, and progress tracking.
+
+**Stack:** Node 24, NestJS 11 on Fastify, Prisma 7 with PostgreSQL, TypeScript, Jest, Biome, pnpm.
+**Commands:** `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:integration`, `pnpm test:e2e`, `pnpm build`, `pnpm start:dev`.
 
 ## Core Features
 
-- **Authentication:** Email/password and Google/Apple authentication, with access and refresh tokens.
-- **Onboarding:** Minimal, streamlined onboarding to collect essential user information.
-- **Dashboard:** Daily or upcoming workout, hydration, macronutrient and weight goals, consumption, progress, and weekly summary.
-- **Nutrition:** Manual and suggested diet plans, with macronutrient goals adjustable by training or rest days.
-- **Food Database:** Food lookup using USDA, TACO, and barcode scanning.
-- **Workout Management:**
-  - Basic mode: Simplified workout management, with all sets counted as working sets.
-  - Advanced mode: Set classification, repetition ranges, and RIR tracking.
-- **Progress Tracking:** Historical weight and body measurements, with charts and comparisons over time.
-- **Hydration:** Daily goals, consumption history, and remaining intake. Goals can vary according to weather and activity.
-- **Local Notifications:** Hydration and meal reminders, biweekly weight logging reminders, and workout session events, including rest completion and workout completion.
-- **Subscriptions:** PRO and Performance plans with monthly and annual billing.
+- **Auth:** email/password, Google, and Apple; access and refresh tokens.
+- **Onboarding:** minimal and streamlined; collects essential user data.
+- **Dashboard:** daily or upcoming workout; hydration, macro, and weight goals; consumption; progress; weekly summary.
+- **Nutrition:** manual and suggested diet plans; macro goals adjustable by training or rest day.
+- **Food database:** USDA, TACO, and barcode lookup.
+- **Workouts:** basic mode counts every set as a working set; advanced mode adds set classification, rep ranges, and RIR.
+- **Progress:** weight and body-measurement history, with charts and comparisons over time.
+- **Hydration:** daily goal, consumption history, and remaining intake; goal can vary with weather and activity.
+- **Local notifications:** hydration and meal reminders, biweekly weigh-in reminders, and workout session events (including rest and workout completion).
+- **Subscriptions:** PRO and Performance plans, billed monthly or annually.

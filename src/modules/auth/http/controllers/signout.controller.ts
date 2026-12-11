@@ -11,15 +11,12 @@ import { SignoutRequestDto } from "../dtos/signout.dto"
 export class SignoutController {
   constructor(private readonly signoutUseCase: SignoutUseCase) {}
 
+  @ApiErrorResponses({
+    400: ["HTTP_ERROR"],
+    401: ["INVALID_JWT"],
+  })
   @SkipOnboarding()
   @Throttle({ auth: { ttl: 60000, limit: 5 } })
-  @ApiErrorResponses(
-    {
-      400: ["HTTP_ERROR"],
-      401: ["INVALID_JWT"],
-    },
-    { skipOnboarding: true },
-  )
   @Post("/signout")
   @ApiNoContentResponse({})
   @HttpCode(HttpStatus.NO_CONTENT)
