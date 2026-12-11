@@ -3,7 +3,7 @@ import { ConfigModule, ConfigService } from "@nestjs/config"
 import { JwtModule } from "@nestjs/jwt"
 import { PassportModule } from "@nestjs/passport"
 import { DatabaseModule } from "src/infra/database/database.module"
-import { RefreshTokensUseCase } from "src/modules/auth/application/use-cases/refresh-tokens.use-case"
+import { RefreshTokenUseCase } from "src/modules/auth/application/use-cases/refresh-token.use-case"
 import { SigninUseCase } from "src/modules/auth/application/use-cases/signin.use-case"
 import { SignoutUseCase } from "src/modules/auth/application/use-cases/signout.use-case"
 import { SignupUseCase } from "src/modules/auth/application/use-cases/signup.use-case"
@@ -27,7 +27,7 @@ import { UserModule } from "../user/user.module"
 import { ChangePasswordUseCase } from "./application/use-cases/change-password.use-case"
 import { ForgotPasswordUseCase } from "./application/use-cases/forgot-password.use-case"
 import { ResetPasswordUseCase } from "./application/use-cases/reset-password.use-case"
-import { SigninWithSocialProviderUseCase } from "./application/use-cases/signin-with-social-provider.use-case"
+import { SocialSigninUseCase } from "./application/use-cases/social-signin.use-case"
 import { UserAuthProviderRepository } from "./domain/repositories/user-auth-provider.repository"
 import { PrismaUserAuthProviderRepository } from "./infrastructure/repositories/prisma-user-auth-provider.repository"
 
@@ -62,11 +62,11 @@ import { PrismaUserAuthProviderRepository } from "./infrastructure/repositories/
     SigninUseCase,
     SignupUseCase,
     SignoutUseCase,
-    RefreshTokensUseCase,
+    RefreshTokenUseCase,
     ForgotPasswordUseCase,
     ResetPasswordUseCase,
     ChangePasswordUseCase,
-    SigninWithSocialProviderUseCase,
+    SocialSigninUseCase,
     RequestContextService,
     JwtStrategy,
     {

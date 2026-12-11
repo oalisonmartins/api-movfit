@@ -8,7 +8,7 @@ import type { SocialIdentity } from "../../domain/contracts/types/social-identit
 import { UserAuthProviderRepository } from "../../domain/repositories/user-auth-provider.repository"
 import { InvalidSocialTokenError } from "../errors/invalid-social-token.error"
 import { SocialEmailNotVerifiedError } from "../errors/social-email-not-verified.error"
-import { SigninWithSocialProviderUseCase } from "./signin-with-social-provider.use-case"
+import { SocialSigninUseCase } from "./social-signin.use-case"
 
 const verifiedIdentity: SocialIdentity = {
   providerUserId: "google-user-1",
@@ -37,7 +37,7 @@ const makeSut = async () => {
 
   const module = await Test.createTestingModule({
     providers: [
-      SigninWithSocialProviderUseCase,
+      SocialSigninUseCase,
       { provide: SocialTokenVerifier, useValue: socialTokenVerifier },
       { provide: UserAuthProviderRepository, useValue: userAuthProviderRepository },
       { provide: UserRepository, useValue: userRepository },
@@ -47,7 +47,7 @@ const makeSut = async () => {
   }).compile()
 
   return {
-    sut: module.get(SigninWithSocialProviderUseCase),
+    sut: module.get(SocialSigninUseCase),
     socialTokenVerifier,
     userAuthProviderRepository,
     userRepository,
@@ -55,7 +55,7 @@ const makeSut = async () => {
   }
 }
 
-describe("SigninWithSocialProviderUseCase", () => {
+describe("SocialSigninUseCase", () => {
   it("signs in the user already linked to the provider account", async () => {
     const { sut, userAuthProviderRepository, userRepository, tokenGenerator } = await makeSut()
     userAuthProviderRepository.findOne.mockResolvedValue({ userId: "linked-user" })

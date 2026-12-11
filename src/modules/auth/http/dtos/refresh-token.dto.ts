@@ -1,6 +1,6 @@
 import { IsNotEmpty, IsString } from "class-validator"
 
-export class RefreshTokensRequestDto {
+export class RefreshTokenRequestDto {
   @IsString()
   @IsNotEmpty()
   refreshToken!: string

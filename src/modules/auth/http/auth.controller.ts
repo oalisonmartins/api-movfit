@@ -4,25 +4,25 @@ import { ApiCreatedResponse, ApiNoContentResponse, ApiOkResponse, ApiOperation, 
 import { Throttle } from "@nestjs/throttler/dist"
 import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { SkipOnboarding } from "src/http/decorators/skip-onboarding.decorator"
-import { RefreshTokensUseCase } from "src/modules/auth/application/use-cases/refresh-tokens.use-case"
+import { RefreshTokenUseCase } from "src/modules/auth/application/use-cases/refresh-token.use-case"
 import { SigninUseCase } from "src/modules/auth/application/use-cases/signin.use-case"
 import { SignoutUseCase } from "src/modules/auth/application/use-cases/signout.use-case"
 import { SignupUseCase } from "src/modules/auth/application/use-cases/signup.use-case"
 import { AuthResponseDto } from "src/modules/auth/http/dtos/auth.dto"
-import { RefreshTokensRequestDto } from "src/modules/auth/http/dtos/refresh-tokens.dto"
+import { RefreshTokenRequestDto } from "src/modules/auth/http/dtos/refresh-token.dto"
 import { SigninRequestDto } from "src/modules/auth/http/dtos/signin.dto"
 import { SignoutRequestDto } from "src/modules/auth/http/dtos/signout.dto"
 import { SignupRequestDto } from "src/modules/auth/http/dtos/signup.dto"
 import { ChangePasswordUseCase } from "../application/use-cases/change-password.use-case"
 import { ForgotPasswordUseCase } from "../application/use-cases/forgot-password.use-case"
 import { ResetPasswordUseCase } from "../application/use-cases/reset-password.use-case"
-import { SigninWithSocialProviderUseCase } from "../application/use-cases/signin-with-social-provider.use-case"
+import { SocialSigninUseCase } from "../application/use-cases/social-signin.use-case"
 import { IsPublic } from "./decorators/is-public.decorator"
 import { ChangePasswordRequestDto } from "./dtos/change-password.dto"
 import { ForgotPasswordRequestDto } from "./dtos/forgot-password.dto"
 import { OpenResetPasswordLinkQueryDto } from "./dtos/open-reset-password-link.dto"
 import { ResetPasswordRequestDto } from "./dtos/reset-password.dto"
-import { SigninWithSocialProviderRequestDto } from "./dtos/signin-with-social-provider.dto"
+import { SocialSigninRequestDto } from "./dtos/social-signin.dto"
 import { ResetPasswordDeepLinkPresenter } from "./presenters/reset-password-deep-link.presenter"
 
 interface ContentTypeReply {
@@ -35,11 +35,11 @@ export class AuthController {
     private readonly signinUseCase: SigninUseCase,
     private readonly signupUseCase: SignupUseCase,
     private readonly signoutUseCase: SignoutUseCase,
-    private readonly refreshTokensUseCase: RefreshTokensUseCase,
+    private readonly refreshTokensUseCase: RefreshTokenUseCase,
     private readonly forgotPasswordUseCase: ForgotPasswordUseCase,
     private readonly resetPasswordUseCase: ResetPasswordUseCase,
     private readonly changePasswordUseCase: ChangePasswordUseCase,
-    private readonly signinWithSocialProviderUseCase: SigninWithSocialProviderUseCase,
+    private readonly signinWithSocialProviderUseCase: SocialSigninUseCase,
     private readonly configService: ConfigService,
   ) {}
 
@@ -86,7 +86,7 @@ export class AuthController {
   })
   @ApiCreatedResponse({ type: AuthResponseDto })
   @HttpCode(HttpStatus.CREATED)
-  signinWithSocialProvider(@Body() requestDto: SigninWithSocialProviderRequestDto) {
+  signinWithSocialProvider(@Body() requestDto: SocialSigninRequestDto) {
     return this.signinWithSocialProviderUseCase.execute({
       provider: requestDto.provider,
       identityToken: requestDto.identityToken,
@@ -104,7 +104,7 @@ export class AuthController {
   @Post("refresh")
   @ApiOkResponse({ type: AuthResponseDto })
   @HttpCode(HttpStatus.OK)
-  refreshTokens(@Body() requestDto: RefreshTokensRequestDto) {
+  refreshTokens(@Body() requestDto: RefreshTokenRequestDto) {
     return this.refreshTokensUseCase.execute(requestDto)
   }
 

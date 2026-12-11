@@ -3,23 +3,23 @@ import { Test } from "@nestjs/testing"
 import { InvalidJwtError } from "src/application/errors/invalid-jwt.error"
 import { RevokedJwtError } from "src/application/errors/revoked-jwt.error"
 import { UserNotFoundError } from "src/application/errors/user-not-found.error"
-import { RefreshTokensUseCase } from "src/modules/auth/application/use-cases/refresh-tokens.use-case"
+import { RefreshTokenUseCase } from "src/modules/auth/application/use-cases/refresh-token.use-case"
 import { TokenBlacklist } from "src/modules/auth/domain/contracts/token-blacklist.contract"
 import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generator.contract"
 import { TokenVerificator } from "src/modules/auth/domain/contracts/token-verificator.contract"
 import type { User } from "src/modules/user/domain/entities/user.entity"
 import { UserRepository } from "src/modules/user/domain/repositories/user.repository"
 import type { Payload } from "../../types/payload.type"
-import type { RefreshTokensInput } from "../types/refresh-tokens.type"
+import type { RefreshTokenInput } from "../types/refresh-token.type"
 
-describe("RefreshTokensUseCase", () => {
-  let refreshTokenUseCase: RefreshTokensUseCase
+describe("RefreshTokenUseCase", () => {
+  let refreshTokenUseCase: RefreshTokenUseCase
   let tokenGenerator: TokenGenerator
   let tokenVerificator: TokenVerificator
   let tokenBlacklist: TokenBlacklist
   let userRepository: UserRepository
 
-  const mockInput: RefreshTokensInput = {
+  const mockInput: RefreshTokenInput = {
     refreshToken: "refresh_token_1",
   }
 
@@ -54,7 +54,7 @@ describe("RefreshTokensUseCase", () => {
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
-        RefreshTokensUseCase,
+        RefreshTokenUseCase,
         {
           provide: TokenGenerator,
           useValue: {
@@ -83,7 +83,7 @@ describe("RefreshTokensUseCase", () => {
       ],
     }).compile()
 
-    refreshTokenUseCase = module.get(RefreshTokensUseCase)
+    refreshTokenUseCase = module.get(RefreshTokenUseCase)
     tokenGenerator = module.get(TokenGenerator)
     tokenVerificator = module.get(TokenVerificator)
     tokenBlacklist = module.get(TokenBlacklist)

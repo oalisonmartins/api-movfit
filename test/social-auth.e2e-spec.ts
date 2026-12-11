@@ -5,12 +5,12 @@ import { Test } from "@nestjs/testing"
 import { InvalidSocialTokenError } from "src/modules/auth/application/errors/invalid-social-token.error"
 import { ChangePasswordUseCase } from "src/modules/auth/application/use-cases/change-password.use-case"
 import { ForgotPasswordUseCase } from "src/modules/auth/application/use-cases/forgot-password.use-case"
-import { RefreshTokensUseCase } from "src/modules/auth/application/use-cases/refresh-tokens.use-case"
+import { RefreshTokenUseCase } from "src/modules/auth/application/use-cases/refresh-token.use-case"
 import { ResetPasswordUseCase } from "src/modules/auth/application/use-cases/reset-password.use-case"
 import { SigninUseCase } from "src/modules/auth/application/use-cases/signin.use-case"
-import { SigninWithSocialProviderUseCase } from "src/modules/auth/application/use-cases/signin-with-social-provider.use-case"
 import { SignoutUseCase } from "src/modules/auth/application/use-cases/signout.use-case"
 import { SignupUseCase } from "src/modules/auth/application/use-cases/signup.use-case"
+import { SocialSigninUseCase } from "src/modules/auth/application/use-cases/social-signin.use-case"
 import { SocialTokenVerifier } from "src/modules/auth/domain/contracts/social-token-verifier.contract"
 import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generator.contract"
 import type { SocialIdentity } from "src/modules/auth/domain/contracts/types/social-identity.type"
@@ -129,7 +129,7 @@ describe("POST /auth/social (e2e)", () => {
     const module = await Test.createTestingModule({
       controllers: [AuthController],
       providers: [
-        SigninWithSocialProviderUseCase,
+        SocialSigninUseCase,
         { provide: SocialTokenVerifier, useClass: FakeSocialTokenVerifier },
         { provide: UserRepository, useValue: userRepository },
         { provide: UserAuthProviderRepository, useValue: userAuthProviderRepository },
@@ -147,7 +147,7 @@ describe("POST /auth/social (e2e)", () => {
         { provide: SigninUseCase, useValue: unusedUseCase },
         { provide: SignupUseCase, useValue: unusedUseCase },
         { provide: SignoutUseCase, useValue: unusedUseCase },
-        { provide: RefreshTokensUseCase, useValue: unusedUseCase },
+        { provide: RefreshTokenUseCase, useValue: unusedUseCase },
         { provide: ForgotPasswordUseCase, useValue: unusedUseCase },
         { provide: ResetPasswordUseCase, useValue: unusedUseCase },
         { provide: ChangePasswordUseCase, useValue: unusedUseCase },

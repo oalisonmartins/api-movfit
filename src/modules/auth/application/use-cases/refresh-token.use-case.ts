@@ -3,7 +3,7 @@ import { InvalidJwtError } from "src/application/errors/invalid-jwt.error"
 import { RevokedJwtError } from "src/application/errors/revoked-jwt.error"
 import { UserNotFoundError } from "src/application/errors/user-not-found.error"
 import { AuthOutput } from "src/modules/auth/application/types/auth.type"
-import { RefreshTokensInput } from "src/modules/auth/application/types/refresh-tokens.type"
+import { RefreshTokenInput } from "src/modules/auth/application/types/refresh-token.type"
 import { TokenBlacklist } from "src/modules/auth/domain/contracts/token-blacklist.contract"
 import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generator.contract"
 import { TokenVerificator } from "src/modules/auth/domain/contracts/token-verificator.contract"
@@ -12,7 +12,7 @@ import { assertTokenIssuedAfterPasswordChange } from "../validators/assert-token
 import { assertTokenType } from "../validators/assert-token-type.validator"
 
 @Injectable()
-export class RefreshTokensUseCase {
+export class RefreshTokenUseCase {
   constructor(
     private readonly tokenGenerator: TokenGenerator,
     private readonly tokenVerificator: TokenVerificator,
@@ -20,7 +20,7 @@ export class RefreshTokensUseCase {
     private readonly userRepository: UserRepository,
   ) {}
 
-  async execute(input: RefreshTokensInput): Promise<AuthOutput> {
+  async execute(input: RefreshTokenInput): Promise<AuthOutput> {
     const payload = await this.tokenVerificator.verify(input.refreshToken)
     const { sub, jti, iat, exp, purpose } = payload
 

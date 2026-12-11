@@ -2,7 +2,7 @@ import type { ConfigService } from "@nestjs/config"
 import { AuthOutput } from "../application/types/auth.type"
 import { ChangePasswordInput } from "../application/types/change-password.type"
 import { ForgotPasswordInput } from "../application/types/forgot-password.type"
-import { RefreshTokensInput } from "../application/types/refresh-tokens.type"
+import { RefreshTokenInput } from "../application/types/refresh-token.type"
 import { ResetPasswordInput } from "../application/types/reset-password.type"
 import { SigninInput } from "../application/types/signin.type"
 import { SignoutInput } from "../application/types/signout.type"
@@ -10,7 +10,7 @@ import { SignupInput } from "../application/types/signup.type"
 import { ChangePasswordUseCase } from "../application/use-cases/change-password.use-case"
 import { ForgotPasswordUseCase } from "../application/use-cases/forgot-password.use-case"
 import { ResetPasswordUseCase } from "../application/use-cases/reset-password.use-case"
-import { SigninWithSocialProviderUseCase } from "../application/use-cases/signin-with-social-provider.use-case"
+import { SocialSigninUseCase } from "../application/use-cases/social-signin.use-case"
 import { AuthController } from "./auth.controller"
 
 describe("AuthController", () => {
@@ -66,7 +66,7 @@ describe("AuthController", () => {
       forgotPasswordUseCaseMock as unknown as ForgotPasswordUseCase,
       resetPasswordUseCaseMock as unknown as ResetPasswordUseCase,
       changePasswordUseCaseMock as unknown as ChangePasswordUseCase,
-      signinWithSocialProviderUseCaseMock as unknown as SigninWithSocialProviderUseCase,
+      signinWithSocialProviderUseCaseMock as unknown as SocialSigninUseCase,
       configServiceMock as unknown as ConfigService,
     )
   })
@@ -112,8 +112,8 @@ describe("AuthController", () => {
     expect(signoutResponse).toBe(undefined)
   })
 
-  it("Should call RefreshTokensUseCase correctly", async () => {
-    const refreshTokensRequestDto: RefreshTokensInput = {
+  it("Should call RefreshTokenUseCase correctly", async () => {
+    const refreshTokensRequestDto: RefreshTokenInput = {
       refreshToken: "refresh_token",
     }
 
@@ -162,7 +162,7 @@ describe("AuthController", () => {
     expect(changePasswordResponse).toEqual(authResponseDto)
   })
 
-  it("Should call SigninWithSocialProviderUseCase correctly", async () => {
+  it("Should call SocialSigninUseCase correctly", async () => {
     signinWithSocialProviderUseCaseMock.execute.mockResolvedValue(authResponseDto)
 
     const response = await controller.signinWithSocialProvider({
