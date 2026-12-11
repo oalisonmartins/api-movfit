@@ -15,10 +15,10 @@ export interface CreateProfileInput {
   targetWeight?: number
   goal: Goal
   activityLevel: ActivityLevel
-  bodyFatPercentage?: number | null
-  sweatLevel?: SweatLevel | null
-  weightChangePace?: WeightChangePace | null
-  targetDate?: Date | null
+  bodyFatPercentage?: number
+  sweatLevel?: SweatLevel
+  weightChangePace?: WeightChangePace
+  targetDate?: Date
   timezone: string
   language: string
   locale: string
