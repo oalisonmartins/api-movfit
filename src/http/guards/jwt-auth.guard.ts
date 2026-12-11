@@ -6,8 +6,8 @@ import { ExpiredJwtError } from "src/application/errors/expired-jwt.error"
 import { InvalidJwtError } from "src/application/errors/invalid-jwt.error"
 import { UnauthenticatedUserError } from "src/application/errors/unauthenticated-user.error"
 import { IS_PUBLIC_KEY } from "src/modules/auth/http/decorators/is-public.decorator"
-import type { AuthUser } from "src/modules/auth/types/auth-user.type"
 import { RequestContextService } from "src/shared/context/request-context.service"
+import type { AuthUser } from "../types/auth-user.type"
 
 @Injectable()
 export class JwtAuthGuard extends AuthGuard("jwt") {

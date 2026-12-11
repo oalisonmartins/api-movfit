@@ -1,4 +1,6 @@
-import type { AuthUser } from "./auth-user.type"
+import "fastify"
+
+import { AuthUser } from "./auth-user.type"
 
 declare module "fastify" {
   interface FastifyRequest {

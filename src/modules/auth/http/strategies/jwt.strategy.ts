@@ -46,11 +46,11 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       throw new UserNotFoundError()
     }
 
-    assertTokenIssuedAfterPasswordChange({ issuedAt: payload.iat, passwordChangedAt: user.passwordChangedAt })
+    assertTokenIssuedAfterPasswordChange({
+      issuedAt: payload.iat,
+      passwordChangedAt: user.passwordChangedAt,
+    })
 
-    return {
-      id: user.id,
-      email: user.email,
-    }
+    return { id: user.id }
   }
 }

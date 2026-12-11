@@ -23,7 +23,7 @@ describe("JwtStrategy", () => {
   })
 
   it("Deve aceitar um access token", async () => {
-    await expect(strategy.validate(basePayload)).resolves.toEqual({ id: "user-1", email: "a@a.com" })
+    await expect(strategy.validate(basePayload)).resolves.toEqual({ id: "user-1" })
   })
 
   it("Deve rejeitar um refresh token usado como access token", async () => {

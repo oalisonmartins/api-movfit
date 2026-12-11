@@ -4,8 +4,8 @@ import { JsonWebTokenError, TokenExpiredError } from "@nestjs/jwt"
 import { ExpiredJwtError } from "src/application/errors/expired-jwt.error"
 import { InvalidJwtError } from "src/application/errors/invalid-jwt.error"
 import { UnauthenticatedUserError } from "src/application/errors/unauthenticated-user.error"
-import type { AuthUser } from "src/modules/auth/types/auth-user.type"
 import type { RequestContextService } from "src/shared/context/request-context.service"
+import type { AuthUser } from "../types/auth-user.type"
 import { JwtAuthGuard } from "./jwt-auth.guard"
 
 const makeSut = (isPublic: boolean, request: { user?: { id: string } } = {}) => {
