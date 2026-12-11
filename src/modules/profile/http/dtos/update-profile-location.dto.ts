@@ -1,8 +1,7 @@
 import { Type } from "class-transformer"
 import { IsNumber, Max, Min } from "class-validator"
-import type { UpdateProfileLocationUseCaseInput } from "../../application/types/update-profile-location.type"
 
-export class UpdateProfileLocationRequestDto implements UpdateProfileLocationUseCaseInput {
+export class UpdateProfileLocationRequestDto {
   @IsNumber()
   @Min(-90)
   @Max(90)
