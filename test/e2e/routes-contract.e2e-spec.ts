@@ -7,15 +7,16 @@ import { TokenGenerator } from "src/modules/auth/domain/contracts/token-generato
 
 describe("routes contract (e2e)", () => {
   let app: NestFastifyApplication
-  let prisma: PrismaService
+  let db: PrismaService
   let tokenGenerator: TokenGenerator
+
   const emails: string[] = []
 
   const signup = async () => {
     const email = `contract-${crypto.randomUUID()}@test.dev`
     emails.push(email)
 
-    const user = await prisma.user.create({
+    const user = await db.user.create({
       data: {
         name: "Contract Test",
         email,
@@ -47,16 +48,32 @@ describe("routes contract (e2e)", () => {
       },
     })
 
-    return { authorization: `Bearer ${await tokenGenerator.generateAccessToken(user.id)}` }
+    return {
+      authorization: `Bearer ${await tokenGenerator.generateAccessToken(user.id)}`,
+    }
   }
 
   beforeAll(async () => {
-    const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile()
+    const module = await Test.createTestingModule({
+      imports: [AppModule],
+    }).compile()
 
-    app = moduleRef.createNestApplication<NestFastifyApplication>(new FastifyAdapter())
-    app.enableVersioning({ type: VersioningType.URI, defaultVersion: "1" })
-    app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }))
-    prisma = app.get(PrismaService)
+    app = module.createNestApplication<NestFastifyApplication>(new FastifyAdapter())
+
+    app.enableVersioning({
+      type: VersioningType.URI,
+      defaultVersion: "1",
+    })
+
+    app.useGlobalPipes(
+      new ValidationPipe({
+        whitelist: true,
+        forbidNonWhitelisted: true,
+        transform: true,
+      }),
+    )
+
+    db = app.get(PrismaService)
     tokenGenerator = app.get(TokenGenerator)
 
     await app.init()
@@ -64,7 +81,9 @@ describe("routes contract (e2e)", () => {
   })
 
   afterAll(async () => {
-    await prisma.user.deleteMany({ where: { email: { in: emails } } })
+    await db.user.deleteMany({
+      where: { email: { in: emails } },
+    })
     await app.close()
   })
 
@@ -75,7 +94,10 @@ describe("routes contract (e2e)", () => {
     ["POST", "/v1/hydration-entries"],
     ["POST", "/v1/workouts/sessions"],
   ])("%s %s answers 401 without a token", async (method, url) => {
-    const response = await app.inject({ method: method as "GET" | "POST", url })
+    const response = await app.inject({
+      method: method as "GET" | "POST",
+      url,
+    })
 
     expect(response.statusCode).toBe(401)
   })
@@ -87,7 +109,10 @@ describe("routes contract (e2e)", () => {
       method: "POST",
       url: "/v1/hydration-entries",
       headers,
-      payload: { amount: 250, unexpected: true },
+      payload: {
+        amount: 250,
+        unexpected: true,
+      },
     })
 
     expect(response.statusCode).toBe(400)

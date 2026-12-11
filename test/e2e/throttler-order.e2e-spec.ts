@@ -6,10 +6,9 @@ import {
   Injectable,
   UnauthorizedException,
 } from "@nestjs/common"
-import { APP_FILTER, APP_GUARD } from "@nestjs/core"
 import { FastifyAdapter, type NestFastifyApplication } from "@nestjs/platform-fastify"
 import { Test } from "@nestjs/testing"
-import { ThrottlerModule } from "@nestjs/throttler"
+import { getOptionsToken } from "@nestjs/throttler"
 import { AppModule } from "src/app.module"
 import { JwtAuthGuard } from "src/http/guards/jwt-auth.guard"
 import { OnboardingGuard } from "src/http/guards/onboarding.guard"
@@ -33,37 +32,31 @@ class FakeAuthGuard implements CanActivate {
 @Controller("ping")
 class PingController {
   @Get()
-  ping() {
+  handle() {
     return { ok: true }
   }
 }
-
-type GuardProvider = { provide: unknown; useClass: unknown }
-
-const appProviders = (token: unknown): GuardProvider[] =>
-  (Reflect.getMetadata("providers", AppModule) as GuardProvider[]).filter(
-    provider => typeof provider === "object" && provider.provide === token,
-  )
 
 describe("global throttling order", () => {
   let app: NestFastifyApplication
 
   beforeEach(async () => {
-    const guards = appProviders(APP_GUARD)
-      .filter(guard => guard.useClass !== OnboardingGuard)
-      .map(guard => ({ ...guard, useClass: guard.useClass === JwtAuthGuard ? FakeAuthGuard : guard.useClass }))
-    const moduleRef = await Test.createTestingModule({
-      imports: [
-        ThrottlerModule.forRoot([
-          { ttl: 60000, limit: 3 },
-          { name: "ip", ttl: 60000, limit: 5 },
-        ]),
-      ],
+    const module = await Test.createTestingModule({
+      imports: [AppModule],
       controllers: [PingController],
-      providers: [...guards, ...appProviders(APP_FILTER)] as never,
-    }).compile()
+    })
+      .overrideProvider(getOptionsToken())
+      .useValue([
+        { ttl: 60000, limit: 3 },
+        { name: "ip", ttl: 60000, limit: 5 },
+      ])
+      .overrideProvider(JwtAuthGuard)
+      .useClass(FakeAuthGuard)
+      .overrideProvider(OnboardingGuard)
+      .useValue({ canActivate: jest.fn().mockReturnValue(true) })
+      .compile()
 
-    app = moduleRef.createNestApplication<NestFastifyApplication>(new FastifyAdapter())
+    app = module.createNestApplication<NestFastifyApplication>(new FastifyAdapter())
     await app.init()
     await app.getHttpAdapter().getInstance().ready()
   })
