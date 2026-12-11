@@ -17,12 +17,13 @@ export class UpdateDietRequestDto implements Omit<UpdateDietInput, "dietId"> {
   @MaxLength(100)
   name?: string
 
+  @IsOptionalNotNull()
   @IsArray()
   @ArrayMinSize(1)
   @ArrayMaxSize(12)
   @ValidateNested({ each: true })
   @Type(() => DietMeal)
-  meals!: DietMeal[]
+  meals?: DietMeal[]
 }
 
 export class UpdateDietResponseDto {

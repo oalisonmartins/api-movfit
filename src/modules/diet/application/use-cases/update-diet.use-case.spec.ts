@@ -153,6 +153,15 @@ describe("UpdateDietUseCase", () => {
     )
   })
 
+  it("renames the diet without touching the meals when no meals are given", async () => {
+    const { sut, dietRepository, profileRepository } = await makeSut()
+
+    await sut.execute({ dietId: DIET_ID, name: "Cutting" })
+
+    expect(dietRepository.update).toHaveBeenCalledWith(USER_ID, DIET_ID, { name: "Cutting" })
+    expect(profileRepository.findOne).not.toHaveBeenCalled()
+  })
+
   it("throws when the account is incomplete", async () => {
     const { sut, profileRepository } = await makeSut()
     profileRepository.findOne.mockResolvedValueOnce(null)

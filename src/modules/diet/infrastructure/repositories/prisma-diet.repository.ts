@@ -103,37 +103,26 @@ export class PrismaDietRepository extends BaseRepository implements DietReposito
     return DietMapper.toDomain(deletedDiet)
   }
 
-  async update(userId: string, dietId: string, input: UpdateDietInput): Promise<Diet> {
+  async update(userId: string, dietId: string, { meals, ...data }: UpdateDietInput): Promise<Diet> {
     return this.db.$transaction(async tx => {
       const updatedDiet = await tx.diet.update({
         where: {
           userId,
           id: dietId,
         },
-        data: {
-          name: input.name,
-          totalCalories: input.totalCalories,
-          totalProteinsInGrams: input.totalProteinsInGrams,
-          totalCarbohydratesInGrams: input.totalCarbohydratesInGrams,
-          totalFatsInGrams: input.totalFatsInGrams,
-          totalFibersInGrams: input.totalFibersInGrams,
-          totalAddedSugarsInGrams: input.totalAddedSugarsInGrams,
-          totalSugarsInGrams: input.totalSugarsInGrams,
-        },
+        data,
       })
 
-      await tx.meal.deleteMany({
-        where: {
-          userId,
-          dietId,
-        },
-      })
+      if (meals !== undefined) {
+        await tx.meal.deleteMany({
+          where: {
+            userId,
+            dietId,
+          },
+        })
 
-      await PrismaDietRepository.createMeals(tx, {
-        userId,
-        dietId,
-        meals: input.meals,
-      })
+        await PrismaDietRepository.createMeals(tx, { userId, dietId, meals })
+      }
 
       return DietMapper.toDomain(updatedDiet)
     })

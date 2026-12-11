@@ -1,4 +1,4 @@
-import { Body, Controller, HttpCode, HttpStatus, Param, Put } from "@nestjs/common"
+import { Body, Controller, HttpCode, HttpStatus, Param, Patch } from "@nestjs/common"
 import { ApiOkResponse } from "@nestjs/swagger"
 import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { UpdateDietUseCase } from "../../application/use-cases/update-diet.use-case"
@@ -13,7 +13,7 @@ export class UpdateDietController {
   @ApiOkResponse({ type: UpdateDietResponseDto })
   @HttpCode(HttpStatus.OK)
   @ApiErrorResponses(UPDATE_DIET_ERRORS)
-  @Put("/me/:dietId")
+  @Patch("/me/:dietId")
   async handle(@Param() params: UpdateDietRequestParamDto, @Body() body: UpdateDietRequestDto) {
     const diet = await this.updateDietUseCase.execute({ ...params, ...body })
     return DietDetailsPresenter.toHttp({ diet })

@@ -60,4 +60,15 @@ describe("PrismaDietRepository (integration)", () => {
     expect(await repository.findMany(userId, true)).toHaveLength(1)
     expect(await repository.findMany(userId, false)).toHaveLength(4)
   })
+
+  it("updates only the name and keeps the meals when no meals are given", async () => {
+    const diet = await prisma.diet.findFirstOrThrow({ where: { userId, isActive: true } })
+    await prisma.meal.create({ data: { userId, dietId: diet.id, name: "Almoço", scheduledTimeInSeconds: 43200 } })
+
+    const updatedDiet = await repository.update(userId, diet.id, { name: "Renamed" })
+
+    expect(updatedDiet.name).toBe("Renamed")
+    expect(updatedDiet.totalCalories).toBe(diet.totalCalories)
+    expect(await prisma.meal.count({ where: { dietId: diet.id } })).toBe(1)
+  })
 })

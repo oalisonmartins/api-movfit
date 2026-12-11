@@ -60,16 +60,12 @@ describe("UpdateDietController", () => {
     await module.close()
   })
 
-  it("should delegate the diet update and return the presented diet", async () => {
-    const body = {
-      name: "Cutting",
-      meals: [{ name: "Almoço", scheduledTimeInSeconds: 43200, foods: [{ foodId: "food-1", amount: 200 }] }],
-    }
+  it("should delegate only the informed fields and return the presented diet", async () => {
     updateDietUseCase.execute.mockResolvedValueOnce(diet)
 
-    const result = await controller.handle({ dietId: "diet-1" }, body)
+    const result = await controller.handle({ dietId: "diet-1" }, { name: "Cutting" })
 
-    expect(updateDietUseCase.execute).toHaveBeenCalledWith({ dietId: "diet-1", ...body })
+    expect(updateDietUseCase.execute).toHaveBeenCalledWith({ dietId: "diet-1", name: "Cutting" })
     expect(result).toStrictEqual({ diet: presentedDiet })
   })
 })
