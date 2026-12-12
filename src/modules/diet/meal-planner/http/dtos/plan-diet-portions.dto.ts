@@ -5,7 +5,6 @@ import type { FoodTag } from "src/modules/food/domain/enums/food-tag.enum"
 import type { HouseholdUnit } from "src/modules/food/domain/enums/household-unit.enum"
 import type { UnitSystem } from "src/shared/enums/unit-system.enum"
 import { DietMeal } from "../../../http/dtos/diet-meal.dto"
-import type { PlanDietPortionsInput } from "../../application/types/plan-diet-portions.type"
 import type { FoodSuggestionReason } from "../../domain/enums/food-suggestion-reason.enum"
 import type { MealFitStatus } from "../../domain/enums/meal-fit-status.enum"
 import type { MealGuidance } from "../../domain/enums/meal-guidance.enum"
@@ -13,9 +12,9 @@ import type { MealIssue } from "../../domain/enums/meal-issue.enum"
 import type { MealKind } from "../../domain/enums/meal-kind.enum"
 import type { MealPlanHint } from "../../domain/enums/meal-plan-hint.enum"
 import type { NutrientStatus } from "../../domain/enums/nutrient-status.enum"
-import type { DietPortionPlanHttpOutput } from "../presenters/diet-portion-plan.presenter"
+import type { DietPortionsHttpResponse } from "../presenters/diet-portions.presenter"
 
-export class PlanDietPortionsRequestDto implements PlanDietPortionsInput {
+export class PlanDietPortionsRequestDto {
   @IsArray()
   @ArrayMinSize(1)
   @ArrayMaxSize(12)
@@ -109,7 +108,7 @@ class PlannedMealHttpDto {
   suggestions!: FoodSuggestionHttpDto[]
 }
 
-export class PlanDietPortionsResponseDto implements DietPortionPlanHttpOutput {
+class DietPortionsHttpDto {
   unitSystem!: UnitSystem
   dailyTarget!: PlannerNutrientsHttpDto
   totals!: PlannerNutrientsHttpDto
@@ -117,4 +116,8 @@ export class PlanDietPortionsResponseDto implements DietPortionPlanHttpOutput {
   status!: DayStatusHttpDto
   meals!: PlannedMealHttpDto[]
   unrecognizedLabels!: string[]
+}
+
+export class PlanDietPortionsResponseDto implements DietPortionsHttpResponse {
+  dietPortions!: DietPortionsHttpDto
 }

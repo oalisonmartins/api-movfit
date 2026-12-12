@@ -6,8 +6,8 @@ import { RecipeNotFoundError } from "../../../recipe/application/errors/recipe-n
 import { RecipeRepository } from "../../../recipe/domain/repositories/recipe.repository"
 import { MealPlannerFoodRepository } from "../../domain/repositories/meal-planner-food.repository"
 import type { PlannerFood } from "../../domain/repositories/types/planner-food.type"
+import { BEANS, CHICKEN_BREAST, EGG, LETTUCE, OLIVE_OIL, RICE } from "../fixtures/planner-test-foods.fixture-spec"
 import type { PlanDietInput } from "../types/plan-diet.type"
-import { BEANS, CHICKEN_BREAST, EGG, LETTUCE, OLIVE_OIL, RICE } from "../utils/planner-test-foods.fixture-spec"
 import { MealPlannerService } from "./meal-planner.service"
 
 const USER_ID = "user-1"

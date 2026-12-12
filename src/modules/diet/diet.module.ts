@@ -35,8 +35,8 @@ import { PrismaDietPreferenceRepository } from "./diet-preference/infrastructure
 import { MealPlannerService } from "./meal-planner/application/services/meal-planner.service"
 import { PlanDietPortionsUseCase } from "./meal-planner/application/use-cases/plan-diet-portions.use-case"
 import { MealPlannerFoodRepository } from "./meal-planner/domain/repositories/meal-planner-food.repository"
-import { MealPlannerController } from "./meal-planner/http/meal-planner.controller"
-import { PrismaMealPlannerFoodRepository } from "./meal-planner/infra/repositories/prisma-meal-planner-food.repository"
+import { PlanDietPortionsController } from "./meal-planner/http/controllers/plan-diet-portions.controller"
+import { PrismaMealPlannerFoodRepository } from "./meal-planner/infrastructure/repositories/prisma-meal-planner-food.repository"
 
 @Module({
   imports: [
@@ -59,7 +59,7 @@ import { PrismaMealPlannerFoodRepository } from "./meal-planner/infra/repositori
     GetDietMealsController,
     GetDietsDetailsController,
     UpdateDietController,
-    MealPlannerController,
+    PlanDietPortionsController,
   ],
   providers: [
     RequestContextService,

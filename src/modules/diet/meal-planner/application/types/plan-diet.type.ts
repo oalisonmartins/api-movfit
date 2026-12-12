@@ -5,9 +5,10 @@ import type { Profile } from "src/modules/profile/domain/entities/profile.entity
 import type { WorkoutPreference } from "src/modules/workout/workout-preference/domain/entities/workout-preference.entity"
 import type { MealKind } from "../../domain/enums/meal-kind.enum"
 import type { MealPlanHint } from "../../domain/enums/meal-plan-hint.enum"
+import type { DayStatus } from "./day-status.type"
 import type { FoodSuggestion } from "./food-suggestion.type"
 import type { MealFit, PlannedMealFood } from "./meal-portion-plan.type"
-import type { DayStatus, MealStatus } from "./meal-status.type"
+import type { MealStatus } from "./meal-status.type"
 import type { PlannerNutrients } from "./planner-nutrients.type"
 
 export interface PlanDietMealFoodInput {

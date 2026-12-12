@@ -1,7 +1,7 @@
 import type { MealFitStatus } from "../../domain/enums/meal-fit-status.enum"
 import type { MealPlanHint } from "../../domain/enums/meal-plan-hint.enum"
 import type { PlannerFood } from "../../domain/repositories/types/planner-food.type"
-import type { HouseholdMeasure } from "../utils/list-household-portion-options.util"
+import type { HouseholdMeasure } from "./household-portion-option.type"
 import type { PlannerNutrients } from "./planner-nutrients.type"
 
 export interface MealPlanFoodInput {
