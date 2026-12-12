@@ -1,5 +1,5 @@
 import { DietPreferenceDto } from "./diet-preference.dto"
 
-export class GetDietPreferenceResponseDto {
+export class GetDietPreferenceDetailsResponseDto {
   dietPreference!: DietPreferenceDto
 }

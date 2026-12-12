@@ -1,8 +1,8 @@
 import { Injectable } from "@nestjs/common"
-import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
+import { DietPreferenceRepository } from "../../domain/repositories/diet-preference.repository"
 import { DietPreferenceAlreadyExistsError } from "../errors/diet-preference-already-exists.error"
-import { CreateDietPreferenceInput, CreateDietPreferenceOutput } from "../types/create-diet-preference.type"
+import type { CreateDietPreferenceInput, CreateDietPreferenceOutput } from "../types/create-diet-preference.type"
 
 @Injectable()
 export class CreateDietPreferenceUseCase {
@@ -11,7 +11,12 @@ export class CreateDietPreferenceUseCase {
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(input: CreateDietPreferenceInput): Promise<CreateDietPreferenceOutput> {
+  async execute({
+    dietType,
+    mealsPerDay,
+    allergies,
+    restrictions,
+  }: CreateDietPreferenceInput): Promise<CreateDietPreferenceOutput> {
     const userId = this.requestContext.getUserId()
 
     const existentDietPreferences = await this.dietPreferenceRepository.findOne(userId)
@@ -21,14 +26,12 @@ export class CreateDietPreferenceUseCase {
     }
 
     const dietPreference = await this.dietPreferenceRepository.create(userId, {
-      dietType: input.dietType,
-      mealsPerDay: input.mealsPerDay,
-      allergies: input.allergies,
-      restrictions: input.restrictions,
+      dietType,
+      mealsPerDay,
+      allergies,
+      restrictions,
     })
 
-    return {
-      dietPreference: dietPreference,
-    }
+    return { dietPreference }
   }
 }

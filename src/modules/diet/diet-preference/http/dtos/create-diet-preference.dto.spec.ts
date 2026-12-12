@@ -1,7 +1,7 @@
 import "reflect-metadata"
 import { plainToInstance } from "class-transformer"
 import { validateSync } from "class-validator"
-import { CreateDietPreferenceRequestDto } from "./create-diet-preferences.dto"
+import { CreateDietPreferenceRequestDto } from "./create-diet-preference.dto"
 
 const invalidProperties = (body: object) =>
   validateSync(plainToInstance(CreateDietPreferenceRequestDto, body)).map(error => error.property)

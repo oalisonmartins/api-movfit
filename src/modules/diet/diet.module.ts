@@ -31,7 +31,7 @@ import { RequestContextService } from "src/shared/context/request-context.servic
 import { MacroTargetModule } from "../macro-target/macro-target.module"
 import { WorkoutModule } from "../workout/workout.module"
 import { DietPreferenceRepository } from "./diet-preference/domain/repositories/diet-preference.repository"
-import { PrismaDietPreferencesRepository } from "./diet-preference/infra/repositories/prisma-diet-preference.repository"
+import { PrismaDietPreferenceRepository } from "./diet-preference/infrastructure/repositories/prisma-diet-preference.repository"
 import { MealPlannerService } from "./meal-planner/application/services/meal-planner.service"
 import { PlanDietPortionsUseCase } from "./meal-planner/application/use-cases/plan-diet-portions.use-case"
 import { MealPlannerFoodRepository } from "./meal-planner/domain/repositories/meal-planner-food.repository"
@@ -86,7 +86,7 @@ import { PrismaMealPlannerFoodRepository } from "./meal-planner/infra/repositori
     },
     {
       provide: DietPreferenceRepository,
-      useClass: PrismaDietPreferencesRepository,
+      useClass: PrismaDietPreferenceRepository,
     },
   ],
   exports: [DietRepository, DietPreferenceRepository, RecalculateDietPortionsService],

@@ -1,17 +1,17 @@
 import { Injectable } from "@nestjs/common"
 import { IncompleteAccountError } from "src/application/errors/incomplete-account.error"
-import { GetDietPreferenceResponse } from "src/modules/diet/diet-preference/application/types/get-diet-preference.type"
-import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
+import { DietPreferenceRepository } from "../../domain/repositories/diet-preference.repository"
+import type { GetDietPreferenceDetailsOutput } from "../types/get-diet-preference-details.type"
 
 @Injectable()
-export class GetDietPreferenceUseCase {
+export class GetDietPreferenceDetailsUseCase {
   constructor(
     private readonly dietPreferenceRepository: DietPreferenceRepository,
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(): Promise<GetDietPreferenceResponse> {
+  async execute(): Promise<GetDietPreferenceDetailsOutput> {
     const userId = this.requestContext.getUserId()
 
     const dietPreference = await this.dietPreferenceRepository.findOne(userId)
@@ -20,8 +20,6 @@ export class GetDietPreferenceUseCase {
       throw new IncompleteAccountError()
     }
 
-    return {
-      dietPreference: dietPreference,
-    }
+    return { dietPreference }
   }
 }

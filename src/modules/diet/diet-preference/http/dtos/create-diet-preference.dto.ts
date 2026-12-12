@@ -1,10 +1,9 @@
 import { Type } from "class-transformer"
 import { ArrayMaxSize, IsArray, IsEnum, IsInt, IsOptional, IsString, Max, MaxLength, Min } from "class-validator"
-import { CreateDietPreferenceInput } from "../../application/types/create-diet-preference.type"
 import { DIET_TYPES, type DietType } from "../../domain/enums/diet-type.enum"
 import { DietPreferenceDto } from "./diet-preference.dto"
 
-export class CreateDietPreferenceRequestDto implements CreateDietPreferenceInput {
+export class CreateDietPreferenceRequestDto {
   @IsEnum(DIET_TYPES)
   dietType!: DietType
 

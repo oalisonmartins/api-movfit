@@ -1,5 +1,5 @@
-import type { DietType } from "src/modules/diet/diet-preference/domain/enums/diet-type.enum"
-import { DietPreference } from "../../domain/entities/diet-preference.entity"
+import type { DietPreference } from "../../domain/entities/diet-preference.entity"
+import type { DietType } from "../../domain/enums/diet-type.enum"
 
 export interface CreateDietPreferenceInput {
   dietType: DietType

@@ -1,11 +1,8 @@
 import { Injectable } from "@nestjs/common"
 import { IncompleteAccountError } from "src/application/errors/incomplete-account.error"
-import {
-  UpdateDietPreferenceInput,
-  UpdateDietPreferenceOutput,
-} from "src/modules/diet/diet-preference/application/types/update-diet-preference.types"
-import { DietPreferenceRepository } from "src/modules/diet/diet-preference/domain/repositories/diet-preference.repository"
 import { RequestContextService } from "src/shared/context/request-context.service"
+import { DietPreferenceRepository } from "../../domain/repositories/diet-preference.repository"
+import type { UpdateDietPreferenceInput, UpdateDietPreferenceOutput } from "../types/update-diet-preference.type"
 
 @Injectable()
 export class UpdateDietPreferenceUseCase {
@@ -14,7 +11,12 @@ export class UpdateDietPreferenceUseCase {
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(input: UpdateDietPreferenceInput): Promise<UpdateDietPreferenceOutput> {
+  async execute({
+    allergies,
+    dietType,
+    mealsPerDay,
+    restrictions,
+  }: UpdateDietPreferenceInput): Promise<UpdateDietPreferenceOutput> {
     const userId = this.requestContext.getUserId()
 
     const dietPreferences = await this.dietPreferenceRepository.findOne(userId)
@@ -23,15 +25,13 @@ export class UpdateDietPreferenceUseCase {
       throw new IncompleteAccountError()
     }
 
-    const updatedDietPreference = await this.dietPreferenceRepository.update(userId, {
-      allergies: input.allergies,
-      dietType: input.dietType,
-      mealsPerDay: input.mealsPerDay,
-      restrictions: input.restrictions,
+    const dietPreference = await this.dietPreferenceRepository.update(userId, {
+      allergies,
+      dietType,
+      mealsPerDay,
+      restrictions,
     })
 
-    return {
-      dietPreference: updatedDietPreference,
-    }
+    return { dietPreference }
   }
 }
