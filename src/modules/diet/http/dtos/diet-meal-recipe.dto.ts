@@ -13,10 +13,9 @@ import {
   ValidateIf,
   ValidateNested,
 } from "class-validator"
-import { CreateDietMealRecipeInput } from "../../application/types/create-diet.type"
 import { MealFood } from "./meal-food.dto"
 
-export class DietMealRecipe implements CreateDietMealRecipeInput {
+export class DietMealRecipe {
   @ValidateIf(recipe => !recipe.name && !recipe.ingredientFoods)
   @IsString()
   @IsNotEmpty()
