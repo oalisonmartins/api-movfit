@@ -31,7 +31,9 @@ const makeRecipe = (): Recipe => ({
 
 describe("RecipePresenter", () => {
   it("presents the ingredient food name with its amount in grams for metric users", () => {
-    expect(RecipePresenter.toHttp(makeRecipe(), "METRIC").ingredientFoods[0]).toMatchObject({
+    expect(
+      RecipePresenter.toHttp({ recipe: makeRecipe(), unitSystem: "METRIC" }).recipe.ingredientFoods[0],
+    ).toMatchObject({
       foodId: "food-1",
       name: "Aveia",
       amount: 113.4,
@@ -40,7 +42,9 @@ describe("RecipePresenter", () => {
   })
 
   it("presents the ingredient food amount in ounces for imperial users, keeping the macros in grams", () => {
-    expect(RecipePresenter.toHttp(makeRecipe(), "IMPERIAL").ingredientFoods[0]).toMatchObject({
+    expect(
+      RecipePresenter.toHttp({ recipe: makeRecipe(), unitSystem: "IMPERIAL" }).recipe.ingredientFoods[0],
+    ).toMatchObject({
       name: "Aveia",
       amount: 4,
       proteinsInGrams: 15.2,

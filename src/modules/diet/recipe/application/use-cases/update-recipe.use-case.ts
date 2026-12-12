@@ -4,11 +4,10 @@ import { subtractTotalMacros } from "src/modules/diet/application/utils/subtract
 import { assertUploadedImageBelongsToUser } from "src/modules/upload/application/validators/assert-uploaded-image-belongs-to-user.validator"
 import { ImageStorage } from "src/modules/upload/domain/contracts/image-storage.contract"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import { Recipe } from "../../domain/entities/recipe.entity"
 import { RecipeRepository } from "../../domain/repositories/recipe.repository"
 import { RecipeNotFoundError } from "../errors/recipe-not-found.error"
 import { RecipeIngredientFoodsService } from "../services/recipe-ingredient-foods.service"
-import { UpdateRecipeInput } from "../types/update-recipe.type"
+import type { UpdateRecipeInput, UpdateRecipeOutput } from "../types/update-recipe.type"
 
 @Injectable()
 export class UpdateRecipeUseCase {
@@ -19,7 +18,7 @@ export class UpdateRecipeUseCase {
     private readonly imageStorage: ImageStorage,
   ) {}
 
-  async execute({ recipeId, ...input }: UpdateRecipeInput): Promise<Recipe> {
+  async execute({ recipeId, ...input }: UpdateRecipeInput): Promise<UpdateRecipeOutput> {
     const userId = this.requestContext.getUserId()
     const language = this.requestContext.getLanguage()
 
@@ -36,12 +35,10 @@ export class UpdateRecipeUseCase {
       currentImageUrl: recipe.coverImageUrl,
     })
 
+    const unitSystem = this.requestContext.getUnitSystem()
+
     const ingredientFoods = input.ingredientFoods
-      ? await this.recipeIngredientFoods.build({
-          language,
-          unitSystem: this.requestContext.getUnitSystem(),
-          ingredientFoods: input.ingredientFoods,
-        })
+      ? await this.recipeIngredientFoods.build({ language, unitSystem, ingredientFoods: input.ingredientFoods })
       : undefined
 
     const dietsTotalMacrosIncrement = ingredientFoods
@@ -54,6 +51,6 @@ export class UpdateRecipeUseCase {
       dietsTotalMacrosIncrement,
     })
 
-    return updatedRecipe
+    return { recipe: updatedRecipe, unitSystem }
   }
 }

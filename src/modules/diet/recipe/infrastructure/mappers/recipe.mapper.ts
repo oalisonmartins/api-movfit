@@ -1,6 +1,6 @@
 import { RecipeGetPayload as PrismaRecipeGetPayload } from "generated/prisma/models"
 import { Recipe } from "../../domain/entities/recipe.entity"
-import { INGREDIENT_FOODS_INCLUDE } from "./constants"
+import { INGREDIENT_FOODS_INCLUDE } from "./recipe-include.constant"
 
 export type RawPrismaRecipe = PrismaRecipeGetPayload<{
   include: typeof INGREDIENT_FOODS_INCLUDE

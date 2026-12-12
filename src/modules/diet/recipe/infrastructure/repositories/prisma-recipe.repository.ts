@@ -9,8 +9,8 @@ import { CreateRecipeInput } from "../../domain/repositories/types/create-recipe
 import { FindRecipesRepositoryInput } from "../../domain/repositories/types/find-recipes.type"
 import { FindRecipesByIdsRepositoryInput } from "../../domain/repositories/types/find-recipes-by-ids.type"
 import { UpdateRecipeInput } from "../../domain/repositories/types/update-recipe.type"
-import { INGREDIENT_FOODS_INCLUDE } from "../mappers/constants"
 import { RecipeMapper } from "../mappers/recipe.mapper"
+import { INGREDIENT_FOODS_INCLUDE } from "../mappers/recipe-include.constant"
 
 @Injectable()
 export class PrismaRecipeRepository extends BaseRepository implements RecipeRepository {

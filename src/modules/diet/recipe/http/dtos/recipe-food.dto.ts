@@ -1,4 +1,6 @@
-export class RecipeFoodHttpDto {
+import type { RecipeFoodHttpOutput } from "../presenters/recipe.presenter"
+
+export class RecipeFoodDto implements RecipeFoodHttpOutput {
   foodId!: string
   name!: string
   amount!: number
