@@ -1,11 +1,12 @@
 import { Controller, Get, HttpCode, HttpStatus, Param } from "@nestjs/common"
-import { ApiOkResponse } from "@nestjs/swagger"
+import { ApiOkResponse, ApiTags } from "@nestjs/swagger"
 import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { GetDietUseCase } from "../../application/use-cases/get-diet.use-case"
 import { GET_DIET_DETAILS_ERRORS } from "../constants/get-diet-details.constant"
 import { GetDietRequestParamDto, GetDietResponseDto } from "../dtos/get-diet.dto"
 import { DietDetailsPresenter } from "../presenters/diet-details.presenter"
 
+@ApiTags("Diets")
 @Controller("/diets")
 export class GetDietDetailsController {
   constructor(private readonly getDietDetailsUseCase: GetDietUseCase) {}

@@ -1,5 +1,5 @@
 import { Controller, Get, HttpCode, HttpStatus, Param, UseInterceptors } from "@nestjs/common"
-import { ApiOkResponse } from "@nestjs/swagger"
+import { ApiOkResponse, ApiTags } from "@nestjs/swagger"
 import { ApiErrorResponses } from "src/http/decorators/api-error-responses.decorator"
 import { RequireLanguage } from "src/http/decorators/require-language.decorator"
 import { RequireUnitSystem } from "src/http/decorators/require-unit-system.decorator"
@@ -9,6 +9,7 @@ import { GET_DIET_MEALS_ERRORS } from "../constants/get-diet-meals.constant"
 import { GetDietMealsRequestParamDto, GetDietMealsResponseDto } from "../dtos/get-diet-meals.dto"
 import { DietMealsPresenter } from "../presenters/diet-meals.presenter"
 
+@ApiTags("Diets")
 @Controller("/diets")
 export class GetDietMealsController {
   constructor(private readonly getDietMealsUseCase: GetDietMealsUseCase) {}
