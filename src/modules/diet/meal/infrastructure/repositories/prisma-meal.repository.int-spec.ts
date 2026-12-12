@@ -102,7 +102,7 @@ describe("PrismaMealRepository (integration)", () => {
   })
 
   it("adds a new recipe to a meal and increments the diet totals, then removes it", async () => {
-    const mealRecipe = await repository.addRecipe({
+    const mealRecipe = await repository.createRecipe({
       userId,
       mealId,
       source: { newRecipe: buildNewRecipe() },
@@ -111,7 +111,7 @@ describe("PrismaMealRepository (integration)", () => {
 
     expect((await prisma.diet.findUniqueOrThrow({ where: { id: dietId } })).totalCalories).toBe(130)
 
-    await repository.removeRecipe({
+    await repository.deleteRecipe({
       userId,
       mealId,
       recipeId: mealRecipe.recipeId,
@@ -124,7 +124,7 @@ describe("PrismaMealRepository (integration)", () => {
 
   it("rolls back the recipe when the meal belongs to another user", async () => {
     await expect(
-      repository.addRecipe({
+      repository.createRecipe({
         userId: crypto.randomUUID(),
         mealId,
         source: { newRecipe: buildNewRecipe() },

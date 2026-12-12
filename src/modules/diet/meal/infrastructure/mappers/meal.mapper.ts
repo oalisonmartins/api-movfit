@@ -4,7 +4,7 @@ import {
 } from "generated/prisma/models"
 import { Meal } from "../../domain/entities/meal.entity"
 import { MealRecipe } from "../../domain/entities/meal-recipe.entity"
-import { MEAL_INCLUDE, MEAL_RECIPE_INCLUDE } from "./constants"
+import { MEAL_INCLUDE, MEAL_RECIPE_INCLUDE } from "./meal-include.constant"
 
 export type RawPrismaMeal = PrismaMealGetPayload<{
   include: typeof MEAL_INCLUDE

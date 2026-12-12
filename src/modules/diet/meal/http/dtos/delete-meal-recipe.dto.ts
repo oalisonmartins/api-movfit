@@ -1,6 +1,6 @@
 import { IsString, IsUUID } from "class-validator"
 
-export class RemoveMealRecipeRequestParamDto {
+export class DeleteMealRecipeRequestParamDto {
   @IsString()
   @IsUUID()
   mealId!: string

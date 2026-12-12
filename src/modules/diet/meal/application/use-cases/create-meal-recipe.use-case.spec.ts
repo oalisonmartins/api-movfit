@@ -5,19 +5,19 @@ import { UploadedImageNotOwnedError } from "src/modules/upload/application/error
 import { ImageStorage } from "src/modules/upload/domain/contracts/image-storage.contract"
 import { RequestContextService } from "src/shared/context/request-context.service"
 import { MealRepository } from "../../domain/repositories/meal.repository"
-import { AddMealRecipeUseCase } from "./add-meal-recipe.use-case"
+import { CreateMealRecipeUseCase } from "./create-meal-recipe.use-case"
 
 const PUBLIC_BASE_URL = "https://images.example.com/"
 
 const makeSut = async () => {
   const mealRepository = {
     findDetailedById: jest.fn().mockResolvedValue({ id: "meal-1", recipes: [] }),
-    addRecipe: jest.fn().mockResolvedValue({ id: "meal-recipe-1" }),
+    createRecipe: jest.fn().mockResolvedValue({ id: "meal-recipe-1" }),
   }
 
   const module = await Test.createTestingModule({
     providers: [
-      AddMealRecipeUseCase,
+      CreateMealRecipeUseCase,
       { provide: MealRepository, useValue: mealRepository },
       { provide: RecipeRepository, useValue: {} },
       { provide: RecipeIngredientFoodsService, useValue: { build: jest.fn().mockResolvedValue([]) } },
@@ -35,7 +35,7 @@ const makeSut = async () => {
     ],
   }).compile()
 
-  return { sut: module.get(AddMealRecipeUseCase), mealRepository }
+  return { sut: module.get(CreateMealRecipeUseCase), mealRepository }
 }
 
 const input = (coverImageUrl: string) => ({
@@ -45,13 +45,14 @@ const input = (coverImageUrl: string) => ({
   ingredientFoods: [{ foodId: "food-1", amount: 100 }],
 })
 
-describe("AddMealRecipeUseCase", () => {
+describe("CreateMealRecipeUseCase", () => {
   it("accepts a cover image uploaded by the user", async () => {
     const { sut, mealRepository } = await makeSut()
 
-    await sut.execute(input(`${PUBLIC_BASE_URL}users/user-1/recipes/cover.jpg`))
+    const result = await sut.execute(input(`${PUBLIC_BASE_URL}users/user-1/recipes/cover.jpg`))
 
-    expect(mealRepository.addRecipe).toHaveBeenCalled()
+    expect(mealRepository.createRecipe).toHaveBeenCalled()
+    expect(result).toStrictEqual({ mealRecipe: { id: "meal-recipe-1" } })
   })
 
   it.each([
@@ -61,6 +62,6 @@ describe("AddMealRecipeUseCase", () => {
     const { sut, mealRepository } = await makeSut()
 
     await expect(sut.execute(input(coverImageUrl))).rejects.toBeInstanceOf(UploadedImageNotOwnedError)
-    expect(mealRepository.addRecipe).not.toHaveBeenCalled()
+    expect(mealRepository.createRecipe).not.toHaveBeenCalled()
   })
 })

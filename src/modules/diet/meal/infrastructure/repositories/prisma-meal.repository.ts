@@ -9,14 +9,14 @@ import { DietMapper } from "src/modules/diet/infrastructure/mappers/diet.mapper"
 import { Meal } from "../../domain/entities/meal.entity"
 import { MealRecipe } from "../../domain/entities/meal-recipe.entity"
 import { MealRepository } from "../../domain/repositories/meal.repository"
-import { AddMealRecipeRepositoryInput } from "../../domain/repositories/types/add-meal-recipe.type"
+import { CreateMealRecipeRepositoryInput } from "../../domain/repositories/types/create-meal-recipe.type"
+import { DeleteMealRecipeRepositoryInput } from "../../domain/repositories/types/delete-meal-recipe.type"
 import { FindDetailedMealInput } from "../../domain/repositories/types/find-detailed-meal.type"
 import { FindMealByIdInput } from "../../domain/repositories/types/find-meal-by-id.type"
 import { FindMealsByDietIdInput } from "../../domain/repositories/types/find-meals-by-diet-id.type"
 import { FindOneMealInput } from "../../domain/repositories/types/find-one-meal.type"
-import { RemoveMealRecipeRepositoryInput } from "../../domain/repositories/types/remove-meal-recipe.type"
-import { MEAL_INCLUDE, MEAL_RECIPE_INCLUDE } from "../mappers/constants"
 import { MealMapper } from "../mappers/meal.mapper"
+import { MEAL_INCLUDE, MEAL_RECIPE_INCLUDE } from "../mappers/meal-include.constant"
 
 @Injectable()
 export class PrismaMealRepository extends BaseRepository implements MealRepository {
@@ -78,12 +78,12 @@ export class PrismaMealRepository extends BaseRepository implements MealReposito
     return meals.map(meal => MealMapper.toDomain(meal, language))
   }
 
-  async addRecipe({
+  async createRecipe({
     userId,
     mealId,
     source,
     dietTotalMacrosIncrement,
-  }: AddMealRecipeRepositoryInput): Promise<MealRecipe> {
+  }: CreateMealRecipeRepositoryInput): Promise<MealRecipe> {
     return await this.db.$transaction(async tx => {
       const meal = await tx.meal.findFirstOrThrow({
         where: {
@@ -94,7 +94,9 @@ export class PrismaMealRepository extends BaseRepository implements MealReposito
       })
 
       const recipeId =
-        "recipeId" in source ? source.recipeId : await PrismaMealRepository.createRecipe(tx, userId, source.newRecipe)
+        "recipeId" in source
+          ? source.recipeId
+          : await PrismaMealRepository.createNewRecipe(tx, userId, source.newRecipe)
 
       const mealRecipe = await tx.mealRecipe.create({
         data: {
@@ -116,12 +118,12 @@ export class PrismaMealRepository extends BaseRepository implements MealReposito
     })
   }
 
-  async removeRecipe({
+  async deleteRecipe({
     userId,
     mealId,
     recipeId,
     dietTotalMacrosIncrement,
-  }: RemoveMealRecipeRepositoryInput): Promise<void> {
+  }: DeleteMealRecipeRepositoryInput): Promise<void> {
     await this.db.$transaction(async tx => {
       const meal = await tx.meal.findFirstOrThrow({
         where: {
@@ -150,7 +152,11 @@ export class PrismaMealRepository extends BaseRepository implements MealReposito
     })
   }
 
-  private static async createRecipe(tx: TransactionClient, userId: string, recipe: MealRecipeInput): Promise<string> {
+  private static async createNewRecipe(
+    tx: TransactionClient,
+    userId: string,
+    recipe: MealRecipeInput,
+  ): Promise<string> {
     const createdRecipe = await tx.recipe.create({
       data: {
         userId,

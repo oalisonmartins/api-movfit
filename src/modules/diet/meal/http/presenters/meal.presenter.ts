@@ -1,11 +1,46 @@
 import type { UnitSystem } from "src/shared/enums/unit-system.enum"
 import { fromGrams } from "src/shared/utils/from-grams.util"
-import { Meal } from "../../domain/entities/meal.entity"
+import type { Meal } from "../../domain/entities/meal.entity"
 
-export type MealHttpOutput = ReturnType<typeof MealPresenter.toHttp>
+interface MealPresenterInput {
+  meal: Meal
+  unitSystem: UnitSystem
+}
+
+export interface MealHttpOutput {
+  id: string
+  name: string
+  scheduledTimeInSeconds: number
+  foods: {
+    foodId: string
+    name: string
+    amount: number
+    calories: number
+    proteinsInGrams: number
+    carbohydratesInGrams: number
+    fatsInGrams: number
+    fibersInGrams: number | null
+    addedSugarsInGrams: number | null
+    totalSugarsInGrams: number | null
+  }[]
+  recipes: {
+    recipeId: string
+    name: string
+  }[]
+}
+
+export interface MealHttpResponse {
+  meal: MealHttpOutput
+}
 
 export class MealPresenter {
-  static toHttp(meal: Meal, unitSystem: UnitSystem) {
+  static toHttp({ meal, unitSystem }: MealPresenterInput): MealHttpResponse {
+    return {
+      meal: MealPresenter.toMealHttp({ meal, unitSystem }),
+    }
+  }
+
+  static toMealHttp({ meal, unitSystem }: MealPresenterInput): MealHttpOutput {
     return {
       id: meal.id,
       name: meal.name,

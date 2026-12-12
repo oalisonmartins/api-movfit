@@ -10,13 +10,18 @@ import { RecipeRepository } from "src/modules/diet/recipe/domain/repositories/re
 import { assertUploadedImageBelongsToUser } from "src/modules/upload/application/validators/assert-uploaded-image-belongs-to-user.validator"
 import { ImageStorage } from "src/modules/upload/domain/contracts/image-storage.contract"
 import { RequestContextService } from "src/shared/context/request-context.service"
-import { MealRecipe } from "../../domain/entities/meal-recipe.entity"
+import type { MealRecipe } from "../../domain/entities/meal-recipe.entity"
 import { MealRepository } from "../../domain/repositories/meal.repository"
 import { MealNotFoundError } from "../errors/meal-not-found.error"
-import { AddMealRecipeInput, AddNewMealRecipeInput, AddSavedMealRecipeInput } from "../types/add-meal-recipe.type"
+import type {
+  CreateMealRecipeInput,
+  CreateMealRecipeOutput,
+  CreateNewMealRecipeInput,
+  CreateSavedMealRecipeInput,
+} from "../types/create-meal-recipe.type"
 
 @Injectable()
-export class AddMealRecipeUseCase {
+export class CreateMealRecipeUseCase {
   constructor(
     private readonly mealRepository: MealRepository,
     private readonly recipeRepository: RecipeRepository,
@@ -25,7 +30,7 @@ export class AddMealRecipeUseCase {
     private readonly imageStorage: ImageStorage,
   ) {}
 
-  async execute({ mealId, ...recipe }: AddMealRecipeInput): Promise<MealRecipe> {
+  async execute({ mealId, ...recipe }: CreateMealRecipeInput): Promise<CreateMealRecipeOutput> {
     const userId = this.requestContext.getUserId()
     const language = this.requestContext.getLanguage()
 
@@ -38,13 +43,20 @@ export class AddMealRecipeUseCase {
     assertExclusiveMealRecipeSource([recipe])
 
     if (recipe.recipeId) {
-      return this.addSavedRecipe({ language, userId, meal, recipeId: recipe.recipeId })
+      const mealRecipe = await this.createSavedRecipe({ language, userId, meal, recipeId: recipe.recipeId })
+      return { mealRecipe }
     }
 
-    return this.addNewRecipe({ userId, language, meal, recipe })
+    const mealRecipe = await this.createNewRecipe({ userId, language, meal, recipe })
+    return { mealRecipe }
   }
 
-  private async addSavedRecipe({ language, userId, meal, recipeId }: AddSavedMealRecipeInput): Promise<MealRecipe> {
+  private async createSavedRecipe({
+    language,
+    userId,
+    meal,
+    recipeId,
+  }: CreateSavedMealRecipeInput): Promise<MealRecipe> {
     const isRecipeAlreadyInMeal = meal.recipes.some(mealRecipe => mealRecipe.recipeId === recipeId)
 
     if (isRecipeAlreadyInMeal) {
@@ -61,7 +73,7 @@ export class AddMealRecipeUseCase {
       throw new ArchivedRecipeError()
     }
 
-    return this.mealRepository.addRecipe({
+    return this.mealRepository.createRecipe({
       userId,
       mealId: meal.id,
       source: { recipeId: savedRecipe.id },
@@ -69,7 +81,7 @@ export class AddMealRecipeUseCase {
     })
   }
 
-  private async addNewRecipe({ userId, language, meal, recipe }: AddNewMealRecipeInput): Promise<MealRecipe> {
+  private async createNewRecipe({ userId, language, meal, recipe }: CreateNewMealRecipeInput): Promise<MealRecipe> {
     if (!recipe.name || !recipe.ingredientFoods) {
       throw new InvalidMealRecipeError()
     }
@@ -82,7 +94,7 @@ export class AddMealRecipeUseCase {
       ingredientFoods: recipe.ingredientFoods,
     })
 
-    return this.mealRepository.addRecipe({
+    return this.mealRepository.createRecipe({
       userId,
       mealId: meal.id,
       source: {

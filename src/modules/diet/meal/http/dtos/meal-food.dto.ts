@@ -1,4 +1,4 @@
-export class MealFoodHttpDto {
+export class MealFoodDto {
   foodId!: string
   name!: string
   amount!: number

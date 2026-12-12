@@ -7,27 +7,27 @@ import { RequestContextService } from "src/shared/context/request-context.servic
 import { MealRepository } from "../../domain/repositories/meal.repository"
 import { MealNotFoundError } from "../errors/meal-not-found.error"
 import { MealRecipeNotFoundError } from "../errors/meal-recipe-not-found.error"
-import { RemoveMealRecipeInput } from "../types/remove-meal-recipe.type"
+import type { DeleteMealRecipeInput } from "../types/delete-meal-recipe.type"
 
 @Injectable()
-export class RemoveMealRecipeUseCase {
+export class DeleteMealRecipeUseCase {
   constructor(
     private readonly mealRepository: MealRepository,
     private readonly recipeRepository: RecipeRepository,
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(input: RemoveMealRecipeInput): Promise<void> {
+  async execute({ mealId, recipeId }: DeleteMealRecipeInput): Promise<void> {
     const userId = this.requestContext.getUserId()
     const language = this.requestContext.getLanguage()
 
-    const meal = await this.mealRepository.findDetailedById({ language, userId, mealId: input.mealId })
+    const meal = await this.mealRepository.findDetailedById({ language, userId, mealId })
 
     if (meal === null) {
       throw new MealNotFoundError()
     }
 
-    const isRecipeInMeal = meal.recipes.some(mealRecipe => mealRecipe.recipeId === input.recipeId)
+    const isRecipeInMeal = meal.recipes.some(mealRecipe => mealRecipe.recipeId === recipeId)
 
     if (!isRecipeInMeal) {
       throw new MealRecipeNotFoundError()
@@ -39,13 +39,13 @@ export class RemoveMealRecipeUseCase {
       throw new EmptyMealError()
     }
 
-    const recipe = await this.recipeRepository.findOne(language, userId, input.recipeId)
+    const recipe = await this.recipeRepository.findOne(language, userId, recipeId)
 
     if (recipe === null) {
       throw new MealRecipeNotFoundError()
     }
 
-    await this.mealRepository.removeRecipe({
+    await this.mealRepository.deleteRecipe({
       userId,
       mealId: meal.id,
       recipeId: recipe.id,
