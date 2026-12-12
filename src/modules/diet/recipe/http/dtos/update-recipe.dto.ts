@@ -15,8 +15,7 @@ import {
 import { MealFood } from "src/modules/diet/http/dtos/meal-food.dto"
 import { IsOptionalNotNull } from "src/shared/decorators/is-optional-not-null.decorator"
 import type { UnitSystem } from "src/shared/enums/unit-system.enum"
-import { UpdateRecipeInput } from "../../application/types/update-recipe.type"
-import { RecipeHttpDto } from "./recipe-http.dto"
+import { RecipeDto } from "./recipe.dto"
 
 export class UpdateRecipeRequestParamDto {
   @IsString()
@@ -24,7 +23,7 @@ export class UpdateRecipeRequestParamDto {
   recipeId!: string
 }
 
-export class UpdateRecipeRequestDto implements Omit<UpdateRecipeInput, "recipeId"> {
+export class UpdateRecipeRequestDto {
   @IsOptionalNotNull()
   @IsString()
   @IsNotEmpty()
@@ -59,5 +58,5 @@ export class UpdateRecipeRequestDto implements Omit<UpdateRecipeInput, "recipeId
 
 export class UpdateRecipeResponseDto {
   unitSystem!: UnitSystem
-  recipe!: RecipeHttpDto
+  recipe!: RecipeDto
 }

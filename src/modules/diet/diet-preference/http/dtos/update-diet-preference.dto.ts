@@ -1,10 +1,9 @@
 import { ArrayMaxSize, IsArray, IsEnum, IsInt, IsString, Max, MaxLength, Min } from "class-validator"
 import { IsOptionalNotNull } from "src/shared/decorators/is-optional-not-null.decorator"
-import { UpdateDietPreferenceInput } from "../../application/types/update-diet-preference.types"
 import { DIET_TYPES, type DietType } from "../../domain/enums/diet-type.enum"
 import { DietPreferenceDto } from "./diet-preference.dto"
 
-export class UpdateDietPreferenceRequestDto implements UpdateDietPreferenceInput {
+export class UpdateDietPreferenceRequestDto {
   @IsOptionalNotNull()
   @IsArray()
   @ArrayMaxSize(30)

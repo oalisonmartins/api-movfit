@@ -12,13 +12,12 @@ import {
   MinLength,
   ValidateNested,
 } from "class-validator"
-import { DietMealDraftInput } from "../../application/types/create-diet.type"
 import { DietMealFood } from "./diet-meal-food.dto"
 import { DietMealRecipe } from "./diet-meal-recipe.dto"
 
 const ONE_DAY_IN_SECONDS = 86_399 as const
 
-export class DietMeal implements DietMealDraftInput {
+export class DietMeal {
   @IsString()
   @IsNotEmpty()
   @MinLength(3)

@@ -1,5 +1,5 @@
-import { DietType } from "../../domain/enums/diet-type.enum"
-import { DietPreferenceHttpOutput } from "../presenters/diet-preference.presenter"
+import type { DietType } from "../../domain/enums/diet-type.enum"
+import type { DietPreferenceHttpOutput } from "../presenters/diet-preference.presenter"
 
 export class DietPreferenceDto implements DietPreferenceHttpOutput {
   id!: string
@@ -7,4 +7,6 @@ export class DietPreferenceDto implements DietPreferenceHttpOutput {
   dietType!: DietType
   mealsPerDay!: number
   restrictions!: string[]
+  createdAt!: Date
+  updatedAt!: Date
 }

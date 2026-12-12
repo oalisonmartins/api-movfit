@@ -6,7 +6,7 @@ import { RequestContextService } from "src/shared/context/request-context.servic
 import { DietPreferenceRepository } from "../../../diet-preference/domain/repositories/diet-preference.repository"
 import { MealPlannerService } from "../services/meal-planner.service"
 import type { PlanDietPortionsInput, PlanDietPortionsOutput } from "../types/plan-diet-portions.type"
-import { toPlanDietMeals } from "../utils/to-plan-diet-meals.util"
+import { toPlanDietMeals } from "../utils/portions/to-plan-diet-meals.util"
 import { assertValidMealDrafts } from "../validators/assert-valid-meal-drafts.validator"
 
 @Injectable()
@@ -19,7 +19,7 @@ export class PlanDietPortionsUseCase {
     private readonly mealPlanner: MealPlannerService,
   ) {}
 
-  async execute(input: PlanDietPortionsInput): Promise<PlanDietPortionsOutput> {
+  async execute({ meals }: PlanDietPortionsInput): Promise<PlanDietPortionsOutput> {
     const userId = this.requestContext.getUserId()
 
     const [profile, dietPreference, workoutPreference] = await Promise.all([
@@ -28,19 +28,23 @@ export class PlanDietPortionsUseCase {
       this.workoutPreferenceRepository.findOne(userId),
     ])
 
-    if (!profile || !dietPreference || !workoutPreference) throw new IncompleteAccountError()
+    if (!profile || !dietPreference || !workoutPreference) {
+      throw new IncompleteAccountError()
+    }
 
-    assertValidMealDrafts(input.meals)
+    assertValidMealDrafts(meals)
+
+    const unitSystem = profile.unitSystem
 
     const plan = await this.mealPlanner.planDiet({
       userId,
       profile,
       dietPreference,
       workoutPreference,
-      meals: toPlanDietMeals(input.meals, profile.unitSystem),
+      meals: toPlanDietMeals(meals, unitSystem),
       includeSuggestions: true,
     })
 
-    return { unitSystem: profile.unitSystem, ...plan }
+    return { unitSystem, ...plan }
   }
 }

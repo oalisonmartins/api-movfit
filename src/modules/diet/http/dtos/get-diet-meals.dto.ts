@@ -1,6 +1,6 @@
 import { IsString, IsUUID } from "class-validator"
 import type { UnitSystem } from "src/shared/enums/unit-system.enum"
-import { MealHttpDto } from "../../meal/http/dtos/meal-http.dto"
+import { MealDto } from "../../meal/http/dtos/meal.dto"
 
 export class GetDietMealsRequestParamDto {
   @IsString()
@@ -10,5 +10,5 @@ export class GetDietMealsRequestParamDto {
 
 export class GetDietMealsResponseDto {
   unitSystem!: UnitSystem
-  meals!: MealHttpDto[]
+  meals!: MealDto[]
 }

@@ -27,19 +27,24 @@ export class UpdateDietUseCase {
   async execute(input: UpdateDietInput): Promise<Diet> {
     const userId = this.requestContext.getUserId()
 
-    const [profile, diet, dietPreference, workoutPreference] = await Promise.all([
+    const diet = await this.dietRepository.findOne(userId, { id: input.dietId })
+
+    if (diet === null) {
+      throw new DietNotFoundError()
+    }
+
+    if (input.meals === undefined) {
+      return this.dietRepository.update(userId, diet.id, { name: input.name })
+    }
+
+    const [profile, dietPreference, workoutPreference] = await Promise.all([
       this.profileRepository.findOne(userId),
-      this.dietRepository.findOne(userId, { id: input.dietId }),
       this.dietPreferenceRepository.findOne(userId),
       this.workoutPreferenceRepository.findOne(userId),
     ])
 
     if (profile === null) {
       throw new IncompleteAccountError()
-    }
-
-    if (diet === null) {
-      throw new DietNotFoundError()
     }
 
     const meals = await this.mealPlanner.completeMealAmounts({
@@ -59,12 +64,10 @@ export class UpdateDietUseCase {
 
     const dietTotalMacros = calculateDietTotalMacros(computedMeals)
 
-    const updatedDiet = await this.dietRepository.update(userId, diet.id, {
+    return this.dietRepository.update(userId, diet.id, {
       name: input.name,
       meals: computedMeals,
       ...dietTotalMacros,
     })
-
-    return updatedDiet
   }
 }

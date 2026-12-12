@@ -1,10 +1,9 @@
 import { Type } from "class-transformer"
 import { ArrayMaxSize, ArrayMinSize, IsArray, IsOptional, IsString, MaxLength, ValidateNested } from "class-validator"
-import { CreateDietInput } from "../../application/types/create-diet.type"
 import { DietHttpDto } from "./diet-http.dto"
 import { DietMeal } from "./diet-meal.dto"
 
-export class CreateDietRequestDto implements CreateDietInput {
+export class CreateDietRequestDto {
   @IsOptional()
   @IsString()
   @MaxLength(100)

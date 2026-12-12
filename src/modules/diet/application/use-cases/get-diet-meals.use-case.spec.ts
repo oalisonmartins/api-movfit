@@ -33,7 +33,7 @@ const makeSut = async () => {
       { provide: MealRepository, useValue: mealRepository },
       {
         provide: RequestContextService,
-        useValue: { getUserId: () => USER_ID, getLanguage: () => LANGUAGE },
+        useValue: { getUserId: () => USER_ID, getLanguage: () => LANGUAGE, getUnitSystem: () => "METRIC" },
       },
     ],
   }).compile()
@@ -42,17 +42,17 @@ const makeSut = async () => {
 }
 
 describe("GetDietMealsUseCase", () => {
-  it("returns the meals of the diet in the request language", async () => {
+  it("returns the meals of the diet in the request language and unit system", async () => {
     const { sut, mealRepository } = await makeSut()
 
-    const meals = await sut.execute({ dietId: DIET_ID })
+    const result = await sut.execute({ dietId: DIET_ID })
 
     expect(mealRepository.findManyByDietId).toHaveBeenCalledWith({
       language: LANGUAGE,
       userId: USER_ID,
       dietId: DIET_ID,
     })
-    expect(meals).toEqual([MEAL])
+    expect(result).toEqual({ meals: [MEAL], unitSystem: "METRIC" })
   })
 
   it("throws when the diet does not exist or belongs to another user", async () => {

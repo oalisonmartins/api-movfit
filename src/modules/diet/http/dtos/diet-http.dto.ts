@@ -1,9 +1,9 @@
 import { Goal } from "src/modules/profile/domain/enums/goal.enum"
-import { DietHttpOutput } from "../presenters/diet.presenter"
+import { DietHttpOutput } from "../presenters/diet-details.presenter"
 
 export class DietHttpDto implements DietHttpOutput {
   id!: string
-  name!: string
+  name!: string | null
   goal!: Goal
   isActive!: boolean
   macroTargetId!: string
@@ -15,4 +15,5 @@ export class DietHttpDto implements DietHttpOutput {
   totalAddedSugarsInGrams!: number
   totalSugarsInGrams!: number
   createdAt!: Date
+  updatedAt!: Date
 }

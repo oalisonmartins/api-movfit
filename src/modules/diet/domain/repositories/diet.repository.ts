@@ -10,10 +10,10 @@ import { UpdateDietPortionsInput } from "./types/update-diet-portions.type"
 export abstract class DietRepository {
   abstract create(input: CreateDietInput): Promise<Diet>
   abstract findOne(userId: string, where: FindOneDietWhere): Promise<Diet | null>
-  abstract findMany(userId: string, isActive?: boolean, page?: Pagination): Promise<Diet[]>
+  abstract findMany(userId: string, page?: Pagination): Promise<Diet[]>
   abstract delete(userId: string, dietId: string): Promise<Diet>
   abstract update(userId: string, dietId: string, input: UpdateDietInput): Promise<Diet>
   abstract updatePortions(userId: string, dietId: string, input: UpdateDietPortionsInput): Promise<void>
   abstract activate(userId: string, dietId: string): Promise<void>
-  abstract deactivate(userId: string, manyActiveDietsIds?: string[]): Promise<void>
+  abstract deactivate(userId: string, dietId: string): Promise<void>
 }

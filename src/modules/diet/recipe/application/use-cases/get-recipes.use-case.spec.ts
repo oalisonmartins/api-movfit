@@ -10,7 +10,10 @@ const makeSut = async () => {
     providers: [
       GetRecipesUseCase,
       { provide: RecipeRepository, useValue: recipeRepository },
-      { provide: RequestContextService, useValue: { getUserId: () => "user-1", getLanguage: () => "pt" } },
+      {
+        provide: RequestContextService,
+        useValue: { getUserId: () => "user-1", getLanguage: () => "pt", getUnitSystem: () => "METRIC" },
+      },
     ],
   }).compile()
 
@@ -37,7 +40,7 @@ describe("GetRecipesUseCase pagination", () => {
 
     const result = await sut.execute({ limit: 5, offset: 0 })
 
-    expect(result.items).toHaveLength(5)
+    expect(result.recipes).toHaveLength(5)
     expect(result.pagination).toEqual({ limit: 5, offset: 0, hasMore: true })
   })
 })

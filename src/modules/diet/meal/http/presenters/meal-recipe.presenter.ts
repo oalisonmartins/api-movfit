@@ -1,12 +1,23 @@
-import { MealRecipe } from "../../domain/entities/meal-recipe.entity"
+import type { MealRecipe } from "../../domain/entities/meal-recipe.entity"
 
-export type MealRecipeHttpOutput = ReturnType<typeof MealRecipePresenter.toHttp>
+interface MealRecipePresenterInput {
+  mealRecipe: MealRecipe
+}
+
+export interface MealRecipeHttpResponse {
+  mealRecipe: {
+    recipeId: string
+    name: string
+  }
+}
 
 export class MealRecipePresenter {
-  static toHttp(mealRecipe: MealRecipe) {
+  static toHttp({ mealRecipe }: MealRecipePresenterInput): MealRecipeHttpResponse {
     return {
-      recipeId: mealRecipe.recipeId,
-      name: mealRecipe.name,
+      mealRecipe: {
+        recipeId: mealRecipe.recipeId,
+        name: mealRecipe.name,
+      },
     }
   }
 }

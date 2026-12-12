@@ -25,7 +25,7 @@ describe("GetDietsUseCase pagination", () => {
 
     await sut.execute({})
 
-    expect(dietRepository.findMany).toHaveBeenCalledWith("user-1", undefined, { limit: 21, offset: 0 })
+    expect(dietRepository.findMany).toHaveBeenCalledWith("user-1", { limit: 21, offset: 0 })
   })
 
   it("returns only the requested page and flags that more items exist", async () => {
@@ -34,7 +34,7 @@ describe("GetDietsUseCase pagination", () => {
 
     const result = await sut.execute({ limit: 5, offset: 10 })
 
-    expect(dietRepository.findMany).toHaveBeenCalledWith("user-1", undefined, { limit: 6, offset: 10 })
+    expect(dietRepository.findMany).toHaveBeenCalledWith("user-1", { limit: 6, offset: 10 })
     expect(result.items).toHaveLength(5)
     expect(result.pagination).toEqual({ limit: 5, offset: 10, hasMore: true })
   })

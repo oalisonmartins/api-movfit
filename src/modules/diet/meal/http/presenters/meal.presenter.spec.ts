@@ -29,10 +29,16 @@ const makeMeal = (): Meal => ({
 
 describe("MealPresenter", () => {
   it("presents the food amount in grams for metric users", () => {
-    expect(MealPresenter.toHttp(makeMeal(), "METRIC").foods[0]).toMatchObject({ amount: 113.4, proteinsInGrams: 3.06 })
+    expect(MealPresenter.toHttp({ meal: makeMeal(), unitSystem: "METRIC" }).meal.foods[0]).toMatchObject({
+      amount: 113.4,
+      proteinsInGrams: 3.06,
+    })
   })
 
   it("presents the food amount in ounces for imperial users, keeping the macros in grams", () => {
-    expect(MealPresenter.toHttp(makeMeal(), "IMPERIAL").foods[0]).toMatchObject({ amount: 4, proteinsInGrams: 3.06 })
+    expect(MealPresenter.toHttp({ meal: makeMeal(), unitSystem: "IMPERIAL" }).meal.foods[0]).toMatchObject({
+      amount: 4,
+      proteinsInGrams: 3.06,
+    })
   })
 })

@@ -1,6 +1,6 @@
-import { CreateDietPreferenceInput } from "../../application/types/create-diet-preference.type"
-import { UpdateDietPreferenceInput } from "../../application/types/update-diet-preference.types"
-import { DietPreference } from "../entities/diet-preference.entity"
+import type { CreateDietPreferenceInput } from "../../application/types/create-diet-preference.type"
+import type { UpdateDietPreferenceInput } from "../../application/types/update-diet-preference.type"
+import type { DietPreference } from "../entities/diet-preference.entity"
 
 export abstract class DietPreferenceRepository {
   abstract findOne(userId: string): Promise<DietPreference | null>

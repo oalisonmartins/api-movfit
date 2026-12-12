@@ -3,7 +3,7 @@ import { RequestContextService } from "src/shared/context/request-context.servic
 import { RecipeRepository } from "../../domain/repositories/recipe.repository"
 import { RecipeInUseError } from "../errors/recipe-in-use.error"
 import { RecipeNotFoundError } from "../errors/recipe-not-found.error"
-import { DeleteRecipeInput } from "../types/delete-recipe.type"
+import type { DeleteRecipeInput } from "../types/delete-recipe.type"
 
 @Injectable()
 export class DeleteRecipeUseCase {
@@ -12,11 +12,11 @@ export class DeleteRecipeUseCase {
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(input: DeleteRecipeInput): Promise<void> {
+  async execute({ recipeId }: DeleteRecipeInput): Promise<void> {
     const userId = this.requestContext.getUserId()
     const language = this.requestContext.getLanguage()
 
-    const recipe = await this.recipeRepository.findOne(language, userId, input.recipeId)
+    const recipe = await this.recipeRepository.findOne(language, userId, recipeId)
 
     if (recipe === null) {
       throw new RecipeNotFoundError()
