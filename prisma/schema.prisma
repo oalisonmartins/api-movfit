@@ -270,7 +270,8 @@ model User {
   bodyMeasurementLogs    BodyMeasurementLog[]
   bodyMeasurementEntries BodyMeasurementEntry[]
 
-  workoutSetTypes WorkoutSetType[]
+  workoutSetTypes   WorkoutSetType[]
+  rejectedExercises RejectedExercise[]
 
   authProviders UserAuthProvider[]
 
@@ -1047,4 +1048,19 @@ model BodyMeasurementEntry {
   @@unique([bodyMeasurementLogId, site])
   @@index([userId])
   @@map("body_measurement_entries")
+}
+
+model RejectedExercise {
+  id String @id @default(uuid())
+
+  exerciseId String @map("exercise_id")
+  name       String
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz()
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, exerciseId])
+  @@map("rejected_exercises")
 }
