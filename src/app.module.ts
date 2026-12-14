@@ -37,6 +37,7 @@ import { StepCountModule } from "./modules/step-count/step-count.module"
 import { UploadModule } from "./modules/upload/upload.module"
 import { UserModule } from "./modules/user/user.module"
 import { WeatherModule } from "./modules/weather/weather.module"
+import { RejectedExerciseModule } from "./modules/workout/rejected-exercise/rejected-exercise.module"
 import { WorkoutPlanModule } from "./modules/workout/workout-plan/workout-plan.module"
 import { WorkoutPreferenceModule } from "./modules/workout/workout-preference/workout-preference.module"
 import { WorkoutSessionModule } from "./modules/workout/workout-session/workout-session.module"
@@ -82,6 +83,7 @@ import { RequestContextService } from "./shared/context/request-context.service"
     WorkoutPlanModule,
     WorkoutPreferenceModule,
     WorkoutSetTypeModule,
+    RejectedExerciseModule,
     NutritionModule,
     NutritionLogModule,
     NutritionEntryModule,

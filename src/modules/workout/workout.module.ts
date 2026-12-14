@@ -5,6 +5,8 @@ import { PrismaWorkoutPlanRepository } from "src/modules/workout/workout-plan/in
 import { PrismaWorkoutSessionRepository } from "src/modules/workout/workout-plan/infra/repositories/prisma-workout-session.repository"
 import { PrismaWorkoutPreferenceRepository } from "src/modules/workout/workout-preference/infra/repositories/prisma-workout-preference.repository"
 
+import { RejectedExerciseRepository } from "./rejected-exercise/domain/repositories/rejected-exercise.repository"
+import { PrismaRejectedExerciseRepository } from "./rejected-exercise/infrastructure/repositories/prisma-rejected-exercise.repository"
 import { WorkoutDayRepository } from "./workout-plan/domain/repositories/workout-day.repository"
 import { WorkoutPlanRepository } from "./workout-plan/domain/repositories/workout-plan.repository"
 import { WorkoutSessionRepository } from "./workout-plan/domain/repositories/workout-session.repository"
@@ -17,30 +19,13 @@ import { PrismaWorkoutSetTypeRepository } from "./workout-set-type/infra/reposit
 @Module({
   imports: [DatabaseModule],
   providers: [
-    {
-      provide: WorkoutPreferenceRepository,
-      useClass: PrismaWorkoutPreferenceRepository,
-    },
-    {
-      provide: WorkoutPlanRepository,
-      useClass: PrismaWorkoutPlanRepository,
-    },
-    {
-      provide: WorkoutDayRepository,
-      useClass: PrismaWorkoutDayRepository,
-    },
-    {
-      provide: WorkoutSessionRepository,
-      useClass: PrismaWorkoutSessionRepository,
-    },
-    {
-      provide: WorkoutSetTypeRepository,
-      useClass: PrismaWorkoutSetTypeRepository,
-    },
-    {
-      provide: CompletedWorkoutSessionRepository,
-      useClass: PrismaCompletedWorkoutSessionRepository,
-    },
+    { provide: WorkoutPreferenceRepository, useClass: PrismaWorkoutPreferenceRepository },
+    { provide: WorkoutPlanRepository, useClass: PrismaWorkoutPlanRepository },
+    { provide: WorkoutDayRepository, useClass: PrismaWorkoutDayRepository },
+    { provide: WorkoutSessionRepository, useClass: PrismaWorkoutSessionRepository },
+    { provide: WorkoutSetTypeRepository, useClass: PrismaWorkoutSetTypeRepository },
+    { provide: CompletedWorkoutSessionRepository, useClass: PrismaCompletedWorkoutSessionRepository },
+    { provide: RejectedExerciseRepository, useClass: PrismaRejectedExerciseRepository },
   ],
   exports: [
     WorkoutPreferenceRepository,
@@ -49,6 +34,7 @@ import { PrismaWorkoutSetTypeRepository } from "./workout-set-type/infra/reposit
     WorkoutSessionRepository,
     WorkoutSetTypeRepository,
     CompletedWorkoutSessionRepository,
+    RejectedExerciseRepository,
   ],
 })
 export class WorkoutModule {}
