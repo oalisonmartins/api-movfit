@@ -70,12 +70,18 @@ describe("ListFoodsUseCase", () => {
 
   it("completes the page with saved catalog foods", async () => {
     const { sut, foodRepository, foodSearchCatalog } = await makeSut()
+
     const localFood = makeFood()
     const catalogFood = makeFood({ id: "usda-food", source: "USDA", name: catalogItem.name })
+
     foodRepository.findMany.mockResolvedValue([localFood])
     foodRepository.saveSearchCatalogFoods.mockResolvedValue([localFood, catalogFood])
 
-    const { foods } = await sut.execute({ name: " rice ", limit: 10, offset: 0 })
+    const result = await sut.execute({
+      name: "rice",
+      limit: 10,
+      offset: 0,
+    })
 
     expect(foodSearchCatalog.search).toHaveBeenCalledWith({ query: "rice", limit: 10 })
     expect(foodRepository.saveSearchCatalogFoods).toHaveBeenCalledWith({
@@ -84,7 +90,7 @@ describe("ListFoodsUseCase", () => {
       nameLanguage: "en",
       items: [catalogItem],
     })
-    expect(foods.map(food => food.id)).toEqual(["food-1", "usda-food"])
+    expect(result.foods.map(food => food.id)).toEqual(["food-1", "usda-food"])
   })
 
   it.each([

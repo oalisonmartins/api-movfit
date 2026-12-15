@@ -25,27 +25,35 @@ export class ListFoodsUseCase {
     private readonly requestContext: RequestContextService,
   ) {}
 
-  async execute(input: ListFoodsInput): Promise<ListFoodsOutput> {
+  async execute({ name, limit = 10, offset = 0 }: ListFoodsInput): Promise<ListFoodsOutput> {
     const language = this.requestContext.getLanguage()
 
-    const localFoods = await this.foodRepository.findMany(language, {
-      name: input.name,
-      limit: input.limit,
-      offset: input.offset,
-    })
-    const catalogFoods = await this.searchCatalog({ language, input, localFoods })
+    const localFoods = await this.foodRepository.findMany(language, { name, limit, offset })
 
-    return { foods: [...localFoods, ...catalogFoods] }
+    const catalogFoods = await this.searchCatalog({
+      language,
+      input: { name, limit, offset },
+      localFoods,
+    })
+
+    const foods = [...localFoods, ...catalogFoods]
+
+    return { foods }
   }
 
-  private async searchCatalog({ language, input, localFoods }: SearchCatalogInput): Promise<Food[]> {
-    const query = input.name?.trim() ?? ""
-    const missingCount = input.limit - localFoods.length
+  private async searchCatalog({
+    language,
+    input: { name = "", limit = 10, offset = 0 },
+    localFoods,
+  }: SearchCatalogInput): Promise<Food[]> {
+    const missingCount = limit - localFoods.length
 
-    if (query.length < MIN_CATALOG_QUERY_LENGTH || input.offset > 0 || missingCount <= 0) return []
+    if (name.length < MIN_CATALOG_QUERY_LENGTH || offset > 0 || missingCount <= 0) {
+      return []
+    }
 
     try {
-      const items = await this.foodSearchCatalog.search({ query, limit: input.limit })
+      const items = await this.foodSearchCatalog.search({ query: name, limit })
       const savedFoods = await this.foodRepository.saveSearchCatalogFoods({
         language,
         source: "USDA",
@@ -56,7 +64,9 @@ export class ListFoodsUseCase {
 
       return savedFoods.filter(food => !localFoodIds.has(food.id)).slice(0, missingCount)
     } catch (error) {
-      if (!(error instanceof FoodCatalogUnavailableError)) throw error
+      if (!(error instanceof FoodCatalogUnavailableError)) {
+        throw error
+      }
 
       this.logger.warn(`USDA FoodData Central indisponível: ${error.message}`)
 

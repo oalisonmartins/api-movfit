@@ -46,9 +46,12 @@ const makeSut = async () => {
 describe("GetFoodByBarcodeUseCase", () => {
   it("returns the stored food without querying the catalog", async () => {
     const { sut, foodRepository, foodCatalog } = await makeSut()
+
     foodRepository.findByBarcode.mockResolvedValue({ id: "stored-food" })
 
-    await expect(sut.execute({ barcode: "012345678905" })).resolves.toEqual({ id: "stored-food" })
+    await expect(sut.execute({ barcode: "012345678905" })).resolves.toEqual({
+      food: { id: "stored-food" },
+    })
     expect(foodRepository.findByBarcode).toHaveBeenCalledWith({
       language: "pt",
       barcodes: ["012345678905", "0012345678905"],
@@ -59,7 +62,9 @@ describe("GetFoodByBarcodeUseCase", () => {
   it("saves the catalog product as an open food facts food", async () => {
     const { sut, foodRepository } = await makeSut()
 
-    await expect(sut.execute({ barcode: "7891000100103" })).resolves.toEqual({ id: "created-food" })
+    await expect(sut.execute({ barcode: "7891000100103" })).resolves.toEqual({
+      food: { id: "created-food" },
+    })
     expect(foodRepository.createFromCatalog).toHaveBeenCalledWith(
       expect.objectContaining({
         language: "pt",
