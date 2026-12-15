@@ -8,7 +8,7 @@ import type {
   FoodPendingEnrichment,
   SaveFoodEnrichmentInput,
 } from "../../domain/repositories/types/food-enrichment.type"
-import { toLocalizedFoodNames } from "../mappers/localized-food-names.mapper"
+import { LocalizedFoodNamesMapper } from "../mappers/localized-food-names.mapper"
 
 @Injectable()
 export class PrismaFoodEnrichmentRepository extends BaseRepository implements FoodEnrichmentRepository {
@@ -21,9 +21,11 @@ export class PrismaFoodEnrichmentRepository extends BaseRepository implements Fo
 
   async findPending({ version, limit }: FindFoodsPendingEnrichmentInput): Promise<FoodPendingEnrichment[]> {
     const rawFoods = await this.db.food.findMany({
-      where: { enrichmentVersion: { lt: version } },
-      orderBy: { id: "asc" },
       take: limit,
+      where: {
+        enrichmentVersion: { lt: version },
+      },
+      orderBy: { id: "asc" },
       select: {
         id: true,
         source: true,
@@ -38,21 +40,31 @@ export class PrismaFoodEnrichmentRepository extends BaseRepository implements Fo
       },
     })
 
-    return rawFoods.map(({ name, ...food }) => ({ ...food, names: toLocalizedFoodNames(name) }))
+    return rawFoods.map(({ name, ...food }) => ({
+      ...food,
+      names: LocalizedFoodNamesMapper.toLocalizedFoodNames(name),
+    }))
   }
 
   async saveMany(input: SaveFoodEnrichmentInput[]): Promise<void> {
-    if (input.length === 0) return
+    if (input.length === 0) {
+      return
+    }
 
     const foodIds = input.map(item => item.foodId)
 
     const foodsWithCatalogPortion = await this.db.foodPortion.findMany({
-      where: { foodId: { in: foodIds }, source: { not: "REFERENCE" } },
-      select: { foodId: true },
+      where: {
+        foodId: { in: foodIds },
+        source: { not: "REFERENCE" },
+      },
+      select: {
+        foodId: true,
+      },
       distinct: ["foodId"],
     })
-    const foodIdsWithCatalogPortion = new Set(foodsWithCatalogPortion.map(portion => portion.foodId))
 
+    const foodIdsWithCatalogPortion = new Set(foodsWithCatalogPortion.map(portion => portion.foodId))
     const updateGroups = new Map<string, SaveFoodEnrichmentInput[]>()
 
     for (const item of input) {
@@ -66,22 +78,38 @@ export class PrismaFoodEnrichmentRepository extends BaseRepository implements Fo
           const [{ category, tags, isHidden, hiddenReason, version }] = items
 
           await tx.food.updateMany({
-            where: { id: { in: items.map(item => item.foodId) } },
-            data: { category, tags, isHidden, hiddenReason, enrichmentVersion: version },
+            where: {
+              id: {
+                in: items.map(item => item.foodId),
+              },
+            },
+            data: {
+              category,
+              tags,
+              isHidden,
+              hiddenReason,
+              enrichmentVersion: version,
+            },
           })
         }
 
-        await tx.foodPortion.deleteMany({ where: { foodId: { in: foodIds }, source: "REFERENCE" } })
+        await tx.foodPortion.deleteMany({
+          where: {
+            foodId: { in: foodIds },
+            source: "REFERENCE",
+          },
+        })
+
         await tx.foodPortion.createMany({
-          data: input.flatMap(item =>
-            item.referencePortions.map(portion => ({
+          skipDuplicates: true,
+          data: input.flatMap(item => {
+            return item.referencePortions.map(portion => ({
               ...portion,
               isDefault: portion.isDefault && !foodIdsWithCatalogPortion.has(item.foodId),
               foodId: item.foodId,
               source: "REFERENCE" as const,
-            })),
-          ),
-          skipDuplicates: true,
+            }))
+          }),
         })
       },
       { timeout: 30_000 },

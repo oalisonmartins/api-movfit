@@ -42,7 +42,7 @@ export class SyncGenericFoodsUseCase {
 
   async execute(): Promise<number> {
     const [varieties, currentFoods] = await Promise.all([
-      this.genericFoodRepository.findTacoVarieties(GENERIC_FOOD_GROUPS.flatMap(group => [...group.tacoExternalIds])),
+      this.genericFoodRepository.findTACOVarieties(GENERIC_FOOD_GROUPS.flatMap(group => [...group.tacoExternalIds])),
       this.genericFoodRepository.findAll(),
     ])
     const varietiesByExternalId = new Map(varieties.map(variety => [variety.externalId, variety]))

@@ -1,10 +1,10 @@
 import { Injectable } from "@nestjs/common"
-import { FoodHttpOutput } from "src/modules/food/http/presenters/food.presenter"
+import { FoodHttpResponse } from "src/modules/food/http/presenters/food.presenter"
 import { NutritionEntry } from "../../domain/entities/nutrition-entry.entity"
 
 interface NutritionEntryHttpRequest {
   nutritionEntry: NutritionEntry
-  nutritionEntryFood: FoodHttpOutput
+  nutritionEntryFood: FoodHttpResponse
 }
 
 export type NutritionEntryHttpOutput = ReturnType<typeof NutritionEntryPresenter.toHttp>
@@ -25,10 +25,10 @@ export class NutritionEntryPresenter {
         totalSugarsInGrams: nutritionEntry.totalSugarsInGrams,
       },
       food: {
-        name: nutritionEntryFood.name,
-        barcode: nutritionEntryFood.barcode,
-        coverImageUrl: nutritionEntryFood.coverImageUrl,
-        macros: nutritionEntryFood.macros,
+        name: nutritionEntryFood.food.name,
+        barcode: nutritionEntryFood.food.barcode,
+        coverImageUrl: nutritionEntryFood.food.coverImageUrl,
+        macros: nutritionEntryFood.food.macros,
       },
     }
   }

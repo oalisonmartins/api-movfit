@@ -1,5 +1,5 @@
 import { IsNotEmpty, IsString, MaxLength } from "class-validator"
-import { Trim } from "../decorators/trim.decorator"
+import { Trim } from "../../../../../http/decorators/trim.decorator"
 import { RejectedExerciseHttpDto } from "./rejected-exercise-http.dto"
 
 export class RejectedExerciseParamsDto {

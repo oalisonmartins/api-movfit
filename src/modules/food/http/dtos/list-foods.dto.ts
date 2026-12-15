@@ -1,10 +1,11 @@
 import { Type } from "class-transformer"
 import { IsInt, IsNotEmpty, IsOptional, IsString, Max, Min } from "class-validator"
-import type { ListFoodsInput } from "src/modules/food/application/types/list-foods.type"
+import { Trim } from "src/http/decorators/trim.decorator"
 import { FoodDto } from "./food.dto"
 
-export class ListFoodsRequestDto implements Partial<ListFoodsInput> {
+export class ListFoodsRequestQueryDto {
   @IsOptional()
+  @Trim()
   @IsString()
   @IsNotEmpty()
   name?: string

@@ -3,7 +3,7 @@ import { classifyFood } from "src/modules/food/application/utils/classify-food.u
 import { resolveReferenceFoodPortions } from "src/modules/food/application/utils/resolve-reference-food-portions.util"
 import { FOOD_ENRICHMENT_VERSION } from "src/modules/food/domain/constants/food-enrichment.constant"
 import type { FoodPortion } from "src/modules/food/domain/entities/food-portion.entity"
-import { toLocalizedFoodNames } from "src/modules/food/infra/mappers/localized-food-names.mapper"
+import { LocalizedFoodNamesMapper } from "src/modules/food/infrastructure/mappers/localized-food-names.mapper"
 import type { PlannerFood } from "../../domain/repositories/types/planner-food.type"
 
 const FALLBACK_NAME_LANGUAGES = ["en", "pt", "es"] as const
@@ -14,7 +14,7 @@ const resolveName = (names: Record<string, string>, language: string) =>
   [language, ...FALLBACK_NAME_LANGUAGES].map(candidate => names[candidate]).find(Boolean) ?? ""
 
 export const toPlannerFood = (rawFood: PrismaFoodWithPortions, language: string): PlannerFood => {
-  const names = toLocalizedFoodNames(rawFood.name)
+  const names = LocalizedFoodNamesMapper.toLocalizedFoodNames(rawFood.name)
   const isEnriched = rawFood.enrichmentVersion >= FOOD_ENRICHMENT_VERSION
   const storedPortions: FoodPortion[] = rawFood.portions.map(({ unit, gramsPerUnit, isDefault, source }) => ({
     unit,

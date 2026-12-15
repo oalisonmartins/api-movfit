@@ -4,18 +4,9 @@ import { BaseRepository } from "src/infra/database/repositories/base.repository"
 import { TransactionContextService } from "src/infra/database/services/transaction-context.service"
 import { GenericFoodRepository } from "../../domain/repositories/generic-food.repository"
 import type { GenericFood, TacoVarietyFood } from "../../domain/repositories/types/generic-food.type"
-import { toGenericFood, toGenericFoodNamesJson } from "../mappers/generic-food.mapper"
-import { toLocalizedFoodNames } from "../mappers/localized-food-names.mapper"
-
-const NUTRITION_SELECT = {
-  caloriesPer100g: true,
-  proteinsPer100g: true,
-  carbohydratesPer100g: true,
-  fatsPer100g: true,
-  fibersPer100g: true,
-  totalSugarsPer100g: true,
-  addedSugarsPer100g: true,
-} as const
+import { NUTRITION_SELECT } from "../constants/prisma-generic-food.constants"
+import { GenericFoodMapper } from "../mappers/generic-food.mapper"
+import { LocalizedFoodNamesMapper } from "../mappers/localized-food-names.mapper"
 
 @Injectable()
 export class PrismaGenericFoodRepository extends BaseRepository implements GenericFoodRepository {
@@ -26,30 +17,43 @@ export class PrismaGenericFoodRepository extends BaseRepository implements Gener
     super(prisma, transactionContext)
   }
 
-  async findTacoVarieties(externalIds: string[]): Promise<TacoVarietyFood[]> {
-    if (externalIds.length === 0) return []
+  async findTACOVarieties(externalIds: string[]): Promise<TacoVarietyFood[]> {
+    if (externalIds.length === 0) {
+      return []
+    }
 
     const rawFoods = await this.db.food.findMany({
-      where: { source: "TACO", externalId: { in: externalIds } },
-      select: { externalId: true, name: true, ...NUTRITION_SELECT },
+      where: {
+        source: "TACO",
+        externalId: { in: externalIds },
+      },
+      select: {
+        externalId: true,
+        name: true,
+        ...NUTRITION_SELECT,
+      },
     })
 
     return rawFoods.flatMap(({ externalId, name, ...nutrition }) => {
-      const ptName = toLocalizedFoodNames(name).pt
-
+      const ptName = LocalizedFoodNamesMapper.toLocalizedFoodNames(name).pt
       return externalId && ptName ? [{ externalId, name: ptName, ...nutrition }] : []
     })
   }
 
   async findAll(): Promise<GenericFood[]> {
     const rawFoods = await this.db.food.findMany({
-      where: { source: "GENERIC" },
-      select: { externalId: true, name: true, ...NUTRITION_SELECT },
+      where: {
+        source: "GENERIC",
+      },
+      select: {
+        externalId: true,
+        name: true,
+        ...NUTRITION_SELECT,
+      },
     })
 
     return rawFoods.flatMap(rawFood => {
-      const genericFood = toGenericFood(rawFood)
-
+      const genericFood = GenericFoodMapper.toGenericFood(rawFood)
       return genericFood ? [genericFood] : []
     })
   }
@@ -59,12 +63,27 @@ export class PrismaGenericFoodRepository extends BaseRepository implements Gener
 
     await this.prisma.$transaction(
       foods.map(({ externalId, names, ...nutrition }) => {
-        const data = { name: toGenericFoodNamesJson(names), ...nutrition }
+        const data = {
+          name: GenericFoodMapper.toGenericFoodNamesJson(names),
+          ...nutrition,
+        }
 
         return this.prisma.food.upsert({
-          where: { source_externalId: { source: "GENERIC", externalId } },
-          create: { source: "GENERIC", externalId, ...data },
-          update: { ...data, enrichmentVersion: 0 },
+          where: {
+            source_externalId: {
+              source: "GENERIC",
+              externalId,
+            },
+          },
+          create: {
+            source: "GENERIC",
+            externalId,
+            ...data,
+          },
+          update: {
+            ...data,
+            enrichmentVersion: 0,
+          },
         })
       }),
     )

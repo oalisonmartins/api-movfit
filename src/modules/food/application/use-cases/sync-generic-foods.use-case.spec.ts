@@ -39,7 +39,7 @@ const APPLE: GenericFood = {
 
 const makeSut = async () => {
   const genericFoodRepository = {
-    findTacoVarieties: jest.fn().mockResolvedValue(APPLES),
+    findTACOVarieties: jest.fn().mockResolvedValue(APPLES),
     findAll: jest.fn().mockResolvedValue([]),
     saveMany: jest.fn().mockResolvedValue(undefined),
   }
@@ -69,7 +69,7 @@ describe("SyncGenericFoodsUseCase", () => {
 
   it("skips groups with a single variety in the database", async () => {
     const { sut, genericFoodRepository } = await makeSut()
-    genericFoodRepository.findTacoVarieties.mockResolvedValueOnce([APPLES[0]])
+    genericFoodRepository.findTACOVarieties.mockResolvedValueOnce([APPLES[0]])
 
     await expect(sut.execute()).resolves.toBe(0)
   })

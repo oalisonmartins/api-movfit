@@ -1,10 +1,10 @@
 import { type ArgumentMetadata, BadRequestException, ValidationPipe } from "@nestjs/common"
-import { ListFoodsRequestDto } from "./list-foods.dto"
+import { ListFoodsRequestQueryDto } from "./list-foods.dto"
 
 const validationPipe = new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true })
-const queryMetadata: ArgumentMetadata = { type: "query", metatype: ListFoodsRequestDto }
+const queryMetadata: ArgumentMetadata = { type: "query", metatype: ListFoodsRequestQueryDto }
 
-describe("ListFoodsRequestDto", () => {
+describe("ListFoodsRequestQueryDto", () => {
   it.each([
     { limit: "1000000" },
     { limit: "51" },
