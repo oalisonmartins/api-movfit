@@ -1,5 +1,7 @@
 export const SEARCHED_DATA_TYPES = ["Foundation", "SR Legacy"] as const
 
+export const DEFAULT_FOOD_SEARCH_URL = "https://api.nal.usda.gov/fdc/v1/foods/search"
+
 export const REQUEST_TIMEOUT_IN_MS = 6000 as const
 
 export const KILOCALORIE_UNIT = "KCAL" as const

@@ -6,7 +6,11 @@ import type {
   FoodSearchCatalogItem,
   SearchFoodCatalogInput,
 } from "../../domain/contracts/types/food-search-catalog-item.type"
-import { REQUEST_TIMEOUT_IN_MS, SEARCHED_DATA_TYPES } from "../constants/usda-food-data-central.constant"
+import {
+  DEFAULT_FOOD_SEARCH_URL,
+  REQUEST_TIMEOUT_IN_MS,
+  SEARCHED_DATA_TYPES,
+} from "../constants/usda-food-data-central.constant"
 import { isRecord } from "../helpers/is-record.helper"
 import { mapUSDAFood } from "../helpers/map-usda-food.helper"
 
@@ -23,9 +27,9 @@ export class USDAFoodDataCentralCatalog extends FoodSearchCatalog {
       return []
     }
 
-    const searchUrl = this.configService.getOrThrow<string>("USDA_FOOD_SEARCH_URL")
+    const searchUrl = this.configService.get<string>("USDA_FOOD_SEARCH_URL")
 
-    const url = new URL(searchUrl)
+    const url = new URL(searchUrl || DEFAULT_FOOD_SEARCH_URL)
     url.searchParams.set("query", query)
     url.searchParams.set("dataType", SEARCHED_DATA_TYPES.join(","))
     url.searchParams.set("pageSize", String(limit))

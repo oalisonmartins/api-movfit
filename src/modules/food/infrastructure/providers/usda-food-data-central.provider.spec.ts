@@ -124,6 +124,42 @@ describe("USDAFoodDataCentralCatalog", () => {
       expect(searchParams.get("pageSize")).toBe(String(searchInput.limit))
     })
 
+    it("should use the default USDA search URL when no URL override is configured", async () => {
+      const configService = new ConfigService({ USDA_API_KEY: "usda-key" })
+      const fetchSpy = jest.spyOn(globalThis, "fetch").mockResolvedValueOnce(Response.json({ foods: [] }))
+      const sut = new USDAFoodDataCentralCatalog(configService)
+
+      await sut.search(searchInput)
+
+      const [call] = fetchSpy.mock.calls
+      if (!call) throw new Error("Expected a request to the USDA API")
+
+      const request = new Request(...call)
+      const { origin, pathname } = new URL(request.url)
+
+      expect(origin + pathname).toBe(searchUrl)
+    })
+
+    it("should prefer a configured USDA search URL", async () => {
+      const configuredSearchUrl = "https://api.example.test/custom/search"
+      const configService = new ConfigService({
+        USDA_API_KEY: "usda-key",
+        USDA_FOOD_SEARCH_URL: configuredSearchUrl,
+      })
+      const fetchSpy = jest.spyOn(globalThis, "fetch").mockResolvedValueOnce(Response.json({ foods: [] }))
+      const sut = new USDAFoodDataCentralCatalog(configService)
+
+      await sut.search(searchInput)
+
+      const [call] = fetchSpy.mock.calls
+      if (!call) throw new Error("Expected a request to the USDA API")
+
+      const request = new Request(...call)
+      const { origin, pathname } = new URL(request.url)
+
+      expect(origin + pathname).toBe(configuredSearchUrl)
+    })
+
     it("should send the API key only in the X-Api-Key header", async () => {
       const request = await getSearchRequest()
 
