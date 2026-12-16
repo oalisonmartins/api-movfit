@@ -49,8 +49,8 @@ export class USDAFoodDataCentralCatalog extends FoodSearchCatalog {
     })
   }
 
-  private readApiKey(): string {
-    return this.configService.getOrThrow<string>("USDA_API_KEY")
+  private readApiKey(): string | undefined {
+    return this.configService.get<string>("USDA_API_KEY")
   }
 
   private async readBody(response: Response): Promise<unknown> {

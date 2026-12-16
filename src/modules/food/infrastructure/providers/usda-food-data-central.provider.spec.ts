@@ -139,6 +139,15 @@ describe("USDAFoodDataCentralCatalog", () => {
       expect(fetchSpy).not.toHaveBeenCalled()
     })
 
+    it("should skip the request and return an empty list when the API key is missing", async () => {
+      const configService = new ConfigService({ USDA_FOOD_SEARCH_URL: searchUrl })
+      const fetchSpy = jest.spyOn(globalThis, "fetch")
+      const sut = new USDAFoodDataCentralCatalog(configService)
+
+      await expect(sut.search(searchInput)).resolves.toEqual([])
+      expect(fetchSpy).not.toHaveBeenCalled()
+    })
+
     it.each([
       400, 401, 429, 500, 503,
     ])("should throw FoodCatalogUnavailableError when the API returns HTTP %i", async status => {
