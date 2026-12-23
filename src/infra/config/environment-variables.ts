@@ -2,57 +2,60 @@ import { IsNotEmpty, IsNumberString, IsString } from "class-validator"
 
 export class EnvironmentVariables {
   @IsNumberString()
-  PORT!: string
+  declare PORT: string
 
   @IsString()
   @IsNotEmpty()
-  DATABASE_URL!: string
+  declare DATABASE_URL: string
 
   @IsString()
   @IsNotEmpty()
-  REDIS_URL!: string
+  declare REDIS_URL: string
 
   @IsString()
   @IsNotEmpty()
-  JWT_SECRET!: string
+  declare JWT_SECRET: string
 
   @IsString()
   @IsNotEmpty()
-  JWT_TOKEN_AUDIENCE!: string
+  declare JWT_TOKEN_AUDIENCE: string
 
   @IsString()
   @IsNotEmpty()
-  JWT_TOKEN_ISSUER!: string
-
-  @IsString()
-  JWT_TOKEN_TTL!: string
-
-  @IsString()
-  JWT_REFRESH_TOKEN_TTL!: string
-
-  @IsString()
-  JWT_PASSWORD_RESET_TOKEN_TTL!: string
+  declare JWT_TOKEN_ISSUER: string
 
   @IsString()
   @IsNotEmpty()
-  SMTP_HOST!: string
+  declare JWT_TOKEN_TTL: string
+
+  @IsString()
+  @IsNotEmpty()
+  declare JWT_REFRESH_TOKEN_TTL: string
+
+  @IsString()
+  @IsNotEmpty()
+  declare JWT_PASSWORD_RESET_TOKEN_TTL: string
+
+  @IsString()
+  @IsNotEmpty()
+  declare SMTP_HOST: string
 
   @IsNumberString()
-  SMTP_PORT!: string
+  declare SMTP_PORT: string
 
   @IsString()
   @IsNotEmpty()
-  SMTP_USER!: string
+  declare SMTP_USER: string
 
   @IsString()
   @IsNotEmpty()
-  SMTP_PASS!: string
+  declare SMTP_PASS: string
 
   @IsString()
   @IsNotEmpty()
-  PASSWORD_RESET_URL!: string
+  declare PASSWORD_RESET_URL: string
 
   @IsString()
   @IsNotEmpty()
-  PASSWORD_RESET_DEEP_LINK!: string
+  declare PASSWORD_RESET_DEEP_LINK: string
 }
