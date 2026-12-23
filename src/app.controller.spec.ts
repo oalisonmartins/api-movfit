@@ -1,27 +1,65 @@
+import { Test, TestingModule } from "@nestjs/testing"
 import { AppController } from "./app.controller"
-import type { AppService } from "./app.service"
+import { AppService } from "./app.service"
 
-jest.mock("src/infra/database/prisma/prisma.service", () => ({ PrismaService: class {} }))
+type DependencyStatus = "up" | "down"
 
 describe("AppController", () => {
-  const status = jest.fn()
-  const reply = { status }
+  let module: TestingModule
+  let controller: jest.Mocked<Pick<AppController, "healthCheck">>
+  let appService: jest.Mocked<Pick<AppService, "check">>
 
-  it("answers 503 when a dependency is down", async () => {
-    const down = { health: false, database: "down", redis: "up" }
-    const controller = new AppController({ check: jest.fn().mockResolvedValue(down) } as unknown as AppService)
+  const reply = {
+    status: jest.fn(),
+  }
 
-    await expect(controller.healthCheck(reply)).resolves.toEqual(down)
-    expect(status).toHaveBeenCalledWith(503)
+  beforeEach(async () => {
+    jest.clearAllMocks()
+
+    appService = {
+      check: jest.fn(),
+    }
+
+    module = await Test.createTestingModule({
+      controllers: [AppController],
+      providers: [{ provide: AppService, useValue: appService }],
+    }).compile()
+
+    controller = module.get(AppController)
   })
 
-  it("keeps 200 when everything is up", async () => {
-    status.mockClear()
-    const up = { health: true, database: "up", redis: "up" }
-    const controller = new AppController({ check: jest.fn().mockResolvedValue(up) } as unknown as AppService)
+  describe("healthCheck", () => {
+    it("should answer 503 when a dependency is down", async () => {
+      const output = {
+        health: false,
+        database: "down" as DependencyStatus,
+        redis: "up" as DependencyStatus,
+      }
 
-    await controller.healthCheck(reply)
+      appService.check.mockResolvedValueOnce(output)
 
-    expect(status).not.toHaveBeenCalled()
+      const response = await controller.healthCheck(reply)
+
+      expect(appService.check).toHaveBeenCalledTimes(1)
+      expect(reply.status).toHaveBeenCalledWith(503)
+      expect(reply.status).toHaveBeenCalledTimes(1)
+      expect(response).toEqual(output)
+    })
+
+    it("should answer 200 when everything is up", async () => {
+      const output = {
+        health: true,
+        database: "up" as DependencyStatus,
+        redis: "up" as DependencyStatus,
+      }
+
+      appService.check.mockResolvedValueOnce(output)
+
+      const response = await controller.healthCheck(reply)
+
+      expect(appService.check).toHaveBeenCalledTimes(1)
+      expect(response).toEqual(output)
+      expect(reply.status).not.toHaveBeenCalled()
+    })
   })
 })
