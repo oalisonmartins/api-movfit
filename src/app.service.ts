@@ -20,7 +20,13 @@ export class AppService {
       this.probe(() => this.redis.ping()),
     ])
 
-    return { health: database === "up" && redis === "up", database, redis }
+    const isHealthy = database === "up" && redis === "up"
+
+    return {
+      health: isHealthy,
+      database,
+      redis,
+    }
   }
 
   private async probe(run: () => Promise<unknown>): Promise<DependencyStatus> {
@@ -29,7 +35,7 @@ export class AppService {
     try {
       await Promise.race([
         run(),
-        new Promise((_, reject) => {
+        new Promise((_resolve, reject) => {
           timer = setTimeout(() => reject(new Error("timeout")), CHECK_TIMEOUT_MS)
         }),
       ])
